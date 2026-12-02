@@ -396,6 +396,29 @@ def merge(
     return sorted(final, key=lambda s: s.start), dropped
 
 
+# Programme und Dienste, die im Unterricht und Buero staendig vorkommen und
+# KEINE Personen- oder Berufsangabe sind. Das Modell hielt «PowerPoint»,
+# «Prezi», «Canva» fuer Berufsbezeichnungen (Schuldokument, 02.12.2026). Nur
+# Modellfunde werden hier verworfen: eine Regel des Anwenders oder eine
+# Pruefsumme bleibt davon unberuehrt.
+PRODUKTNAMEN = frozenset(n.lower() for n in (
+    "PowerPoint", "Prezi", "Canva", "Word", "Excel", "Outlook", "OneNote",
+    "OneDrive", "Teams", "Zoom", "Moodle", "Padlet", "Kahoot", "Mentimeter",
+    "Miro", "Notion", "Keynote", "Google Docs", "Google Slides", "Google Drive",
+    "Google Classroom", "Slides", "Docs", "Sheets", "LibreOffice", "Windows",
+    "Linux", "Chrome", "Firefox", "Edge", "Safari", "YouTube", "Wikipedia",
+    "Instagram", "TikTok", "Snapchat", "WhatsApp", "Signal", "Threema",
+    "ChatGPT", "Claude", "Copilot", "Gemini", "Wordwall", "LearningApps",
+    "Quizlet", "Anki", "Genially", "Lucidchart", "Photoshop", "Illustrator",
+    "iPad", "iPhone", "Android", "Mac", "macOS"))
+
+
+def _ohne_produktnamen(spannen: list, text: str) -> list:
+    return [s for s in spannen
+            if not (s.tag in ("JOBTITLE", "ORG", "GIVENNAME", "FULLNAME")
+                    and text[s.start:s.end].strip().lower() in PRODUKTNAMEN)]
+
+
 def filter_text(
     text: str,
     pack,
@@ -423,6 +446,7 @@ def filter_text(
             "stages": user_rules.stufen(rules),
         }
     model_spans = scorer.score(text) if scorer else []
+    model_spans = _ohne_produktnamen(model_spans, text)
     spans, dropped = merge(text, model_spans, pack,
                            scorer_present=bool(scorer), stats=stats,
                            thresholds=thresholds, user_spans=user_spans)

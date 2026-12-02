@@ -673,3 +673,14 @@ def _pdf_bereinigen_pruefen():
 
 
 _pdf_bereinigen_pruefen()
+
+
+def _pdf_ergaenzungsstrich_pruefen():
+    from tools.dokumente import pdf_text_bereinigen as b
+    assert b("Studien‐\nund Berufswahl") == "Studien- und Berufswahl"
+    assert b("Studienwahl\u0002\nFahrplan") == "Studienwahl-Fahrplan"
+    assert b("Klassenstun‐\nden") == "Klassenstunden"
+    print("Ergaenzungsstrich ok")
+
+
+_pdf_ergaenzungsstrich_pruefen()

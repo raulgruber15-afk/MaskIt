@@ -1408,9 +1408,20 @@ _PDF_LIGATUR = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl",
 
 
 def pdf_text_bereinigen(text: str) -> str:
-    # Trennstrich am Zeilenende mit Wortfortsetzung: das Wort wieder zusammen.
-    text = re.sub(r"[" + _PDF_WEICH + r"]\s*\n\s*(?=\S)", "", text)
-    text = re.sub(r"(?<=[a-zäöüß])\u2010\s*\n\s*(?=[a-zäöüß])", "", text)
+    # Trennstrich am Zeilenende. Folgt ein Kleinbuchstabe, ist es eine
+    # Silbentrennung: das Wort wieder zusammen. Folgt ein Grossbuchstabe oder
+    # «und», «oder», «bzw.», «sowie» (Ergaenzungsstrich: «Studien- und
+    # Berufswahl», «Studienwahl-Fahrplan»), bleibt ein echter Bindestrich.
+    def _trennung(m):
+        folgt = m.group(1)
+        if folgt[0].islower() and not re.match(
+                r"(und|oder|bzw|sowie|resp)\b", folgt):
+            return folgt
+        if folgt[0].islower():
+            return "- " + folgt     # «Studien- und Berufswahl»
+        return "-" + folgt
+    text = re.sub(r"(?:[" + _PDF_WEICH + r"\u2010])[ \t]*\n[ \t]*(\S+)",
+                  _trennung, text)
     text = re.sub(r"[" + _PDF_WEICH + r"]", "", text)
     for lig, ersatz in _PDF_LIGATUR.items():
         text = text.replace(lig, ersatz)
