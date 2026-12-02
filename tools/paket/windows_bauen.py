@@ -220,6 +220,14 @@ def main() -> int:
     modell_zusammenstellen(modell)
     argumente += ["--add-data",
                   f"{modell}{trenner}maskit/runs/{MODELL}"]
+    # Neuere transformers ziehen `kernels`, das beim Import eigene
+    # Datendateien und Paket-Metadaten liest. Die Analyse von PyInstaller
+    # sieht sie nicht; ohne sie bricht die fertige App beim Start ab mit
+    # «Cannot load dependency data, is `kernels` correctly installed?».
+    import importlib.util
+    for paket in ("kernels",):
+        if importlib.util.find_spec(paket) is not None:
+            argumente += ["--collect-all", paket, "--copy-metadata", paket]
     import PyInstaller.__main__
     PyInstaller.__main__.run(argumente)
 
