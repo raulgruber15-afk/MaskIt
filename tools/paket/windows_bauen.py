@@ -228,9 +228,17 @@ def main() -> int:
     # `winrt` ist die Anbindung an die Texterkennung von Windows
     # (`core/texterkennung.py`); seine Teile sind Namensraumpakete mit
     # eigenen .pyd, die die Analyse nicht alle findet.
+    import importlib.metadata
     for paket in ("kernels", "winrt"):
         if importlib.util.find_spec(paket) is not None:
-            argumente += ["--collect-all", paket, "--copy-metadata", paket]
+            argumente += ["--collect-all", paket]
+    # Metadaten je DISTRIBUTION: `winrt` selbst ist keine, nur ein Namensraum
+    # (`winrt-runtime`, `winrt-Windows.Media.Ocr` …); `--copy-metadata winrt`
+    # bricht mit PackageNotFound ab.
+    for verteilung in sorted({(d.metadata["Name"] or "")
+                              for d in importlib.metadata.distributions()}):
+        if verteilung.lower() == "kernels" or verteilung.lower().startswith("winrt"):
+            argumente += ["--copy-metadata", verteilung]
     import PyInstaller.__main__
     PyInstaller.__main__.run(argumente)
 
