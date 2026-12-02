@@ -7,7 +7,7 @@ holt nichts von aussen.
 Quellen: `tools/paket/RELEASE-NOTES.md` (oben Englisch, nach
 `<!-- UNTEN -->` und `---` Deutsch; das ist der Text auf GitHub) und fuer die
 App allein `RELEASE-NOTES.fr.md` und `RELEASE-NOTES.it.md` (je ein Kopf
-`# MASCHERA X.Y.Z`, darunter der Text). Alle drei tragen nur die aktuelle
+`# MaskIt X.Y.Z`, darunter der Text). Alle drei tragen nur die aktuelle
 Fassung und werden bei jedem Release ueberschrieben. Deshalb sammelt dieses
 Werkzeug: vor jedem Release einmal aufrufen, es setzt die Fassung aus der
 Datei ein oder ersetzt sie.
@@ -37,7 +37,7 @@ UEBERSETZT = {s: WURZEL / "tools" / "paket" / f"RELEASE-NOTES.{s}.md"
 SPRACHEN = ("de", "fr", "it", "en")
 ZIEL = WURZEL / "app" / "static" / "versionshinweise.json"
 
-KOPF = re.compile(r"^# MASCHERA (\d+\.\d+\.\d+)\s*$")
+KOPF = re.compile(r"^# MaskIt (\d+\.\d+\.\d+)\s*$")
 # Abschnitte, die nur auf der Release-Seite einen Sinn haben.
 WEG_ABSCHNITTE = ("downloads", "licence", "license", "found a problem?")
 # Absaetze mit diesen Stellen sind Hinweise zum Herunterladen oder Melden.
@@ -85,10 +85,10 @@ def saeubern(teil: str) -> str:
 def zerlegen(text: str) -> tuple[str, str, str]:
     """(fassung, en, de) aus einem Releasetext oder RELEASE-NOTES.md."""
     text = text.replace("\r\n", "\n").replace("<!-- UNTEN -->", "")
-    koepfe = [m for m in re.finditer(r"^# MASCHERA (\d+\.\d+\.\d+)\s*$",
+    koepfe = [m for m in re.finditer(r"^# MaskIt (\d+\.\d+\.\d+)\s*$",
                                      text, re.M)]
     if len(koepfe) != 2:
-        raise ValueError(f"zwei Koepfe «# MASCHERA X.Y.Z» erwartet, "
+        raise ValueError(f"zwei Koepfe «# MaskIt X.Y.Z» erwartet, "
                          f"gefunden {len(koepfe)}")
     fassung = koepfe[0].group(1)
     if koepfe[1].group(1) != fassung:
@@ -104,7 +104,7 @@ def einsprachig(text: str, fassung: str) -> str:
     zeilen = text.replace("\r\n", "\n").strip().splitlines()
     m = KOPF.match(zeilen[0]) if zeilen else None
     if not m or m.group(1) != fassung:
-        raise ValueError(f"Kopf «# MASCHERA {fassung}» erwartet, "
+        raise ValueError(f"Kopf «# MaskIt {fassung}» erwartet, "
                          f"gefunden «{zeilen[0] if zeilen else ''}»")
     return saeubern("\n".join(zeilen))
 

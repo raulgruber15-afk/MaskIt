@@ -1,7 +1,7 @@
 """Der Einstieg der Windows-Fassung.
 
-PyInstaller friert nur diese Datei ein. Der Quellcode von MASCHERA liegt
-unveraendert als Daten neben ihr (`maschera/app`, `core`, `packs`, `tools`,
+PyInstaller friert nur diese Datei ein. Der Quellcode von MaskIt liegt
+unveraendert als Daten neben ihr (`maskit/app`, `core`, `packs`, `tools`,
 `runs`) und wird von dort ausgefuehrt — genau wie in der AppImage. Damit
 stimmen alle Pfade, die `app/fenster.py` und `app/serve.py` aus ihrem
 eigenen Ort ableiten, und Windows fuehrt denselben Code aus wie Linux.
@@ -63,7 +63,7 @@ def hilfsprozess(argv, tracker=None) -> bool:
 
 # Ohne Konsole setzt PyInstaller die Ausgaben auf None. Nicht in eine Datei
 # umlenken: ein Protokoll waere eine Datei mit Dokumentinhalt, und
-# MASCHERA schreibt keine.
+# MaskIt schreibt keine.
 if sys.stdout is None:
     sys.stdout = open(os.devnull, "w", encoding="utf-8")
 if sys.stderr is None:
@@ -72,11 +72,11 @@ if sys.stderr is None:
 def leser(argv, basis) -> bool:
     """Der Dokumentleser im eigenen Prozess (seit 2.5.1, `tools/dokumente.py`).
 
-    Eingefroren startet MASCHERA sich dafuer selbst mit `--maschera-lesen
+    Eingefroren startet MaskIt sich dafuer selbst mit `--maskit-lesen
     <pdf|docx> <pfad>`. Genau diese Form und nichts anderes: der Pfad wird
     gelesen, nie ausgefuehrt.
     """
-    if len(argv) != 4 or argv[1] != "--maschera-lesen" or argv[2] not in ("pdf", "docx"):
+    if len(argv) != 4 or argv[1] != "--maskit-lesen" or argv[2] not in ("pdf", "docx"):
         return False
     sys.path[:0] = [str(basis), str(basis / "tools")]
     import dokumente
@@ -87,7 +87,7 @@ def main() -> None:
     if hilfsprozess(sys.argv):
         return
     basis = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent)) \
-        / "maschera"
+        / "maskit"
     if leser(sys.argv, basis):
         return
     einstieg = basis / "app" / "fenster.py"

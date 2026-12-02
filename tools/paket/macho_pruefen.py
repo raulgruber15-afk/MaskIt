@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Jede Programmdatei eines .app-Buendels: richtige Architektur, Minimum eingehalten.
 
-    python3 tools/paket/macho_pruefen.py dist/macos-bau/dist/MASCHERA.app \\
+    python3 tools/paket/macho_pruefen.py dist/macos-bau/dist/MaskIt.app \\
         --arch x86_64 --minimum 13.4
 
 Liest den Mach-O-Kopf selbst (64 Bit und fette Dateien), ohne `otool`, damit

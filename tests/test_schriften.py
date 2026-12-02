@@ -42,7 +42,7 @@ AMTLICH = (set(range(0x20, 0x7F)) | set(range(0xA0, 0x100))
 #
 # Seit 2.0 (18.10.2026) tragen IBM Plex Sans und Mono Oberflaeche und Texte —
 # beide decken den amtlichen Zeichensatz GANZ ab (gemessen: 319 von 319).
-# Barlow Condensed setzt nur noch die Wortmarke MASCHERA; ihre Luecken
+# Barlow Condensed setzt nur noch die Wortmarke MaskIt; ihre Luecken
 # betreffen keinen Personennamen mehr, sie stehen hier, damit die Pruefung
 # trotzdem merkt, wenn sich die Datei aendert.
 LUECKEN_BARLOW = {
@@ -82,8 +82,8 @@ print("   OK   OFL.txt, HERKUNFT.md")
 print("3. Jede @font-face-Regel zeigt auf eine vorhandene Datei")
 # Ein Tippfehler im Pfad faellt im Browser nur daran auf, dass die Schrift
 # „irgendwie anders“ aussieht — und das sieht man erst, wenn man es weiss.
-css = (STATIC / "maschera.css")
-check(css.is_file(), "maschera.css fehlt")
+css = (STATIC / "maskit.css")
+check(css.is_file(), "maskit.css fehlt")
 inhalt = css.read_text(encoding="utf-8") if css.is_file() else ""
 verweise = re.findall(r'src:\s*url\("([^"]+)"\)', inhalt)
 check(len(verweise) == 10, f"{len(verweise)} @font-face-Regeln statt 10")
@@ -97,7 +97,7 @@ print(f"   OK   {len(verweise)} Regeln, alle Dateien benutzt")
 
 print("4. Kein Verweis nach aussen in der CSS")
 check("fonts.googleapis" not in inhalt and "fonts.gstatic" not in inhalt,
-      "maschera.css laedt Schriften von Google")
+      "maskit.css laedt Schriften von Google")
 print("   OK   nur lokale Pfade")
 
 print("5. Abdeckung des amtlichen Zeichensatzes")

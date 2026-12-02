@@ -12,7 +12,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "p",
-  "MASCHERA ersetzt Personendaten in einem Text durch Platzhalter, damit du ihn einem KI-Werkzeug geben kannst, ohne die Daten preiszugeben. Aus «Andrea Brülhart» wird «[FULLNAME_1]». Die Antwort setzt MASCHERA anschliessend wieder zurück."
+  "MaskIt ersetzt Personendaten in einem Text durch Platzhalter, damit du ihn einem KI-Werkzeug geben kannst, ohne die Daten preiszugeben. Aus «Andrea Brülhart» wird «[FULLNAME_1]». Die Antwort setzt MaskIt anschliessend wieder zurück."
  ],
  [
   "h",
@@ -24,7 +24,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "Eine Ausnahme wählst du selbst: «Nach Updates suchen» im Menü fragt GitHub einmal nach der neuesten Fassungsnummer. Mitgeschickt wird nichts, und ohne diesen Klick fragt MASCHERA nie."
+  "Eine Ausnahme wählst du selbst: «Nach Updates suchen» im Menü fragt GitHub einmal nach der neuesten Fassungsnummer. Mitgeschickt wird nichts, und ohne diesen Klick fragt MaskIt nie."
  ],
  [
   "p",
@@ -33,7 +33,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "Es gibt in MASCHERA keinen Endpunkt, der Text verschickt, und es wird auch keinen geben. Der Weg nach draussen führt immer über deine Zwischenablage: du kopierst, du fügst ein. Damit bleibt sichtbar, was hinausgeht. Bereich ",
+   "Es gibt in MaskIt keinen Endpunkt, der Text verschickt, und es wird auch keinen geben. Der Weg nach draussen führt immer über deine Zwischenablage: du kopierst, du fügst ein. Damit bleibt sichtbar, was hinausgeht. Bereich ",
    [
     "b",
     "03 Prompt"
@@ -131,7 +131,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "MASCHERA maskiert im Zweifel zu viel. Ein Ortsname, der wie ein Nachname aussieht, wird ersetzt. Das ist Absicht: ein zu viel ersetztes Wort kostet dich einen Handgriff, ein übersehenes kostet die Daten einer Person."
+  "MaskIt maskiert im Zweifel zu viel. Ein Ortsname, der wie ein Nachname aussieht, wird ersetzt. Das ist Absicht: ein zu viel ersetztes Wort kostet dich einen Handgriff, ein übersehenes kostet die Daten einer Person."
  ],
  [
   "p",
@@ -174,7 +174,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "MASCHERA ist noch nicht fertig, und das Modell ist es nie: es kann Personendaten ",
+   "MaskIt ist noch nicht fertig, und das Modell ist es nie: es kann Personendaten ",
    [
     "b",
     "übersehen"
@@ -207,7 +207,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "p",
-  "MASCHERA remplace les données personnelles d’un texte par des marqueurs, pour que tu puisses le confier à un outil IA sans livrer ces données. « Andrea Brülhart » devient « [FULLNAME_1] ». MASCHERA rétablit ensuite la réponse."
+  "MaskIt remplace les données personnelles d’un texte par des marqueurs, pour que tu puisses le confier à un outil IA sans livrer ces données. « Andrea Brülhart » devient « [FULLNAME_1] ». MaskIt rétablit ensuite la réponse."
  ],
  [
   "h",
@@ -219,7 +219,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "Une exception, c’est toi qui la choisis : « Rechercher des mises à jour » dans le menu demande une fois à GitHub le numéro de la version la plus récente. Rien n’est envoyé, et sans ce clic MASCHERA ne demande jamais."
+  "Une exception, c’est toi qui la choisis : « Rechercher des mises à jour » dans le menu demande une fois à GitHub le numéro de la version la plus récente. Rien n’est envoyé, et sans ce clic MaskIt ne demande jamais."
  ],
  [
   "p",
@@ -228,7 +228,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "MASCHERA n’a aucun point d’accès qui expédie du texte, et il n’y en aura pas. La sortie passe toujours par ton presse-papiers : tu copies, tu colles. Ce qui sort reste ainsi visible. La zone ",
+   "MaskIt n’a aucun point d’accès qui expédie du texte, et il n’y en aura pas. La sortie passe toujours par ton presse-papiers : tu copies, tu colles. Ce qui sort reste ainsi visible. La zone ",
    [
     "b",
     "03 Prompt"
@@ -326,7 +326,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "Dans le doute, MASCHERA masque trop. Un nom de lieu qui ressemble à un nom de famille sera remplacé. C’est voulu : un mot remplacé en trop te coûte un geste, un mot oublié coûte les données d’une personne."
+  "Dans le doute, MaskIt masque trop. Un nom de lieu qui ressemble à un nom de famille sera remplacé. C’est voulu : un mot remplacé en trop te coûte un geste, un mot oublié coûte les données d’une personne."
  ],
  [
   "p",
@@ -369,7 +369,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "MASCHERA n’est pas terminé, et le modèle ne le sera jamais : il peut ",
+   "MaskIt n’est pas terminé, et le modèle ne le sera jamais : il peut ",
    [
     "b",
     "passer à côté"
@@ -402,7 +402,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "p",
-  "MASCHERA sostituisce i dati personali di un testo con segnaposto, così puoi darlo a uno strumento IA senza rivelarli. Da «Andrea Brülhart» diventa «[FULLNAME_1]». La risposta viene poi ripristinata da MASCHERA."
+  "MaskIt sostituisce i dati personali di un testo con segnaposto, così puoi darlo a uno strumento IA senza rivelarli. Da «Andrea Brülhart» diventa «[FULLNAME_1]». La risposta viene poi ripristinata da MaskIt."
  ],
  [
   "h",
@@ -414,7 +414,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "Un’eccezione la scegli tu: «Cerca aggiornamenti» nel menu chiede una volta a GitHub il numero della versione più recente. Non viene inviato nulla, e senza questo clic MASCHERA non chiede mai."
+  "Un’eccezione la scegli tu: «Cerca aggiornamenti» nel menu chiede una volta a GitHub il numero della versione più recente. Non viene inviato nulla, e senza questo clic MaskIt non chiede mai."
  ],
  [
   "p",
@@ -423,7 +423,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "In MASCHERA non esiste alcun endpoint che spedisca testo, e non ci sarà. La via verso l’esterno passa sempre dagli appunti: tu copi, tu incolli. Così resta visibile ciò che esce. L’area ",
+   "In MaskIt non esiste alcun endpoint che spedisca testo, e non ci sarà. La via verso l’esterno passa sempre dagli appunti: tu copi, tu incolli. Così resta visibile ciò che esce. L’area ",
    [
     "b",
     "03 Prompt"
@@ -521,7 +521,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "Nel dubbio MASCHERA maschera troppo. Un nome di località che sembra un cognome viene sostituito. È voluto: una parola sostituita di troppo ti costa un gesto, una parola sfuggita costa i dati di una persona."
+  "Nel dubbio MaskIt maschera troppo. Un nome di località che sembra un cognome viene sostituito. È voluto: una parola sostituita di troppo ti costa un gesto, una parola sfuggita costa i dati di una persona."
  ],
  [
   "p",
@@ -564,7 +564,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "MASCHERA non è finito, e il modello non lo sarà mai: può ",
+   "MaskIt non è finito, e il modello non lo sarà mai: può ",
    [
     "b",
     "non riconoscere"
@@ -597,7 +597,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "p",
-  "MASCHERA replaces personal data in a text with placeholders so you can hand it to an AI tool without giving the data away. «Andrea Brülhart» becomes «[FULLNAME_1]». MASCHERA then restores the answer."
+  "MaskIt replaces personal data in a text with placeholders so you can hand it to an AI tool without giving the data away. «Andrea Brülhart» becomes «[FULLNAME_1]». MaskIt then restores the answer."
  ],
  [
   "h",
@@ -609,7 +609,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "One exception is yours to choose: “Check for updates” in the menu asks GitHub once for the newest version number. Nothing is sent along, and without that click MASCHERA never asks."
+  "One exception is yours to choose: “Check for updates” in the menu asks GitHub once for the newest version number. Nothing is sent along, and without that click MaskIt never asks."
  ],
  [
   "p",
@@ -618,7 +618,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "MASCHERA has no endpoint that sends text, and there will not be one. The way out always goes through your clipboard: you copy, you paste. What leaves stays visible that way. Area ",
+   "MaskIt has no endpoint that sends text, and there will not be one. The way out always goes through your clipboard: you copy, you paste. What leaves stays visible that way. Area ",
    [
     "b",
     "03 Prompt"
@@ -716,7 +716,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "p",
-  "When in doubt MASCHERA masks too much. A place name that looks like a surname gets replaced. That is deliberate: one word replaced too many costs you a moment, one word missed costs a person’s data."
+  "When in doubt MaskIt masks too much. A place name that looks like a surname gets replaced. That is deliberate: one word replaced too many costs you a moment, one word missed costs a person’s data."
  ],
  [
   "p",
@@ -759,7 +759,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  [
   "p",
   [
-   "MASCHERA is not finished, and the model never will be: it can ",
+   "MaskIt is not finished, and the model never will be: it can ",
    [
     "b",
     "miss"
@@ -794,17 +794,17 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "Maskieren, KI fragen, zurückholen",
-  "MASCHERA ersetzt Namen, Adressen und Nummern durch Platzhalter, bevor dein Text zu einer KI geht. Die Antwort fügst du wieder ein, und MASCHERA setzt die echten Werte zurück. Die KI sieht deine Daten nie."
+  "MaskIt ersetzt Namen, Adressen und Nummern durch Platzhalter, bevor dein Text zu einer KI geht. Die Antwort fügst du wieder ein, und MaskIt setzt die echten Werte zurück. Die KI sieht deine Daten nie."
  ],
  [
   "100% lokal, funktioniert auch ohne Internet",
-  "Erkennung und Modell laufen auf deinem Gerät, ohne Grafikkarte. Auf dem Server arbeitet MASCHERA nur im Arbeitsspeicher und speichert weder Dokumente noch Wörterbücher noch Protokolle. MASCHERA sendet selbst nichts, der Weg hinaus führt immer über deine Zwischenablage.",
+  "Erkennung und Modell laufen auf deinem Gerät, ohne Grafikkarte. Auf dem Server arbeitet MaskIt nur im Arbeitsspeicher und speichert weder Dokumente noch Wörterbücher noch Protokolle. MaskIt sendet selbst nichts, der Weg hinaus führt immer über deine Zwischenablage.",
   "Speichert nichts, sendet nichts",
-  "Auf diesem Server arbeitet MASCHERA nur im Arbeitsspeicher, ohne Grafikkarte, und speichert weder Dokumente noch Wörterbücher noch Protokolle. MASCHERA sendet selbst nichts, der Weg hinaus führt immer über deine Zwischenablage."
+  "Auf diesem Server arbeitet MaskIt nur im Arbeitsspeicher, ohne Grafikkarte, und speichert weder Dokumente noch Wörterbücher noch Protokolle. MaskIt sendet selbst nichts, der Weg hinaus führt immer über deine Zwischenablage."
  ],
  [
   "Gebaut für schnelles Arbeiten",
-  "Zieh das Fenster schmal und stell es als Seitenleiste neben dein Mailprogramm oder dein Dokument. Unter Windows und Linux wartet MASCHERA neben der Uhr, mit geladenem Modell. Dateien und E-Mails ziehst du einfach hinein."
+  "Zieh das Fenster schmal und stell es als Seitenleiste neben dein Mailprogramm oder dein Dokument. Unter Windows und Linux wartet MaskIt neben der Uhr, mit geladenem Modell. Dateien und E-Mails ziehst du einfach hinein."
  ],
  [
   "Du bestimmst, was maskiert wird",
@@ -816,7 +816,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "Bereit?",
-  "Probier es mit dem Beispiel aus, oder lies mehr auf www.maschera.ch."
+  "Probier es mit dem Beispiel aus, oder lies mehr auf github.com/raulgruber15-afk/MaskIt."
  ]
 ]
 ```
@@ -827,17 +827,17 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "Masquer, demander à l’IA, récupérer",
-  "MASCHERA remplace les noms, adresses et numéros par des marqueurs avant que ton texte parte vers une IA. Tu recolles la réponse, et MASCHERA y remet les vraies valeurs. L’IA ne voit jamais tes données."
+  "MaskIt remplace les noms, adresses et numéros par des marqueurs avant que ton texte parte vers une IA. Tu recolles la réponse, et MaskIt y remet les vraies valeurs. L’IA ne voit jamais tes données."
  ],
  [
   "100% local, fonctionne aussi sans Internet",
-  "La détection et le modèle tournent sur ton appareil, sans carte graphique. Sur le serveur, MASCHERA travaille uniquement en mémoire vive et n’enregistre ni documents, ni dictionnaires, ni journaux. MASCHERA n’envoie rien lui-même, la sortie passe toujours par ton presse-papiers.",
+  "La détection et le modèle tournent sur ton appareil, sans carte graphique. Sur le serveur, MaskIt travaille uniquement en mémoire vive et n’enregistre ni documents, ni dictionnaires, ni journaux. MaskIt n’envoie rien lui-même, la sortie passe toujours par ton presse-papiers.",
   "Ne stocke rien, n’envoie rien",
-  "Sur ce serveur, MASCHERA travaille uniquement en mémoire vive, sans carte graphique, et n’enregistre ni documents, ni dictionnaires, ni journaux. MASCHERA n’envoie rien lui-même, la sortie passe toujours par ton presse-papiers."
+  "Sur ce serveur, MaskIt travaille uniquement en mémoire vive, sans carte graphique, et n’enregistre ni documents, ni dictionnaires, ni journaux. MaskIt n’envoie rien lui-même, la sortie passe toujours par ton presse-papiers."
  ],
  [
   "Fait pour travailler vite",
-  "Rends la fenêtre étroite et place-la en barre latérale à côté de ta messagerie ou de ton document. Sous Windows et Linux, MASCHERA attend à côté de l’horloge, modèle chargé. Glisse simplement fichiers et courriels dedans."
+  "Rends la fenêtre étroite et place-la en barre latérale à côté de ta messagerie ou de ton document. Sous Windows et Linux, MaskIt attend à côté de l’horloge, modèle chargé. Glisse simplement fichiers et courriels dedans."
  ],
  [
   "C’est toi qui décides ce qui est masqué",
@@ -849,7 +849,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "Prêt ?",
-  "Essaie avec l’exemple, ou lis-en plus sur www.maschera.ch."
+  "Essaie avec l’exemple, ou lis-en plus sur github.com/raulgruber15-afk/MaskIt."
  ]
 ]
 ```
@@ -860,17 +860,17 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "Mascherare, chiedere all’IA, recuperare",
-  "MASCHERA sostituisce nomi, indirizzi e numeri con segnaposto prima che il tuo testo vada a un’IA. Incolli di nuovo la risposta, e MASCHERA rimette i valori reali. L’IA non vede mai i tuoi dati."
+  "MaskIt sostituisce nomi, indirizzi e numeri con segnaposto prima che il tuo testo vada a un’IA. Incolli di nuovo la risposta, e MaskIt rimette i valori reali. L’IA non vede mai i tuoi dati."
  ],
  [
   "100% locale, funziona anche senza Internet",
-  "Il riconoscimento e il modello girano sul tuo dispositivo, senza scheda grafica. Sul server MASCHERA lavora solo nella memoria di lavoro e non salva né documenti, né vocabolari, né registri. MASCHERA non invia nulla da sé, la via d’uscita passa sempre dai tuoi appunti.",
+  "Il riconoscimento e il modello girano sul tuo dispositivo, senza scheda grafica. Sul server MaskIt lavora solo nella memoria di lavoro e non salva né documenti, né vocabolari, né registri. MaskIt non invia nulla da sé, la via d’uscita passa sempre dai tuoi appunti.",
   "Non salva nulla, non invia nulla",
-  "Su questo server MASCHERA lavora solo nella memoria di lavoro, senza scheda grafica, e non salva né documenti, né vocabolari, né registri. MASCHERA non invia nulla da sé, la via d’uscita passa sempre dai tuoi appunti."
+  "Su questo server MaskIt lavora solo nella memoria di lavoro, senza scheda grafica, e non salva né documenti, né vocabolari, né registri. MaskIt non invia nulla da sé, la via d’uscita passa sempre dai tuoi appunti."
  ],
  [
   "Fatto per lavorare in fretta",
-  "Restringi la finestra e mettila come barra laterale accanto alla posta o al documento. Su Windows e Linux MASCHERA aspetta accanto all’orologio, con il modello caricato. File ed e-mail li trascini semplicemente dentro."
+  "Restringi la finestra e mettila come barra laterale accanto alla posta o al documento. Su Windows e Linux MaskIt aspetta accanto all’orologio, con il modello caricato. File ed e-mail li trascini semplicemente dentro."
  ],
  [
   "Decidi tu cosa viene mascherato",
@@ -882,7 +882,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "Pronto?",
-  "Provalo con l’esempio, o leggi di più su www.maschera.ch."
+  "Provalo con l’esempio, o leggi di più su github.com/raulgruber15-afk/MaskIt."
  ]
 ]
 ```
@@ -893,17 +893,17 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
 [
  [
   "Mask, ask the AI, restore",
-  "MASCHERA replaces names, addresses and numbers with placeholders before your text goes to an AI. You paste the answer back, and MASCHERA puts the real values back in. The AI never sees your data."
+  "MaskIt replaces names, addresses and numbers with placeholders before your text goes to an AI. You paste the answer back, and MaskIt puts the real values back in. The AI never sees your data."
  ],
  [
   "100% local, works without internet too",
-  "Detection and model run on your device, without a graphics card. On the server, MASCHERA works in memory only and stores no documents, no vocabularies and no logs. MASCHERA never sends anything itself, the way out always goes through your clipboard.",
+  "Detection and model run on your device, without a graphics card. On the server, MaskIt works in memory only and stores no documents, no vocabularies and no logs. MaskIt never sends anything itself, the way out always goes through your clipboard.",
   "Stores nothing, sends nothing",
-  "On this server, MASCHERA works in memory only, without a graphics card, and stores no documents, no vocabularies and no logs. MASCHERA never sends anything itself, the way out always goes through your clipboard."
+  "On this server, MaskIt works in memory only, without a graphics card, and stores no documents, no vocabularies and no logs. MaskIt never sends anything itself, the way out always goes through your clipboard."
  ],
  [
   "Built for working fast",
-  "Make the window narrow and place it as a sidebar next to your mail or document. On Windows and Linux, MASCHERA waits next to the clock with the model loaded. Just drag files and e-mails in."
+  "Make the window narrow and place it as a sidebar next to your mail or document. On Windows and Linux, MaskIt waits next to the clock with the model loaded. Just drag files and e-mails in."
  ],
  [
   "You decide what gets masked",
@@ -915,7 +915,7 @@ Quelle: `app/static/seiten.js`. Der Aufbau ist Daten, gebaut wird daraus ohne `i
  ],
  [
   "Ready?",
-  "Try it with the example, or read more on www.maschera.ch."
+  "Try it with the example, or read more on github.com/raulgruber15-afk/MaskIt."
  ]
 ]
 ```

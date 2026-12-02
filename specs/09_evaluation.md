@@ -87,9 +87,9 @@ Zeichen und den Vorhersagen dort, ohne den Wert.
 
 `<gold>` ist:
 
-1. `MASCHERA_GOLD`, falls gesetzt.
-2. Sonst der Datenordner des Programms: `~/.local/share/maschera/gold`
-   (bzw. `$XDG_DATA_HOME/maschera/gold`, unter Windows `LOCALAPPDATA`).
+1. `MASKIT_GOLD`, falls gesetzt.
+2. Sonst der Datenordner des Programms: `~/.local/share/maskit/gold`
+   (bzw. `$XDG_DATA_HOME/maskit/gold`, unter Windows `LOCALAPPDATA`).
 
 Aufgelöst wird der Pfad in `core/pfade.py` (`gold_lesen()`,
 `gold_schreiben()`): kein Werkzeug baut ihn selbst.

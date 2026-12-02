@@ -88,7 +88,7 @@ def suche(name: str) -> Path | None:
     Zwei Orte, in dieser Reihenfolge:
 
       1. `runs/<name>` neben dem Code. Das fette Paket.
-      2. `~/.local/share/maschera/modelle/<name>`. Das nachgeholte.
+      2. `~/.local/share/maskit/modelle/<name>`. Das nachgeholte.
 
     Das Paket zuerst: wer eine AppImage benutzt, soll nicht eine nachgeholte
     Fassung von irgendwann bekommen, nur weil sie auch daliegt.

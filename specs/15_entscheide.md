@@ -220,7 +220,7 @@ ohne Abhängigkeiten, alles andere nur von PyPI.
 
 ### EN-029 Keine Telemetrie, auch nicht fremde
 
-MASCHERA enthielt über eine Abhängigkeit ungewollt eine Bibliothek, die beim Laden
+MaskIt enthielt über eine Abhängigkeit ungewollt eine Bibliothek, die beim Laden
 eine Verbindung zu einem Telemetrie-Dienst öffnete. Dokumente liefen nie durch sie.
 Sie ist entfernt, die Telemetrie wird an jedem Start abgeschaltet, und die
 Abhängigkeit, die sie brachte, ist begrenzt. Seit 2.5.1 kommt PyMuPDF 2.x zurück, aber
@@ -334,11 +334,11 @@ findet. Apple-Chips bleiben bei torch.
 
 ### EN-036 Der Kopf der GitHub-Seite
 
-Zuerst zählt, was MASCHERA ist und wie es aussieht: Logo, ein Satz, Vorschau, Webseite,
+Zuerst zählt, was MaskIt ist und wie es aussieht: Logo, ein Satz, Vorschau, Webseite,
 Download. Die Vorschau ist ein einziges Bild, weil zwei Bilder auf dem Handy nicht gleich
 hoch blieben. Die Knöpfe führen zum Abschnitt auf der Webseite, dort stehen die Hinweise zum
 Modell und zu den fehlenden Signaturen. Aussagen wie «GDPR by design» stehen nicht in den
-Badges: Das sind Rechtsaussagen ohne Beleg, und MASCHERA ersetzt die eigene Prüfung nicht.
+Badges: Das sind Rechtsaussagen ohne Beleg, und MaskIt ersetzt die eigene Prüfung nicht.
 
 ### EN-038 `ch-v71f` wird das Arbeitsmodell (seit 2.5)
 

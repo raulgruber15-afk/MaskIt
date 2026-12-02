@@ -7,7 +7,7 @@ Das Verhalten im Einzelnen steht in den Fachkapiteln.
 
 ### FA-001 Text einfügen und Dateien lesen
 
-MASCHERA nimmt eingefügten Text sowie PDF, DOCX, TXT, MD, LOG, CSV, JSON, EML, MSG
+MaskIt nimmt eingefügten Text sowie PDF, DOCX, TXT, MD, LOG, CSV, JSON, EML, MSG
 und MBOX an. Eine Binärdatei mit fehlender oder falscher Endung wird abgewiesen, Text in
 UTF-16 mit Kennung (BOM) richtig gelesen (seit 2.5.1). Prüfung: T-API-8,
 T-DOKUMENTE-DOCX-1, T-MAIL-1, T-MAIL-6, T-MAIL-8, T-MAIL-10.
@@ -276,11 +276,11 @@ Stand, die interne Veröffentlichungswache hält die Bilder und die Knöpfe fest
 ### FA-060 Eigenes Fenster
 
 Das Fenster trägt Dienst und Oberfläche und beendet beides zusammen. Nur ein
-MASCHERA läuft. Prüfung: T-FENSTER-19, T-FENSTER-20, T-FENSTER-21.
+MaskIt läuft. Prüfung: T-FENSTER-19, T-FENSTER-20, T-FENSTER-21.
 
 ### FA-061 Portwahl
 
-Vorgabe `127.0.0.1:4141`. Ist er belegt, weicht MASCHERA ohne Rückfrage auf den nächsten
+Vorgabe `127.0.0.1:4141`. Ist er belegt, weicht MaskIt ohne Rückfrage auf den nächsten
 freien der folgenden 50 Ports aus und sichert die Wahl sofort, kein Zufallsport. Prüfung:
 T-FENSTER-1, T-FENSTER-2, T-FENSTER-3, T-FENSTER-4, T-FENSTER-5.
 

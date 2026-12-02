@@ -1,6 +1,6 @@
 # Eigene Regeln — Beispiel
 #
-# Kopieren nach ~/.config/maschera/regeln.yaml und anpassen.
+# Kopieren nach ~/.config/maskit/regeln.yaml und anpassen.
 #
 # Wozu das gut ist: Jede Stelle hat Bezeichner, die sonst niemand kennt —
 # Fallnummern eines Fachverfahrens, Kuerzel einer Abteilung, Projektnamen.

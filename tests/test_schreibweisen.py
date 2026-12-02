@@ -32,7 +32,7 @@ from core import modell  # noqa: E402
 
 ORT = modell.suche(modell.manifest("ch")["name"])
 if ORT is None:
-    print("UEBERSPRUNGEN: kein Modell (runs/ oder ~/.local/share/maschera/modelle/)")
+    print("UEBERSPRUNGEN: kein Modell (runs/ oder ~/.local/share/maskit/modelle/)")
     raise SystemExit(0)
 
 from core.inference import filter_text  # noqa: E402

@@ -4,7 +4,7 @@
     liste = vorlagen.lade()          # [{"name": …, "text": …}, …]
     vorlagen.speichere(liste)        # prueft, bevor es schreibt
 
-Aufbewahrt in `~/.config/maschera/vorlagen.json` — nicht im Projektbaum,
+Aufbewahrt in `~/.config/maskit/vorlagen.json` — nicht im Projektbaum,
 aus demselben Grund wie `klartext.json`.
 
 ⚠️ **Ein Prompt kann Personendaten enthalten.** «Fasse den Fall Brülhart

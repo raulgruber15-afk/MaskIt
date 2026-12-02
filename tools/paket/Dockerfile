@@ -1,4 +1,4 @@
-# MASCHERA als Abbild — die Anwendung, nicht das Training.
+# MaskIt als Abbild — die Anwendung, nicht das Training.
 #
 #     fish tools/paket/bauen.fish
 #
@@ -69,7 +69,7 @@ ENV PATH="/opt/venv/bin:$PATH" \
 
 # ⚠️ Den Benutzer VOR dem Kopieren anlegen, und dann mit `--chown`
 # kopieren. Der erste Bau machte es umgekehrt — kopieren, dann
-# `chown -R /maschera` — und kostete **345 MB**: `chown` aendert jede
+# `chown -R /maskit` — und kostete **345 MB**: `chown` aendert jede
 # Datei, also schreibt Docker das ganze Modell ein zweites Mal in eine
 # neue Schicht. Gemessen mit `docker history`, nicht vermutet.
 #
@@ -78,21 +78,21 @@ ENV PATH="/opt/venv/bin:$PATH" \
 # der eine kaputte Datei etwas versucht.
 # Angaben fuer die Paketseite auf GitHub: sie ordnet das Abbild dem
 # Repository zu und nennt die Lizenz des GEBAUTEN Pakets (siehe LIZENZ.md).
-LABEL org.opencontainers.image.source="https://github.com/semprerudi/maschera" \
-      org.opencontainers.image.title="MASCHERA" \
+LABEL org.opencontainers.image.source="https://github.com/raulgruber15-afk/MaskIt" \
+      org.opencontainers.image.title="MaskIt" \
       org.opencontainers.image.description="Lokale Pseudonymisierung fuer Schweizer Dokumente" \
       org.opencontainers.image.licenses="AGPL-3.0-only" \
-      org.opencontainers.image.url="https://www.maschera.ch"
+      org.opencontainers.image.url="https://github.com/raulgruber15-afk/MaskIt"
 
 RUN useradd --create-home --uid 10001 maschera
 USER maschera
-WORKDIR /maschera
+WORKDIR /maskit
 
 # Reihenfolge nach Aenderungshaeufigkeit: das Modell zuerst, damit eine
 # Codeaenderung nicht 329 MB neu schichtet.
-COPY --chown=maschera:maschera runs/ch-v71f/ runs/ch-v71f/
-COPY --chown=maschera:maschera packs/ packs/
-COPY --chown=maschera:maschera core/ core/
+COPY --chown=maskit:maskit runs/ch-v71f/ runs/ch-v71f/
+COPY --chown=maskit:maskit packs/ packs/
+COPY --chown=maskit:maskit core/ core/
 # DREI Dateien aus `tools/`: `app/serve.py` legt `tools/` auf den
 # Suchpfad und importiert von dort `dokumente` und `filter_document`, und
 # `evaluate_model` erst IM RUMPF von `Zustand.__init__`, wenn ein Modell
@@ -102,11 +102,11 @@ COPY --chown=maschera:maschera core/ core/
 # Gemessen wird STATISCH: jeden Import in `app/*.py` ansehen, auch die
 # verzoegerten. `tests/test_fenster.py` Punkt 12 tut das und haelt diese
 # Zeile gegen die anderen Verpackungen.
-COPY --chown=maschera:maschera tools/dokumente.py tools/filter_document.py \
+COPY --chown=maskit:maskit tools/dokumente.py tools/filter_document.py \
      tools/evaluate_model.py tools/
-COPY --chown=maschera:maschera app/ app/
+COPY --chown=maskit:maskit app/ app/
 # Die Lizenztexte — das Abbild steht unter AGPL-3.0.
-COPY --chown=maschera:maschera LICENSE LICENSE-AGPL-3.0.txt LIZENZ.md \
+COPY --chown=maskit:maskit LICENSE LICENSE-AGPL-3.0.txt LIZENZ.md \
      lizenzen/
 # ⚠️ KEIN `__init__.py`. `gunicorn app.wsgi:anwendung` findet `app`
 # als NAMENSRAUMPAKET (seit Python 3.3 ohne `__init__.py`). Ein leeres
@@ -114,22 +114,22 @@ COPY --chown=maschera:maschera LICENSE LICENSE-AGPL-3.0.txt LIZENZ.md \
 # den es ermoeglichen sollte.
 
 # ⚠️ HOME setzen, weil `core/pfade.py` die Einstellungen unter
-# `~/.config/maschera/` sucht. Ohne die Zeile schreibt der Dienst in ein
+# `~/.config/maskit/` sucht. Ohne die Zeile schreibt der Dienst in ein
 # Verzeichnis, das beim naechsten Start weg ist — und die Einstellungen
 # waeren still fluechtig statt dauerhaft.
-ENV HOME=/home/maschera
+ENV HOME=/home/maskit
 
-# Das Verzeichnis MUSS im Abbild existieren und `maschera` gehoeren, BEVOR
+# Das Verzeichnis MUSS im Abbild existieren und `maskit` gehoeren, BEVOR
 # `VOLUME` es benennt. Sonst legt Docker das benannte Volumen als root an,
-# und der Dienst — der als `maschera` laeuft — darf nicht hineinschreiben:
+# und der Dienst — der als `maskit` laeuft — darf nicht hineinschreiben:
 #
 #     {"fehler":"Nicht gespeichert: [Errno 13] Permission denied:
-#      '/home/maschera/.config/maschera/vorlagen.json'"}
+#      '/home/maskit/.config/maskit/vorlagen.json'"}
 #
 # Docker uebernimmt Inhalt UND Eigentuemer aus dem Abbild, wenn es ein
 # neues benanntes Volumen anlegt — aber nur, wenn dort etwas steht.
-RUN mkdir -p /home/maschera/.config/maschera
-VOLUME ["/home/maschera/.config/maschera"]
+RUN mkdir -p /home/maskit/.config/maskit
+VOLUME ["/home/maskit/.config/maskit"]
 
 EXPOSE 4141
 
@@ -139,7 +139,7 @@ EXPOSE 4141
 # hoeher: `compose.yaml` veroeffentlicht den Port NUR auf 127.0.0.1 des
 # Wirts.
 #
-# Wer daraus schliesst, MASCHERA sei fuer den offenen Betrieb gedacht,
+# Wer daraus schliesst, MaskIt sei fuer den offenen Betrieb gedacht,
 # liest es falsch. `app/app.py` warnt beim Start ausdruecklich, und die
 # Warnung bleibt im Protokoll stehen.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
@@ -156,7 +156,7 @@ u.urlopen('http://127.0.0.1:4141/api/zustand', timeout=4)" || exit 1
 #
 # `--timeout 300`: ein grosses PDF braucht auf wenigen CPU-Kernen Minuten.
 # Die Vorgabe von 30 s wuerde den Arbeiter mitten im Dokument abschiessen.
-ENV MASCHERA_MODELL=runs/ch-v71f
+ENV MASKIT_MODELL=runs/ch-v71f
 # Keine Telemetrie von onnxruntime (Befund 26.10.2026, siehe app/serve.py).
 ENV ORT_DISABLE_TELEMETRY=1
 ENTRYPOINT ["gunicorn"]

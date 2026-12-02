@@ -1,7 +1,7 @@
-# MASCHERA: Spezifikation
+# MaskIt: Spezifikation
 
 Die Spezifikation ist in den Anforderungskatalog [specs/](specs/README.md)
-umgezogen. MASCHERA ist eine **Pseudonymisierung, keine Anonymisierung**: über
+umgezogen. MaskIt ist eine **Pseudonymisierung, keine Anonymisierung**: über
 das Wörterbuch umkehrbar. Der Code gilt vor dem Katalog.
 
 Verweise wie `SPEC §12` im Code zeigen auf diese Kapitel:

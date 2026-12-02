@@ -21,7 +21,7 @@ danach gemeinsam mit dem Fix offengelegt.
 
 ### Bitte keine echten Personendaten
 
-MASCHERA verarbeitet Dokumente mit Personendaten. **Hänge keine echten
+MaskIt verarbeitet Dokumente mit Personendaten. **Hänge keine echten
 Dokumente und keine echten Personendaten an eine Meldung.** Eine
 erfundene Probe, die den Fehler zeigt, genügt.
 
@@ -46,6 +46,6 @@ with the fix.
 
 ### Please send no real personal data
 
-MASCHERA processes documents that contain personal data. **Do not attach
+MaskIt processes documents that contain personal data. **Do not attach
 real documents or real personal data to a report.** An invented sample that
 shows the problem is enough.

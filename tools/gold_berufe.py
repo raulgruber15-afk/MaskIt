@@ -8,7 +8,7 @@
     python3 tools/gold_berufe.py --suche Sachbearbeiterin --suche "Leiter \\w+"
 
 Gedacht fuer DICH im eigenen Terminal, nicht fuer Claude Code: das Werkzeug
-zeigt Ausschnitte aus `$MASCHERA_GOLD/<pack>/real/`, und die sind gesperrt.
+zeigt Ausschnitte aus `$MASKIT_GOLD/<pack>/real/`, und die sind gesperrt.
 
 Ablauf je Fundstelle: Ausschnitt mit etwas Text davor und danach, die
 heutige Goldmarkierung, dann eine Taste.

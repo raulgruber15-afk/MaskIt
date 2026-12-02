@@ -5,10 +5,10 @@
     python3 tools/hole_musterbriefe.py --holen
 
 Legt `.txt`-Dateien im Goldordner unter `ch/markup/` ab (siehe
-`core/pfade.py`: `MASCHERA_GOLD`, sonst der Datenordner), bereit fuer
+`core/pfade.py`: `MASKIT_GOLD`, sonst der Datenordner), bereit fuer
 
     python3 tools/gold_from_markup.py --vormarkieren <datei> --model runs/ch-v71f \\
-        --out $MASCHERA_GOLD/ch/markup/<name>.markiert.txt
+        --out $MASKIT_GOLD/ch/markup/<name>.markiert.txt
 
 `--liste` zeigt den tatsaechlich aufgeloesten Ort.
 
@@ -63,7 +63,7 @@ from core import pfade  # noqa: E402
 
 def _ziel() -> Path:
     """Zur Aufrufzeit aufgeloest, nicht beim Import — sonst gaebe es
-    `MASCHERA_GOLD` nur fuer den, der es vor dem Start gesetzt hat."""
+    `MASKIT_GOLD` nur fuer den, der es vor dem Start gesetzt hat."""
     return pfade.gold_schreiben("ch", "markup")
 
 # name | sprache | url

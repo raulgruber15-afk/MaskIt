@@ -1,10 +1,10 @@
-# Prüfauftrag: Gegenprüfung MASCHERA
+# Prüfauftrag: Gegenprüfung MaskIt
 
-Du prüfst MASCHERA als zweites, unabhängiges Modell. Entwickelt wird an
+Du prüfst MaskIt als zweites, unabhängiges Modell. Entwickelt wird an
 anderer Stelle; deine Aufgabe ist nur, Fehler zu **finden und zu belegen**,
 nicht sie zu beheben.
 
-## Was MASCHERA ist
+## Was MaskIt ist
 
 Lokale Pseudonymisierung für Schweizer Dokumente (de, fr, it, en). Ein
 Text geht durch Muster, eigene Regeln und ein Token-Klassifikationsmodell;
@@ -14,10 +14,10 @@ Erkennung in `core/`. Die Spezifikation steht in `specs/` (Kapitel 01 bis 16).
 
 ## Arbeitsordner und Grenzen
 
-- Der Code liegt in `maschera/`, ein frischer Klon. Du darfst dort Tests
+- Der Code liegt in `maskit/`, ein frischer Klon. Du darfst dort Tests
   laufen lassen und Probedateien anlegen.
 - Python: `venv/bin/python` (alle Abhängigkeiten installiert). Node: `node`.
-- Das Modell liegt in `maschera/runs/`. Leckproben laufen **mit** Modell
+- Das Modell liegt in `maskit/runs/`. Leckproben laufen **mit** Modell
   (`filter_text(text, pack, scorer)`, Scorer wie in `app/serve.py`);
   Proben ohne Modell zeigen nur die festen Muster und sind so zu kennzeichnen.
 - Den Bericht schreibst du in die Datei unter `berichte/`, die dir genannt
@@ -65,11 +65,11 @@ Erkennung in `core/`. Die Spezifikation steht in `specs/` (Kapitel 01 bis 16).
 ## Vertiefte Prüfung je Bereich
 
 Das ist eine **defensive Qualitätsprüfung unseres eigenen Open-Source-Projekts**.
-Ziel ist, Stellen zu finden, an denen MASCHERA eine Eingabe falsch liest,
+Ziel ist, Stellen zu finden, an denen MaskIt eine Eingabe falsch liest,
 etwas still auslässt oder eine Prüfung eine Schreibweise nicht erkennt. Proben
 bestehen aus harmlosen, erfundenen Daten. Es wird nichts gebaut, das ausserhalb
 dieses Prüfordners Schaden anrichten könnte; ein Befund ist belegt, wenn die
-Probe zeigt, dass MASCHERA falsch reagiert.
+Probe zeigt, dass MaskIt falsch reagiert.
 
 Im Kopf des Berichts steht `Schwerpunkt:`, ein oder mehrere Bereiche. Stehen
 dort mehrere, arbeitest du sie **nacheinander** ab, alle in diesem einen

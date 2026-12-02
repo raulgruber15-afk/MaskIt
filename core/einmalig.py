@@ -1,4 +1,4 @@
-"""Nur EIN MASCHERA. Ein zweiter Start zeigt das laufende Fenster.
+"""Nur EIN MaskIt. Ein zweiter Start zeigt das laufende Fenster.
 
     from core import einmalig
     if einmalig.laeuft_schon():
@@ -16,7 +16,7 @@ die HTTP-Flaeche bleibt so klein wie moeglich. Ein Unix-Sockel im
 Laufzeitverzeichnis ist ausserdem an den Anwender gebunden: zwei Anwender
 auf derselben Maschine stoeren sich nicht.
 
-Der Sockel liegt nicht in `~/.config/maschera/`. Dort stehen die
+Der Sockel liegt nicht in `~/.config/maskit/`. Dort stehen die
 Einstellungen; ein Sockel gehoert ins Laufzeitverzeichnis, wo das
 Betriebssystem ihn beim Neustart selbst wegraeumt.
 """
@@ -35,7 +35,7 @@ ZEIGEN = b"zeigen\n"
 
 # Zwei Wege, weil es unter Windows keinen Unix-Sockel gibt (`os.getuid()`
 # und `socket.AF_UNIX` fehlen dort). Der Zweck bleibt derselbe: genau ein
-# MASCHERA, und ein zweiter Start sagt dem ersten, er moege sich zeigen.
+# MaskIt, und ein zweiter Start sagt dem ersten, er moege sich zeigen.
 #
 #   POSIX     ein Unix-Sockel. Er traegt Dateirechte, also gehoert er dem
 #             Anwender, und er verschwindet mit dem Laufzeitverzeichnis.
@@ -58,14 +58,14 @@ def sockelpfad() -> Path:
         # `LOCALAPPDATA` und nicht `APPDATA`: die Datei ist maschinengebunden
         # und hat in einem wandernden Profil nichts verloren.
         basis = os.environ.get("LOCALAPPDATA") or str(Path.home())
-        return Path(basis) / "maschera" / "maschera.port"
+        return Path(basis) / "maskit" / "maskit.port"
     lauf = os.environ.get("XDG_RUNTIME_DIR")
     if lauf and Path(lauf).is_dir():
-        return Path(lauf) / "maschera.sock"
+        return Path(lauf) / "maskit.sock"
     # Rueckfall mit der Benutzerkennung im Namen. Ein fester Name unter
     # `/tmp` waere auf einer Maschine mit zwei Anwendern der Sockel des
     # jeweils anderen.
-    return Path("/tmp") / f"maschera-{os.getuid()}.sock"
+    return Path("/tmp") / f"maskit-{os.getuid()}.sock"
 
 
 def _verbinde(pfad: Path, windows: bool | None = None):

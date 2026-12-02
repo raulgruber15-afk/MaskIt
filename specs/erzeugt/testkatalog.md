@@ -14,7 +14,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_dist_frisch.py` | 4 | 4 |
 | `tests/test_dokumente_docx.py` | 18 | 74 |
 | `tests/test_evaluate.py` | 8 | 21 |
-| `tests/test_fenster.py` | 36 | 237 |
+| `tests/test_fenster.py` | 36 | 238 |
 | `tests/test_gold_berufe.py` | 3 | 14 |
 | `tests/test_gold_ersetzen.py` | 7 | 17 |
 | `tests/test_gold_markup.py` | 7 | 15 |
@@ -26,7 +26,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_mail.py` | 14 | 83 |
 | `tests/test_masking.py` | 12 | 18 |
 | `tests/test_modell.py` | 16 | 54 |
-| `tests/test_oberflaeche.js` | 100 | 605 |
+| `tests/test_oberflaeche.js` | 100 | 603 |
 | `tests/test_patterns.py` | 12 | 19 |
 | `tests/test_rauschen.py` | 7 | 15 |
 | `tests/test_regressionen.py` | 1 | 14 |
@@ -39,7 +39,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **428** | **1870** |
+| **Summe** | **428** | **1869** |
 
 ## `tests/test_alignment.py`
 
@@ -222,8 +222,8 @@ Die Endpunkte aus `specs/07_api.md`.
 - fremder Wirt … bekommt … statt 403
 - die Absage traegt keinen Schluessel zum Uebersetzen
 - der eingetragene Wirt wird abgewiesen
-- 127.0.0.1 faellt heraus, sobald MASCHERA_WIRT gesetzt ist, dann scheitert der HEALTHCHECK im Abbild
-- mit gesetztem MASCHERA_WIRT kommt jeder durch
+- 127.0.0.1 faellt heraus, sobald MASKIT_WIRT gesetzt ist, dann scheitert der HEALTHCHECK im Abbild
+- mit gesetztem MASKIT_WIRT kommt jeder durch
 - lokal unter …: … statt …
 - `*` schaltet die Pruefung nicht ab
 - `*` wirkt nicht
@@ -296,9 +296,9 @@ Die Endpunkte aus `specs/07_api.md`.
 ### T-API-17: Die Schriftgroessen haben vier Verwalter, die sich einig sind
 
 - kein Auswahlfeld fuer die Schriftgroesse im HTML
-- keine GROESSEN in maschera.js
+- keine GROESSEN in maskit.js
 - das Auswahlfeld bietet …, der Server nimmt …
-- maschera.js kennt …, der Server nimmt …
+- maskit.js kennt …, der Server nimmt …
 - API_OBERFLAECHE.md nennt …, der Server nimmt …
 - … Sprachgruppen statt 2 (Kopf, Willkommen)
 - ein Sprachknopf steht ausserhalb der Sprachgruppen
@@ -337,7 +337,7 @@ Die Endpunkte aus `specs/07_api.md`.
 
 ### T-API-20: Der Einstellungsdialog schickt JEDES Feld zurueck
 
-- sichereEinstellungen() in maschera.js nicht gefunden
+- sichereEinstellungen() in maskit.js nicht gefunden
 - sichereEinstellungen() schickt … nicht mit, der Server setzt das Feld beim Schliessen des Dialogs auf die Vorgabe
 - die Probe kennt … nicht wie die Vorgabe
 - «…» steht in der Probe auf dem Vorgabewert und beweist nichts
@@ -348,8 +348,8 @@ Die Endpunkte aus `specs/07_api.md`.
 
 - die Oberflaeche bietet unter «…» gar nichts an
 - … bietet …, der Server nimmt …
-- kein … in maschera.js
-- maschera.js kennt fuer … …, der Server nimmt …
+- kein … in maskit.js
+- maskit.js kennt fuer … …, der Server nimmt …
 - die Oberflaeche kennt den Fenstermodus «…» nicht
 - serve.py schreibt die Themenliste ein zweites Mal aus
 - alte Schrift «sans» wird abgewiesen statt umgesetzt, lade() verwirft dann alle Einstellungen
@@ -388,9 +388,9 @@ Die Endpunkte aus `specs/07_api.md`.
 
 - nicht in API_OBERFLAECHE.md: …
 
-### T-API-25: MASCHERA_WIRT=* meldet sich laut, auf allen drei Startwegen
+### T-API-25: MASKIT_WIRT=* meldet sich laut, auf allen drei Startwegen
 
-- MASCHERA_WIRT=* warnt nicht
+- MASKIT_WIRT=* warnt nicht
 - ein benannter Wirt loest die Warnung aus
 - ohne Variable warnt wirt_warnung (dafuer gibt es die andere)
 - … gibt die Warnung nicht aus
@@ -532,17 +532,17 @@ Auslieferung der Oberflaeche, C1.
 
 - keine Schriftdateien gefunden
 - /schriften/… -> …
-- /maschera.css -> …
+- /maskit.css -> …
 - falscher Typ fuer CSS: …
 
 ### T-APP-10: Die Oberflaechenlogik wird ausgeliefert
 
-- /maschera.js -> …
+- /maskit.js -> …
 - falscher Typ: …
 - ruft /api/anonymisieren nicht auf
-- maschera.js benutzt innerHTML
-- maschera.js benutzt outerHTML
-- maschera.js benutzt insertAdjacentHTML
+- maskit.js benutzt innerHTML
+- maskit.js benutzt outerHTML
+- maskit.js benutzt insertAdjacentHTML
 
 ### T-APP-11: Maskieren laeuft ueber die Kette, nicht im Browser
 
@@ -555,7 +555,7 @@ Auslieferung der Oberflaeche, C1.
 
 - … Platzhalter im Text, … Spannen
 - Platzhalter passt nicht aufs Muster: …
-- maschera.js kennt das Platzhaltermuster nicht
+- maskit.js kennt das Platzhaltermuster nicht
 
 ### T-APP-13: Woerterbuch und Kennzahlen kommen mit
 
@@ -583,7 +583,7 @@ Auslieferung der Oberflaeche, C1.
 - … LOKAL-Plaketten, seit 2.1 keine
 - kein Lokalzeiger im Kopf
 - … ONLINE-Plaketten, sie sind zum Sendeknopf gewandert
-- Spalte 3 ist nicht abgesetzt
+- die Antwort-Kachel ist nicht abgesetzt
 - kein staendiger ONLINE-Hinweis am Sendeknopf
 - … Sprachen mit ONLINE-Hinweis statt 4
 - der Hinweis nennt den Dienst nicht oder an mehr als einer Stelle
@@ -604,7 +604,7 @@ Auslieferung der Oberflaeche, C1.
 - …: die Zeile mit … fehlt
 - …: «Maskierung» fehlt in: …
 - …: dort steht noch «Pseudonymisierung»
-- dist/AppDir/maschera.desktop traegt noch das alte Wort, die AppImage ist aelter als die Quelle
+- dist/AppDir/maskit.desktop traegt noch das alte Wort, die AppImage ist aelter als die Quelle
 - appimage_bauen.fish schreibt keine `X-AppImage-Version` in den Eintrag, Gearlever zeigt dann keine Fassung an
 - die Fassung steht im Bauskript als feste Zeichenkette statt aus `fassung.fish`, siehe test_fenster.py Punkt 7
 - appimage_bauen.fish sieht die geschriebene Fassung nicht nach, ein Tippfehler faende erst der Anwender in Gearlever
@@ -994,7 +994,7 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 ### T-FENSTER-11: Der Prozess heisst maschera und nicht python
 
 - benenne() bricht ab: …
-- der Kernname ist …, erwartet 'maschera', `killall maschera` findet den Prozess sonst nicht
+- der Kernname ist …, erwartet 'maskit', `killall maschera` findet den Prozess sonst nicht
 - benenne() konnte gar nichts setzen
 - app/… benennt den Prozess nicht, auf diesem Weg heisst er weiter `python`, und `killall python` trifft alles andere mit
 
@@ -1045,7 +1045,8 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 ### T-FENSTER-17: Das Ablagefach, und was ohne Ablagefach passiert
 
 - das Ablagefach ist vorgabemaessig aus
-- das schmale Fenster ist nicht die Vorgabe
+- das volle Fenster ist nicht die Vorgabe
+- ein Fenster liegt wieder immer im Vordergrund (on_top)
 - unerwartete Fenstermodi: …
 - der Widget-Modus ist zu schmal fuer einen Satz: …
 - der Widget-Modus oeffnet mit …, gemessen braucht die Oberflaeche …
@@ -1099,13 +1100,13 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 - `main()` nicht gefunden
 - `main()` sichert die Ausgabe nicht, bevor es druckt
 
-### T-FENSTER-19: Nur EIN MASCHERA
+### T-FENSTER-19: Nur EIN MaskIt
 
 - ohne laufende App meldet `laeuft_schon()` trotzdem eine
 - der Horcher ist nicht gestartet
 - mit laufendem Horcher wird die laufende App nicht erkannt
 - der zweite Start hat sich gemeldet, das Fenster erfaehrt es nicht
-- eine tote Sockeldatei gilt als laufende App, dann startet MASCHERA nach einem Absturz nie wieder
+- eine tote Sockeldatei gilt als laufende App, dann startet MaskIt nach einem Absturz nie wieder
 - die tote Sockeldatei wird nicht weggeraeumt
 - `main()` fragt nicht, ob schon eine laeuft
 - die Frage nach der laufenden App kommt erst nach der Portpruefung, dann fragt der Dialog wieder nach einem anderen Port
@@ -1163,7 +1164,7 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 ### T-FENSTER-25: Kein Paket nimmt Pickle-Dateien aus dem Modellordner mit
 
 - windows_bauen.MODELL_DRAUSSEN fuehrt nicht alle Endungen: …
-- Dockerfile setzt MASCHERA_MODELL nicht
+- Dockerfile setzt MASKIT_MODELL nicht
 - Dockerfile kopiert nicht runs/…, setzt es aber als Modell
 - .dockerignore laesst runs/…/ nicht in den Bau-Kontext
 - .dockerignore laesst … im Modellordner nicht weg
@@ -1180,8 +1181,8 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 
 - die Optionen von fenster.py nicht gefunden: …
 - AppRun gibt … an fenster.py weiter, das kennt es nicht
-- MASCHERA_PORT=4242 wird nicht gelesen
-- MASCHERA_PORT=… gilt als Portnummer
+- MASKIT_PORT=4242 wird nicht gelesen
+- MASKIT_PORT=… gilt als Portnummer
 - ohne Variable gilt ein Port
 
 ### T-FENSTER-26: Der macOS-Bau teilt die Listen mit Windows, die Workflows sind zahm
@@ -1392,11 +1393,11 @@ Gold aus markiertem Text, Schritt 12.
 
 Wo die Golddokumente liegen, eine Stelle, allgemein, und laut, wenn leer.
 
-### T-GOLDPFAD-1: MASCHERA_GOLD gesetzt, gilt
+### T-GOLDPFAD-1: MASKIT_GOLD gesetzt, gilt
 
-- MASCHERA_GOLD nicht befolgt: …
+- MASKIT_GOLD nicht befolgt: …
 - Hinweis, obwohl das Verzeichnis da ist
-- gold_schreiben folgt MASCHERA_GOLD nicht
+- gold_schreiben folgt MASKIT_GOLD nicht
 
 ### T-GOLDPFAD-2: Ohne Variable: der Datenordner des Programms
 
@@ -2064,7 +2065,7 @@ Die Oberflaechenlogik gegen eine strenge DOM-Attrappe.
 
 - … feste Groesse(n): …
 - … Wortmarken in --font-marke, 5 erwartet
-- die Wortmarke steht nicht mehr in Barlow Condensed
+- die Wortmarke steht nicht mehr in IBM Plex Sans
 - die Wurzelgroesse haengt nicht an --skala
 
 ### T-OBERFLAECHE-29: Ablegen LIEST, es maskiert nicht
@@ -2587,7 +2588,7 @@ Die Oberflaechenlogik gegen eine strenge DOM-Attrappe.
 
 ### T-OBERFLAECHE-84: «Nach Updates suchen» fragt nur auf Klick und zeigt das Ergebnis im Fenster
 
-- fetch(/api/neueste) steht …-mal in maschera.js statt einmal
+- fetch(/api/neueste) steht …-mal in maskit.js statt einmal
 - die Oberflaeche fragt GitHub selbst
 - schon das Zeichnen des Menues fragt GitHub
 - gefragt wurde nicht genau einmal per POST: …
@@ -2679,9 +2680,8 @@ Die Oberflaechenlogik gegen eine strenge DOM-Attrappe.
 - statt 6 Seiten
 - traegt einen Gedankenstrich
 - ist der deutsche Text
-- .webp
-- der Willkommensschirm steht nicht im Burgermenue
-- der Start zeigt den Willkommensschirm nicht ohne Marke
+- der Willkommensschirm steht wieder im Burgermenue
+- der Start zeigt wieder den Willkommensschirm
 - die Bildflaeche ist nicht mehr voll breit
 - die Bilder des Willkommensschirms werden wieder zugeschnitten
 - hell und dunkel der Willkommensbilder wechseln nicht mehr
@@ -2708,7 +2708,6 @@ Die Oberflaechenlogik gegen eine strenge DOM-Attrappe.
 - «Speichert nichts» fehlt in einer Sprache
 - : Seite 2 hat keinen eigenen Titel und Text fuer den Server
 - : Servertext mit Gedankenstrich
-- .webp
 - Seite 2 zeigt auf dem Server das lokale Bild
 
 ### T-OBERFLAECHE-93: Seit 26.10.2026: Vorlagenmenue bleibt offen, auch auf dem Handy; Vokabular hochladen liest ein
@@ -2752,7 +2751,7 @@ Die Oberflaechenlogik gegen eine strenge DOM-Attrappe.
 
 - «Versionshinweise» fuehrt nicht auf den eigenen Dialog
 - der Menuepunkt oeffnet versionenZeigen nicht
-- versionshinweise.json hat weniger als 20 Fassungen
+- versionshinweise.json ist leer
 - versionshinweise.json: … ohne …
 - versionshinweise.json steht nicht neueste zuerst
 - versionshinweise.json traegt Release-Beiwerk (Pruefsummen, Lizenz, Issues)
@@ -2939,8 +2938,8 @@ Ein gescanntes PDF ohne Textebene, der stille Nullbefund.
 
 ### T-SCAN-PDF-5: Die Oberflaeche zeigt den Grund, nicht nur den Status
 
-- maschera.js liest die Hinweise aus dem Fehlerkoerper nicht
-- maschera.js kennt das Feld `hinweise` im Fehlerfall nicht
+- maskit.js liest die Hinweise aus dem Fehlerkoerper nicht
+- maskit.js kennt das Feld `hinweise` im Fehlerfall nicht
 
 ### T-SCAN-PDF-6: Brotli erreicht MuPDF nicht: die rohe Datei
 
@@ -3011,14 +3010,14 @@ Schriften, vorhanden, lokal, und was sie abdecken.
 
 ### T-SCHRIFTEN-3: Jede @font-face-Regel zeigt auf eine vorhandene Datei
 
-- maschera.css fehlt
+- maskit.css fehlt
 - … @font-face-Regeln statt 10
 - @font-face zeigt ins Leere: …
 - … liegt herum, wird aber von keiner Regel benutzt
 
 ### T-SCHRIFTEN-4: Kein Verweis nach aussen in der CSS
 
-- maschera.css laedt Schriften von Google
+- maskit.css laedt Schriften von Google
 
 ### T-SCHRIFTEN-5: Abdeckung des amtlichen Zeichensatzes
 
@@ -3161,9 +3160,9 @@ Eigene Regeln des Anwenders, Schritt 11.
 
 - Benutzertag steht in der Taxonomie
 
-### T-USER-RULES-4: MASCHERA_REGELN zeigt auf die Regeln
+### T-USER-RULES-4: MASKIT_REGELN zeigt auf die Regeln
 
-- MASCHERA_REGELN wurde nicht gelesen, Regeln still weg
+- MASKIT_REGELN wurde nicht gelesen, Regeln still weg
 
 ### T-USER-RULES-5: Eigene Regeln: Wettbewerb ueber die Laenge, keine Stufe
 

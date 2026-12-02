@@ -125,7 +125,7 @@ tags = {t.tag for t in pack.get_tags()}
 check("X_dossier" not in tags, "Benutzertag steht in der Taxonomie")
 print("   OK   X_dossier ist kein Tag des Labelvertrags")
 
-print("\n4. MASCHERA_REGELN zeigt auf die Regeln")
+print("\n4. MASKIT_REGELN zeigt auf die Regeln")
 import os as _os
 from pathlib import Path as _Path
 import tempfile as _tempfile
@@ -137,17 +137,17 @@ _datei.write_text(
     "    art: wortliste\n    woerter: [\"Testfirma\"]\n",
     encoding="utf-8")
 
-_alt = _os.environ.pop("MASCHERA_REGELN", None)
-_os.environ["MASCHERA_REGELN"] = str(_datei)
+_alt = _os.environ.pop("MASKIT_REGELN", None)
+_os.environ["MASKIT_REGELN"] = str(_datei)
 try:
     _regeln = user_rules.lade(pack=pack)
     check(len(_regeln) == 1 and _regeln[0].id == "probe",
-          "MASCHERA_REGELN wurde nicht gelesen — Regeln still weg")
+          "MASKIT_REGELN wurde nicht gelesen — Regeln still weg")
 finally:
-    _os.environ.pop("MASCHERA_REGELN", None)
+    _os.environ.pop("MASKIT_REGELN", None)
     if _alt is not None:
-        _os.environ["MASCHERA_REGELN"] = _alt
-print("   OK   MASCHERA_REGELN gelesen")
+        _os.environ["MASKIT_REGELN"] = _alt
+print("   OK   MASKIT_REGELN gelesen")
 
 print("\n5. Eigene Regeln: Wettbewerb ueber die Laenge, keine Stufe")
 # ⚠️⚠️ WAS WIRKLICH GILT: eine eigene Regel steht gleichrangig neben den

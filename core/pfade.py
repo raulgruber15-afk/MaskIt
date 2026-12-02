@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 from pathlib import Path
 
-NAME = "maschera"
+NAME = "maskit"
 
 
 # Windows hat kein `~/.config`. Es liesse sich dort anlegen, und das
@@ -90,7 +90,7 @@ def modell(name: str) -> Path:
 #
 # Der Ort:
 #
-#   1. `MASCHERA_GOLD`, falls gesetzt — ausdruecklich schlaegt vermutet.
+#   1. `MASKIT_GOLD`, falls gesetzt — ausdruecklich schlaegt vermutet.
 #   2. Sonst der Datenordner des Programms (`daten("gold")`), derselbe
 #      Grundort wie fuer ein nachgeholtes Modell.
 #
@@ -110,9 +110,9 @@ ARTEN = ("real", "markup", "berufe", "familie", "protokoll")
 
 def _gold_basis() -> Path:
     """Zur AUFRUFZEIT gelesen, nicht beim Import — sonst koennte die Pruefung
-    `MASCHERA_GOLD` und `XDG_DATA_HOME` nicht setzen, ohne zu monkeypatchen.
+    `MASKIT_GOLD` und `XDG_DATA_HOME` nicht setzen, ohne zu monkeypatchen.
     """
-    gesetzt = os.environ.get("MASCHERA_GOLD")
+    gesetzt = os.environ.get("MASKIT_GOLD")
     return Path(gesetzt) if gesetzt else daten("gold")
 
 
@@ -133,4 +133,4 @@ def gold_lesen(pack: str, art: str) -> tuple[Path, str | None]:
     if ort.is_dir():
         return ort, None
     return ort, (f"Kein Testset unter {ort}. Liegt es woanders, "
-                 f"MASCHERA_GOLD auf das Verzeichnis darueber setzen.")
+                 f"MASKIT_GOLD auf das Verzeichnis darueber setzen.")

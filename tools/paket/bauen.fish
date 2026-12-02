@@ -16,7 +16,7 @@ or exit 1
 set -l FASSUNG (fish $STAMM/tools/paket/fassung.fish)
 or exit 1
 
-echo "MASCHERA $FASSUNG"
+echo "MaskIt $FASSUNG"
 # `--holen` (seit 2.1.1): das Abbild nicht bauen, sondern das fertige,
 # signierte von GHCR ziehen, das `release.yml` beim Tag gebaut hat. Dann
 # laeuft auf dem Server genau das, was auch alle anderen bekommen.
@@ -25,15 +25,15 @@ if contains -- --holen $argv
         echo "HALT: --holen und --test zusammen. Testfassungen liegen nie auf GHCR."
         exit 1
     end
-    docker pull ghcr.io/semprerudi/maschera:$FASSUNG
-    and docker tag ghcr.io/semprerudi/maschera:$FASSUNG maschera:$FASSUNG
+    docker pull ghcr.io/raulgruber15-afk/maskit:$FASSUNG
+    and docker tag ghcr.io/raulgruber15-afk/maskit:$FASSUNG maskit:$FASSUNG
     or exit 1
 else
     # `--pull`: das Grundbild `python:3.13-slim` jedes Mal frisch holen. Ohne
     # bleibt der Bau beim Python, das zufaellig schon auf dem Server liegt —
     # und eine behobene Luecke der Standardbibliothek (z. B. `zipfile` in
     # 3.13.16) kaeme nie im Abbild an.
-    docker build --pull -f tools/paket/Dockerfile -t maschera:$FASSUNG .
+    docker build --pull -f tools/paket/Dockerfile -t maskit:$FASSUNG .
     or exit 1
 end
 
@@ -47,12 +47,12 @@ set -l ENVDATEI $STAMM/tools/paket/.env
 set -l rest
 if test -f $ENVDATEI
     # Alle Zeilen ausser der Fassung behalten, in ihrer Reihenfolge.
-    set rest (grep -v '^MASCHERA_FASSUNG=' $ENVDATEI)
+    set rest (grep -v '^MASKIT_FASSUNG=' $ENVDATEI)
 end
-printf '%s\n' $rest "MASCHERA_FASSUNG=$FASSUNG" > $ENVDATEI.neu
+printf '%s\n' $rest "MASKIT_FASSUNG=$FASSUNG" > $ENVDATEI.neu
 and mv $ENVDATEI.neu $ENVDATEI
 or exit 1
-echo "gesetzt in tools/paket/.env:  MASCHERA_FASSUNG=$FASSUNG"
+echo "gesetzt in tools/paket/.env:  MASKIT_FASSUNG=$FASSUNG"
 if test (count $rest) -gt 0
     echo "  "(count $rest)" weitere Zeile(n) unveraendert erhalten"
 end
@@ -61,7 +61,7 @@ end
 # Sonst truege das Abbild der Teststufe lokal `ghcr…:latest`, und das
 # naechste `docker push …:latest` veroeffentlichte einen Testbau.
 if contains -- --test $argv
-    docker images maschera:$FASSUNG --format '  {{.Repository}}:{{.Tag}}  {{.Size}}'
+    docker images maskit:$FASSUNG --format '  {{.Repository}}:{{.Tag}}  {{.Size}}'
     echo "  Testbau — ohne GHCR-Namen"
     exit 0
 end
@@ -69,10 +69,10 @@ end
 # Derselbe Bau unter dem Namen, unter dem er auf GitHub liegt. Nur ein
 # zweiter Name, kein zweites Abbild — hochgeladen wird er erst auf
 # ausdrueckliches «Los» (`docker push`, von Hand).
-set -l GHCR ghcr.io/semprerudi/maschera
-docker tag maschera:$FASSUNG $GHCR:$FASSUNG
-and docker tag maschera:$FASSUNG $GHCR:latest
+set -l GHCR ghcr.io/raulgruber15-afk/maskit
+docker tag maskit:$FASSUNG $GHCR:$FASSUNG
+and docker tag maskit:$FASSUNG $GHCR:latest
 or exit 1
 
-docker images maschera:$FASSUNG --format '  {{.Repository}}:{{.Tag}}  {{.Size}}'
+docker images maskit:$FASSUNG --format '  {{.Repository}}:{{.Tag}}  {{.Size}}'
 echo "  auch als $GHCR:$FASSUNG und :latest"

@@ -60,8 +60,8 @@ wird der `Host:`-Kopf geprüft. Ein Name, der nicht dazugehört, bekommt
 
 Immer erlaubt sind `127.0.0.1`, `localhost`, `::1` und `0.0.0.0`, sonst
 schlüge der `HEALTHCHECK` des Abbilds fehl, der 127.0.0.1 ruft. Hinter
-einem Reverse Proxy kommt dessen Name in **`MASCHERA_WIRT`** dazu;
-`MASCHERA_WIRT=*` schaltet die Prüfung ab.
+einem Reverse Proxy kommt dessen Name in **`MASKIT_WIRT`** dazu;
+`MASKIT_WIRT=*` schaltet die Prüfung ab.
 
 ## Fremde Webseiten schreiben nicht (seit 2.5.1)
 
@@ -187,7 +187,7 @@ ihn. Die Oberfläche geht ihn nicht.
 | `text` | die deutsche Fassung, fertig gesetzt |
 
 Ein Klient, der die Schlüssel kennt, setzt den Satz in seiner Sprache; die
-Oberfläche tut das über `TEXTE[sprache].hinweise` in `maschera.js`. Ein
+Oberfläche tut das über `TEXTE[sprache].hinweise` in `maskit.js`. Ein
 Klient, der sie nicht kennt, die Kommandozeile, zeigt `text`. Der Server
 kennt die Sprache des Betrachters nicht und soll sie nicht kennen müssen.
 `tests/test_api.py` Punkt 18 weist zurück, wer einen Schlüssel im Server
@@ -318,7 +318,7 @@ Zugang zu TERMDAT hat, entscheidet sie.
 
 ### `GET|PUT /api/regeln`
 
-Eigene Wörter und Muster (`~/.config/maschera/regeln.yaml`, Format in
+Eigene Wörter und Muster (`~/.config/maskit/regeln.yaml`, Format in
 `core/user_rules.py`). `GET` liefert den Dateiinhalt im Original (`yaml`)
 und die gelesenen Regeln. `PUT` prüft gegen dieselbe Funktion, die später
 lädt; abgelehnte Regeln lassen die bestehende Datei unberührt.
@@ -329,12 +329,12 @@ Oberfläche sichtbar gemacht, nicht in ein Untermenü versteckt.
 ### `GET|PUT /api/vorlieben`
 
 Welche Tags dauerhaft im Klartext bleiben
-(`~/.config/maschera/klartext.json`).
+(`~/.config/maskit/klartext.json`).
 
 ```jsonc
 // GET
 { "klartext": ["DATE", "ORG"], "bspd": [], "unbekannt": [],
-  "pfad": "~/.config/maschera/klartext.json",
+  "pfad": "~/.config/maskit/klartext.json",
   "warnung": "Diese Tags bleiben dauerhaft im Klartext." }
 ```
 
@@ -353,13 +353,13 @@ mitzuschicken.
 ### `GET|PUT /api/vorlagen`
 
 Benannte Prompts, die der Anwender wiederverwendet
-(`~/.config/maschera/vorlagen.json`).
+(`~/.config/maskit/vorlagen.json`).
 
 ```jsonc
 // GET und die Antwort auf PUT
 { "vorlagen": [ { "name": "Danke, 4 Wochen",
                   "text": "Antworte freundlich, aber nenne vier Wochen." } ],
-  "pfad": "~/.config/maschera/vorlagen.json",
+  "pfad": "~/.config/maskit/vorlagen.json",
   "warnung": "Vorlagen liegen dauerhaft im Klartext auf der Platte." }
 ```
 
@@ -376,7 +376,7 @@ ein Name über 80 oder ein Text über 20 000 Zeichen: die ganze Liste wird mit
 ### `GET|PUT /api/einstellungen`
 
 Adresse, Port, Dienste, Darstellung, Fensterschalter
-(`~/.config/maschera/einstellungen.json`).
+(`~/.config/maskit/einstellungen.json`).
 
 ```jsonc
 { "adresse": "127.0.0.1", "port": 4141, "eigenes_fenster": true,
@@ -445,7 +445,7 @@ Schriftart gilt für die Textflächen, auf Wunsch auch für die Bedienung.
 `window.open`; ein Eintrag `javascript:…` liefe dort im Zusammenhang der
 eigenen Seite, mit Zugriff auf Wörterbuch und Originaltext.
 
-⚠️ **Kein Endpunkt, kein Modell, kein Schlüssel.** MASCHERA sendet nichts
+⚠️ **Kein Endpunkt, kein Modell, kein Schlüssel.** MaskIt sendet nichts
 selbst; ein Schlüsselfeld wäre eine Einstellung ohne Wirkung, und der
 Schlüssel läge im Klartext auf der Platte.
 
@@ -454,7 +454,7 @@ Schlüssel läge im Klartext auf der Platte.
 Läuft der Server, mit welchem Modell, unter welchem Labelvertrag.
 
 ```jsonc
-{ "dienst": "maschera", "version": "x.y.z", "pack": "ch",
+{ "dienst": "maskit", "version": "x.y.z", "pack": "ch",
   "label_hash": "6abcddcc…", "tags": 47,
   "modell": "runs/ch-v71f", "ohne_modell": false, "max_mb": 25,
   "hinweise": [], "lokal": true }
@@ -466,7 +466,7 @@ sonst «Speichert nichts»: dann steht ein Server zwischen Gerät und
 Erkennung, und «lokal» wäre falsch.
 
 ⚠️ Die **Portprüfung** aus den Einstellungen hängt hier: wer auf 4141
-antwortet, ist noch lange nicht MASCHERA. Das Feld `dienst` ist die Antwort
+antwortet, ist noch lange nicht MaskIt. Das Feld `dienst` ist die Antwort
 auf diese Frage.
 
 ⚠️ **`ohne_modell: true` ist kein Betriebszustand.** Dann laufen nur
@@ -521,7 +521,7 @@ prüft, dass `/api/senden` mit 404 antwortet.
 | **`zurueckwandeln` hat `hinweise`** | steht `[FULLNAME_1]` im Wörterbuch und `[fullname_1]` im Text, wird **nicht** stillschweigend ersetzt, aber gemeldet. Stilles Beheben hiesse: der Server ersetzt etwas, das so nie vergeben wurde |
 | **Ein Dokument zur Zeit** | der Läufer merkt sich die Vertrauenswerte des letzten Laufs. Zwei gleichzeitige Anfragen würden sie vermischen. `/api/zustand` und `/api/fortschritt` bleiben daneben erreichbar |
 | **Nur `127.0.0.1`** | `--host 0.0.0.0` ist möglich und warnt. Der Betrieb hinter einem Reverse Proxy braucht es, der Arbeitsplatz nicht |
-| **Nichts wird geschrieben** | kein Protokoll, keine Zwischendatei. Ausnahmen sind die Einstellungen des Anwenders: `PUT /api/regeln`, `/api/vorlieben`, `/api/vorlagen`, `/api/einstellungen`, alle nach `~/.config/maschera/`, alle nur auf ausdrücklichen Befehl |
+| **Nichts wird geschrieben** | kein Protokoll, keine Zwischendatei. Ausnahmen sind die Einstellungen des Anwenders: `PUT /api/regeln`, `/api/vorlieben`, `/api/vorlagen`, `/api/einstellungen`, alle nach `~/.config/maskit/`, alle nur auf ausdrücklichen Befehl |
 | **Höchstens 25 MB** | darüber 413. Gilt für jede Datei, auch PDF und Word |
 | **Mehrere Nachrichten in einer `.mbox`** | nur die erste wird verarbeitet, die Antwort sagt es. Stapel bleibt Sache der Kommandozeile |
 
@@ -543,7 +543,7 @@ maskierten Text.
 
 ⚠️ **Sie trägt alle Originalwerte im Klartext**, die Umkehrung dessen, was
 das Werkzeug tut. Deshalb eine Rückfrage bei jedem Sichern und ein Dateiname,
-der es sagt: `maschera-vokabular-klartext-JJJJMMTT-HHMM.json`.
+der es sagt: `maskit-vokabular-klartext-JJJJMMTT-HHMM.json`.
 
 ⚠️ **Nur eigene Vokabulare laden.** Ein fremdes Vokabular bestimmt, was bei
 der Rückwandlung eingesetzt wird; wer eines unterschiebt, kann einen Namen

@@ -1,11 +1,11 @@
-# MASCHERA: Anforderungskatalog
+# MaskIt: Anforderungskatalog
 
 Dieser Ordner beschreibt das ganze System: was es leisten muss, wie es aufgebaut
 ist, wie das Modell entsteht, wie die Oberfläche aussieht und wie alles geprüft
 wird. Wer nur diesen Ordner und die Quellen im Abschnitt [Was von aussen nötig
-ist](16_neubau.md) hat, soll MASCHERA neu bauen können.
+ist](16_neubau.md) hat, soll MaskIt neu bauen können.
 
-MASCHERA pseudonymisiert Schweizer Dokumente lokal. Das ist **Pseudonymisierung,
+MaskIt pseudonymisiert Schweizer Dokumente lokal. Das ist **Pseudonymisierung,
 nicht Anonymisierung**: Über das Wörterbuch lässt sich alles zurückholen.
 
 ## Lesereihenfolge

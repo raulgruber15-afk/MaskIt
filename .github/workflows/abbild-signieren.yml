@@ -39,7 +39,7 @@ jobs:
       packages: write
       id-token: write
     env:
-      ABBILD: ghcr.io/semprerudi/maschera
+      ABBILD: ghcr.io/raulgruber15-afk/maskit
       DIGEST: ${{ inputs.digest }}
     steps:
       - name: Digest pruefen
@@ -63,5 +63,5 @@ jobs:
       - name: Signatur pruefen
         run: |
           cosign verify "$ABBILD@$DIGEST" \
-            --certificate-identity "https://github.com/semprerudi/maschera/.github/workflows/abbild-signieren.yml@refs/heads/main" \
+            --certificate-identity "https://github.com/raulgruber15-afk/MaskIt/.github/workflows/abbild-signieren.yml@refs/heads/main" \
             --certificate-oidc-issuer https://token.actions.githubusercontent.com

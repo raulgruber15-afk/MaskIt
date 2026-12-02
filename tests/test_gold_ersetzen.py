@@ -18,7 +18,7 @@ from pathlib import Path
 
 WURZEL = Path(__file__).resolve().parent.parent
 WERKZEUG = WURZEL / "tools" / "gold_ersetzen.py"
-TMP = Path(tempfile.mkdtemp(prefix="maschera-gold-"))
+TMP = Path(tempfile.mkdtemp(prefix="maskit-gold-"))
 
 failures: list[str] = []
 

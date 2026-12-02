@@ -82,7 +82,7 @@ def lade_faelle(pack, modell: str, regeln, packname: str = "ch"):
         raise SystemExit(
             f"Keine Dokumente in {eval_dir}.\n"
             f"Ohne Golddokumente laesst sich keine Schwelle kalibrieren. "
-            f"Liegt das Testset woanders, MASCHERA_GOLD darauf setzen "
+            f"Liegt das Testset woanders, MASKIT_GOLD darauf setzen "
             f"(erwartet wird darunter <pack>/real/).")
 
     scorer = _scorer(modell, pack)

@@ -21,7 +21,7 @@ sys.path.insert(0, str(WURZEL / "tools"))
 from dokumente import ALLE, ALTE_WORDENDUNGEN, docx_zu_text, lies  # noqa: E402
 
 failures: list[str] = []
-TMP = Path(tempfile.mkdtemp(prefix="maschera-docx-"))
+TMP = Path(tempfile.mkdtemp(prefix="maskit-docx-"))
 
 
 def check(ok: bool, msg: str) -> None:

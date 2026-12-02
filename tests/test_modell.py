@@ -36,7 +36,7 @@ def check(ok: bool, msg: str) -> None:
         print(f"   FEHL {msg}")
 
 
-TMP = Path(tempfile.mkdtemp(prefix="maschera-modell-"))
+TMP = Path(tempfile.mkdtemp(prefix="maskit-modell-"))
 INHALT = {n: (f"inhalt von {n} ".encode() * 40) for n in PFLICHT}
 
 # --- Ein Server, der genau diese fuenf Dateien ausliefert -------------------
@@ -302,8 +302,8 @@ import threading                                                # noqa: E402
 from core import einmalig                                       # noqa: E402
 
 for _modus, _name in ((False, "POSIX"), (True, "Windows")):
-    _tmp = Path(tempfile.mkdtemp(prefix="maschera-einmal-"))
-    _pfad = _tmp / ("maschera.port" if _modus else "maschera.sock")
+    _tmp = Path(tempfile.mkdtemp(prefix="maskit-einmal-"))
+    _pfad = _tmp / ("maskit.port" if _modus else "maskit.sock")
     check(einmalig.laeuft_schon(_pfad, windows=_modus) is False,
           f"{_name}: es laeuft schon, bevor etwas horcht")
     _gesehen = threading.Event()
@@ -322,7 +322,7 @@ for _modus, _name in ((False, "POSIX"), (True, "Windows")):
 # ⚠️ Und die Leiche. Eine Portdatei mit einer Nummer, auf der niemand mehr
 # horcht, ist genauso irrefuehrend wie ein ueberlebender Unix-Sockel: sie
 # sagt «laeuft», wo nichts laeuft. Gefragt wird durch VERBINDEN.
-_leiche = Path(tempfile.mkdtemp()) / "maschera.port"
+_leiche = Path(tempfile.mkdtemp()) / "maskit.port"
 _leiche.write_text("1", encoding="utf-8")
 check(einmalig.laeuft_schon(_leiche, windows=True) is False,
       "eine Portdatei ohne Horcher gilt als laufende Anwendung")

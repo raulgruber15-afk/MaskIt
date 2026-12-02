@@ -1,4 +1,4 @@
-# MASCHERA verpacken — Docker, AppImage, Flatpak
+# MaskIt verpacken — Docker, AppImage, Flatpak
 
 Die Fassung steht an einer Stelle: `VERSION` in `app/serve.py`. Alle
 Bauskripte lesen sie dort über `tools/paket/fassung.fish`.
@@ -10,8 +10,8 @@ Bauskripte lesen sie dort über `tools/paket/fassung.fish`.
 | `bauen.fish` | baut das Abbild und hinterlegt die Fassung für `compose` |
 | `requirements-paket.txt` | die Laufzeit des Pakets — mit torch, begründet |
 | `appimage_bauen.fish` | baut die AppImage nach `dist/` |
-| `AppRun`, `maschera.desktop` | der Start der AppImage |
-| `ch.maschera.Maschera.yml` | das Flatpak |
+| `AppRun`, `maskit.desktop` | der Start der AppImage |
+| `ch.maskit.MaskIt.yml` | das Flatpak |
 | `.dockerignore` | im Projektstamm. **Eine Sperre, keine Aufräumhilfe** |
 
 ---
@@ -43,7 +43,7 @@ fish tools/paket/bauen.fish
 | `runs/ch-v71f` | 1,26 GB — das Modell, **torch statt ONNX** |
 | Abhängigkeiten | 1,23 GB — torch 746 MB, transformers 109, sympy 72, pymupdf 64 |
 | Python-Unterbau | rund 130 MB |
-| MASCHERA selbst | unter 1 MB |
+| MaskIt selbst | unter 1 MB |
 
 ⚠️ **Warum torch und nicht ONNX.** Gemessen wird mit torch; derselbe Weg
 wird ausgeliefert. Zwei Läufer mit zwei Verhalten sind eine Quelle von
@@ -91,7 +91,7 @@ and curl -s http://127.0.0.1:4141/api/vorlagen
 ```
 
 Das Verzeichnis für die Einstellungen muss im Abbild existieren und dem
-Benutzer `maschera` gehören, **bevor** `VOLUME` es benennt — sonst legt
+Benutzer `maskit` gehören, **bevor** `VOLUME` es benennt — sonst legt
 Docker das Volumen als root an, und der Dienst darf nicht hineinschreiben.
 
 ### Aktualisieren
@@ -107,7 +107,7 @@ and docker compose -f tools/paket/compose.yaml up -d
 Soll dort nicht gebaut werden:
 
 ```fish
-docker save maschera:<fassung> | zstd -T0 \
+docker save maskit:<fassung> | zstd -T0 \
   | ssh <ziel> 'zstd -d | docker load'
 ```
 
@@ -115,7 +115,7 @@ docker save maschera:<fassung> | zstd -T0 \
 
 ## ⚠️ Was der Betrieb auf einem anderen Rechner ändert
 
-MASCHERA ist dafür entworfen, dass **der Klartext auf der Maschine
+MaskIt ist dafür entworfen, dass **der Klartext auf der Maschine
 bleibt, auf der die Datei liegt.** Läuft der Dienst auf einem anderen
 Rechner, gilt das nicht mehr — die Dokumente reisen dorthin. Das ist
 kein Fehler, aber ein anderes Sicherheitsmodell, und es gehört gewusst
@@ -147,15 +147,15 @@ Ebene höher.
 
 ### Der Proxy davor
 
-Wer MASCHERA im Netz anbietet, stellt einen Reverse Proxy **mit
-Anmeldung** davor und trägt dessen Namen in `MASCHERA_WIRT` ein
+Wer MaskIt im Netz anbietet, stellt einen Reverse Proxy **mit
+Anmeldung** davor und trägt dessen Namen in `MASKIT_WIRT` ein
 (`tools/paket/.env`, Vorlage `.env.beispiel`). Der Dienst weist jeden
 Namen ab, den er nicht kennt — Schutz gegen DNS-Rebinding.
 
 Ein Beispiel mit Caddy:
 
 ```caddyfile
-maschera.example.ch {
+maskit.example.ch {
     basicauth {
         # Hash erzeugen mit: caddy hash-password
         anwender <BCRYPT-HASH>
@@ -208,7 +208,7 @@ hält alle Verpackungen gegen die Importe in `app/`.
 fish tools/paket/appimage_bauen.fish
 ```
 
-Ergebnis: `dist/MASCHERA-<fassung>-x86_64.AppImage`, **rund 1,7 GB**.
+Ergebnis: `dist/MaskIt-<fassung>-x86_64.AppImage`, **rund 1,7 GB**.
 Eine Datei, kein root, kein Paketmanager, läuft auf Arch wie auf Ubuntu.
 
 Braucht `appimagetool` und `uv`, und das Modell unter `runs/ch-v71f`
@@ -228,23 +228,23 @@ dieses Werkzeug nicht macht.
 
 ⚠️ **Die AppImage öffnet ein eigenes Fenster, keinen Browser.**
 `app/fenster.py` trägt den Dienst in einem Faden und das Fenster im
-Hauptprogramm. Das ist kein Aussehen: MASCHERA verspricht, dass nichts
+Hauptprogramm. Das ist kein Aussehen: MaskIt verspricht, dass nichts
 das Gerät verlässt, und ein Fenster mit Adresszeile, Lesezeichen und
 Verlauf sagt das Gegenteil. Fehlt `pywebview`, **sagt** `fenster.py` das,
 statt still in den Browser auszuweichen. `--im-browser` gibt es als
 ausdrückliche Wahl.
 
 Für Aktualisierungen über Gearlever und andere AppImage-Verwalter:
-`MASCHERA_UPDATE_URL` in `tools/paket/.env` (siehe `.env.beispiel`).
+`MASKIT_UPDATE_URL` in `tools/paket/.env` (siehe `.env.beispiel`).
 
 ### Adresse und Port
 
-Beide kommen aus `~/.config/maschera/einstellungen.json` — **derselben
+Beide kommen aus `~/.config/maskit/einstellungen.json` — **derselben
 Datei**, die die Oberfläche unter «Einstellungen» schreibt. Vorgabe
 `127.0.0.1:4141`. `tests/test_fenster.py` Punkt 5 hält fest, dass das
 Fenster keinen eigenen Port wählt.
 
-Lässt sich dort nicht binden — meist, weil MASCHERA schon läuft oder das
+Lässt sich dort nicht binden — meist, weil MaskIt schon läuft oder das
 Docker-Paket den Port hält —, kommt ein kleiner Dialog: Adresse als
 Textfeld, Port als Drehfeld, vorbelegt mit dem nächsten freien. **Die
 Wahl wird sofort gesichert** und gilt beim nächsten Start.
@@ -258,7 +258,7 @@ Vorschlag und Klick können Sekunden liegen.
 
 ## Flatpak
 
-`ch.maschera.Maschera.yml` baut ein Flatpak für Debian, Ubuntu, Fedora,
+`ch.maskit.MaskIt.yml` baut ein Flatpak für Debian, Ubuntu, Fedora,
 openSUSE und alle anderen Distributionen mit Flatpak. Das Modell fährt
 nicht mit: der erste Start holt es und **fragt vorher** — mit Quelle,
 Grösse und Ziel.

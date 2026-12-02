@@ -7,11 +7,11 @@
  *
  * 2. Das Impressum traegt den Namen des Entwicklers, und
  *    die Veroeffentlichungswache weist Personennamen zurueck. Die Ausnahme
- *    dafuer schluesselt auf (Datei, gefundener Text) — in `maschera.js`
+ *    dafuer schluesselt auf (Datei, gefundener Text) — in `maskit.js`
  *    waere sie fuer Tausende Zeilen gueltig und die Wache dort blind. Hier
  *    traegt sie eine kleine Datei mit genau diesem Zweck.
  *
- * Sie wird VOR `maschera.js` geladen und legt ihren Inhalt an `globalThis`
+ * Sie wird VOR `maskit.js` geladen und legt ihren Inhalt an `globalThis`
  * ab — das ist im Browser und unter node dasselbe. Ein `export` waere im
  * Browser ein Modul und damit ein anderer Ladeweg.
  *
@@ -26,10 +26,10 @@
  * `innerHTML` gewesen.
  */
 const HILFE_DE = [
-  ["p", "MASCHERA ersetzt Personendaten in einem Text durch Platzhalter, "
+  ["p", "MaskIt ersetzt Personendaten in einem Text durch Platzhalter, "
       + "damit du ihn einem KI-Werkzeug geben kannst, ohne die Daten "
       + "preiszugeben. Aus «Andrea Brülhart» wird «[FULLNAME_1]». Die "
-      + "Antwort setzt MASCHERA anschliessend wieder zurück."],
+      + "Antwort setzt MaskIt anschliessend wieder zurück."],
 
   ["h", "Warum nichts hinausgeht"],
   ["p", "Die Erkennung läuft vollständig auf diesem Gerät. Im Betrieb "
@@ -39,12 +39,12 @@ const HILFE_DE = [
       + "KI-Dienstes."],
   ["p", "Eine Ausnahme wählst du selbst: «Nach Updates suchen» im Menü fragt "
       + "GitHub einmal nach der neuesten Fassungsnummer. Mitgeschickt wird "
-      + "nichts, und ohne diesen Klick fragt MASCHERA nie."],
+      + "nichts, und ohne diesen Klick fragt MaskIt nie."],
   ["p", "Je nach Paket liegt das Modell schon darin, oder es wird einmal "
       + "beim ersten Start geholt: aus einer benannten Quelle, mit "
       + "Prüfsumme, und erst nachdem du zugestimmt hast. Du kannst auch "
       + "ablehnen und es später tun. Danach ist es hier und bleibt hier."],
-  ["p", ["Es gibt in MASCHERA keinen Endpunkt, der Text verschickt, und es "
+  ["p", ["Es gibt in MaskIt keinen Endpunkt, der Text verschickt, und es "
        + "wird auch keinen geben. Der Weg nach draussen führt immer über "
        + "deine Zwischenablage: du kopierst, du fügst ein. Damit bleibt "
        + "sichtbar, was hinausgeht. Bereich ", ["b", "03 Prompt"],
@@ -94,7 +94,7 @@ const HILFE_DE = [
        + "einen Ort, an den auch das Original gehört."]],
 
   ["h", "Übermaskierung ist kein Fehler"],
-  ["p", "MASCHERA maskiert im Zweifel zu viel. Ein Ortsname, der wie ein "
+  ["p", "MaskIt maskiert im Zweifel zu viel. Ein Ortsname, der wie ein "
       + "Nachname aussieht, wird ersetzt. Das ist Absicht: ein zu viel "
       + "ersetztes Wort kostet dich einen Handgriff, ein übersehenes "
       + "kostet die Daten einer Person."],
@@ -118,7 +118,7 @@ const HILFE_DE = [
        + "Text: solange das Wörterbuch existiert, ist der Bezug zur "
        + "Person herstellbar."]],
   ["h", "⚠ Entwicklungsfassung, bitte nachsehen"],
-  ["p", ["MASCHERA ist noch nicht fertig, und das Modell ist es nie: es "
+  ["p", ["MaskIt ist noch nicht fertig, und das Modell ist es nie: es "
        + "kann Personendaten ", ["b", "übersehen"], ". Sieh dir den "
        + "maskierten Text an, ", ["b", "bevor"], " du ihn hinausgibst. "
        + "Das ist der einzige Handgriff, den dir kein Werkzeug abnimmt."]],
@@ -128,10 +128,10 @@ const HILFE_DE = [
 ];
 
 const HILFE_FR = [
-  ["p", "MASCHERA remplace les données personnelles d’un texte par des "
+  ["p", "MaskIt remplace les données personnelles d’un texte par des "
       + "marqueurs, pour que tu puisses le confier à un outil IA sans "
       + "livrer ces données. « Andrea Brülhart » devient « [FULLNAME_1] ». "
-      + "MASCHERA rétablit ensuite la réponse."],
+      + "MaskIt rétablit ensuite la réponse."],
 
   ["h", "Pourquoi rien ne sort"],
   ["p", "La détection se fait entièrement sur cet appareil. En "
@@ -141,12 +141,12 @@ const HILFE_FR = [
   ["p", "Une exception, c’est toi qui la choisis : « Rechercher des mises à "
       + "jour » dans le menu demande une fois à GitHub le numéro de la "
       + "version la plus récente. Rien n’est envoyé, et sans ce clic "
-      + "MASCHERA ne demande jamais."],
+      + "MaskIt ne demande jamais."],
   ["p", "Selon le paquet, le modèle y est déjà, ou il est récupéré une "
       + "seule fois au premier démarrage : d’une source nommée, avec une "
       + "somme de contrôle, et seulement après ton accord. Tu peux aussi "
       + "refuser et le faire plus tard. Ensuite il reste ici."],
-  ["p", ["MASCHERA n’a aucun point d’accès qui expédie du texte, et il n’y "
+  ["p", ["MaskIt n’a aucun point d’accès qui expédie du texte, et il n’y "
        + "en aura pas. La sortie passe toujours par ton presse-papiers : "
        + "tu copies, tu colles. Ce qui sort reste ainsi visible. La zone ",
          ["b", "03 Prompt"], " montre exactement le texte qui parvient au "
@@ -195,7 +195,7 @@ const HILFE_FR = [
        + "en clair : sa place est là où se trouve aussi l’original."]],
 
   ["h", "Trop masquer n’est pas une erreur"],
-  ["p", "Dans le doute, MASCHERA masque trop. Un nom de lieu qui ressemble "
+  ["p", "Dans le doute, MaskIt masque trop. Un nom de lieu qui ressemble "
       + "à un nom de famille sera remplacé. C’est voulu : un mot remplacé "
       + "en trop te coûte un geste, un mot oublié coûte les données d’une "
       + "personne."],
@@ -219,7 +219,7 @@ const HILFE_FR = [
        + "tant que le vocabulaire existe, le lien avec la personne peut "
        + "être rétabli."]],
   ["h", "⚠ Version de développement, vérifiez"],
-  ["p", ["MASCHERA n’est pas terminé, et le modèle ne le sera jamais : il "
+  ["p", ["MaskIt n’est pas terminé, et le modèle ne le sera jamais : il "
        + "peut ", ["b", "passer à côté"], " de données personnelles. "
        + "Relisez le texte masqué ", ["b", "avant"], " de le transmettre. "
        + "C’est le seul geste qu’aucun outil ne fera à ta place."]],
@@ -229,10 +229,10 @@ const HILFE_FR = [
 ];
 
 const HILFE_IT = [
-  ["p", "MASCHERA sostituisce i dati personali di un testo con segnaposto, "
+  ["p", "MaskIt sostituisce i dati personali di un testo con segnaposto, "
       + "così puoi darlo a uno strumento IA senza rivelarli. Da «Andrea "
       + "Brülhart» diventa «[FULLNAME_1]». La risposta viene poi "
-      + "ripristinata da MASCHERA."],
+      + "ripristinata da MaskIt."],
 
   ["h", "Perché non esce nulla"],
   ["p", "Il riconoscimento avviene interamente su questo dispositivo. "
@@ -241,12 +241,12 @@ const HILFE_IT = [
       + "funziona tutto, tranne l’apertura del servizio IA."],
   ["p", "Un’eccezione la scegli tu: «Cerca aggiornamenti» nel menu chiede una "
       + "volta a GitHub il numero della versione più recente. Non viene "
-      + "inviato nulla, e senza questo clic MASCHERA non chiede mai."],
+      + "inviato nulla, e senza questo clic MaskIt non chiede mai."],
   ["p", "A seconda del pacchetto il modello è già incluso, oppure viene "
       + "scaricato una sola volta al primo avvio: da una fonte indicata, "
       + "con somma di controllo, e solo dopo il tuo consenso. Puoi anche "
       + "rifiutare e farlo più tardi. Dopodiché resta qui."],
-  ["p", ["In MASCHERA non esiste alcun endpoint che spedisca testo, e non "
+  ["p", ["In MaskIt non esiste alcun endpoint che spedisca testo, e non "
        + "ci sarà. La via verso l’esterno passa sempre dagli appunti: tu "
        + "copi, tu incolli. Così resta visibile ciò che esce. L’area ",
          ["b", "03 Prompt"], " mostra esattamente il testo che raggiunge "
@@ -295,7 +295,7 @@ const HILFE_IT = [
        + "va tenuto dove sta anche l’originale."]],
 
   ["h", "Mascherare troppo non è un errore"],
-  ["p", "Nel dubbio MASCHERA maschera troppo. Un nome di località che "
+  ["p", "Nel dubbio MaskIt maschera troppo. Un nome di località che "
       + "sembra un cognome viene sostituito. È voluto: una parola "
       + "sostituita di troppo ti costa un gesto, una parola sfuggita "
       + "costa i dati di una persona."],
@@ -319,7 +319,7 @@ const HILFE_IT = [
        + "non è un testo anonimo: finché il vocabolario esiste, il legame "
        + "con la persona è ricostruibile."]],
   ["h", "⚠ Versione in sviluppo, controlla"],
-  ["p", ["MASCHERA non è finito, e il modello non lo sarà mai: può ",
+  ["p", ["MaskIt non è finito, e il modello non lo sarà mai: può ",
          ["b", "non riconoscere"], " dati personali. Rileggi il testo "
        + "mascherato ", ["b", "prima"], " di consegnarlo. È l’unico gesto "
        + "che nessuno strumento può fare al posto tuo."]],
@@ -329,9 +329,9 @@ const HILFE_IT = [
 ];
 
 const HILFE_EN = [
-  ["p", "MASCHERA replaces personal data in a text with placeholders so "
+  ["p", "MaskIt replaces personal data in a text with placeholders so "
       + "you can hand it to an AI tool without giving the data away. "
-      + "«Andrea Brülhart» becomes «[FULLNAME_1]». MASCHERA then restores "
+      + "«Andrea Brülhart» becomes «[FULLNAME_1]». MaskIt then restores "
       + "the answer."],
 
   ["h", "Why nothing goes out"],
@@ -341,12 +341,12 @@ const HILFE_EN = [
       + "opening the AI service."],
   ["p", "One exception is yours to choose: “Check for updates” in the menu "
       + "asks GitHub once for the newest version number. Nothing is sent "
-      + "along, and without that click MASCHERA never asks."],
+      + "along, and without that click MaskIt never asks."],
   ["p", "Depending on the package the model is already inside, or it is "
       + "fetched once on first start: from a named source, with a "
       + "checksum, and only after you agree. You can also decline and do "
       + "it another time. After that it stays here."],
-  ["p", ["MASCHERA has no endpoint that sends text, and there will not be "
+  ["p", ["MaskIt has no endpoint that sends text, and there will not be "
        + "one. The way out always goes through your clipboard: you copy, "
        + "you paste. What leaves stays visible that way. Area ",
          ["b", "03 Prompt"], " shows exactly the text that reaches the "
@@ -394,7 +394,7 @@ const HILFE_EN = [
        + "original belongs."]],
 
   ["h", "Over-masking is not a fault"],
-  ["p", "When in doubt MASCHERA masks too much. A place name that looks "
+  ["p", "When in doubt MaskIt masks too much. A place name that looks "
       + "like a surname gets replaced. That is deliberate: one word "
       + "replaced too many costs you a moment, one word missed costs a "
       + "person’s data."],
@@ -417,7 +417,7 @@ const HILFE_EN = [
        + "as the vocabulary exists, the link to the person can be "
        + "restored."]],
   ["h", "⚠ Development version, please check"],
-  ["p", ["MASCHERA is not finished, and the model never will be: it can ",
+  ["p", ["MaskIt is not finished, and the model never will be: it can ",
          ["b", "miss"], " personal data. Read the masked text ",
          ["b", "before"], " you pass it on. That is the one step no tool "
        + "can take for you."]],
@@ -435,18 +435,18 @@ const HILFE_EN = [
 const IMPRESSUM_DE = [
   ["h", "Verantwortlich für dieses Werkzeug"],
   ["tab", [
-    ["Name", "Rodolfo Semprevivo"],
+    ["Name", "Raul Gruber"],
     ["Land", "Schweiz"],
-    ["Web", "www.maschera.ch"],
+    ["Web", "github.com/raulgruber15-afk/MaskIt"],
   ]],
 
   ["h", "Zweck"],
-  ["p", "MASCHERA ist ein Werkzeug zur lokalen Maskierung von "
+  ["p", "MaskIt ist ein Werkzeug zur lokalen Maskierung von "
       + "Personendaten in Schweizer Dokumenten. Es wird als offene "
       + "Software bereitgestellt."],
 
   ["h", "Datenbearbeitung"],
-  ["p", "MASCHERA bearbeitet deine Dokumente ausschliesslich auf deinem "
+  ["p", "MaskIt bearbeitet deine Dokumente ausschliesslich auf deinem "
       + "eigenen Gerät. Es werden keine Inhalte an den Herausgeber oder "
       + "an Dritte übermittelt, keine Nutzungsdaten erhoben und keine "
       + "Cookies gesetzt. Der Herausgeber erhält dadurch keine Kenntnis "
@@ -457,7 +457,7 @@ const IMPRESSUM_DE = [
       + "Bedingungen jenes Anbieters."],
 
   ["h", "Haftung"],
-  ["p", "MASCHERA wird ohne Gewähr bereitgestellt. Die Erkennung von "
+  ["p", "MaskIt wird ohne Gewähr bereitgestellt. Die Erkennung von "
       + "Personendaten erfolgt maschinell und ist nicht vollständig: sie "
       + "kann Angaben übersehen und maskiert im Zweifel zu viel. Die "
       + "Prüfung des maskierten Textes vor der Weitergabe liegt bei "
@@ -473,18 +473,18 @@ const IMPRESSUM_DE = [
 const IMPRESSUM_FR = [
   ["h", "Responsable de cet outil"],
   ["tab", [
-    ["Nom", "Rodolfo Semprevivo"],
+    ["Nom", "Raul Gruber"],
     ["Pays", "Suisse"],
-    ["Web", "www.maschera.ch"],
+    ["Web", "github.com/raulgruber15-afk/MaskIt"],
   ]],
 
   ["h", "But"],
-  ["p", "MASCHERA est un outil de masquage local de données personnelles "
+  ["p", "MaskIt est un outil de masquage local de données personnelles "
       + "dans des documents suisses. Il est mis à disposition en tant que "
       + "logiciel ouvert."],
 
   ["h", "Traitement des données"],
-  ["p", "MASCHERA traite tes documents exclusivement sur ton propre "
+  ["p", "MaskIt traite tes documents exclusivement sur ton propre "
       + "appareil. Aucun contenu n’est transmis à l’éditeur ou à des "
       + "tiers, aucune donnée d’utilisation n’est collectée et aucun "
       + "cookie n’est déposé. L’éditeur n’a de ce fait aucune "
@@ -495,7 +495,7 @@ const IMPRESSUM_FR = [
       + "fournisseur s’appliquent."],
 
   ["h", "Responsabilité"],
-  ["p", "MASCHERA est fourni sans garantie. La reconnaissance des données "
+  ["p", "MaskIt est fourni sans garantie. La reconnaissance des données "
       + "personnelles est automatique et n’est pas exhaustive : elle peut "
       + "omettre des indications et masque trop en cas de doute. La "
       + "vérification du texte masqué avant transmission t’incombe. "
@@ -511,18 +511,18 @@ const IMPRESSUM_FR = [
 const IMPRESSUM_IT = [
   ["h", "Responsabile di questo strumento"],
   ["tab", [
-    ["Nome", "Rodolfo Semprevivo"],
+    ["Nome", "Raul Gruber"],
     ["Paese", "Svizzera"],
-    ["Web", "www.maschera.ch"],
+    ["Web", "github.com/raulgruber15-afk/MaskIt"],
   ]],
 
   ["h", "Scopo"],
-  ["p", "MASCHERA è uno strumento per la mascheratura locale di dati "
+  ["p", "MaskIt è uno strumento per la mascheratura locale di dati "
       + "personali in documenti svizzeri. È messo a disposizione come "
       + "software aperto."],
 
   ["h", "Trattamento dei dati"],
-  ["p", "MASCHERA elabora i tuoi documenti esclusivamente sul tuo "
+  ["p", "MaskIt elabora i tuoi documenti esclusivamente sul tuo "
       + "dispositivo. Nessun contenuto viene trasmesso all’editore o a "
       + "terzi, non vengono raccolti dati d’uso e non vengono impostati "
       + "cookie. L’editore non ha quindi conoscenza dei dati trattati e "
@@ -532,7 +532,7 @@ const IMPRESSUM_IT = [
       + "quel fornitore."],
 
   ["h", "Responsabilità"],
-  ["p", "MASCHERA è fornito senza garanzia. Il riconoscimento dei dati "
+  ["p", "MaskIt è fornito senza garanzia. Il riconoscimento dei dati "
       + "personali è automatico e non è completo: può tralasciare "
       + "indicazioni e nel dubbio maschera troppo. La verifica del testo "
       + "mascherato prima della trasmissione spetta a te. Ogni "
@@ -548,17 +548,17 @@ const IMPRESSUM_IT = [
 const IMPRESSUM_EN = [
   ["h", "Responsible for this tool"],
   ["tab", [
-    ["Name", "Rodolfo Semprevivo"],
+    ["Name", "Raul Gruber"],
     ["Country", "Switzerland"],
-    ["Web", "www.maschera.ch"],
+    ["Web", "github.com/raulgruber15-afk/MaskIt"],
   ]],
 
   ["h", "Purpose"],
-  ["p", "MASCHERA is a tool for masking personal data locally in Swiss "
+  ["p", "MaskIt is a tool for masking personal data locally in Swiss "
       + "documents. It is provided as open software."],
 
   ["h", "Data processing"],
-  ["p", "MASCHERA processes your documents exclusively on your own "
+  ["p", "MaskIt processes your documents exclusively on your own "
       + "device. No content is transmitted to the publisher or to third "
       + "parties, no usage data is collected and no cookies are set. The "
       + "publisher therefore gains no knowledge of the processed data and "
@@ -567,7 +567,7 @@ const IMPRESSUM_EN = [
       + "a masked text into an AI tool, that provider’s terms apply."],
 
   ["h", "Liability"],
-  ["p", "MASCHERA is provided without warranty. Personal data is detected "
+  ["p", "MaskIt is provided without warranty. Personal data is detected "
       + "automatically and not exhaustively: it can miss details and masks "
       + "too much when in doubt. Checking the masked text before passing "
       + "it on is up to you. Liability for damages arising from use is "
@@ -583,7 +583,7 @@ const IMPRESSUM_EN = [
  *
  * Je Sprache sechs Seiten: fuenf Staerken und der Schluss. Eine Seite ist
  * `[titel, text]`; Bild, Punkte, Knoepfe und «Nicht mehr anzeigen» baut
- * `willkommenZeigen()` in `maschera.js`. Seite 2 traegt dazu Titel und Text
+ * `willkommenZeigen()` in `maskit.js`. Seite 2 traegt dazu Titel und Text
  * fuer einen Server, `[titel, text, titelServer, textServer]`, weil «100%
  * lokal» dort nicht stimmt (Feedback 25.10.2026); ihr Bild heisst dann
  * `2s-…`. Das Bild der Seite n liegt unter
@@ -594,24 +594,24 @@ const IMPRESSUM_EN = [
  */
 const WILLKOMMEN_DE = [
   ["Maskieren, KI fragen, zurückholen",
-   "MASCHERA ersetzt Namen, Adressen und Nummern durch Platzhalter, bevor "
+   "MaskIt ersetzt Namen, Adressen und Nummern durch Platzhalter, bevor "
    + "dein Text zu einer KI geht. Die Antwort fügst du wieder ein, und "
-   + "MASCHERA setzt die echten Werte zurück. Die KI sieht deine Daten nie."],
+   + "MaskIt setzt die echten Werte zurück. Die KI sieht deine Daten nie."],
   ["100% lokal, funktioniert auch ohne Internet",
    "Erkennung und Modell laufen auf deinem Gerät, ohne Grafikkarte. Auf dem "
-   + "Server arbeitet MASCHERA nur im Arbeitsspeicher und speichert weder "
-   + "Dokumente noch Wörterbücher noch Protokolle. MASCHERA sendet selbst "
+   + "Server arbeitet MaskIt nur im Arbeitsspeicher und speichert weder "
+   + "Dokumente noch Wörterbücher noch Protokolle. MaskIt sendet selbst "
    + "nichts, der Weg hinaus führt immer über deine Zwischenablage.",
    // Titel und Text auf einem Server (`lokal: false` in /api/zustand).
    "Speichert nichts, sendet nichts",
-   "Auf diesem Server arbeitet MASCHERA nur im Arbeitsspeicher, ohne "
+   "Auf diesem Server arbeitet MaskIt nur im Arbeitsspeicher, ohne "
    + "Grafikkarte, und speichert weder Dokumente noch Wörterbücher noch "
-   + "Protokolle. MASCHERA sendet selbst nichts, der Weg hinaus führt immer "
+   + "Protokolle. MaskIt sendet selbst nichts, der Weg hinaus führt immer "
    + "über deine Zwischenablage."],
   ["Gebaut für schnelles Arbeiten",
    "Zieh das Fenster schmal und stell es als Seitenleiste neben dein "
    + "Mailprogramm oder dein Dokument. Unter Windows und Linux wartet "
-   + "MASCHERA neben der Uhr, mit geladenem Modell. Dateien und E-Mails "
+   + "MaskIt neben der Uhr, mit geladenem Modell. Dateien und E-Mails "
    + "ziehst du einfach hinein."],
   ["Du bestimmst, was maskiert wird",
    "Ein Rechtsklick maskiert ein Wort zusätzlich oder gibt es frei. Im "
@@ -623,28 +623,28 @@ const WILLKOMMEN_DE = [
    + "trägst du selbst ein: «Alles kopieren und öffnen» kopiert den Text und "
    + "öffnet gleich den Dienst, den du gewählt hast."],
   ["Bereit?",
-   "Probier es mit dem Beispiel aus, oder lies mehr auf www.maschera.ch."],
+   "Probier es mit dem Beispiel aus, oder lies mehr auf github.com/raulgruber15-afk/MaskIt."],
 ];
 
 const WILLKOMMEN_FR = [
   ["Masquer, demander à l’IA, récupérer",
-   "MASCHERA remplace les noms, adresses et numéros par des marqueurs avant "
-   + "que ton texte parte vers une IA. Tu recolles la réponse, et MASCHERA y "
+   "MaskIt remplace les noms, adresses et numéros par des marqueurs avant "
+   + "que ton texte parte vers une IA. Tu recolles la réponse, et MaskIt y "
    + "remet les vraies valeurs. L’IA ne voit jamais tes données."],
   ["100% local, fonctionne aussi sans Internet",
    "La détection et le modèle tournent sur ton appareil, sans carte "
-   + "graphique. Sur le serveur, MASCHERA travaille uniquement en mémoire vive "
-   + "et n’enregistre ni documents, ni dictionnaires, ni journaux. MASCHERA "
+   + "graphique. Sur le serveur, MaskIt travaille uniquement en mémoire vive "
+   + "et n’enregistre ni documents, ni dictionnaires, ni journaux. MaskIt "
    + "n’envoie rien lui-même, la sortie passe toujours par ton presse-papiers.",
    // Titel und Text auf einem Server (`lokal: false` in /api/zustand).
    "Ne stocke rien, n’envoie rien",
-   "Sur ce serveur, MASCHERA travaille uniquement en mémoire vive, sans "
+   "Sur ce serveur, MaskIt travaille uniquement en mémoire vive, sans "
    + "carte graphique, et n’enregistre ni documents, ni dictionnaires, ni "
-   + "journaux. MASCHERA n’envoie rien lui-même, la sortie passe toujours "
+   + "journaux. MaskIt n’envoie rien lui-même, la sortie passe toujours "
    + "par ton presse-papiers."],
   ["Fait pour travailler vite",
    "Rends la fenêtre étroite et place-la en barre latérale à côté de ta "
-   + "messagerie ou de ton document. Sous Windows et Linux, MASCHERA attend à "
+   + "messagerie ou de ton document. Sous Windows et Linux, MaskIt attend à "
    + "côté de l’horloge, modèle chargé. Glisse simplement fichiers et "
    + "courriels dedans."],
   ["C’est toi qui décides ce qui est masqué",
@@ -657,28 +657,28 @@ const WILLKOMMEN_FR = [
    + "Tes chatbots, tu les ajoutes toi-même : « Tout copier et ouvrir » copie "
    + "le texte et ouvre aussitôt le service choisi."],
   ["Prêt ?",
-   "Essaie avec l’exemple, ou lis-en plus sur www.maschera.ch."],
+   "Essaie avec l’exemple, ou lis-en plus sur github.com/raulgruber15-afk/MaskIt."],
 ];
 
 const WILLKOMMEN_IT = [
   ["Mascherare, chiedere all’IA, recuperare",
-   "MASCHERA sostituisce nomi, indirizzi e numeri con segnaposto prima che il "
-   + "tuo testo vada a un’IA. Incolli di nuovo la risposta, e MASCHERA "
+   "MaskIt sostituisce nomi, indirizzi e numeri con segnaposto prima che il "
+   + "tuo testo vada a un’IA. Incolli di nuovo la risposta, e MaskIt "
    + "rimette i valori reali. L’IA non vede mai i tuoi dati."],
   ["100% locale, funziona anche senza Internet",
    "Il riconoscimento e il modello girano sul tuo dispositivo, senza scheda "
-   + "grafica. Sul server MASCHERA lavora solo nella memoria di lavoro e non "
-   + "salva né documenti, né vocabolari, né registri. MASCHERA non invia "
+   + "grafica. Sul server MaskIt lavora solo nella memoria di lavoro e non "
+   + "salva né documenti, né vocabolari, né registri. MaskIt non invia "
    + "nulla da sé, la via d’uscita passa sempre dai tuoi appunti.",
    // Titel und Text auf einem Server (`lokal: false` in /api/zustand).
    "Non salva nulla, non invia nulla",
-   "Su questo server MASCHERA lavora solo nella memoria di lavoro, senza "
+   "Su questo server MaskIt lavora solo nella memoria di lavoro, senza "
    + "scheda grafica, e non salva né documenti, né vocabolari, né registri. "
-   + "MASCHERA non invia nulla da sé, la via d’uscita passa sempre dai tuoi "
+   + "MaskIt non invia nulla da sé, la via d’uscita passa sempre dai tuoi "
    + "appunti."],
   ["Fatto per lavorare in fretta",
    "Restringi la finestra e mettila come barra laterale accanto alla posta o "
-   + "al documento. Su Windows e Linux MASCHERA aspetta accanto all’orologio, "
+   + "al documento. Su Windows e Linux MaskIt aspetta accanto all’orologio, "
    + "con il modello caricato. File ed e-mail li trascini semplicemente dentro."],
   ["Decidi tu cosa viene mascherato",
    "Un clic destro maschera una parola in più o la libera. Nel vocabolario "
@@ -690,28 +690,28 @@ const WILLKOMMEN_IT = [
    + "aggiungi tu: «Copia tutto e apri» copia il testo e apre subito il "
    + "servizio scelto."],
   ["Pronto?",
-   "Provalo con l’esempio, o leggi di più su www.maschera.ch."],
+   "Provalo con l’esempio, o leggi di più su github.com/raulgruber15-afk/MaskIt."],
 ];
 
 const WILLKOMMEN_EN = [
   ["Mask, ask the AI, restore",
-   "MASCHERA replaces names, addresses and numbers with placeholders before "
-   + "your text goes to an AI. You paste the answer back, and MASCHERA puts "
+   "MaskIt replaces names, addresses and numbers with placeholders before "
+   + "your text goes to an AI. You paste the answer back, and MaskIt puts "
    + "the real values back in. The AI never sees your data."],
   ["100% local, works without internet too",
    "Detection and model run on your device, without a graphics card. On the "
-   + "server, MASCHERA works in memory only and stores no documents, no "
-   + "vocabularies and no logs. MASCHERA never sends anything itself, the way "
+   + "server, MaskIt works in memory only and stores no documents, no "
+   + "vocabularies and no logs. MaskIt never sends anything itself, the way "
    + "out always goes through your clipboard.",
    // Titel und Text auf einem Server (`lokal: false` in /api/zustand).
    "Stores nothing, sends nothing",
-   "On this server, MASCHERA works in memory only, without a graphics "
-   + "card, and stores no documents, no vocabularies and no logs. MASCHERA "
+   "On this server, MaskIt works in memory only, without a graphics "
+   + "card, and stores no documents, no vocabularies and no logs. MaskIt "
    + "never sends anything itself, the way out always goes through your "
    + "clipboard."],
   ["Built for working fast",
    "Make the window narrow and place it as a sidebar next to your mail or "
-   + "document. On Windows and Linux, MASCHERA waits next to the clock with "
+   + "document. On Windows and Linux, MaskIt waits next to the clock with "
    + "the model loaded. Just drag files and e-mails in."],
   ["You decide what gets masked",
    "A right-click masks another word or unmasks it. In the vocabulary you "
@@ -722,13 +722,13 @@ const WILLKOMMEN_EN = [
    + "all and open» copies the text and opens the service you chose right "
    + "away."],
   ["Ready?",
-   "Try it with the example, or read more on www.maschera.ch."],
+   "Try it with the example, or read more on github.com/raulgruber15-afk/MaskIt."],
 ];
 
 /* Acht Listen: Hilfe und Impressum in je vier Sprachen. Die Pruefung
  * verlangt, dass jede Sprache einen eigenen, nicht leeren Text hat.
  */
-globalThis.MASCHERA_SEITEN = {
+globalThis.MASKIT_SEITEN = {
   hilfe: { de: HILFE_DE, fr: HILFE_FR, it: HILFE_IT, en: HILFE_EN },
   impressum: { de: IMPRESSUM_DE, fr: IMPRESSUM_FR,
                it: IMPRESSUM_IT, en: IMPRESSUM_EN },

@@ -1,11 +1,11 @@
 # Oberfläche
 
-Eine Seite, keine Fremdbibliotheken: `index.html`, `maschera.css`, `maschera.js`
+Eine Seite, keine Fremdbibliotheken: `index.html`, `maskit.css`, `maskit.js`
 und `seiten.js`. Alle Kennungen stehen in [elemente.md](erzeugt/elemente.md),
 alle Beschriftungen in [texte.md](erzeugt/texte.md), Hilfe und Willkommen in
 [seiten.md](erzeugt/seiten.md).
 
-![Hauptansicht](../app/static/willkommen/de/1-hell.webp)
+![Hauptansicht](../docs/bilder/vorschau-hell.png)
 
 ## Aufbau
 
@@ -194,7 +194,7 @@ Regeln für alle Dialoge:
 
 ## Burgermenü
 
-In dieser Reihenfolge: Willkommen, Bedienung, Hilfe, Fehler melden, Kontakt, maschera.ch,
+In dieser Reihenfolge: Willkommen, Bedienung, Hilfe, Fehler melden, Kontakt, github.com/raulgruber15-afk/MaskIt,
 Herunterladen, Versionshinweise, Nach Updates suchen, Quellcode auf GitHub, Impressum, Im Browser öffnen. Die Liste steht in
 `app/static/adressen.json`. Hilfe, Impressum, Willkommen, Bedienung und Versionshinweise liegen im Paket.
 
@@ -209,7 +209,7 @@ kleine Markdown-Teilmenge (Zwischentitel, Aufzählung, fett, schräg, Code), geb
 
 ## Tastatur
 
-- **Tab** folgt dem Arbeitsweg `ARBEITSWEG` in `maschera.js`, in dieser Folge:
+- **Tab** folgt dem Arbeitsweg `ARBEITSWEG` in `maskit.js`, in dieser Folge:
   `orig`, `knopf-maskieren`, `maskiert` oder im Bearbeiten `maskiert-feld`,
   `knopf-uebernahme`, gestapelt `knopf-uebernahme-vok`, `knopf-vorlagen`, `prompt`, `knopf-senden`, `antwort04`,
   `knopf-einpflegen04`, `final`, `knopf-final-kopieren`, dann `knopf-neu`, gestapelt

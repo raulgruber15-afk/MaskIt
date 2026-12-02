@@ -147,7 +147,7 @@ print("6. Firmen OHNE Bindeglied haengen weiter am Modell")
 # Pruefung haelt fest, dass es so IST — damit niemand glaubt, Stufe 2 decke
 # Firmennamen ab.
 for t in ("Die Smart Service AG hat bestätigt",
-          "Maschera Immobilien AG hat bestätigt"):
+          "Alpina Immobilien AG hat bestätigt"):
     g = tags(t, "ORG")
     check(not g, f"unerwartet doch von Stufe 2 gefunden: {g} — dann gehoert "
                  f"der Kommentar in patterns.yaml korrigiert")

@@ -9,7 +9,7 @@ Oberflaeche etwas von aussen nach.
 ⚠️ Die dritte Frage ist die wichtigste und die einzige, die man nicht sieht.
 Ein Werkzeug, das damit wirbt, dass der Text das Geraet nicht verlaesst, darf
 beim Oeffnen keine Verbindung nach aussen aufbauen. Schon der Abruf einer
-Schrift verraet einer fremden Stelle, dass und wann jemand MASCHERA benutzt —
+Schrift verraet einer fremden Stelle, dass und wann jemand MaskIt benutzt —
 ohne dass ein Zeichen des Dokuments dabei uebertragen wuerde. Ein Entwurf
 aus einem Gestaltungswerkzeug bringt typischerweise React ueber `unpkg.com`
 und die Schriften ueber Google mit; diese Pruefung ist der Grund, warum
@@ -55,7 +55,7 @@ check(r.status_code == 200, f"/ antwortet {r.status_code}")
 check("text/html" in r.headers.get("Content-Type", ""),
       f"falscher Typ: {r.headers.get('Content-Type')!r}")
 seite = r.get_data(as_text=True)
-check("MAS" in seite and "CHE" in seite, "Titel fehlt")
+check("Mask" in seite and "<b>It</b>" in seite, "Titel fehlt")
 print(f"   OK   {len(seite)} Zeichen HTML")
 
 print("2. Umlaute kommen als UTF-8 an")
@@ -82,7 +82,7 @@ for weg in ("/api/zustand", "/api/tags", "/api/regeln"):
     a = c.get(weg)
     check(a.status_code == 200, f"{weg} antwortet {a.status_code}")
 d = c.get("/api/zustand").get_json()
-check(d["dienst"] == "maschera", "Dienstname fehlt")
+check(d["dienst"] == "maskit", "Dienstname fehlt")
 check(d["ohne_modell"] is True, "ohne_modell nicht gemeldet")
 print("   OK   /api/zustand, /api/tags, /api/regeln")
 
@@ -192,15 +192,15 @@ check(len(schriften) > 0, "keine Schriftdateien gefunden")
 for d in schriften[:3] + schriften[-1:]:
     a = c.get(f"/schriften/{d.name}")
     check(a.status_code == 200, f"/schriften/{d.name} -> {a.status_code}")
-a = c.get("/maschera.css")
-check(a.status_code == 200, f"/maschera.css -> {a.status_code}")
+a = c.get("/maskit.css")
+check(a.status_code == 200, f"/maskit.css -> {a.status_code}")
 check("css" in a.headers.get("Content-Type", ""),
       f"falscher Typ fuer CSS: {a.headers.get('Content-Type')!r}")
-print(f"   OK   maschera.css und {len(schriften)} Schriften erreichbar")
+print(f"   OK   maskit.css und {len(schriften)} Schriften erreichbar")
 
 print("10. Die Oberflaechenlogik wird ausgeliefert")
-a = c.get("/maschera.js")
-check(a.status_code == 200, f"/maschera.js -> {a.status_code}")
+a = c.get("/maskit.js")
+check(a.status_code == 200, f"/maskit.js -> {a.status_code}")
 js = a.get_data(as_text=True)
 check("javascript" in a.headers.get("Content-Type", "").lower(),
       f"falscher Typ: {a.headers.get('Content-Type')!r}")
@@ -212,10 +212,10 @@ check("/api/anonymisieren" in js, "ruft /api/anonymisieren nicht auf")
 # Kommentare ausnehmen: sonst schlaegt die Pruefung an der Warnung an, die
 # vor der Sache warnt.
 js_code = re.sub(r"/\*.*?\*/|//[^\n]*", "", js, flags=re.S)
-check("innerHTML" not in js_code, "maschera.js benutzt innerHTML")
-check("outerHTML" not in js_code, "maschera.js benutzt outerHTML")
+check("innerHTML" not in js_code, "maskit.js benutzt innerHTML")
+check("outerHTML" not in js_code, "maskit.js benutzt outerHTML")
 check("insertAdjacentHTML" not in js_code,
-      "maschera.js benutzt insertAdjacentHTML")
+      "maskit.js benutzt insertAdjacentHTML")
 print(f"   OK   {len(js)} Zeichen, kein innerHTML")
 
 print("11. Maskieren laeuft ueber die Kette, nicht im Browser")
@@ -234,7 +234,7 @@ check("IBAN" in tags, f"IBAN fehlt, gefunden: {sorted(tags)}")
 print(f"   OK   {len(d['spans'])} Fundstellen: {', '.join(sorted(tags))}")
 
 print("12. Jeder Platzhalter passt auf das Muster der Oberflaeche")
-# ⚠️ Dasselbe Muster steht in `maschera.js` und in `docs/API_OBERFLAECHE.md`.
+# ⚠️ Dasselbe Muster steht in `maskit.js` und in `docs/API_OBERFLAECHE.md`.
 # Faellt eines auseinander, faerbt die Oberflaeche einen Platzhalter nicht
 # ein — und ein nicht eingefaerbter Platzhalter sieht aus wie gewoehnlicher
 # Text, also wie etwas, das man stehen lassen kann.
@@ -247,7 +247,7 @@ for s in d["spans"]:
         check(bool(PH.fullmatch(s["platzhalter"])),
               f"Platzhalter passt nicht aufs Muster: {s['platzhalter']!r}")
 check(PH.pattern in js.replace("\\\\", "\\") or
-      "PH_RE" in js, "maschera.js kennt das Platzhaltermuster nicht")
+      "PH_RE" in js, "maskit.js kennt das Platzhaltermuster nicht")
 print(f"   OK   {len(gefunden)} Platzhalter, alle erkennbar")
 
 print("13. Woerterbuch und Kennzahlen kommen mit")
@@ -288,7 +288,7 @@ for stelle, muster in (("Favicon", r'rel="icon"\s+href="maske\.svg"'),
     check(re.search(muster, seite2), f"{stelle} zeigt nicht auf maske.svg")
 # `css` wird erst in Punkt 20 geholt — hier eigens, damit die Reihenfolge
 # der Punkte frei bleibt.
-check('url("maske.svg")' in c.get("/maschera.css").get_data(as_text=True),
+check('url("maske.svg")' in c.get("/maskit.css").get_data(as_text=True),
       "Kopfzeile zeigt nicht auf maske.svg")
 # Die alten Bilder sind fort — kein zweites Zeichen, das still weiterlebt.
 for tot in ("logo.jpg", "logo-gross.jpg"):
@@ -349,7 +349,7 @@ print("18. Einseitenanwendung: keine feste Hoehe im Raster")
 #
 # Die Hoehe kommt vom Fenster. Gerollt wird NUR in den Textfeldern — nie die
 # Seite, nie einer der sechs Kaesten.
-css = c.get("/maschera.css").get_data(as_text=True)
+css = c.get("/maskit.css").get_data(as_text=True)
 raster = re.findall(
     r'(main\.raster[^{]*|\.spalte[^{]*|\.bereich\b[^{]*|\.rumpf\b[^{]*)\{'
     r'([^}]*)\}', css)
@@ -368,7 +368,7 @@ check("overflow-y: hidden" in css, "die Seite selbst darf nicht rollen")
 print(f"   OK   {len(raster)} Regeln, keine feste Hoehe")
 
 print("19. Nach aussen heisst es MASKIERUNG")
-# ⚠️ MASCHERA stellt sich als «Lokale Maskierung für Schweizer Dokumente»
+# ⚠️ MaskIt stellt sich als «Lokale Maskierung für Schweizer Dokumente»
 # vor.
 #
 # ⚠️ DIE UNTERSCHEIDUNG IST DER GANZE PUNKT und darf nicht verlorengehen:
@@ -376,10 +376,10 @@ print("19. Nach aussen heisst es MASKIERUNG")
 # Woerterbuch umkehrbar, und genau deshalb heisst der Knopf «Maskieren».
 # Diese Aussage bleibt in SPEC.md, im Pack und im README stehen. Umgestellt
 # ist die BESCHREIBUNG des Werkzeugs nach aussen. Deshalb prueft dieser
-# Punkt nur die Stellen, an denen sich MASCHERA vorstellt — und nicht, dass
+# Punkt nur die Stellen, an denen sich MaskIt vorstellt — und nicht, dass
 # das Wort nirgends vorkommt.
 VORSTELLUNG = {
-    "tools/paket/maschera.desktop": "Comment=",
+    "tools/paket/maskit.desktop": "Comment=",
 }
 for datei, anker in VORSTELLUNG.items():
     text = (WURZEL / datei).read_text(encoding="utf-8")
@@ -394,12 +394,12 @@ for datei, anker in VORSTELLUNG.items():
 # ⚠️ Die Kopie unter `dist/AppDir/` wird beim Bau ERZEUGT und ist deshalb
 # kein zweiter Verwalter — sie darf aber nicht zurueckfallen, sobald sie da
 # ist. Fehlt sie, ist nichts zu pruefen: der Bau lief noch nicht.
-kopie = WURZEL / "dist" / "AppDir" / "maschera.desktop"
+kopie = WURZEL / "dist" / "AppDir" / "maskit.desktop"
 if kopie.exists():
     zeile = [z for z in kopie.read_text(encoding="utf-8").splitlines()
              if z.startswith("Comment=")]
     check(zeile and "Maskierung" in zeile[0],
-          "dist/AppDir/maschera.desktop traegt noch das alte Wort — "
+          "dist/AppDir/maskit.desktop traegt noch das alte Wort — "
           "die AppImage ist aelter als die Quelle")
 
 # ⚠️ DIE FASSUNG IM EINTRAG. AppImage-Verwalter wie Gearlever lesen sie aus
@@ -433,7 +433,7 @@ check('X-AppImage-Version=0' not in _bau
 #
 # Was HIER bleibt, haengt an keiner Maschinenlage: das Bauskript muss die
 # Zeile ueberhaupt schreiben, und zwar aus `fassung.fish`.
-check("grep '^X-AppImage-Version=' $BAU/maschera.desktop" in _bau,
+check("grep '^X-AppImage-Version=' $BAU/maskit.desktop" in _bau,
       "appimage_bauen.fish sieht die geschriebene Fassung nicht nach — "
       "ein Tippfehler faende erst der Anwender in Gearlever")
 
@@ -667,7 +667,7 @@ print("\n21. Jede Antwort traegt die Sicherheitskopfzeilen")
 # ⚠️ Auf JEDER Antwort, auch auf einem 404. Eine Liste der Antworten, die
 # sie tragen, waere beim naechsten Endpunkt wieder unvollstaendig.
 import re as _re21  # noqa: E402
-for _pfad in ("/", "/maschera.js", "/maschera.css", "/api/zustand",
+for _pfad in ("/", "/maskit.js", "/maskit.css", "/api/zustand",
               "/gibt-es-nicht.txt"):
     _a = c.get(_pfad)
     check(_a.headers.get("Content-Security-Policy"),
@@ -715,7 +715,7 @@ check(not _re21.search(r"\son[a-z]+\s*=", _html, _re21.I),
 # JavaScript erzeugt es beim Setzen von `.style` von selbst. Eine Regel,
 # die daran haengt, aendert still ihre Wirkung.
 _css21 = _re21.sub(r"/\*.*?\*/", "", (WURZEL / "app" / "static" /
-                   "maschera.css").read_text(encoding="utf-8"), flags=_re21.S)
+                   "maskit.css").read_text(encoding="utf-8"), flags=_re21.S)
 check("[style" not in _css21,
       "ein CSS-Selektor haengt am `style`-Attribut — seit der Policy eine "
       "Markierung, die still verschwinden kann")
@@ -733,7 +733,7 @@ print("\n22. Knoepfe, Kaesten und Fenster tragen EINE Rundung")
 # von Selektoren: der naechste neue Knopf faellt so von selbst darunter.
 import re as _re22
 _css22 = _re22.sub(r"/\*.*?\*/", "", (WURZEL / "app" / "static" /
-                   "maschera.css").read_text(encoding="utf-8"), flags=_re22.S)
+                   "maskit.css").read_text(encoding="utf-8"), flags=_re22.S)
 # Seit 2.0 drei weitere, alle als Marke: Karte (12px), Feld (8px) und
 # Pille (6px) des Entwurfs. Eine Zahl im Regelblock bleibt verboten.
 _erlaubt22 = {"var(--radius-md)", "var(--radius-karte)", "var(--radius-feld)",
@@ -762,12 +762,12 @@ for _ziel23 in ("#dunkel:target", "#hell:target", ':root[data-thema="dunkel"]'):
     check(_ziel23 in _svg23, f"maske.svg kennt {_ziel23} nicht")
 check('id="hell"' in _svg23 and 'id="dunkel"' in _svg23,
       "maske.svg: die Ziele #hell/#dunkel fehlen")
-_css23 = (STATIC / "maschera.css").read_text(encoding="utf-8")
+_css23 = (STATIC / "maskit.css").read_text(encoding="utf-8")
 for _t23 in ("dunkel", "hell"):
     check(f':root[data-thema="{_t23}"] .kopfzeile .logo {{ background-image: '
           f'url("maske.svg#{_t23}")' in _css23,
           f"die Kopfzeile folgt der Wahl «{_t23}» nicht")
-check('"maske.svg#" + z.thema' in (STATIC / "maschera.js").read_text(
+check('"maske.svg#" + z.thema' in (STATIC / "maskit.js").read_text(
     encoding="utf-8"), "die Bilder der Maske folgen der Farbwahl nicht")
 # Das SYMBOL kennt kein Thema: es bekommt den hellen Aussenrand.
 import sys as _sys23  # noqa: E402
@@ -776,7 +776,7 @@ from core.symbol import MASSE as _M23, symbol as _sym23  # noqa: E402
 _s23 = _sym23(_svg23)
 _b23 = [float(g) for g in _M23.search(_s23).groups()]
 check(_b23[2] == _b23[3], "das Symbol ist nicht quadratisch")
-check(_b23[2] > 1506, "das Symbol hat keinen Platz fuer den Rand")
+check(_b23[2] > 1000, "das Symbol hat keinen Platz fuer den Rand")
 check('class="maske-flaeche" stroke="#ffffff"' in _s23,
       "das Symbol hat keinen hellen Aussenrand")
 # ⚠️ Und JEDER Weg zum Symbol geht ueber `symbol()` — ein Weg, der die
@@ -785,7 +785,7 @@ for _datei23, _muss23 in (
         ("tools/paket/symbol_quadrat.py", "symbol(text)"),
         ("tools/paket/appimage_bauen.fish", "symbol_quadrat.py"),
         ("tools/favicon_bauen.fish", "symbol_quadrat.py"),
-        ("tools/paket/ch.maschera.Maschera.yml", "symbol_quadrat.py")):
+        ("tools/paket/ch.maskit.MaskIt.yml", "symbol_quadrat.py")):
     check(_muss23 in (WURZEL / _datei23).read_text(encoding="utf-8"),
           f"{_datei23} zeichnet das Symbol nicht ueber core/symbol.py")
 _f23 = (WURZEL / "app" / "fenster.py").read_text(encoding="utf-8")

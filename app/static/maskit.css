@@ -1,4 +1,4 @@
-/* MASCHERA — Gestaltung.
+/* MaskIt — Gestaltung.
  *
  * Die Marken (`--color-*`, `--font-*`, `--space-*`, `--radius-*`,
  * `--shadow-*`) und die Bausteinklassen stammen aus dem Gestaltungsentwurf.
@@ -6,7 +6,7 @@
  * NICHTS WIRD VON AUSSEN GELADEN. Die Schriften liegen unter `schriften/`.
  * Ein Werkzeug, das zusagt, dass der Text das Geraet nicht verlaesst, darf
  * beim Oeffnen keine Verbindung nach aussen aufbauen — schon der Abruf
- * verriete einer fremden Stelle, dass und wann jemand MASCHERA benutzt.
+ * verriete einer fremden Stelle, dass und wann jemand MaskIt benutzt.
  * `tests/test_app.py` prueft das an jeder Datei.
  *
  * SCHRIFT (seit 2.0, Entwurf des UX-Architekten) — IBM Plex Sans fuer
@@ -117,7 +117,7 @@
    * `--textgroesse` und `--textschrift` gelten nur fuer den Dokumenttext —
    * er darf gross und serif sein, ohne dass die Leiste mitwaechst.
    *
-   * Nicht betroffen: die Wortmarke MASCHERA und die Bereichstitel. Sie tragen
+   * Nicht betroffen: die Wortmarke MaskIt und die Bereichstitel. Sie tragen
    * `--font-heading` fest. Ein Werkzeug, dessen Name die Schrift wechselt,
    * sieht nach einem anderen Programm aus.
    */
@@ -129,36 +129,36 @@
      ebenfalls — sonst stuenden Knopfbeschriftung und Knopfinhalt in zwei
      verschiedenen Schriften. */
   --ui-heading: var(--font-heading);
-  --color-bg: oklch(0.972 0.004 85);
-  --color-surface: oklch(0.95 0.004 85);
-  --color-text: oklch(0.24 0.01 85);
-  --color-accent: oklch(0.45 0.1 155);
+  --color-bg: oklch(0.972 0.004 255);
+  --color-surface: oklch(0.95 0.004 255);
+  --color-text: oklch(0.24 0.01 255);
+  --color-accent: oklch(0.45 0.1 185);
   --color-divider: color-mix(in srgb, var(--color-text) 16%, transparent);
 
   /* Tonal ramps — generated in OKLCH on one shared lightness scale, so the
      same step of any role matches the others in visual value. */
-  --color-neutral-100: oklch(0.985 0.003 85);
-  --color-neutral-200: oklch(0.95 0.004 85);
-  --color-neutral-300: oklch(0.91 0.005 85);
-  --color-neutral-400: oklch(0.86 0.006 85);
-  --color-neutral-500: oklch(0.74 0.008 85);
-  --color-neutral-600: oklch(0.56 0.01 85);
-  --color-neutral-700: oklch(0.45 0.01 85);
-  --color-neutral-800: oklch(0.34 0.01 85);
-  --color-neutral-900: oklch(0.26 0.01 85);
+  --color-neutral-100: oklch(0.985 0.003 255);
+  --color-neutral-200: oklch(0.95 0.004 255);
+  --color-neutral-300: oklch(0.91 0.005 255);
+  --color-neutral-400: oklch(0.86 0.006 255);
+  --color-neutral-500: oklch(0.74 0.008 255);
+  --color-neutral-600: oklch(0.56 0.01 255);
+  --color-neutral-700: oklch(0.45 0.01 255);
+  --color-neutral-800: oklch(0.34 0.01 255);
+  --color-neutral-900: oklch(0.26 0.01 255);
 
-  --color-accent-100: oklch(0.955 0.025 155);
-  --color-accent-600: oklch(0.48 0.1 155);
-  --color-accent-700: oklch(0.4 0.09 155);
-  --color-accent-800: oklch(0.32 0.07 155);
+  --color-accent-100: oklch(0.955 0.025 185);
+  --color-accent-600: oklch(0.48 0.1 185);
+  --color-accent-700: oklch(0.4 0.09 185);
+  --color-accent-800: oklch(0.32 0.07 185);
 
-  --color-accent-2-100: oklch(0.955 0.025 155);
-  --color-accent-2-800: oklch(0.32 0.07 155);
+  --color-accent-2-100: oklch(0.955 0.025 185);
+  --color-accent-2-800: oklch(0.32 0.07 185);
 
   /* Bis 1.1 trugen Wortmarke UND Bereichstitel Barlow Condensed. Seit 2.0
      traegt nur noch die Wortmarke die eigene Schrift (`--font-marke`); die
      Titel folgen dem Entwurf in Plex Sans. */
-  --font-marke: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-marke: "IBM Plex Sans", "Segoe UI", sans-serif;
   --font-heading: "IBM Plex Sans", system-ui, sans-serif;
   --font-heading-weight: 600;
   --font-body: "IBM Plex Sans", system-ui, sans-serif;
@@ -234,19 +234,19 @@ figcaption {
  */
 :root {
   /* Gruen — «bleibt auf dem Geraet» */
-  --gr-flaeche:  oklch(0.55 0.12 155);   /* FLAECHE gruener Knoepfe und Balken */
-  --gr-flaeche2: oklch(0.48 0.11 155);   /* die tiefere Flaeche — Einpflegen, Laufbalken */
-  --gr-schrift:  oklch(0.42 0.08 155);   /* SCHRIFT in Gruen — Titel, Plaketten, Hinweise */
-  --gr-kante:    oklch(0.5 0.1 155);   /* Kante gruener Flaechen */
-  --gr-hell:                oklch(0.6 0.13 155);   /* aktiver Rahmen, Fokus */
-  --gr-matt:                oklch(0.75 0.07 155);   /* Pruefsummenrand, matte Zeichen */
-  --gr-grund:               oklch(0.962 0.02 155);   /* helle gruene Flaeche */
-  --gr-grund2:              oklch(0.92 0.04 155);   /* helle gruene Flaeche, Kante */
-  --gr-grund3:              oklch(0.98 0.01 155);   /* hellste gruene Flaeche */
+  --gr-flaeche:  oklch(0.55 0.12 185);   /* FLAECHE gruener Knoepfe und Balken */
+  --gr-flaeche2: oklch(0.48 0.11 185);   /* die tiefere Flaeche — Einpflegen, Laufbalken */
+  --gr-schrift:  oklch(0.42 0.08 185);   /* SCHRIFT in Gruen — Titel, Plaketten, Hinweise */
+  --gr-kante:    oklch(0.5 0.1 185);   /* Kante gruener Flaechen */
+  --gr-hell:                oklch(0.6 0.13 185);   /* aktiver Rahmen, Fokus */
+  --gr-matt:                oklch(0.75 0.07 185);   /* Pruefsummenrand, matte Zeichen */
+  --gr-grund:               oklch(0.962 0.02 185);   /* helle gruene Flaeche */
+  --gr-grund2:              oklch(0.92 0.04 185);   /* helle gruene Flaeche, Kante */
+  --gr-grund3:              oklch(0.98 0.01 185);   /* hellste gruene Flaeche */
   /* Hauptknoepfe seit 2.1 dunkelgruen (Feedback 20.10.2026), eine Stufe
      dunkler als der Haken in der Schrittleiste. */
-  --haupt-flaeche:          oklch(0.42 0.09 155);
-  --haupt-tief:             oklch(0.36 0.08 155);   /* Rollover */
+  --haupt-flaeche:          oklch(0.42 0.09 185);
+  --haupt-tief:             oklch(0.36 0.08 185);   /* Rollover */
   --test-gelb:              oklch(0.92 0.12 95);   /* Kopfzeile der Teststufe */
   --beispiel-grund:         oklch(0.97 0.06 95);   /* Knopf «Beispiel», hellgelb */
   --beispiel-kante:         oklch(0.86 0.09 90);
@@ -258,41 +258,41 @@ figcaption {
   --lupe: url("lupe.svg");
 
   /* Rot — «geht hinaus» */
-  --bx-schrift:      oklch(0.48 0.13 45);   /* SCHRIFT in Rot — Titel, Knopfschrift */
-  --bx-flaeche:      oklch(0.5 0.14 42);   /* FLAECHE des Sendeknopfs und der Tints */
-  --bx-kante-stark:  oklch(0.55 0.13 45);   /* die kraeftige rote Kante */
-  --bx-dunkel:              oklch(0.44 0.13 42);   /* Kante des Sendeknopfs */
-  --bx-tief:                oklch(0.44 0.14 42);   /* Rollover des Sendeknopfs */
-  --bx-dunkel2:             oklch(0.44 0.13 42);
-  --bx-matt:                oklch(0.58 0.09 38);   /* Informationstext, Platzhalter */
-  --bx-matt2:               oklch(0.64 0.07 38);
-  --bx-matt3:               oklch(0.7 0.07 38);
-  --bx-aus:                 oklch(0.74 0.05 38);   /* deaktivierte Schrift */
-  --bx-kante:               oklch(0.8 0.07 38);   /* Fensterrahmen, Knopfrahmen */
-  --bx-kante-hell:          oklch(0.84 0.05 38);
-  --bx-kante2:              oklch(0.88 0.038 38);   /* Rahmen von Deaktiviertem */
-  --bx-grund:               oklch(0.962 0.026 38);   /* helle rote Flaeche */
-  --bx-grund4:              oklch(0.982 0.012 38);
-  --bx-grund5:              oklch(0.965 0.024 38);
-  --bx-aus-schrift:  oklch(0.66 0.038 38);   /* Schrift auf dem deaktivierten Sendeknopf */
-  --bx-aus-flaeche:         oklch(0.9 0.026 38);   /* deaktivierter Sendeknopf */
-  --bx-aus-kante:           oklch(0.86 0.038 38);   /* dessen Kante */
-  --bx-loeschen:            oklch(0.55 0.17 25);   /* der Leeren-Knopf im Feld */
-  --bx-loeschen-kante:      oklch(0.48 0.16 25);
+  --bx-schrift:      oklch(0.48 0.13 265);   /* SCHRIFT in Rot — Titel, Knopfschrift */
+  --bx-flaeche:      oklch(0.5 0.14 265);   /* FLAECHE des Sendeknopfs und der Tints */
+  --bx-kante-stark:  oklch(0.55 0.13 265);   /* die kraeftige rote Kante */
+  --bx-dunkel:              oklch(0.44 0.13 265);   /* Kante des Sendeknopfs */
+  --bx-tief:                oklch(0.44 0.14 265);   /* Rollover des Sendeknopfs */
+  --bx-dunkel2:             oklch(0.44 0.13 265);
+  --bx-matt:                oklch(0.58 0.09 265);   /* Informationstext, Platzhalter */
+  --bx-matt2:               oklch(0.64 0.07 265);
+  --bx-matt3:               oklch(0.7 0.07 265);
+  --bx-aus:                 oklch(0.74 0.05 265);   /* deaktivierte Schrift */
+  --bx-kante:               oklch(0.8 0.07 265);   /* Fensterrahmen, Knopfrahmen */
+  --bx-kante-hell:          oklch(0.84 0.05 265);
+  --bx-kante2:              oklch(0.88 0.038 265);   /* Rahmen von Deaktiviertem */
+  --bx-grund:               oklch(0.962 0.026 265);   /* helle rote Flaeche */
+  --bx-grund4:              oklch(0.982 0.012 265);
+  --bx-grund5:              oklch(0.965 0.024 265);
+  --bx-aus-schrift:  oklch(0.66 0.038 265);   /* Schrift auf dem deaktivierten Sendeknopf */
+  --bx-aus-flaeche:         oklch(0.9 0.026 265);   /* deaktivierter Sendeknopf */
+  --bx-aus-kante:           oklch(0.86 0.038 265);   /* dessen Kante */
+  --bx-loeschen:            oklch(0.55 0.17 265);   /* der Leeren-Knopf im Feld */
+  --bx-loeschen-kante:      oklch(0.48 0.16 265);
   /* ALLE hellen Rottoene liegen seit 2.1 bei Ton 38 (vorher 55 bis 60, ein
      blasses Ocker, das neben Weiss und Grau oliv-gruenlich wirkte; Feedback
      21.10.2026). Keine `--bx-`-Marke ueber Ton 45: test_oberflaeche 89.
      Deaktivierte rote Hauptknoepfe (Senden, Einpflegen). Seit 2.1 roeter:
      das fruehere blasse Ocker (Ton 55) wirkte neben Weiss oliv-gruenlich
      (Feedback 21.10.2026). */
-  --bx-senden-aus:          oklch(0.87 0.045 35);
-  --bx-senden-aus-kante:    oklch(0.83 0.055 35);   /* dessen Kante, auch die des Pfeils daneben */
+  --bx-senden-aus:          oklch(0.87 0.045 265);
+  --bx-senden-aus-kante:    oklch(0.83 0.055 265);   /* dessen Kante, auch die des Pfeils daneben */
 
   /* Einzelne */
   /* Der Ton, aus dem Schleier und Schatten gemischt werden — als Marke, auch
    * wenn er als `rgba(…)` nach einer Zahlenreihe aussieht.
    */
-  --schatten-grund:         oklch(0.24 0.01 85);
+  --schatten-grund:         oklch(0.24 0.01 255);
   --manuell:                oklch(0.45 0.15 300);   /* von Hand gesetzt — Rand und Plakette */
   --muster:                 oklch(0.68 0.08 250);   /* Rand einer Musterfundstelle */
 
@@ -311,7 +311,7 @@ figcaption {
  * Neun Gruppen, elf Tags mit eigener Farbe, vier Rueckfallfarben — jede ein
  * Dreiklang aus FLAECHE, RAND und SCHRIFT.
  *
- * Die Tabellen in `maschera.js` (`GROUP_PALETTE`, `TYPE_COLORS`,
+ * Die Tabellen in `maskit.js` (`GROUP_PALETTE`, `TYPE_COLORS`,
  * `TYPE_FALLBACK`) entscheiden, WELCHE Palette ein Tag bekommt — das ist
  * Logik. Was hier steht, ist die Farbe selbst, und nur so laesst sie sich
  * im Dunkelmodus umstellen.
@@ -329,7 +329,7 @@ figcaption {
   --ph-gruppe-finance-fl: oklch(0.95 0.035 110);  --ph-gruppe-finance-ra: oklch(0.95 0.035 110);  --ph-gruppe-finance-sc: oklch(0.42 0.12 110);
   --ph-gruppe-health-fl: oklch(0.95 0.035 165);  --ph-gruppe-health-ra: oklch(0.95 0.035 165);  --ph-gruppe-health-sc: oklch(0.42 0.12 165);
   --ph-gruppe-process-fl: oklch(0.95 0.035 75);  --ph-gruppe-process-ra: oklch(0.95 0.035 75);  --ph-gruppe-process-sc: oklch(0.42 0.12 75);
-  --ph-gruppe-plain-fl: oklch(0.95 0.006 85);  --ph-gruppe-plain-ra: oklch(0.95 0.006 85);  --ph-gruppe-plain-sc: oklch(0.42 0.01 85);
+  --ph-gruppe-plain-fl: oklch(0.95 0.006 255);  --ph-gruppe-plain-ra: oklch(0.95 0.006 255);  --ph-gruppe-plain-sc: oklch(0.42 0.01 255);
   --ph-tag-fullname-fl: oklch(0.95 0.035 300);  --ph-tag-fullname-ra: oklch(0.95 0.035 300);  --ph-tag-fullname-sc: oklch(0.42 0.12 300);
   --ph-tag-city-fl: oklch(0.95 0.035 195);  --ph-tag-city-ra: oklch(0.95 0.035 195);  --ph-tag-city-sc: oklch(0.42 0.12 195);
   --ph-tag-street-fl: oklch(0.95 0.035 195);  --ph-tag-street-ra: oklch(0.95 0.035 195);  --ph-tag-street-sc: oklch(0.42 0.12 195);
@@ -347,7 +347,7 @@ figcaption {
 
 /* == DER DUNKELMODUS =================================================
  * Drei Stufen, «automatisch» ist die Vorgabe. Der Wert steht in
- * `~/.config/maschera/`, das Attribut am `<html>`:
+ * `~/.config/maskit/`, das Attribut am `<html>`:
  *
  *   kein Attribut       automatisch — `prefers-color-scheme` entscheidet
  *   data-thema=hell     ausdruecklich hell, auch nachts
@@ -373,58 +373,58 @@ figcaption {
  */
 @media (prefers-color-scheme: dark) {
   :root:not([data-thema="hell"]) {
-    --color-bg: oklch(0.19 0.006 85);
-    --color-surface: oklch(0.215 0.006 85);
-    --color-text: oklch(0.93 0.006 85);
-    --papier: oklch(0.235 0.007 85);
+    --color-bg: oklch(0.19 0.006 255);
+    --color-surface: oklch(0.215 0.006 255);
+    --color-text: oklch(0.93 0.006 255);
+    --papier: oklch(0.235 0.007 255);
     --auf-farbe: #f4f2ee;
-    --auf-hinaus: oklch(0.2 0.02 50);
-    --auf-haupt: oklch(0.2 0.006 85);
-    --color-neutral-100: oklch(0.215 0.006 85);
-    --color-neutral-200: oklch(0.26 0.007 85);
-    --color-neutral-300: oklch(0.32 0.008 85);
-    --color-neutral-400: oklch(0.38 0.008 85);
-    --color-neutral-500: oklch(0.5 0.008 85);
-    --color-neutral-600: oklch(0.64 0.008 85);
-    --color-neutral-700: oklch(0.76 0.008 85);
-    --color-neutral-800: oklch(0.86 0.007 85);
-    --color-neutral-900: oklch(0.93 0.006 85);
-    --gr-hell: oklch(0.72 0.13 155);
-    --gr-matt: oklch(0.55 0.08 155);
-    --gr-grund: oklch(0.25 0.03 155);
-    --gr-grund2: oklch(0.3 0.045 155);
-    --gr-grund3: oklch(0.22 0.02 155);
-    --haupt-flaeche: oklch(0.5 0.1 155);
-    --haupt-tief: oklch(0.44 0.09 155);
+    --auf-hinaus: oklch(0.2 0.02 265);
+    --auf-haupt: oklch(0.2 0.006 255);
+    --color-neutral-100: oklch(0.215 0.006 255);
+    --color-neutral-200: oklch(0.26 0.007 255);
+    --color-neutral-300: oklch(0.32 0.008 255);
+    --color-neutral-400: oklch(0.38 0.008 255);
+    --color-neutral-500: oklch(0.5 0.008 255);
+    --color-neutral-600: oklch(0.64 0.008 255);
+    --color-neutral-700: oklch(0.76 0.008 255);
+    --color-neutral-800: oklch(0.86 0.007 255);
+    --color-neutral-900: oklch(0.93 0.006 255);
+    --gr-hell: oklch(0.72 0.13 185);
+    --gr-matt: oklch(0.55 0.08 185);
+    --gr-grund: oklch(0.25 0.03 185);
+    --gr-grund2: oklch(0.3 0.045 185);
+    --gr-grund3: oklch(0.22 0.02 185);
+    --haupt-flaeche: oklch(0.5 0.1 185);
+    --haupt-tief: oklch(0.44 0.09 185);
     --test-gelb: oklch(0.42 0.09 95);
     --beispiel-grund: oklch(0.32 0.05 95);
     --beispiel-kante: oklch(0.45 0.07 90);
     --beispiel-tief: oklch(0.36 0.06 95);
-    --bx-dunkel: oklch(0.62 0.13 38);
-    --bx-tief: oklch(0.76 0.13 38);
-    --bx-dunkel2: oklch(0.62 0.13 38);
-    --bx-matt: oklch(0.68 0.08 38);
-    --bx-matt2: oklch(0.6 0.07 38);
-    --bx-matt3: oklch(0.55 0.06 38);
-    --bx-aus: oklch(0.5 0.05 38);
-    --bx-kante: oklch(0.52 0.08 38);
-    --bx-kante-hell: oklch(0.45 0.06 38);
-    --bx-kante2: oklch(0.36 0.05 38);
-    --bx-grund: oklch(0.235 0.036 38);
-    --bx-grund4: oklch(0.21 0.02 38);
-    --bx-grund5: oklch(0.24 0.032 38);
-    --bx-aus-flaeche: oklch(0.3 0.026 38);
-    --bx-aus-kante: oklch(0.36 0.038 38);
-    --bx-loeschen: oklch(0.68 0.16 25);
-    --bx-loeschen-kante: oklch(0.6 0.15 25);
-    --bx-senden-aus: oklch(0.3 0.026 38);
-    --bx-senden-aus-kante: oklch(0.36 0.038 38);
+    --bx-dunkel: oklch(0.62 0.13 265);
+    --bx-tief: oklch(0.76 0.13 265);
+    --bx-dunkel2: oklch(0.62 0.13 265);
+    --bx-matt: oklch(0.68 0.08 265);
+    --bx-matt2: oklch(0.6 0.07 265);
+    --bx-matt3: oklch(0.55 0.06 265);
+    --bx-aus: oklch(0.5 0.05 265);
+    --bx-kante: oklch(0.52 0.08 265);
+    --bx-kante-hell: oklch(0.45 0.06 265);
+    --bx-kante2: oklch(0.36 0.05 265);
+    --bx-grund: oklch(0.235 0.036 265);
+    --bx-grund4: oklch(0.21 0.02 265);
+    --bx-grund5: oklch(0.24 0.032 265);
+    --bx-aus-flaeche: oklch(0.3 0.026 265);
+    --bx-aus-kante: oklch(0.36 0.038 265);
+    --bx-loeschen: oklch(0.68 0.16 265);
+    --bx-loeschen-kante: oklch(0.6 0.15 265);
+    --bx-senden-aus: oklch(0.3 0.026 265);
+    --bx-senden-aus-kante: oklch(0.36 0.038 265);
     --manuell: oklch(0.75 0.12 300);
     --muster: oklch(0.68 0.08 250);
-    --gr-flaeche: oklch(0.62 0.13 155);  --gr-flaeche2: oklch(0.56 0.12 155);  --gr-schrift: oklch(0.78 0.1 155);  --gr-kante: oklch(0.62 0.12 155);  --bx-flaeche: oklch(0.7 0.14 38);  --bx-schrift: oklch(0.8 0.11 38);  --bx-kante-stark: oklch(0.68 0.13 38);  --bx-aus-schrift: oklch(0.55 0.038 38);
+    --gr-flaeche: oklch(0.62 0.13 185);  --gr-flaeche2: oklch(0.56 0.12 185);  --gr-schrift: oklch(0.78 0.1 185);  --gr-kante: oklch(0.62 0.12 185);  --bx-flaeche: oklch(0.7 0.14 265);  --bx-schrift: oklch(0.8 0.11 265);  --bx-kante-stark: oklch(0.68 0.13 265);  --bx-aus-schrift: oklch(0.55 0.038 265);
     --schatten-grund: #000000;
-    --color-accent: oklch(0.76 0.1 155);
-    --color-accent-100: oklch(0.28 0.04 155);  --color-accent-600: oklch(0.74 0.1 155);  --color-accent-700: oklch(0.8 0.09 155);  --color-accent-800: oklch(0.88 0.06 155);  --color-accent-2-100: oklch(0.28 0.04 155);  --color-accent-2-800: oklch(0.88 0.06 155);
+    --color-accent: oklch(0.76 0.1 185);
+    --color-accent-100: oklch(0.28 0.04 185);  --color-accent-600: oklch(0.74 0.1 185);  --color-accent-700: oklch(0.8 0.09 185);  --color-accent-800: oklch(0.88 0.06 185);  --color-accent-2-100: oklch(0.28 0.04 185);  --color-accent-2-800: oklch(0.88 0.06 185);
     --color-divider: color-mix(in srgb, #ece9e3 16%, transparent);
     --shadow-sm: 0 1px 2px color-mix(in srgb, #000000 45%, transparent);
     --shadow-md: 0 3px 10px color-mix(in srgb, #000000 50%, transparent);
@@ -436,7 +436,7 @@ figcaption {
     --ph-gruppe-official-fl: oklch(0.33 0.06 20);  --ph-gruppe-official-ra: oklch(0.33 0.06 20);  --ph-gruppe-official-sc: oklch(0.85 0.1 20);
     --ph-gruppe-origin-fl: oklch(0.33 0.06 340);  --ph-gruppe-origin-ra: oklch(0.33 0.06 340);  --ph-gruppe-origin-sc: oklch(0.85 0.1 340);
     --ph-gruppe-person-fl: oklch(0.33 0.06 300);  --ph-gruppe-person-ra: oklch(0.33 0.06 300);  --ph-gruppe-person-sc: oklch(0.85 0.1 300);
-    --ph-gruppe-plain-fl: oklch(0.33 0.006 85);  --ph-gruppe-plain-ra: oklch(0.33 0.006 85);  --ph-gruppe-plain-sc: oklch(0.85 0.01 85);
+    --ph-gruppe-plain-fl: oklch(0.33 0.006 255);  --ph-gruppe-plain-ra: oklch(0.33 0.006 255);  --ph-gruppe-plain-sc: oklch(0.85 0.01 255);
     --ph-gruppe-process-fl: oklch(0.33 0.06 75);  --ph-gruppe-process-ra: oklch(0.33 0.06 75);  --ph-gruppe-process-sc: oklch(0.85 0.1 75);
     --ph-rest-1-fl: oklch(0.33 0.06 230);  --ph-rest-1-ra: oklch(0.33 0.06 230);  --ph-rest-1-sc: oklch(0.85 0.1 230);
     --ph-rest-2-fl: oklch(0.33 0.06 0);  --ph-rest-2-ra: oklch(0.33 0.06 0);  --ph-rest-2-sc: oklch(0.85 0.1 0);
@@ -454,58 +454,58 @@ figcaption {
   }
 }
 :root[data-thema="dunkel"] {
-    --color-bg: oklch(0.19 0.006 85);
-    --color-surface: oklch(0.215 0.006 85);
-    --color-text: oklch(0.93 0.006 85);
-    --papier: oklch(0.235 0.007 85);
+    --color-bg: oklch(0.19 0.006 255);
+    --color-surface: oklch(0.215 0.006 255);
+    --color-text: oklch(0.93 0.006 255);
+    --papier: oklch(0.235 0.007 255);
     --auf-farbe: #f4f2ee;
-    --auf-hinaus: oklch(0.2 0.02 50);
-    --auf-haupt: oklch(0.2 0.006 85);
-    --color-neutral-100: oklch(0.215 0.006 85);
-    --color-neutral-200: oklch(0.26 0.007 85);
-    --color-neutral-300: oklch(0.32 0.008 85);
-    --color-neutral-400: oklch(0.38 0.008 85);
-    --color-neutral-500: oklch(0.5 0.008 85);
-    --color-neutral-600: oklch(0.64 0.008 85);
-    --color-neutral-700: oklch(0.76 0.008 85);
-    --color-neutral-800: oklch(0.86 0.007 85);
-    --color-neutral-900: oklch(0.93 0.006 85);
-    --gr-hell: oklch(0.72 0.13 155);
-    --gr-matt: oklch(0.55 0.08 155);
-    --gr-grund: oklch(0.25 0.03 155);
-    --gr-grund2: oklch(0.3 0.045 155);
-    --gr-grund3: oklch(0.22 0.02 155);
-    --haupt-flaeche: oklch(0.5 0.1 155);
-    --haupt-tief: oklch(0.44 0.09 155);
+    --auf-hinaus: oklch(0.2 0.02 265);
+    --auf-haupt: oklch(0.2 0.006 255);
+    --color-neutral-100: oklch(0.215 0.006 255);
+    --color-neutral-200: oklch(0.26 0.007 255);
+    --color-neutral-300: oklch(0.32 0.008 255);
+    --color-neutral-400: oklch(0.38 0.008 255);
+    --color-neutral-500: oklch(0.5 0.008 255);
+    --color-neutral-600: oklch(0.64 0.008 255);
+    --color-neutral-700: oklch(0.76 0.008 255);
+    --color-neutral-800: oklch(0.86 0.007 255);
+    --color-neutral-900: oklch(0.93 0.006 255);
+    --gr-hell: oklch(0.72 0.13 185);
+    --gr-matt: oklch(0.55 0.08 185);
+    --gr-grund: oklch(0.25 0.03 185);
+    --gr-grund2: oklch(0.3 0.045 185);
+    --gr-grund3: oklch(0.22 0.02 185);
+    --haupt-flaeche: oklch(0.5 0.1 185);
+    --haupt-tief: oklch(0.44 0.09 185);
     --test-gelb: oklch(0.42 0.09 95);
     --beispiel-grund: oklch(0.32 0.05 95);
     --beispiel-kante: oklch(0.45 0.07 90);
     --beispiel-tief: oklch(0.36 0.06 95);
-    --bx-dunkel: oklch(0.62 0.13 38);
-    --bx-tief: oklch(0.76 0.13 38);
-    --bx-dunkel2: oklch(0.62 0.13 38);
-    --bx-matt: oklch(0.68 0.08 38);
-    --bx-matt2: oklch(0.6 0.07 38);
-    --bx-matt3: oklch(0.55 0.06 38);
-    --bx-aus: oklch(0.5 0.05 38);
-    --bx-kante: oklch(0.52 0.08 38);
-    --bx-kante-hell: oklch(0.45 0.06 38);
-    --bx-kante2: oklch(0.36 0.05 38);
-    --bx-grund: oklch(0.235 0.036 38);
-    --bx-grund4: oklch(0.21 0.02 38);
-    --bx-grund5: oklch(0.24 0.032 38);
-    --bx-aus-flaeche: oklch(0.3 0.026 38);
-    --bx-aus-kante: oklch(0.36 0.038 38);
-    --bx-loeschen: oklch(0.68 0.16 25);
-    --bx-loeschen-kante: oklch(0.6 0.15 25);
-    --bx-senden-aus: oklch(0.3 0.026 38);
-    --bx-senden-aus-kante: oklch(0.36 0.038 38);
+    --bx-dunkel: oklch(0.62 0.13 265);
+    --bx-tief: oklch(0.76 0.13 265);
+    --bx-dunkel2: oklch(0.62 0.13 265);
+    --bx-matt: oklch(0.68 0.08 265);
+    --bx-matt2: oklch(0.6 0.07 265);
+    --bx-matt3: oklch(0.55 0.06 265);
+    --bx-aus: oklch(0.5 0.05 265);
+    --bx-kante: oklch(0.52 0.08 265);
+    --bx-kante-hell: oklch(0.45 0.06 265);
+    --bx-kante2: oklch(0.36 0.05 265);
+    --bx-grund: oklch(0.235 0.036 265);
+    --bx-grund4: oklch(0.21 0.02 265);
+    --bx-grund5: oklch(0.24 0.032 265);
+    --bx-aus-flaeche: oklch(0.3 0.026 265);
+    --bx-aus-kante: oklch(0.36 0.038 265);
+    --bx-loeschen: oklch(0.68 0.16 265);
+    --bx-loeschen-kante: oklch(0.6 0.15 265);
+    --bx-senden-aus: oklch(0.3 0.026 265);
+    --bx-senden-aus-kante: oklch(0.36 0.038 265);
     --manuell: oklch(0.75 0.12 300);
     --muster: oklch(0.68 0.08 250);
-    --gr-flaeche: oklch(0.62 0.13 155);  --gr-flaeche2: oklch(0.56 0.12 155);  --gr-schrift: oklch(0.78 0.1 155);  --gr-kante: oklch(0.62 0.12 155);  --bx-flaeche: oklch(0.7 0.14 38);  --bx-schrift: oklch(0.8 0.11 38);  --bx-kante-stark: oklch(0.68 0.13 38);  --bx-aus-schrift: oklch(0.55 0.038 38);
+    --gr-flaeche: oklch(0.62 0.13 185);  --gr-flaeche2: oklch(0.56 0.12 185);  --gr-schrift: oklch(0.78 0.1 185);  --gr-kante: oklch(0.62 0.12 185);  --bx-flaeche: oklch(0.7 0.14 265);  --bx-schrift: oklch(0.8 0.11 265);  --bx-kante-stark: oklch(0.68 0.13 265);  --bx-aus-schrift: oklch(0.55 0.038 265);
     --schatten-grund: #000000;
-    --color-accent: oklch(0.76 0.1 155);
-    --color-accent-100: oklch(0.28 0.04 155);  --color-accent-600: oklch(0.74 0.1 155);  --color-accent-700: oklch(0.8 0.09 155);  --color-accent-800: oklch(0.88 0.06 155);  --color-accent-2-100: oklch(0.28 0.04 155);  --color-accent-2-800: oklch(0.88 0.06 155);
+    --color-accent: oklch(0.76 0.1 185);
+    --color-accent-100: oklch(0.28 0.04 185);  --color-accent-600: oklch(0.74 0.1 185);  --color-accent-700: oklch(0.8 0.09 185);  --color-accent-800: oklch(0.88 0.06 185);  --color-accent-2-100: oklch(0.28 0.04 185);  --color-accent-2-800: oklch(0.88 0.06 185);
     --color-divider: color-mix(in srgb, #ece9e3 16%, transparent);
     --shadow-sm: 0 1px 2px color-mix(in srgb, #000000 45%, transparent);
     --shadow-md: 0 3px 10px color-mix(in srgb, #000000 50%, transparent);
@@ -517,7 +517,7 @@ figcaption {
     --ph-gruppe-official-fl: oklch(0.33 0.06 20);  --ph-gruppe-official-ra: oklch(0.33 0.06 20);  --ph-gruppe-official-sc: oklch(0.85 0.1 20);
     --ph-gruppe-origin-fl: oklch(0.33 0.06 340);  --ph-gruppe-origin-ra: oklch(0.33 0.06 340);  --ph-gruppe-origin-sc: oklch(0.85 0.1 340);
     --ph-gruppe-person-fl: oklch(0.33 0.06 300);  --ph-gruppe-person-ra: oklch(0.33 0.06 300);  --ph-gruppe-person-sc: oklch(0.85 0.1 300);
-    --ph-gruppe-plain-fl: oklch(0.33 0.006 85);  --ph-gruppe-plain-ra: oklch(0.33 0.006 85);  --ph-gruppe-plain-sc: oklch(0.85 0.01 85);
+    --ph-gruppe-plain-fl: oklch(0.33 0.006 255);  --ph-gruppe-plain-ra: oklch(0.33 0.006 255);  --ph-gruppe-plain-sc: oklch(0.85 0.01 255);
     --ph-gruppe-process-fl: oklch(0.33 0.06 75);  --ph-gruppe-process-ra: oklch(0.33 0.06 75);  --ph-gruppe-process-sc: oklch(0.85 0.1 75);
     --ph-rest-1-fl: oklch(0.33 0.06 230);  --ph-rest-1-ra: oklch(0.33 0.06 230);  --ph-rest-1-sc: oklch(0.85 0.1 230);
     --ph-rest-2-fl: oklch(0.33 0.06 0);  --ph-rest-2-ra: oklch(0.33 0.06 0);  --ph-rest-2-sc: oklch(0.85 0.1 0);
@@ -985,7 +985,7 @@ body.zieht .ablage {
  */
 /* Der Abstand rechts haengt am ROLLBALKEN, nicht an einer geratenen Zahl.
  *
- * `--rollbalken` wird beim Start GEMESSEN (`maschera.js`): ein Probeklotz
+ * `--rollbalken` wird beim Start GEMESSEN (`maskit.js`): ein Probeklotz
  * mit `overflow: scroll`, Aussenbreite minus Innenbreite. Ueberlagernde
  * Rollbalken ergeben 0, und dann ist der Abstand genau der Innenabstand.
  * Der Rueckfallwert gilt nur, solange das JavaScript nicht gelaufen ist.
@@ -1213,7 +1213,7 @@ button.tat > svg:first-child:not([class*="rand-"]) + span {
 
 /* Seit 2.0: Festbreite (Plex Mono), gefuellte Flaeche in der Farbe der
    Gruppe. Einen Rand traegt nur, was NICHT vom Modell kommt — Muster,
-   Pruefsumme, eigene Regel, von Hand (SRC_STYLE in maschera.js): so sieht
+   Pruefsumme, eigene Regel, von Hand (SRC_STYLE in maskit.js): so sieht
    die Fundstelle des Modells aus wie im Entwurf, und die Herkunft bleibt
    lesbar. Knoepfe sind weiss mit Rand — die beiden verwechselt man nicht. */
 .ph {
@@ -1328,7 +1328,7 @@ body {
 .bereich-kopf.breit .titelgruppe { align-items: center; }
 /* ⚠️ Kuerzbar mit «…». `min-width: 0` ist zwingend: ein Flex-Kind
    schrumpft sonst nie unter seine Inhaltsbreite, und dann bricht die
-   Zeile trotzdem um. Der volle Text steht im Tooltip (`maschera.js`). */
+   Zeile trotzdem um. Der volle Text steht im Tooltip (`maskit.js`). */
 .bereich-kopf .zahlen {
   min-width: 0; flex: 0 1 auto;
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
@@ -1656,7 +1656,7 @@ button.tat.senden.pfeil:disabled {
 /* `fixed` und nicht `absolute`. Der Kasten traegt `overflow: hidden`, und
  * der Sendeknopf sitzt an seiner Unterkante — nach unten geoeffnet waere das
  * Menue abgeschnitten. `fixed` verlaesst den Kasten; die Lage rechnet
- * `dienstmenuStellen()` in `maschera.js` aus dem Knopf aus.
+ * `dienstmenuStellen()` in `maskit.js` aus dem Knopf aus.
  */
 .dienstmenu {
   position: fixed; z-index: 30;
@@ -2054,7 +2054,7 @@ button.tat.einpflegen:hover:not(:disabled) { background: var(--bx-tief); border-
 /* Jede Schrift zeigt sich selbst: zeigen schlaegt bezeichnen.
  *
  * Die Familien stehen damit ein zweites Mal im Blatt; die erste Fassung
- * lebt in `SCHRIFTEN` in `maschera.js`. `test_api` Punkt 21 haelt die NAMEN
+ * lebt in `SCHRIFTEN` in `maskit.js`. `test_api` Punkt 21 haelt die NAMEN
  * der drei Stufen zusammen — dass beide Seiten dieselben Schriften meinen,
  * kann keine Wache pruefen, nur ein Blick.
  *
@@ -2391,7 +2391,7 @@ button.tat.einpflegen:hover:not(:disabled) { background: var(--bx-tief); border-
  * Der Platzhalter braucht seine eigene Farbe, sonst nimmt der Browser
  * wieder seine Vorgabe.
  */
-/* Der Streifen nur, wenn wirklich gerollt wird — `maschera.js` setzt
+/* Der Streifen nur, wenn wirklich gerollt wird — `maskit.js` setzt
  * `rollend` nach dem Zeichnen. Anders als beim Feldmenue ein ZUSTAND: die
  * Liste kann beim Filtern kuerzer werden. Sie steht beim Oeffnen fest, und
  * der Sprung beim Tippen ist der kleinere Preis als ein dauerhaft leerer
@@ -2601,7 +2601,7 @@ button.tat.breit { width: 100%; justify-content: center; gap: 0.75rem; }
    * Nicht-Teil des Rollflusses dauernd am unteren Fensterrand. So steht sie
    * zuunterst, unter dem NEU-Knopf.
    *
-   * Damit wandert der Roller; `maschera.js` fragt `rollBehaelter()`.
+   * Damit wandert der Roller; `maskit.js` fragt `rollBehaelter()`.
    */
   main.raster { display: flex; flex-direction: column; overflow: visible; }
   /* DICKERE TRENNLINIEN, NUR HIER (16.10.2026). Die Linie zwischen den
@@ -4044,7 +4044,7 @@ main.raster > .spalte > #bvok.bereich.gross, #bvok.bereich.gross {
  * Woerterbuch bleibt im Arbeitsspeicher und macht die Rueckfuehrung weiter.
  *
  * Die Elemente bleiben im Dokument und werden hier versteckt, weil
- * `maschera.js` sie anspricht — sie zu loeschen hiesse, jede dieser Stellen
+ * `maskit.js` sie anspricht — sie zu loeschen hiesse, jede dieser Stellen
  * anzufassen.
  * ============================================================================= */
 .spalte.weg,
@@ -4072,3 +4072,16 @@ main.raster { padding-top: 1rem; }
   #b04 { order: 3; }
   #b05 { order: 4; }
 }
+
+/* ══ WORTMARKE MaskIt ══════════════════════════════════════════════
+ * «Mask» normal, «It» kraeftig in der Akzentfarbe, keine Grossbuchstaben,
+ * eng gesetzt. Gilt fuer Kopfzeile, Startbild, Seitenkopf und Willkommen. */
+.kopfzeile .marke, .startbild .marke, .seite-kopf .marke,
+.willkommen-bild.marke-gross .marke {
+  text-transform: none; letter-spacing: -0.01em; font-weight: 500;
+}
+.kopfzeile .marke b, .startbild .marke b, .seite-kopf .marke b,
+.willkommen-bild.marke-gross .marke b {
+  font-weight: 700; color: var(--gr-flaeche);
+}
+.kopfzeile .marke { font-size: 1.5rem; }

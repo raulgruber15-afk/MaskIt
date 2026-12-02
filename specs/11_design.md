@@ -3,8 +3,8 @@
 Alle Werte stehen in [design.md](erzeugt/design.md). Dieses Kapitel sagt, was sie
 bedeuten.
 
-![Hell](../app/static/willkommen/de/1-hell.webp)
-![Dunkel](../app/static/willkommen/de/1-dunkel.webp)
+![Hell](../docs/bilder/vorschau-hell.png)
+![Dunkel](../docs/bilder/vorschau-dunkel.png)
 
 ## Sprache der Farbe
 
@@ -32,7 +32,7 @@ Die Fläche folgt der Gruppe des Tags, der Rand der Quelle:
 | Eigene Regel | 1 px gepunktet |
 
 Gruppen: Person, Herkunft, Anschrift, Erreichbar, Amtlich, Finanzen, Gesundheit,
-Verfahren, nur erkannt (`TAG_GRUPPEN` in `maschera.js`).
+Verfahren, nur erkannt (`TAG_GRUPPEN` in `maskit.js`).
 
 ## Schrift
 
@@ -65,7 +65,7 @@ trägt einen schmalen hellen Rand.
 
 Jede Bedienung trägt ein Zeichen, gezeichnet als SVG-Pfad mit `currentColor`, 2 px
 Strich, runde Enden. Die Pfade stehen in `index.html` und in `MENUEBILDER`,
-`KNOPFBILDER` und `SINNBILDER` in `maschera.js`. Die Maske ist eine Datei
+`KNOPFBILDER` und `SINNBILDER` in `maskit.js`. Die Maske ist eine Datei
 (`maske.svg`) für Kopf und Startbild. Das Programmsymbol macht `core/symbol.py`
 quadratisch, damit es in der Leiste nicht verzogen wird.
 

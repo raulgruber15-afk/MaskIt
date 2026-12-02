@@ -53,7 +53,7 @@ from packs import load_pack  # noqa: E402
 
 import yaml  # noqa: E402
 
-VORGABE_ENDPUNKT = (os.environ.get("MASCHERA_LLM")
+VORGABE_ENDPUNKT = (os.environ.get("MASKIT_LLM")
                     or "http://127.0.0.1:1234/v1")
 VORGABE_MODELL = "google/gemma-4-26b-a4b-qat"
 

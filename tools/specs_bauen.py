@@ -319,10 +319,10 @@ def endpunkte() -> str:
 
 def _i18n() -> dict:
     """Die Beschriftungen, von node gelesen: sie sind JavaScript."""
-    quelle = (WURZEL / "app/static/maschera.js").read_text(encoding="utf-8")
+    quelle = (WURZEL / "app/static/maskit.js").read_text(encoding="utf-8")
     t = re.search(r"^const I18N = \{.*?^\};", quelle, re.S | re.M)
     if not t:
-        raise SystemExit("I18N nicht gefunden in maschera.js")
+        raise SystemExit("I18N nicht gefunden in maskit.js")
     skript = (t.group(0) + "\nprocess.stdout.write(JSON.stringify(I18N, "
               "(k, v) => typeof v === 'function' ? String(v) : v));")
     lauf = subprocess.run(["node", "-e", skript], capture_output=True,
@@ -351,7 +351,7 @@ def texte() -> str:
     for s in sprachen:
         schluessel += [k for k in i18n[s] if k not in schluessel]
     zeilen = [KOPF, "# Beschriftungen\n\n",
-              "Quelle: `I18N` in `app/static/maschera.js`. Hilfe und Impressum "
+              "Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum "
               "stehen in `app/static/seiten.js`.\n\n",
               f"{len(schluessel)} Schlüssel in {len(sprachen)} Sprachen.\n\n",
               "| Schlüssel | " + " | ".join(sprachen) + " |\n",
@@ -363,15 +363,15 @@ def texte() -> str:
 
 
 def design() -> str:
-    css = (WURZEL / "app/static/maschera.css").read_text(encoding="utf-8")
+    css = (WURZEL / "app/static/maskit.css").read_text(encoding="utf-8")
     ohne_kommentar = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
     zeilen = [KOPF, "# Design-Tokens\n\n",
-              "Quelle: `app/static/maschera.css`. Die Bedeutung steht in "
+              "Quelle: `app/static/maskit.css`. Die Bedeutung steht in "
               "[11_design.md](../11_design.md).\n"]
     dunkel = re.search(r':root\[data-thema="dunkel"\]\s*\{(.*?)^\}',
                        ohne_kommentar, re.S | re.M)
     if not dunkel:
-        raise SystemExit("Dunkles Thema nicht gefunden in maschera.css")
+        raise SystemExit("Dunkles Thema nicht gefunden in maskit.css")
     hell: dict[str, str] = {}
     for block in re.findall(r"^:root\s*\{(.*?)^\}", ohne_kommentar,
                             re.S | re.M):
@@ -418,7 +418,7 @@ def seiten() -> str:
     skript = ("const fs=require('fs'),vm=require('vm'),c={};"
               "vm.createContext(c);c.globalThis=c;"
               "vm.runInContext(fs.readFileSync('app/static/seiten.js','utf8'),c);"
-              "const s=c.MASCHERA_SEITEN;process.stdout.write(JSON.stringify("
+              "const s=c.MASKIT_SEITEN;process.stdout.write(JSON.stringify("
               "{hilfe:s.hilfe,willkommen:s.willkommen}));")
     lauf = subprocess.run(["node", "-e", skript], capture_output=True,
                           text=True, encoding="utf-8", check=True, cwd=WURZEL)
@@ -494,7 +494,7 @@ MERMAID = "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"
 GRUNDFORM = """<!doctype html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MASCHERA Katalog</title>
+<title>MaskIt Katalog</title>
 <style>
 :root { --grund:#fbfaf7; --flaeche:#f1efea; --text:#2b2a27; --matt:#6b6962;
   --akzent:#2f6f4f; --kante:#dcd9d2; }
@@ -531,7 +531,7 @@ pre.mermaid { background:#fff; }
   main { padding:1rem 1rem 3rem; }
 }
 </style></head><body><div class="seite">
-<nav><h1>MASCHERA Katalog</h1>
+<nav><h1>MaskIt Katalog</h1>
 <input id="suche" type="search" placeholder="Im Katalog suchen" aria-label="Suchen">
 <div id="liste">@@LISTE@@</div></nav>
 <main><div id="ergebnis" hidden></div>@@ARTIKEL@@</main></div>

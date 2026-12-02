@@ -2,11 +2,11 @@
 """Werte in einem Golddokument nachtraeglich ersetzen.
 
     # erst sehen, was drinsteht
-    python3 tools/gold_ersetzen.py --zeigen $MASCHERA_GOLD/ch/real/de-brief-001.json
-    python3 tools/gold_ersetzen.py --zeigen-tag EMAIL $MASCHERA_GOLD/ch/real/
+    python3 tools/gold_ersetzen.py --zeigen $MASKIT_GOLD/ch/real/de-brief-001.json
+    python3 tools/gold_ersetzen.py --zeigen-tag EMAIL $MASKIT_GOLD/ch/real/
 
     # dann ersetzen
-    python3 tools/gold_ersetzen.py $MASCHERA_GOLD/ch/real/de-brief-001.json \\
+    python3 tools/gold_ersetzen.py $MASKIT_GOLD/ch/real/de-brief-001.json \\
         --ersetze "@firma-a.ch=@firma-b.ch" \\
         --ersetze "@amt-a.ch=@amt-b.ch"
 

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 # XDG umbiegen, BEVOR das Modul den Pfad berechnet — sonst schriebe der Test
 # in die echte Konfiguration des Anwenders.
-_TMP = tempfile.mkdtemp(prefix="maschera-vorlieben-")
+_TMP = tempfile.mkdtemp(prefix="maskit-vorlieben-")
 os.environ["XDG_CONFIG_HOME"] = _TMP
 
 from core import vorlieben  # noqa: E402
@@ -38,7 +38,7 @@ def check(ok: bool, msg: str) -> None:
 print("1. Der Pfad zeigt nicht ins Projekt")
 check(str(vorlieben.PFAD).startswith(_TMP),
       f"schreibt ausserhalb von XDG_CONFIG_HOME: {vorlieben.PFAD}")
-check("MASCHERA" not in str(Path(__file__).parent.parent / "packs"
+check("MaskIt" not in str(Path(__file__).parent.parent / "packs"
                              ) or "packs" not in str(vorlieben.PFAD),
       "Vorlieben liegen im Projektbaum — sie wuerden ueber Git und rsync "
       "auf jede Maschine wandern")

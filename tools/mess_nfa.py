@@ -46,7 +46,7 @@ def soll(kennung: str) -> float:
 
 
 def beispiel() -> str:
-    js = (WURZEL / "app/static/maschera.js").read_text(encoding="utf-8")
+    js = (WURZEL / "app/static/maskit.js").read_text(encoding="utf-8")
     t = re.search(r"^const BEISPIEL = \{.*?^\};", js, re.S | re.M)
     lauf = subprocess.run(
         ["node", "-e", t.group(0) + ";process.stdout.write(JSON.stringify(BEISPIEL))"],
@@ -67,7 +67,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default=None)
     ap.add_argument("--release", default=None, help="Tag, misst die Pakete")
-    ap.add_argument("--repo", default="semprerudi/maschera")
+    ap.add_argument("--repo", default="raulgruber15-afk/MaskIt")
     args = ap.parse_args()
     gut = True
 

@@ -19,7 +19,7 @@ Lizenz aller drei: **SIL Open Font License 1.1**, vollstaendiger Text in
 
 Ein Werkzeug, das damit wirbt, dass der Text das Gerät nicht verlässt, darf
 beim Öffnen keine Verbindung nach aussen aufbauen. Schon der Abruf einer
-Schrift von einem fremden Server verrät, dass und wann jemand MASCHERA
+Schrift von einem fremden Server verrät, dass und wann jemand MaskIt
 benutzt — ohne dass ein Zeichen des Dokuments übertragen würde.
 
 `tests/test_app.py` prüft jede ausgelieferte Datei darauf.

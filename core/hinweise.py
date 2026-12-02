@@ -2,7 +2,7 @@
 
 Die Oberflaeche spricht vier Sprachen, der Server einen Satz. Ein Hinweis
 ist Beschriftung, und Beschriftung gehoert an EINEN Ort: `TEXTE` in
-`maschera.js`. Deshalb traegt ein Hinweis drei Felder:
+`maskit.js`. Deshalb traegt ein Hinweis drei Felder:
 
     schluessel  der Name in `TEXTE[sprache].hinweise`
     werte       die Zahlen und Namen, die eingesetzt werden
@@ -11,7 +11,7 @@ ist Beschriftung, und Beschriftung gehoert an EINEN Ort: `TEXTE` in
 `text` ist nicht ueberfluessig: die Kommandozeile (`filter_document.py`)
 hat keine Uebersetzungstabelle, und ein Klient, der einen Schluessel nicht
 kennt, soll etwas Lesbares zeigen. Wer einen Hinweis hinzufuegt, schreibt
-beides — den Satz hier und die vier Fassungen in `maschera.js`.
+beides — den Satz hier und die vier Fassungen in `maskit.js`.
 `tests/test_api.py` Punkt 18 prueft, dass kein Schluessel in der
 Oberflaeche fehlt.
 """

@@ -20,14 +20,14 @@
 # OEFFENTLICHEN Stand, nie diesen Arbeitsbaum: hier liegen interne Dokumente
 # und Datensaetze. Es bekommt nur den Ordner ~/pruefung:
 #
-#   ~/pruefung/maschera/    der Stand, bei jedem Lauf ersetzt
+#   ~/pruefung/maskit/    der Stand, bei jedem Lauf ersetzt
 #   ~/pruefung/venv/        Python-Umgebung fuer die Tests
 #   ~/pruefung/auftrag.md   der Pruefauftrag, bei jedem Lauf neu kopiert
-#   ~/pruefung/berichte/    Verweis auf ~/projekte/maschera-gegenpruefung/berichte:
+#   ~/pruefung/berichte/    Verweis auf ~/projekte/maskit-gegenpruefung/berichte:
 #                           ein Bericht je Durchgang, reist mit PROJEKTE START/END
 #
 # Das Modell holt es einmal von Hugging Face nach
-# ~/.local/share/maschera/modelle/ (Pruefsummen aus modell.json) und legt
+# ~/.local/share/maskit/modelle/ (Pruefsummen aus modell.json) und legt
 # eine Kopie in den Klon unter runs/, wo das pruefende Modell sie findet.
 #
 # Nach dem Bericht: «Bericht pruefen» an Claude Code. Jeder Befund wird am
@@ -43,10 +43,10 @@ or exit 1
 set -l basis $HOME/pruefung
 set -l hier (path dirname (path resolve (status filename)))
 set -l projekt (path resolve $hier/../..)
-set -l repo https://github.com/semprerudi/maschera
+set -l repo https://github.com/raulgruber15-afk/MaskIt
 # Die Berichte liegen in ~/projekte, damit sie zwischen den Maschinen reisen;
 # das pruefende Modell sieht nur ~/pruefung und schreibt ueber den Verweis.
-set -l berichte $HOME/projekte/maschera-gegenpruefung/berichte
+set -l berichte $HOME/projekte/maskit-gegenpruefung/berichte
 
 set -l bereich alle
 if set -q _flag_bereich; and test "$_flag_bereich" != alle
@@ -101,15 +101,15 @@ if not test -L $basis/berichte
     ln -s $berichte $basis/berichte
 end
 cp $hier/auftrag.md $basis/auftrag.md
-rm -rf $basis/maschera
+rm -rf $basis/maskit
 if set -q _flag_kandidat
     # Dasselbe Werkzeug, das den Ordner fuer GitHub fuellt: nichts Internes.
-    python3 $projekt/tools/oeffentlich_paket.py --nach $basis/maschera >/dev/null
+    python3 $projekt/tools/oeffentlich_paket.py --nach $basis/maskit >/dev/null
     or begin; echo "oeffentlich_paket.py meldet Fehler."; exit 1; end
 else
-    git -c advice.detachedHead=false clone --quiet --depth 1 --branch $tag $repo $basis/maschera
+    git -c advice.detachedHead=false clone --quiet --depth 1 --branch $tag $repo $basis/maskit
     or exit 1
-    set commit (git -C $basis/maschera rev-parse HEAD)
+    set commit (git -C $basis/maskit rev-parse HEAD)
 end
 
 echo "== 2. Python-Umgebung"
@@ -119,19 +119,19 @@ test -x $py; or uv venv --quiet $basis/venv; or exit 1
 uv pip install --quiet --python $py \
     --extra-index-url https://download.pytorch.org/whl/cpu \
     --index-strategy unsafe-best-match \
-    -r $basis/maschera/requirements.txt \
-    -r $basis/maschera/requirements-dev.txt
+    -r $basis/maskit/requirements.txt \
+    -r $basis/maskit/requirements-dev.txt
 or exit 1
 # PyMuPDF ohne Abhaengigkeiten, wie in den Paketen (EN-033). Ohne diese Zeile
 # blieb im venv 1.28.2 vom ersten Durchgang liegen.
-if test -f $basis/maschera/requirements-pdf.txt
+if test -f $basis/maskit/requirements-pdf.txt
     uv pip install --quiet --python $py --no-deps \
-        -r $basis/maschera/requirements-pdf.txt
+        -r $basis/maskit/requirements-pdf.txt
     or exit 1
 end
 
 echo "== 3. Modell"
-cd $basis/maschera
+cd $basis/maskit
 set -l ort ($py -c '
 import sys
 from core import modell
@@ -143,12 +143,12 @@ if not modell.vollstaendig(ort):
 print(ort)
 ')
 or exit 1
-# In den Klon, nach runs/: dort sucht MASCHERA zuerst, und das pruefende
+# In den Klon, nach runs/: dort sucht MaskIt zuerst, und das pruefende
 # Modell sieht nur ~/pruefung. Beim ersten Durchgang lag es nur unter
 # ~/.local/share und die Leckproben liefen ohne Modell.
-mkdir -p $basis/maschera/runs
-cp -r --reflink=auto $ort $basis/maschera/runs/
-echo "liegt in $basis/maschera/runs/"(path basename $ort)
+mkdir -p $basis/maskit/runs
+cp -r --reflink=auto $ort $basis/maskit/runs/
+echo "liegt in $basis/maskit/runs/"(path basename $ort)
 
 echo "== 4. Bericht"
 set -l datei $basis/berichte/(date +%Y-%m-%d)-$marke-$wer.md
@@ -157,7 +157,7 @@ while test -e $datei
     set datei $basis/berichte/(date +%Y-%m-%d)-$marke-$wer-$n.md
     set n (math $n + 1)
 end
-printf '# Gegenpruefung MASCHERA %s\n\nPruefer: %s\nDatum: %s\nCommit: %s\nSchwerpunkt: %s\n\n' \
+printf '# Gegenpruefung MaskIt %s\n\nPruefer: %s\nDatum: %s\nCommit: %s\nSchwerpunkt: %s\n\n' \
     $titel $wer (date +%Y-%m-%d) $commit $bereich > $datei
 
 echo
@@ -169,7 +169,7 @@ printf '%s\n' \
     "2. Bericht: `berichte/"(path basename $datei)"`. Die ersten Zeilen" \
     "   stehen schon da; nicht aendern, darunter schreiben." \
     "3. Bereiche der vertieften Pruefung, nacheinander: $bereich." \
-    "4. Python: `venv/bin/python`, Code in `maschera/`, Modell in `maschera/runs/`." \
+    "4. Python: `venv/bin/python`, Code in `maskit/`, Modell in `maskit/runs/`." \
     "5. Arbeite alles in einem Zug ab, ohne Rueckfrage. Schreibe nach jedem" \
     "   Schwerpunkt den Zwischenstand in den Bericht." > $basis/START.md
 

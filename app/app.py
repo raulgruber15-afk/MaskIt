@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Die Oberflaeche von MASCHERA.
+"""Die Oberflaeche von MaskIt.
 
     python3 app/app.py --ohne-modell
     python3 app/app.py --model runs/ch-v71f
@@ -18,7 +18,7 @@ zweite Wahrheit darueber, was maskiert wird.
 keine Schriften von Google. Ein Werkzeug, das damit wirbt, dass der Text
 das Geraet nicht verlaesst, darf beim Oeffnen keine Verbindung nach aussen
 aufbauen — schon der Abruf verraet einer fremden Stelle, dass und wann
-jemand MASCHERA benutzt. `tests/test_app.py` prueft das an jeder
+jemand MaskIt benutzt. `tests/test_app.py` prueft das an jeder
 ausgelieferten Datei.
 
 **Keine Erkennung im Browser.** Browserseitige Regexe als Rueckfall waeren
@@ -120,7 +120,7 @@ def main() -> int:
     prozess.benenne()
 
     ap = argparse.ArgumentParser(
-        description="MASCHERA: Kern und Oberflaeche.")
+        description="MaskIt: Kern und Oberflaeche.")
     ap.add_argument("--model", default=None, help="Trainingsordner")
     ap.add_argument("--onnx", default=None,
                     help="Release-Ordner mit model.onnx")
@@ -129,7 +129,7 @@ def main() -> int:
     ap.add_argument("--pack", default="ch")
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--regeln", default=None,
-                    help="eigene Regeln, Vorgabe ~/.config/maschera/regeln.yaml")
+                    help="eigene Regeln, Vorgabe ~/.config/maskit/regeln.yaml")
     ap.add_argument("--host", default="127.0.0.1")
     # Aus `core.einstellungen`, nicht als Zahl hier.
     ap.add_argument("--port", type=int, default=einstellungen.VORGABE_PORT)
@@ -143,7 +143,7 @@ def main() -> int:
     z = Zustand(args.pack, args.model, args.onnx, args.max_length, args.regeln)
     app = baue_mit_oberflaeche(z)
 
-    print(f"MASCHERA {VERSION} · Pack {args.pack} · "
+    print(f"MaskIt {VERSION} · Pack {args.pack} · "
           f"Labelvertrag {z.pack.get_label_hash()[:8]}")
     if z.ohne_modell:
         print("  ⚠ OHNE MODELL: Namen, Daten und Adressen bleiben im "
@@ -157,8 +157,8 @@ def main() -> int:
         # Und der NAME gehoert dazu. Die Wirtspruefung laesst nur die Namen der
         # eigenen Maschine durch; wer unter einem anderen Namen ankommt, bekommt
         # 403. Das muss beim Start dastehen und nicht erst im Zugriffsprotokoll.
-        if not (os.environ.get("MASCHERA_WIRT") or "").strip():
-            print("    ⚠ MASCHERA_WIRT ist nicht gesetzt. Unter einem "
+        if not (os.environ.get("MASKIT_WIRT") or "").strip():
+            print("    ⚠ MASKIT_WIRT ist nicht gesetzt. Unter einem "
                   "anderen Namen als\n"
                   "      127.0.0.1 antwortet der Dienst mit 403.")
     if wirt_warnung():

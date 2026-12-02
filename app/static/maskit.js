@@ -1,4 +1,4 @@
-/* MASCHERA — Spalte 1 und 2.
+/* MaskIt — Spalte 1 und 2.
  *
  * ⚠️ **Hier wird nichts erkannt.** Jede Maskierung kommt aus
  * `POST /api/anonymisieren`. Browserseitige Regexe als Notloesung waeren
@@ -247,11 +247,11 @@ const I18N = {
         pruefen: "Prüfen",
         neuStarten: "Speichern & neu starten",
         nurSpeichern: "Speichern",
-        startetNeu: "MASCHERA startet neu …",
+        startetNeu: "MaskIt startet neu …",
         giltNachNeustart: "Gespeichert. Gilt ab dem nächsten Start des Dienstes.",
-        keinDienstDa: "Unter {} antwortet kein MASCHERA.",
+        keinDienstDa: "Unter {} antwortet kein MaskIt.",
         diensteT: "Dienste",
-        diensteH: "Diese Dienste stehen im Menü neben dem Sendeknopf. Beim Kopieren öffnet MASCHERA die Adresse des gewählten Dienstes. Der zuletzt gewählte bleibt auch für künftige Sitzungen gespeichert.",
+        diensteH: "Diese Dienste stehen im Menü neben dem Sendeknopf. Beim Kopieren öffnet MaskIt die Adresse des gewählten Dienstes. Der zuletzt gewählte bleibt auch für künftige Sitzungen gespeichert.",
         hinzu: "Hinzufügen", vorgabenZurueck: "Vorgaben wiederherstellen",
         entfernen: "Entfernen",
         vokWeg: "{} entfernen: Der Platzhalter verschwindet im ganzen Text, dort steht wieder der Originalwert. Gibst du den Text danach weiter, geht er unmaskiert mit.",
@@ -262,13 +262,13 @@ const I18N = {
         klartextT: "Klartext-Tags",
         klartextStelle: "erkannt, bleibt im Klartext",
         klartextWort: "Klartext",
-        klartextH: "Wähle die Typen, die MASCHERA nie maskieren soll. Sie werden weiter erkannt, bleiben im Text aber stehen. Das gilt für jedes Dokument, bis du sie wieder abwählst.",
+        klartextH: "Wähle die Typen, die MaskIt nie maskieren soll. Sie werden weiter erkannt, bleiben im Text aber stehen. Das gilt für jedes Dokument, bis du sie wieder abwählst.",
         regelnT: "Eigene Regeln",
         regelnH: "Eigene Wörter und Muster, die zusätzlich maskiert werden. Als YAML. Wer sie ändert, ändert das Messergebnis.",
         regelnSpeichern: "Regeln speichern",
         pruefeLaeuft: "wird geprüft …",
-        dienstDa: "MASCHERA {v} antwortet · Modell {m}",
-        falscherDienst: "Antwortet, ist aber nicht MASCHERA: {}",
+        dienstDa: "MaskIt {v} antwortet · Modell {m}",
+        falscherDienst: "Antwortet, ist aber nicht MaskIt: {}",
         keinDienst: "Keine Antwort: {}",
         bspdFrage: "{} dauerhaft im Klartext lassen?\nDas ist ein besonders schützenswertes Personendatum.",
         starrHinweis: "Bleibt ohnehin im Klartext. Nicht umlegbar.",
@@ -307,7 +307,7 @@ const I18N = {
         mBrowser: "Im Browser öffnen", mHilfe: "Hilfe",
         mWillkommen: "Willkommen", wZurueck: "Zurück", wWeiter: "Weiter", wLos: "Los geht’s",
         wNie: "Nicht mehr anzeigen", wBeispiel: "Beispiel ausprobieren", wSeite: "Seite {}",
-        mHilfeBald: "kommt später", mWebseite: "maschera.ch",
+        mHilfeBald: "kommt später", mWebseite: "github.com/raulgruber15-afk/MaskIt",
         mGithub: "Quellcode auf GitHub", mDownload: "Herunterladen",
         mFehler: "Fehler melden",
         mImpressum: "Impressum", mKontakt: "Kontakt",
@@ -333,10 +333,10 @@ const I18N = {
         frageNein: "Abbrechen",
         frageOk: "Übernehmen",
         neuladenFrage: "Wirklich neu laden?\n{} Vokabulareinträge gehen verloren.",
-        verbindungWeg: "Keine Verbindung zum MASCHERA-Dienst. Die Anfrage kam nicht an. Nochmals versuchen; hilft das nicht, MASCHERA neu starten.",
-        httpFehler: "Der MASCHERA-Dienst hat die Anfrage abgelehnt (Fehler {status}).",
+        verbindungWeg: "Keine Verbindung zum MaskIt-Dienst. Die Anfrage kam nicht an. Nochmals versuchen; hilft das nicht, MaskIt neu starten.",
+        httpFehler: "Der MaskIt-Dienst hat die Anfrage abgelehnt (Fehler {status}).",
         vokFalsch: "Die Datei enthält kein Objekt. Nichts eingelesen.",
-        vokFremd: "Keine MASCHERA-Vokabulardatei. Nichts eingelesen.",
+        vokFremd: "Keine MaskIt-Vokabulardatei. Nichts eingelesen.",
         vokFassung: "Unbekannte Fassung {}. Diese Ausgabe liest Fassung 1.",
         vokKein: "Kein Wörterbuch in der Datei. Nichts eingelesen.",
         vokSchluessel: "Kein gültiger Platzhalter: {}. Nichts eingelesen.",
@@ -349,16 +349,16 @@ const I18N = {
         phEntwertet: "{} Platzhalter aus der Markdown-Auszeichnung zurückgeholt. Der Dienst hatte sie mit Rückstrichen entwertet.",
         phErgaenzt: "{} zerschlagene Platzhalter ergänzt: {liste}. Das Wörterbuch kennt sie. Die Klammer hatte der Dienst verschluckt.",
         phKaputt: "Diese Stellen sehen aus wie Platzhalter, sind aber keine: {liste}. Sie werden am Ende NICHT ersetzt. Bitte im Text nachsehen.",
-        fussLinks: "MASCHERA · Verarbeitung auf diesem Gerät · keine Online-Verbindung zu den KI-Diensten", bereitS: "Bereit",
+        fussLinks: "MaskIt · Verarbeitung auf diesem Gerät · keine Online-Verbindung zu den KI-Diensten", bereitS: "Bereit",
         orig: "Originaltext", masked: "Maskiert", run: "Maskieren",
         fertig: "Finaler Text", prompt: "Promptzusammenführung", promptT: "Prompt",
         antwort: "Antwort", neu: "Neu",
         hundert: "100% lokal", einst: "Einstellungen",
         hundertS: "Speichert nichts",
         hundertST: "Läuft nur im Arbeitsspeicher. Kein Dokument, kein Wörterbuch, kein Protokoll bleibt zurück.",
-        spruch: "Maskiere deine Daten, bevor du sie mit anderen teilst! · "
+        spruch: "Personendaten schützen, bevor sie zur KI gehen. · "
               + "Lokales Modell · DSG / GDPR",
-        spruch1: "Maskiere deine Daten, bevor du sie mit anderen teilst!",
+        spruch1: "Personendaten schützen, bevor sie zur KI gehen.",
         spruch2: "Lokales Modell · DSG / GDPR",
         laden: "Lokales KI-Modell wird geladen",
         keinStart: "Kein Server auf /api/zustand: {}",
@@ -491,7 +491,7 @@ const I18N = {
           vorlagen_zu_viele: "Höchstens {hoechstens} Vorlagen.",
           vorliebe_bspd: "Besonders schützenswerte Personendaten: {tags}. Diese Tags bleiben nur mit ausdrücklicher Zustimmung im Klartext.",
           vorliebe_tags_unbekannt: "Unbekannte Tags: {tags}",
-          wirt_unbekannt: "Dieser Dienst antwortet nicht unter dem Namen «{wirt}». Lokal ist er unter 127.0.0.1 erreichbar; hinter einem Proxy gehört der Name in MASCHERA_WIRT.",
+          wirt_unbekannt: "Dieser Dienst antwortet nicht unter dem Namen «{wirt}». Lokal ist er unter 127.0.0.1 erreichbar; hinter einem Proxy gehört der Name in MASKIT_WIRT.",
           regeln_kein_yaml: "Die Regeln sind kein gültiges YAML (Zeile {zeile}).",
           regeln_kein_utf8: "Die Regeldatei ist nicht in UTF-8 gespeichert. Im Editor als UTF-8 speichern.",
           regeln_form: "Die Regeldatei muss oben `rules:` tragen und darunter eine Liste von Regeln.",
@@ -583,11 +583,11 @@ const I18N = {
         pruefen: "Vérifier",
         neuStarten: "Enregistrer et redémarrer",
         nurSpeichern: "Enregistrer",
-        startetNeu: "MASCHERA redémarre …",
+        startetNeu: "MaskIt redémarre …",
         giltNachNeustart: "Enregistré. S'applique au prochain démarrage du service.",
-        keinDienstDa: "Aucun MASCHERA ne répond à {}.",
+        keinDienstDa: "Aucun MaskIt ne répond à {}.",
         diensteT: "Services",
-        diensteH: "Ces services figurent dans le menu à côté du bouton d’envoi. Lors de la copie, MASCHERA ouvre l’adresse du service choisi. Le dernier choisi reste enregistré pour les prochaines sessions.",
+        diensteH: "Ces services figurent dans le menu à côté du bouton d’envoi. Lors de la copie, MaskIt ouvre l’adresse du service choisi. Le dernier choisi reste enregistré pour les prochaines sessions.",
         hinzu: "Ajouter", vorgabenZurueck: "Rétablir les services par défaut",
         entfernen: "Supprimer",
         vokWeg: "Supprimer {} : le substitut disparaît de tout le texte et la valeur originale revient à sa place. Si tu transmets ensuite le texte, elle part sans masque.",
@@ -598,13 +598,13 @@ const I18N = {
         klartextT: "Types en clair",
         klartextStelle: "reconnu, reste en clair",
         klartextWort: "en clair",
-        klartextH: "Choisis les types que MASCHERA ne doit jamais masquer. Ils restent reconnus, mais ne sont pas remplacés dans le texte. Cela vaut pour chaque document, jusqu’à ce que tu les désélectionnes.",
+        klartextH: "Choisis les types que MaskIt ne doit jamais masquer. Ils restent reconnus, mais ne sont pas remplacés dans le texte. Cela vaut pour chaque document, jusqu’à ce que tu les désélectionnes.",
         regelnT: "Règles personnelles",
         regelnH: "Mots et motifs supplémentaires à masquer. En YAML. Les modifier modifie le résultat de mesure.",
         regelnSpeichern: "Enregistrer",
         pruefeLaeuft: "vérification …",
-        dienstDa: "MASCHERA {v} répond · modèle {m}",
-        falscherDienst: "Répond, mais ce n’est pas MASCHERA : {}",
+        dienstDa: "MaskIt {v} répond · modèle {m}",
+        falscherDienst: "Répond, mais ce n’est pas MaskIt : {}",
         keinDienst: "Pas de réponse : {}",
         bspdFrage: "Laisser {} en clair durablement ?\nC'est une donnée sensible.",
         starrHinweis: "Reste en clair de toute façon.",
@@ -643,7 +643,7 @@ const I18N = {
         mBrowser: "Ouvrir dans le navigateur", mHilfe: "Aide",
         mWillkommen: "Bienvenue", wZurueck: "Retour", wWeiter: "Suivant", wLos: "C’est parti",
         wNie: "Ne plus afficher", wBeispiel: "Essayer l’exemple", wSeite: "Page {}",
-        mHilfeBald: "à venir", mWebseite: "maschera.ch",
+        mHilfeBald: "à venir", mWebseite: "github.com/raulgruber15-afk/MaskIt",
         mGithub: "Code source sur GitHub", mDownload: "Télécharger",
         mFehler: "Signaler un problème",
         mImpressum: "Mentions légales", mKontakt: "Contact",
@@ -669,10 +669,10 @@ const I18N = {
         frageNein: "Annuler",
         frageOk: "Valider",
         neuladenFrage: "Recharger vraiment ?\n{} entrées de vocabulaire seront perdues.",
-        verbindungWeg: "Pas de connexion au service MASCHERA. La requête n'est pas arrivée. Réessaie ; si cela ne suffit pas, redémarre MASCHERA.",
-        httpFehler: "Le service MASCHERA a refusé la requête (erreur {status}).",
+        verbindungWeg: "Pas de connexion au service MaskIt. La requête n'est pas arrivée. Réessaie ; si cela ne suffit pas, redémarre MaskIt.",
+        httpFehler: "Le service MaskIt a refusé la requête (erreur {status}).",
         vokFalsch: "Le fichier ne contient pas d'objet. Rien de chargé.",
-        vokFremd: "Ce n'est pas un vocabulaire MASCHERA. Rien de chargé.",
+        vokFremd: "Ce n'est pas un vocabulaire MaskIt. Rien de chargé.",
         vokFassung: "Version inconnue {}. Cette édition lit la version 1.",
         vokKein: "Pas de dictionnaire dans le fichier. Rien de chargé.",
         vokSchluessel: "Marqueur non valable : {}. Rien de chargé.",
@@ -685,16 +685,16 @@ const I18N = {
         phEntwertet: "{} marqueurs récupérés du balisage Markdown. Le service les avait échappés avec des barres obliques inverses.",
         phErgaenzt: "{} marqueurs cassés complétés : {liste}. Le dictionnaire les connaît. Le service avait avalé le crochet.",
         phKaputt: "Ces passages ressemblent à des marqueurs sans en être : {liste}. Ils ne seront PAS rétablis. À vérifier dans le texte.",
-        fussLinks: "MASCHERA · traitement sur cet appareil · aucune connexion en ligne aux services IA", bereitS: "Prêt",
+        fussLinks: "MaskIt · traitement sur cet appareil · aucune connexion en ligne aux services IA", bereitS: "Prêt",
         orig: "Texte original", masked: "Masqué", run: "Masquer",
         fertig: "Texte final", prompt: "Assemblage du prompt", promptT: "Prompt",
         antwort: "Réponse", neu: "Nouveau",
         hundert: "100% local", einst: "Réglages",
         hundertS: "Ne stocke rien",
         hundertST: "Fonctionne uniquement en mémoire vive. Aucun document, dictionnaire ni journal n’est conservé.",
-        spruch: "Masque tes données avant de les partager ! · "
+        spruch: "Protège les données personnelles avant de les confier à l’IA. · "
               + "Modèle local · LPD / RGPD",
-        spruch1: "Masque tes données avant de les partager !",
+        spruch1: "Protège les données personnelles avant de les confier à l’IA.",
         spruch2: "Modèle local · LPD / RGPD",
         laden: "Chargement du modèle local",
         keinStart: "Aucun serveur sur /api/zustand : {}",
@@ -818,7 +818,7 @@ const I18N = {
           vorlagen_zu_viele: "{hoechstens} modèles au maximum.",
           vorliebe_bspd: "Données personnelles sensibles : {tags}. Ces types ne restent en clair qu’avec un accord explicite.",
           vorliebe_tags_unbekannt: "Types inconnus : {tags}",
-          wirt_unbekannt: "Ce service ne répond pas sous le nom « {wirt} ». En local, il est joignable sur 127.0.0.1 ; derrière un proxy, le nom se met dans MASCHERA_WIRT.",
+          wirt_unbekannt: "Ce service ne répond pas sous le nom « {wirt} ». En local, il est joignable sur 127.0.0.1 ; derrière un proxy, le nom se met dans MASKIT_WIRT.",
           regeln_kein_yaml: "Les règles ne sont pas du YAML valide (ligne {zeile}).",
           regeln_kein_utf8: "Le fichier de règles n'est pas enregistré en UTF-8. L'enregistrer en UTF-8 dans l'éditeur.",
           regeln_form: "Le fichier de règles doit commencer par `rules:`, suivi d’une liste de règles.",
@@ -910,11 +910,11 @@ const I18N = {
         pruefen: "Verifica",
         neuStarten: "Salva e riavvia",
         nurSpeichern: "Salva",
-        startetNeu: "MASCHERA si riavvia …",
+        startetNeu: "MaskIt si riavvia …",
         giltNachNeustart: "Salvato. Vale dal prossimo avvio del servizio.",
-        keinDienstDa: "MASCHERA non risponde sul IP {}",
+        keinDienstDa: "MaskIt non risponde sul IP {}",
         diensteT: "Servizi",
-        diensteH: "Questi servizi compaiono nel menu accanto al pulsante di invio. Alla copia MASCHERA apre l’indirizzo del servizio scelto. L’ultimo scelto resta salvato anche per le sessioni future.",
+        diensteH: "Questi servizi compaiono nel menu accanto al pulsante di invio. Alla copia MaskIt apre l’indirizzo del servizio scelto. L’ultimo scelto resta salvato anche per le sessioni future.",
         hinzu: "Aggiungi", vorgabenZurueck: "Ripristina i servizi predefiniti",
         entfernen: "Rimuovi",
         vokWeg: "Rimuovi {}: il segnaposto scompare da tutto il testo e al suo posto torna il valore originale. Se poi inoltri il testo, esce senza maschera.",
@@ -925,13 +925,13 @@ const I18N = {
         klartextT: "Tipi in chiaro",
         klartextStelle: "riconosciuto, resta in chiaro",
         klartextWort: "in chiaro",
-        klartextH: "Scegli i tipi che MASCHERA non deve mai mascherare. Vengono comunque riconosciuti, ma restano invariati nel testo. Vale per ogni documento, finché non li deselezioni.",
+        klartextH: "Scegli i tipi che MaskIt non deve mai mascherare. Vengono comunque riconosciuti, ma restano invariati nel testo. Vale per ogni documento, finché non li deselezioni.",
         regelnT: "Regole proprie",
         regelnH: "Parole e schemi aggiuntivi da mascherare. In YAML. Modificarle cambia il risultato della misura.",
         regelnSpeichern: "Salva regole",
         pruefeLaeuft: "verifica in corso …",
-        dienstDa: "MASCHERA {v} risponde · modello {m}",
-        falscherDienst: "Risponde, ma non è MASCHERA: {}",
+        dienstDa: "MaskIt {v} risponde · modello {m}",
+        falscherDienst: "Risponde, ma non è MaskIt: {}",
         keinDienst: "Nessuna risposta: {}",
         bspdFrage: "Lasciare {} in chiaro?\nÈ un dato personale degno di particolare protezione.",
         starrHinweis: "Resta comunque in chiaro.",
@@ -970,7 +970,7 @@ const I18N = {
         mBrowser: "Apri nel browser", mHilfe: "Aiuto",
         mWillkommen: "Benvenuto", wZurueck: "Indietro", wWeiter: "Avanti", wLos: "Si parte",
         wNie: "Non mostrare più", wBeispiel: "Prova l’esempio", wSeite: "Pagina {}",
-        mHilfeBald: "in arrivo", mWebseite: "maschera.ch",
+        mHilfeBald: "in arrivo", mWebseite: "github.com/raulgruber15-afk/MaskIt",
         mGithub: "Codice sorgente su GitHub", mDownload: "Scarica",
         mFehler: "Segnala un problema",
         mImpressum: "Note legali", mKontakt: "Contatto",
@@ -996,10 +996,10 @@ const I18N = {
         frageNein: "Annulla",
         frageOk: "Conferma",
         neuladenFrage: "Ricaricare davvero?\n{} voci di vocabolario andranno perse.",
-        verbindungWeg: "Nessuna connessione al servizio MASCHERA. La richiesta non è arrivata. Riprova; se non basta, riavvia MASCHERA.",
-        httpFehler: "Il servizio MASCHERA ha rifiutato la richiesta (errore {status}).",
+        verbindungWeg: "Nessuna connessione al servizio MaskIt. La richiesta non è arrivata. Riprova; se non basta, riavvia MaskIt.",
+        httpFehler: "Il servizio MaskIt ha rifiutato la richiesta (errore {status}).",
         vokFalsch: "Il file non contiene un oggetto. Non caricato nulla.",
-        vokFremd: "Non è un vocabolario MASCHERA. Non caricato nulla.",
+        vokFremd: "Non è un vocabolario MaskIt. Non caricato nulla.",
         vokFassung: "Versione sconosciuta {}. Questa edizione legge la 1.",
         vokKein: "Nessun dizionario nel file. Non caricato nulla.",
         vokSchluessel: "Segnaposto non valido: {}. Non caricato nulla.",
@@ -1012,16 +1012,16 @@ const I18N = {
         phEntwertet: "{} segnaposto recuperati dalla marcatura Markdown. Il servizio li aveva protetti con barre rovesciate.",
         phErgaenzt: "{} segnaposto spezzati completati: {liste}. Il dizionario li conosce. Il servizio aveva inghiottito la parentesi.",
         phKaputt: "Questi punti sembrano segnaposto ma non lo sono: {liste}. NON verranno ripristinati. Da controllare nel testo.",
-        fussLinks: "MASCHERA · elaborazione su questo dispositivo · nessuna connessione online ai servizi IA", bereitS: "Pronto",
+        fussLinks: "MaskIt · elaborazione su questo dispositivo · nessuna connessione online ai servizi IA", bereitS: "Pronto",
         orig: "Testo originale", masked: "Mascherato", run: "Maschera",
         fertig: "Testo finale", prompt: "Composizione del prompt", promptT: "Prompt",
         antwort: "Risposta", neu: "Nuovo",
         hundert: "100% locale", einst: "Impostazioni",
         hundertS: "Non salva nulla",
         hundertST: "Funziona solo in memoria. Nessun documento, dizionario o registro viene conservato.",
-        spruch: "Maschera i tuoi dati prima di condividerli! · "
+        spruch: "Proteggi i dati personali prima di darli all’IA. · "
               + "Modello locale · LPD / GDPR",
-        spruch1: "Maschera i tuoi dati prima di condividerli!",
+        spruch1: "Proteggi i dati personali prima di darli all’IA.",
         spruch2: "Modello locale · LPD / GDPR",
         laden: "Caricamento del modello locale",
         keinStart: "Nessun server su /api/zustand: {}",
@@ -1144,7 +1144,7 @@ const I18N = {
           vorlagen_zu_viele: "Al massimo {hoechstens} modelli.",
           vorliebe_bspd: "Dati personali degni di particolare protezione: {tags}. Questi tipi restano in chiaro solo con consenso esplicito.",
           vorliebe_tags_unbekannt: "Tipi sconosciuti: {tags}",
-          wirt_unbekannt: "Questo servizio non risponde con il nome «{wirt}». In locale è raggiungibile su 127.0.0.1; dietro un proxy il nome va in MASCHERA_WIRT.",
+          wirt_unbekannt: "Questo servizio non risponde con il nome «{wirt}». In locale è raggiungibile su 127.0.0.1; dietro un proxy il nome va in MASKIT_WIRT.",
           regeln_kein_yaml: "Le regole non sono YAML valido (riga {zeile}).",
           regeln_kein_utf8: "Il file delle regole non è salvato in UTF-8. Salvarlo in UTF-8 nell'editor.",
           regeln_form: "Il file delle regole deve iniziare con `rules:`, seguito da un elenco di regole.",
@@ -1236,11 +1236,11 @@ const I18N = {
         pruefen: "Check",
         neuStarten: "Save & restart",
         nurSpeichern: "Save",
-        startetNeu: "MASCHERA is restarting …",
+        startetNeu: "MaskIt is restarting …",
         giltNachNeustart: "Saved. Applies from the next start of the service.",
-        keinDienstDa: "No MASCHERA answers at {}.",
+        keinDienstDa: "No MaskIt answers at {}.",
         diensteT: "Services",
-        diensteH: "These services appear in the menu next to the send button. When you copy, MASCHERA opens the address of the chosen service. The last one you chose is kept for future sessions.",
+        diensteH: "These services appear in the menu next to the send button. When you copy, MaskIt opens the address of the chosen service. The last one you chose is kept for future sessions.",
         hinzu: "Add", vorgabenZurueck: "Restore defaults",
         entfernen: "Remove",
         vokWeg: "Remove {}: the placeholder disappears from the whole text and the original value is back in its place. If you pass the text on afterwards, it goes out unmasked.",
@@ -1251,13 +1251,13 @@ const I18N = {
         klartextT: "Plaintext types",
         klartextStelle: "detected, stays in plain text",
         klartextWort: "in the clear",
-        klartextH: "Choose the types MASCHERA should never mask. They are still detected, but stay as they are in the text. This applies to every document until you deselect them.",
+        klartextH: "Choose the types MaskIt should never mask. They are still detected, but stay as they are in the text. This applies to every document until you deselect them.",
         regelnT: "Own rules",
         regelnH: "Extra words and patterns to mask. As YAML. Changing them changes the measurement.",
         regelnSpeichern: "Save rules",
         pruefeLaeuft: "checking …",
-        dienstDa: "MASCHERA {v} responds · model {m}",
-        falscherDienst: "Responds, but this is not MASCHERA: {}",
+        dienstDa: "MaskIt {v} responds · model {m}",
+        falscherDienst: "Responds, but this is not MaskIt: {}",
         keinDienst: "No response: {}",
         bspdFrage: "Keep {} in the clear permanently?\nThis is sensitive personal data.",
         starrHinweis: "Stays in the clear anyway.",
@@ -1296,7 +1296,7 @@ const I18N = {
         mBrowser: "Open in browser", mHilfe: "Help",
         mWillkommen: "Welcome", wZurueck: "Back", wWeiter: "Next", wLos: "Let’s go",
         wNie: "Don’t show again", wBeispiel: "Try the example", wSeite: "Page {}",
-        mHilfeBald: "coming soon", mWebseite: "maschera.ch",
+        mHilfeBald: "coming soon", mWebseite: "github.com/raulgruber15-afk/MaskIt",
         mGithub: "Source code on GitHub", mDownload: "Download",
         mFehler: "Report an issue",
         mImpressum: "Legal notice", mKontakt: "Contact",
@@ -1322,10 +1322,10 @@ const I18N = {
         frageNein: "Cancel",
         frageOk: "OK",
         neuladenFrage: "Really reload?\n{} vocabulary entries will be lost.",
-        verbindungWeg: "No connection to the MASCHERA service. The request did not arrive. Try again; if that does not help, restart MASCHERA.",
-        httpFehler: "The MASCHERA service refused the request (error {status}).",
+        verbindungWeg: "No connection to the MaskIt service. The request did not arrive. Try again; if that does not help, restart MaskIt.",
+        httpFehler: "The MaskIt service refused the request (error {status}).",
         vokFalsch: "The file does not contain an object. Nothing loaded.",
-        vokFremd: "Not a MASCHERA vocabulary file. Nothing loaded.",
+        vokFremd: "Not a MaskIt vocabulary file. Nothing loaded.",
         vokFassung: "Unknown version {}. This build reads version 1.",
         vokKein: "No dictionary in the file. Nothing loaded.",
         vokSchluessel: "Not a valid placeholder: {}. Nothing loaded.",
@@ -1338,16 +1338,16 @@ const I18N = {
         phEntwertet: "{} placeholders recovered from Markdown escaping. The service had escaped them with backslashes.",
         phErgaenzt: "{} broken placeholders completed: {liste}. The dictionary knows them. The service swallowed the bracket.",
         phKaputt: "These passages look like placeholders but are not: {liste}. They will NOT be restored. Please check them in the text.",
-        fussLinks: "MASCHERA · processed on this device · no online connection to the AI services", bereitS: "Ready",
+        fussLinks: "MaskIt · processed on this device · no online connection to the AI services", bereitS: "Ready",
         orig: "Original text", masked: "Masked", run: "Mask",
         fertig: "Final text", prompt: "Prompt assembly", promptT: "Prompt",
         antwort: "Answer", neu: "New",
         hundert: "100% local", einst: "Settings",
         hundertS: "Stores nothing",
         hundertST: "Runs in memory only. No document, dictionary or log is kept.",
-        spruch: "Mask your data before you share it! · "
+        spruch: "Protect personal data before it goes to AI. · "
               + "Local model · FADP / GDPR",
-        spruch1: "Mask your data before you share it!",
+        spruch1: "Protect personal data before it goes to AI.",
         spruch2: "Local model · FADP / GDPR",
         laden: "Loading the local model",
         keinStart: "No server on /api/zustand: {}",
@@ -1470,7 +1470,7 @@ const I18N = {
           vorlagen_zu_viele: "At most {hoechstens} templates.",
           vorliebe_bspd: "Sensitive personal data: {tags}. These types stay in plain text only with explicit consent.",
           vorliebe_tags_unbekannt: "Unknown types: {tags}",
-          wirt_unbekannt: "This service does not answer under the name “{wirt}”. Locally it is reachable on 127.0.0.1; behind a proxy the name belongs in MASCHERA_WIRT.",
+          wirt_unbekannt: "This service does not answer under the name “{wirt}”. Locally it is reachable on 127.0.0.1; behind a proxy the name belongs in MASKIT_WIRT.",
           regeln_kein_yaml: "The rules are not valid YAML (line {zeile}).",
           regeln_kein_utf8: "The rules file is not saved as UTF-8. Save it as UTF-8 in the editor.",
           regeln_form: "The rules file must start with `rules:`, followed by a list of rules.",
@@ -1500,7 +1500,7 @@ const I18N = {
           regel_feldtyp: "Rules file: a field has the wrong type (such as a number instead of a list).",
           regeln_alias: "The rules file contains YAML references (*name). They are not read.",
           docx_tief: "The Word document is nested deeper than {tiefe} levels and is not read.",
-          datei_binaer: "This is not a text file. MASCHERA reads text, e-mail, PDF and Word (.docx).",
+          datei_binaer: "This is not a text file. MaskIt reads text, e-mail, PDF and Word (.docx).",
           leser_abgebrochen: "The file could not be read: the reader stopped (too large or damaged).",
           leser_zeit: "The file was not read within {sekunden} s. Damaged or crafted content holds the reader. Save it again with a PDF program or paste the text directly.",
           pdf_zu_gross: "The PDF would be larger than {hoechstens} MB when unpacked and is not read.",
@@ -1562,7 +1562,7 @@ const BEISPIEL = {
     + "am 14.03.2026 hat Frau Andrea Brülhart, wohnhaft an der Lindenstrasse "
     + "12, 3011 Bern, bei uns eine Beschwerde zum Dossier ZH-2026/4471 "
     + "eingereicht. Sie erreichen sie unter andrea.bruelhart@example.ch oder "
-    + "+41 79 412 55 08.\n\nDie Maschera Immobilien AG hat bestätigt, dass "
+    + "+41 79 412 55 08.\n\nDie Alpina Immobilien AG hat bestätigt, dass "
     + "Frau Brülhart die Miete seit Januar fristgerecht bezahlt. Ihre "
     + "Versichertennummer lautet 756.1234.5678.97.\n\n"
     + "Wir bitten um eine Rückmeldung bis am 30.04.2026.\n\n"
@@ -1571,7 +1571,7 @@ const BEISPIEL = {
     + "le 14.03.2026, Madame Andrea Brülhart, domiciliée Lindenstrasse 12, "
     + "3011 Berne, a déposé une réclamation concernant le dossier "
     + "ZH-2026/4471. Vous pouvez la joindre à andrea.bruelhart@example.ch ou "
-    + "au +41 79 412 55 08.\n\nMaschera Immobilien AG a confirmé que Madame "
+    + "au +41 79 412 55 08.\n\nAlpina Immobilien AG a confirmé que Madame "
     + "Brülhart paie son loyer dans les délais depuis janvier. Son numéro "
     + "d'assuré est 756.1234.5678.97.\n\n"
     + "Nous vous prions de nous répondre jusqu'au 30.04.2026.\n\n"
@@ -1581,7 +1581,7 @@ const BEISPIEL = {
     + "Lindenstrasse 12, 3011 Berna, ha presentato un reclamo relativo al "
     + "dossier ZH-2026/4471. È raggiungibile all'indirizzo "
     + "andrea.bruelhart@example.ch o al numero +41 79 412 55 08.\n\n"
-    + "La Maschera Immobilien AG ha confermato che la signora Brülhart paga "
+    + "La Alpina Immobilien AG ha confermato che la signora Brülhart paga "
     + "la pigione puntualmente da gennaio. Il suo numero d'assicurato è "
     + "756.1234.5678.97.\n\n"
     + "Vi preghiamo di rispondere entro il 30.04.2026.\n\n"
@@ -1590,7 +1590,7 @@ const BEISPIEL = {
     + "On 14.03.2026, Ms Andrea Brülhart, residing at Lindenstrasse 12, "
     + "3011 Bern, filed a complaint regarding case ZH-2026/4471. She can be "
     + "reached at andrea.bruelhart@example.ch or +41 79 412 55 08.\n\n"
-    + "Maschera Immobilien AG has confirmed that Ms Brülhart has paid her "
+    + "Alpina Immobilien AG has confirmed that Ms Brülhart has paid her "
     + "rent on time since January. Her insurance number is "
     + "756.1234.5678.97.\n\n"
     + "We kindly ask for a reply by 30.04.2026.\n\n"
@@ -2270,7 +2270,7 @@ function maskiertSetzen(ziel, text, alleSpannen) {
  * Wort, auf das der Zeiger nie stand, und die Maske landet falsch.
  *
  * Eine Auswahl schlaegt alles, und das loest mehrteilige Namen mit:
- * «Maschera Immobilien AG» ist ein ORG und drei Woerter — markieren,
+ * «Alpina Immobilien AG» ist ein ORG und drei Woerter — markieren,
  * rechtsklicken, Tag waehlen. Ohne Auswahl bekaeme man nur «Immobilien».
  */
 /* `x`/`y` sind der KLICKPUNKT und optional.
@@ -2349,19 +2349,11 @@ const MENUEBILDER = {
   // Kasten mit Pfeil hinaus
   hinaus: ["M15 3h6v6", "M10 14 21 3",
            "M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"],
-  // Aufgeschlagenes Buch — «Willkommen»
-  buch: ["M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2Z",
-         "M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7Z"],
   // Fragezeichen im Kreis
   // Mauszeiger: die Anleitung zum Rechtsklick (seit 25.11.2026)
   zeiger: ["M4 3l7 17 2.5-7.5L21 10Z", "m13.5 13.5 5 5"],
   frage: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
           "M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3", "M12 17h.01"],
-  // Globus
-  globus: ["M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z", "M3 12h18",
-           "M12 3a15 15 0 0 1 0 18", "M12 3a15 15 0 0 0 0 18"],
-  // Pfeil auf eine Linie
-  herunter: ["M12 3v13", "m7 11 5 5 5-5", "M4 21h16"],
   // Spitze Klammern
   code: ["m8 8-5 4 5 4", "m16 8 5 4-5 4", "m14 4-4 16"],
   // Waage
@@ -2947,7 +2939,7 @@ async function handlungEntfernen(lage) {
  * dauerhaften Speicher blieb etwa RELIGION liegen (Gegenpruefung 28.11.2026).
  * Fehlt er, ist die Gruppe eben leer.
  */
-const ZULETZT_SPEICHER = "maschera.zuletztTags";
+const ZULETZT_SPEICHER = "maskit.zuletztTags";
 function zuletztTags() {
   try {
     const roh = JSON.parse(window.sessionStorage.getItem(ZULETZT_SPEICHER) || "[]");
@@ -3280,7 +3272,7 @@ function zeichneBeschriftung() {
   $("fuss-links").replaceChildren(...fussTeile.map((teil, i) =>
     el("span", "fuss-teil",
        // Ein geschuetztes Leerzeichen nach dem Punkt: das gewoehnliche am
-       // Ende eines `inline-block` faellt weg, und es stand «MASCHERA
+       // Ende eines `inline-block` faellt weg, und es stand «MaskIt
        // ·Verarbeitung» da (gesehen 20.10.2026).
        i < fussTeile.length - 1 ? teil + " ·\u00a0" : teil)));
   $("uebernahme-text").textContent = s.uebernahme;
@@ -4011,11 +4003,11 @@ function ablagefachMoeglich() {
  * Im Browser ist sie da, und `require` gibt es nicht — die Abfrage deckt
  * beide Faelle ohne einen zweiten Ladeweg.
  */
-if (typeof globalThis.MASCHERA_SEITEN === "undefined"
+if (typeof globalThis.MASKIT_SEITEN === "undefined"
     && typeof require === "function") {
   require("./seiten.js");
 }
-const SEITEN = globalThis.MASCHERA_SEITEN;
+const SEITEN = globalThis.MASKIT_SEITEN;
 
 /* Ein Stueck Text in einen Knoten haengen — Zeichenkette oder Liste.
  *
@@ -4067,8 +4059,7 @@ function seitenKopf(st) {
   const rechts = el("div");
   // Die Wortmarke in drei Stuecken — das CH steht fett, wie ueberall.
   const marke = el("div", "marke");
-  marke.append(document.createTextNode("MAS"), el("b", null, "CH"),
-               document.createTextNode("ERA"));
+  marke.append(document.createTextNode("Mask"), el("b", null, "It"));
   const spruch = el("p", "spruch");
   spruch.append(document.createTextNode(st.spruch1), el("br"),
                 document.createTextNode(st.spruch2));
@@ -4129,7 +4120,7 @@ function seiteZeigen(welche) {
  *
  * Eine Ebene UEBER der Kachel, kein Umbau: aendert sich das Layout, springt
  * alles darunter. Lage und Groesse kommen gemessen aus dem Skript, die
- * Bewegung aus der `transition` in `maschera.css`.
+ * Bewegung aus der `transition` in `maskit.css`.
  */
 // Das Netz, wenn weder `drop` noch `dragend` noch das Verlassen des
 // Fensters kommt (etwa ein Abbruch mit Escape in manchen Anzeigeschichten).
@@ -4302,7 +4293,7 @@ async function versionenZeigen() {
   }
   for (const f of liste) {
     const block = el("section", "versionen-fassung");
-    const kopf = el("h3", "seite-h versionen-titel", "MASCHERA " + f.fassung);
+    const kopf = el("h3", "seite-h versionen-titel", "MaskIt " + f.fassung);
     if (f.datum) {
       const [j, m, tg] = String(f.datum).split("-");
       kopf.append(el("span", "versionen-datum",
@@ -5648,7 +5639,7 @@ function verbinde() {
   hintergrundSchliesst($("einst"), einstellungenAbbrechen);
 
   // Die Portpruefung fragt wirklich nach und liest `dienst`. Wer auf 4141
-  // antwortet, ist noch lange nicht MASCHERA.
+  // antwortet, ist noch lange nicht MaskIt.
   for (const feld of ["einst-adresse", "einst-port"]) {
     $(feld).addEventListener("input", () => zeichnePruefknopf());
   }
@@ -5708,7 +5699,7 @@ function verbinde() {
       const wirt = adr.includes(":") && !adr.startsWith("[") ? "[" + adr + "]" : adr;
       const a = await fetch("http://" + wirt + ":" + port + "/api/zustand");
       const d = await a.json();
-      if (d.dienst !== "maschera") {
+      if (d.dienst !== "maskit") {
         befund.className = "einst-befund schlecht";
         befund.textContent = t().falscherDienst.replace("{}", String(d.dienst));
         return;
@@ -6012,7 +6003,7 @@ function verbinde() {
     // Fenster aufgeht. Ein `if (!fenster)`-Rueckfall hielte das fuer ein
     // Scheitern und oeffnete ein zweites Mal.
     //
-    // Eigenes Fenster statt Reiter: MASCHERA bleibt sichtbar und wird nicht
+    // Eigenes Fenster statt Reiter: MaskIt bleibt sichtbar und wird nicht
     // mitgeschlossen, wenn jemand nur den Reiter schliessen wollte — und beim
     // Schliessen ist das Woerterbuch weg. Die GROESSENANGABEN machen aus dem
     // Reiter ein Fenster, nicht der Fenstername; `noopener` verhindert, dass
@@ -6067,12 +6058,12 @@ function verbinde() {
   });
   $("knopf-einfuegen-antwort").addEventListener("click", antwortEinfuegen);
   $("knopf-herunter-mask").addEventListener("click", () => {
-    textHerunter(z.antwort && z.antwort.maskiert, "maschera-maskiert");
+    textHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert");
   });
   $("knopf-herunter-final").addEventListener("click", () => {
     // Der FELDINHALT, nicht `z.final.text` — Bereich 05 ist ein Textfeld, und
     // der Anwender kann ihn geaendert haben.
-    textHerunter(finalText(), "maschera-final");
+    textHerunter(finalText(), "maskit-final");
   });
   $("knopf-final-kopieren").addEventListener("click", () => {
     if (finalText()) {
@@ -6407,7 +6398,7 @@ function allesLeeren() {
   z.uebernahmeLaeuft = false;
   // Seit 2.2 auch das Uebrige, was eine Sitzung hinterlaesst (Musterfrage
   // zu 12.49): offene Rubriken im Rechtsklickmenue, Suchwoerter und Filter,
-  // die vergroesserte Kachel. Nach «Neu» sieht MASCHERA aus wie beim Start.
+  // die vergroesserte Kachel. Nach «Neu» sieht MaskIt aus wie beim Start.
   z.kontextOffen = new Set(["zuletzt", "haeufig"]);
   z.kontextSuche = "";
   z.vokSuche = "";
@@ -6509,7 +6500,7 @@ function zeitstempel() {
 function vokabularDatei() {
   const wb = (z.antwort && z.antwort.woerterbuch) || {};
   return {
-    maschera: "vokabular",
+    maskit: "vokabular",
     fassung: VOK_FASSUNG,
     erstellt: new Date().toISOString(),
     label_hash: (z.zustand && z.zustand.label_hash) || null,
@@ -6577,7 +6568,7 @@ async function vokabularSichern() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "maschera-vokabular-klartext-" + zeitstempel() + ".json";
+  a.download = "maskit-vokabular-klartext-" + zeitstempel() + ".json";
   a.click();
   // Der Blob liegt sonst bis zum Entladen im Speicher — hier mit
   // Personendaten drin, also so kurz wie moeglich.
@@ -6592,7 +6583,7 @@ async function vokabularSichern() {
 function pruefeVokabular(o) {
   const s = t();
   if (!o || typeof o !== "object" || Array.isArray(o)) return s.vokFalsch;
-  if (o.maschera !== "vokabular") return s.vokFremd;
+  if (o.maskit !== "vokabular") return s.vokFremd;
   if (o.fassung !== VOK_FASSUNG) {
     return s.vokFassung.replace("{}", String(o.fassung));
   }
@@ -6684,7 +6675,7 @@ function vokabularEinlesen(datei) {
  * Wurzelschriftgroesse, und weil alle Hoehen und Abstaende in `rem` stehen,
  * wachsen Knoepfe und Spalten mit.
  *
- * Die Wortmarke MASCHERA und die Bereichstitel behalten `--font-heading`.
+ * Die Wortmarke MaskIt und die Bereichstitel behalten `--font-heading`.
  * Ein Werkzeug, dessen Name die Schrift wechselt, sieht nach einem anderen
  * Programm aus.
  */
@@ -7299,9 +7290,9 @@ function teststufeZeigen(fassung) {
  * gesetzt; das ist harmlos, es erscheint nur wieder.
  */
 const MARKE_SPEICHER = {
-  beispiel: "maschera.beispielGesehen",
-  willkommen: "maschera.willkommenAus",
-  anleitung: "maschera.anleitungAus",
+  beispiel: "maskit.beispielGesehen",
+  willkommen: "maskit.willkommenAus",
+  anleitung: "maskit.anleitungAus",
 };
 function markeGesetzt(name) {
   if (imEigenenFenster()) return z.marken.includes(name);
@@ -7328,7 +7319,7 @@ async function markeSetzen(name, an) {
 }
 
 /* Beim allerersten Start leuchtet «Beispiel» (seit 2.1, Feedback
- * 20.10.2026), bis irgendein Knopf geklickt wird — wer MASCHERA zum ersten
+ * 20.10.2026), bis irgendein Knopf geklickt wird — wer MaskIt zum ersten
  * Mal sieht, soll merken, dass er es ausprobieren kann.
  *
  * Seit 2.2 erst, wenn der Willkommensschirm zu ist; vorher leuchtete es
@@ -7684,8 +7675,7 @@ function willkommenSchlussKnoepfe(st, sichtbar) {
 function willkommenMarke() {
   const flaeche = el("div", "willkommen-bild marke-gross");
   const marke = el("div", "marke");
-  marke.append(document.createTextNode("MAS"), el("b", null, "CH"),
-               document.createTextNode("ERA"));
+  marke.append(document.createTextNode("Mask"), el("b", null, "It"));
   flaeche.append(el("i", "logo"), marke);
   return flaeche;
 }
@@ -7833,8 +7823,8 @@ async function start() {
   // danach bleibt unbeschriftet und unverdrahtet, ohne dass am Server etwas
   // auffaellt.
   $("startbild").hidden = true;
-  // ⚠️ Wer auf 4141 antwortet, ist noch lange nicht MASCHERA.
-  if (z.zustand.dienst !== "maschera") {
+  // ⚠️ Wer auf 4141 antwortet, ist noch lange nicht MaskIt.
+  if (z.zustand.dienst !== "maskit") {
     // `falscherDienst` gibt es in allen vier Sprachen — die Portpruefung in den
     // Einstellungen benutzt denselben Satz.
     $("fehler").append(el("p", "fehler-text",
@@ -7864,8 +7854,8 @@ async function start() {
   // Erst jetzt: die Marken stehen in den Einstellungen, und die Adresse der
   // Webseite fuer den Schluss kommt aus `ladeAdressen()`.
   await fensterBereit();
-  if (markeGesetzt("willkommen")) beispielLeuchten();
-  else willkommenZeigen(0);
+  // MaskIt zeigt beim Start keine Tour: die vier Bereiche erklaeren sich
+  // selbst, und die Tour beschrieb eine andere Oberflaeche.
 }
 
 /* ⚠️ Nur fuer `tests/test_oberflaeche.js`. Im Browser gibt es `module`

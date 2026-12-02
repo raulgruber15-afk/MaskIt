@@ -3,12 +3,12 @@
     python3 tests/test_fenster.py
 
 `app/fenster.py` nimmt Adresse und Port aus
-`~/.config/maschera/einstellungen.json` — derselben Datei, die die
+`~/.config/maskit/einstellungen.json` — derselben Datei, die die
 Oberflaeche aendert. Zwei Wege zu derselben Einstellung, von denen einer
 den anderen nicht kennt, waeren die Fehlerklasse «eine Datei, zwei
 Verwalter». Dazu kommen die Verpackungen, das Ablagefach und der Start.
 
-⚠️ **Diese Pruefung schreibt NIE nach `~/.config/maschera/`.** Sie lenkt
+⚠️ **Diese Pruefung schreibt NIE nach `~/.config/maskit/`.** Sie lenkt
 `XDG_CONFIG_HOME` in ein temporaeres Verzeichnis um, BEVOR `core.pfade`
 geladen wird. Dort liegen Regeln und Vorlagen des Anwenders, und die
 gehen eine Pruefung nichts an.
@@ -435,8 +435,8 @@ _r7f = _sp7f.run(
 check(_r7f.returncode == 0, f"benenne() bricht ab: {_r7f.stderr.strip()[:120]}")
 _teile = _r7f.stdout.split()
 if sys.platform.startswith("linux"):
-    check(len(_teile) == 2 and _teile[1] == "maschera",
-          f"der Kernname ist {_teile[1:] or ['?']}, erwartet 'maschera' — "
+    check(len(_teile) == 2 and _teile[1] == "maskit",
+          f"der Kernname ist {_teile[1:] or ['?']}, erwartet 'maskit' — "
           f"`killall maschera` findet den Prozess sonst nicht")
     check(_teile[0] != "nichts",
           "benenne() konnte gar nichts setzen")
@@ -453,7 +453,7 @@ for _e in ("fenster.py", "app.py", "serve.py"):
           f"app/{_e} benennt den Prozess nicht — auf diesem Weg heisst er "
           f"weiter `python`, und `killall python` trifft alles andere mit")
 if not failures:
-    print("   OK   Kernname 'maschera', drei Einstiege rufen es")
+    print("   OK   Kernname 'maskit', drei Einstiege rufen es")
 
 print("\n12. Jede Verpackung nimmt dieselben tools/-Dateien mit")
 # `evaluate_model` wird erst IM RUMPF von `Zustand.__init__` geholt, wenn
@@ -486,7 +486,7 @@ check(len(_noetig) >= 3,
 # einzeln verlieren. Die AppImage steht nicht dabei — sie packt den ganzen
 # Baum ein. Das Arch-Paket wird geprueft, wo es vorliegt. Windows nimmt
 # seit 0.9.58 ebenfalls nur noch die Auswahl mit (`WERKZEUGE`).
-_verpackungen = ["Dockerfile", "ch.maschera.Maschera.yml",
+_verpackungen = ["Dockerfile", "ch.maskit.MaskIt.yml",
                  "windows_bauen.py"]
 if (WURZEL / "tools" / "paket" / "PKGBUILD").is_file():
     _verpackungen.append("PKGBUILD")
@@ -517,7 +517,7 @@ _spec = _ilu.spec_from_file_location(
 _wbm = _ilu.module_from_spec(_spec)
 _spec.loader.exec_module(_wbm)
 with _tf.TemporaryDirectory() as _tmp:
-    _ziel = Path(_tmp) / "maschera"
+    _ziel = Path(_tmp) / "maskit"
     _wbm.zusammenstellen(_ziel)
     _drin = [_e for _e in _draussen if list(_ziel.glob(_e))]
     check(not _drin, f"der Windows-Zwischenstand enthaelt {_drin}")
@@ -526,7 +526,7 @@ with _tf.TemporaryDirectory() as _tmp:
           f"Windows nimmt aus tools/ {_werkzeuge} mit, noetig {sorted(_noetig)}")
     _cache = [str(_p) for _p in _ziel.rglob("__pycache__")]
     check(not _cache, f"Bytecode im Windows-Zwischenstand: {_cache[:2]}")
-_hand = ["appimage_bauen.fish", "ch.maschera.Maschera.yml", "../../.dockerignore"]
+_hand = ["appimage_bauen.fish", "ch.maskit.MaskIt.yml", "../../.dockerignore"]
 if (WURZEL / "tools/paket/PKGBUILD").is_file():
     _hand.append("PKGBUILD")
 for _verpackung in _hand:
@@ -544,12 +544,12 @@ for _verpackung in _hand:
 # Und die Lizenztexte fahren mit. Das gebaute Paket steht unter AGPL-3.0;
 # bis 0.9.65 trug nur Arch den Text, Flatpak nur MIT, AppImage, Windows
 # und Docker keinen.
-for _verpackung in ("appimage_bauen.fish", "ch.maschera.Maschera.yml",
-                    "Dockerfile", "maschera.iss", "macos_bauen.py") + (
+for _verpackung in ("appimage_bauen.fish", "ch.maskit.MaskIt.yml",
+                    "Dockerfile", "maskit.iss", "macos_bauen.py") + (
         ("PKGBUILD",) if (WURZEL / "tools/paket/PKGBUILD").is_file() else ()):
     _code = ohne_kommentare((WURZEL / "tools/paket" / _verpackung)
                             .read_text(encoding="utf-8"))
-    if _verpackung == "maschera.iss":
+    if _verpackung == "maskit.iss":
         _code = re.sub(r"(?m)^\s*;.*$", "", _code)
     _fehlt = [n for n in ("LICENSE-AGPL-3.0.txt", "LIZENZ.md")
               if n not in _code]
@@ -811,7 +811,7 @@ else:
     try:
         # a) Der Anwender waehlt einen Ort.
         _DialogAttrappe.antwort = "/tmp/irgendwo/mein-vokabular.json"
-        _a2 = _AnfrageAttrappe("maschera-vokabular-klartext-2026-09-01.json")
+        _a2 = _AnfrageAttrappe("maskit-vokabular-klartext-2026-09-01.json")
         _fn2(None, _a2)
         check(_a2.zustand == "angenommen",
               f"der Download wurde nicht angenommen: {_a2.zustand}")
@@ -825,7 +825,7 @@ else:
         # Pfad ist eine nackte UUID — der Anwender haette die angeboten
         # bekommen.
         _titel, _vorschlag = _DialogAttrappe.gesehen
-        check(_vorschlag.endswith("maschera-vokabular-klartext-"
+        check(_vorschlag.endswith("maskit-vokabular-klartext-"
                                   "2026-09-01.json"),
               f"der Vorschlag traegt nicht den echten Namen: {_vorschlag}")
         check(_titel in fenster.SPEICHERN_UNTER.values(),
@@ -1211,7 +1211,7 @@ if not failures:
     print("   OK   Leser weg, Prozess laeuft weiter (und ohne Sicherung nicht)")
 
 
-print("\n19. Nur EIN MASCHERA")
+print("\n19. Nur EIN MaskIt")
 # Ein Doppelklick mehr darf kein zweites Fenster oeffnen. Die
 # Portpruefung allein genuegt nicht: sie merkt den vergebenen Port und
 # folgert «nimm einen anderen» — jedes Fenster suchte sich dann seinen
@@ -1232,14 +1232,14 @@ check(_gesehen.wait(3.0),
       "der zweite Start hat sich gemeldet, das Fenster erfaehrt es nicht")
 
 # ⚠️ EINE LEICHE DARF NICHT SPERREN. Der Sockel ueberlebt einen Absturz;
-# waere schon die DATEI das Merkmal, liesse sich MASCHERA danach nie mehr
+# waere schon die DATEI das Merkmal, liesse sich MaskIt danach nie mehr
 # starten. Deshalb wird verbunden und nicht nachgesehen — dieselbe
 # Ueberlegung wie bei `belegt()`, das bindet statt anzuklopfen.
 _tot = Path(_temp.name) / "leiche.sock"
 _tot.touch()
 check(einmalig.laeuft_schon(_tot) is False,
       "eine tote Sockeldatei gilt als laufende App — dann startet "
-      "MASCHERA nach einem Absturz nie wieder")
+      "MaskIt nach einem Absturz nie wieder")
 check(not _tot.exists(), "die tote Sockeldatei wird nicht weggeraeumt")
 
 # Und `main()` fragt VOR dem Modell.
@@ -1277,7 +1277,7 @@ if not failures:
 
 print("\n21. Der Startbildschirm kennt den Dunkelmodus")
 # Dieser Bildschirm ist eigenes HTML in Python. Er wird weder von
-# `maschera.css` gespeist noch von den Wachen in `test_oberflaeche.js`
+# `maskit.css` gespeist noch von den Wachen in `test_oberflaeche.js`
 # erfasst — die lesen das Blatt und das Skript. Ohne eigenen dunklen
 # Zweig blitzt er weiss auf, bevor die dunkle Oberflaeche kommt.
 _seite = fenster.startseite()
@@ -1308,7 +1308,7 @@ check(not _rest,
       f"Marken: {sorted(set(_rest))[:4]}")
 
 # Die helle Fassung ist unveraendert — das Aufraeumen sieht man nicht.
-check("--grund:#fff" in _stil and "--schrift:#1d1f20" in _stil,
+check("--grund:#fff" in _stil and "--schrift:#16213a" in _stil,
       "die hellen Werte des Startbildschirms haben sich verschoben")
 if not failures:
     print("   OK   zwei Einhaengepunkte, eine Liste, keine Farbe daneben")
@@ -1409,8 +1409,8 @@ check(_km == ["neustart"], f"die kleine Bruecke bietet {_km} an")
 
 # Der Nachfolger startet auf demselben Weg — und wartet auf den Vorgaenger.
 _nb = fenster.neustart_befehl
-check(_nb(["C:/m/fenster.py", "--x"], "C:/M/MASCHERA.exe", True, None, 7)
-      == ["C:/M/MASCHERA.exe", "--x", "--nach-pid", "7"],
+check(_nb(["C:/m/fenster.py", "--x"], "C:/M/MaskIt.exe", True, None, 7)
+      == ["C:/M/MaskIt.exe", "--x", "--nach-pid", "7"],
       "Windows startet nicht die .exe neu")
 check(_nb(["/tmp/.mount_x/fenster.py", "--model", "/tmp/.mount_x/m", "--y"],
           "/tmp/.mount_x/python3", False, "/opt/M.AppImage", 8)
@@ -1544,11 +1544,11 @@ _appimage25 = ohne_kommentare((WURZEL / "tools/paket/appimage_bauen.fish")
 # `.dockerignore` am alten Namen pruefen und gruen bleiben, waehrend die
 # Pickle-Datei des neuen ins Abbild reist.
 import re as _re25  # noqa: E402
-_mod25 = _re25.search(r"ENV MASCHERA_MODELL=runs/(\S+)",
+_mod25 = _re25.search(r"ENV MASKIT_MODELL=runs/(\S+)",
                       (WURZEL / "tools/paket/Dockerfile").read_text(encoding="utf-8"))
-check(_mod25 is not None, "Dockerfile setzt MASCHERA_MODELL nicht")
+check(_mod25 is not None, "Dockerfile setzt MASKIT_MODELL nicht")
 _mod25 = _mod25.group(1) if _mod25 else "?"
-check(f"COPY --chown=maschera:maschera runs/{_mod25}/ runs/{_mod25}/"
+check(f"COPY --chown=maskit:maskit runs/{_mod25}/ runs/{_mod25}/"
       in (WURZEL / "tools/paket/Dockerfile").read_text(encoding="utf-8"),
       f"Dockerfile kopiert nicht runs/{_mod25}, setzt es aber als Modell")
 check(f"!runs/{_mod25}/" in _docker25,
@@ -1616,7 +1616,7 @@ if not failures:
     print("   OK   genau der Tracker-Aufruf, nichts anderes, kein exec")
 
 print("\n27. Was das AppRun an fenster.py weitergibt, kennt fenster.py")
-# ⚠️ Bis 1.0.1 gab das `AppRun` `MASCHERA_PORT` als `--port` weiter — eine
+# ⚠️ Bis 1.0.1 gab das `AppRun` `MASKIT_PORT` als `--port` weiter — eine
 # Option, die `fenster.py` nicht hat. Wer die Variable setzte, bekam einen
 # Abbruch von argparse; der Kommentar im Skript versprach das Gegenteil.
 # Geprueft wird die EIGENSCHAFT: jede `--option` im Aufruf von `fenster.py`
@@ -1631,15 +1631,15 @@ _gegeben = set(re.findall(r"(?<![\w-])(--[\w-]+)", _aufruf))
 check(_gegeben <= _optionen,
       f"AppRun gibt {sorted(_gegeben - _optionen)} an fenster.py weiter — "
       f"das kennt es nicht")
-check(fenster.port_uebersteuerung({"MASCHERA_PORT": "4242"}) == 4242
-      and fenster.port_uebersteuerung({"MASCHERA_PORT": " 4242 "}) == 4242,
-      "MASCHERA_PORT=4242 wird nicht gelesen")
+check(fenster.port_uebersteuerung({"MASKIT_PORT": "4242"}) == 4242
+      and fenster.port_uebersteuerung({"MASKIT_PORT": " 4242 "}) == 4242,
+      "MASKIT_PORT=4242 wird nicht gelesen")
 for _schlecht in ("", "abc", "0", "70000", "-5", "42.5"):
-    check(fenster.port_uebersteuerung({"MASCHERA_PORT": _schlecht}) is None,
-          f"MASCHERA_PORT={_schlecht!r} gilt als Portnummer")
+    check(fenster.port_uebersteuerung({"MASKIT_PORT": _schlecht}) is None,
+          f"MASKIT_PORT={_schlecht!r} gilt als Portnummer")
 check(fenster.port_uebersteuerung({}) is None, "ohne Variable gilt ein Port")
 if not failures:
-    print("   OK   AppRun gibt nur bekannte Optionen weiter; MASCHERA_PORT gelesen")
+    print("   OK   AppRun gibt nur bekannte Optionen weiter; MASKIT_PORT gelesen")
 
 print("\n26. Der macOS-Bau teilt die Listen mit Windows, die Workflows sind zahm")
 # ⚠️ `macos_bauen.py` ist neu und auf einem Mac noch nicht gemessen. Was sich
@@ -1930,7 +1930,7 @@ if _min33:
             _b33 = _block33[1]
             check(f'MACOSX_DEPLOYMENT_TARGET: "{_soll33}"' in _b33,
                   f"pakete.yml {_job33}: MACOSX_DEPLOYMENT_TARGET nicht {_soll33}")
-            check(f"macho_pruefen.py dist/macos-bau/dist/MASCHERA.app --arch {_arch33}" in _b33,
+            check(f"macho_pruefen.py dist/macos-bau/dist/MaskIt.app --arch {_arch33}" in _b33,
                   f"pakete.yml {_job33}: keine Pruefung der Programmdateien fuer {_arch33}")
             check("referenz_pruefen.py" in _b33,
                   f"pakete.yml {_job33}: kein Vergleich mit der Referenz")
@@ -1952,7 +1952,7 @@ check('"onnxruntime==1.23.2"' in _wf33,
 check("--no-quantize" in _wf33 and "--no-trim" in _wf33,
       "pakete.yml: Intel-Modell nicht als unbeschnittenes FP32 exportiert")
 _rel33 = (WURZEL / ".github/workflows/release.yml").read_text(encoding="utf-8")
-check("aus/MASCHERA-latest-x86_64.dmg" in _rel33,
+check("aus/MaskIt-latest-x86_64.dmg" in _rel33,
       "release.yml: das Intel-DMG kommt nicht ins Release")
 # Die App findet ein mitgeliefertes ONNX-Modell vor jeder Suche nach `runs/`.
 _fe33 = (WURZEL / "app/fenster.py").read_text(encoding="utf-8")
@@ -2020,7 +2020,7 @@ _vor35 = len(failures)
 _pk35 = WURZEL / "tools" / "paket"
 check("--access-logfile" not in ohne_kommentare((_pk35 / "Dockerfile").read_text(encoding="utf-8")),
       "das Abbild schreibt ein Zugriffsprotokoll (NFA-031)")
-for _datei35 in ("Dockerfile", "AppRun", "windows_start.py", "maschera-start"):
+for _datei35 in ("Dockerfile", "AppRun", "windows_start.py", "maskit-start"):
     _q35 = (_pk35 / _datei35).read_text(encoding="utf-8")
     for _s35 in ("ORT_DISABLE_TELEMETRY", "HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE",
                  "HF_HUB_DISABLE_TELEMETRY"):

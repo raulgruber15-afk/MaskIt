@@ -83,7 +83,7 @@ Lizenz: Quellcode MIT, ausgelieferte Pakete AGPL-3.0, siehe `LIZENZ.md`.
 
 ## Der Name
 
-*maschera* ist italienisch für **Maske**, und trägt die Landeskennung
+*maskit* ist italienisch für **Maske**, und trägt die Landeskennung
 **CH** in der Mitte. Der Name ist der Sache nach genau: Das Werkzeug
 **maskiert**. Es anonymisiert nicht, solange das Wörterbuch existiert.
 

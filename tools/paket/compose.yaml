@@ -1,4 +1,4 @@
-# MASCHERA als Dienst auf dem eigenen Rechner.
+# MaskIt als Dienst auf dem eigenen Rechner.
 #
 #     docker compose -f tools/paket/compose.yaml up -d
 #
@@ -14,11 +14,11 @@
 # Der Dienst bindet IM Container auf 0.0.0.0 — das muss er. Der Schutz
 # sitzt hier, eine Ebene hoeher.
 #
-# Wer MASCHERA im Netz anbieten will, stellt einen Reverse Proxy MIT
-# Anmeldung davor und setzt `MASCHERA_WIRT` auf dessen Namen.
+# Wer MaskIt im Netz anbieten will, stellt einen Reverse Proxy MIT
+# Anmeldung davor und setzt `MASKIT_WIRT` auf dessen Namen.
 
 services:
-  maschera:
+  maskit:
     # ⚠️ Die Fassung kommt aus `tools/paket/.env`, die `bauen.fish`
     # schreibt — `docker compose` liest sie von selbst aus dem
     # Verzeichnis der Compose-Datei. Eine feste Nummer hier waere ein
@@ -27,8 +27,8 @@ services:
     # Fehlt die `.env`, faellt es auf `beta` zurueck und der Start
     # scheitert mit «image not found» — sichtbar, nicht still auf einem
     # alten Abbild.
-    image: maschera:${MASCHERA_FASSUNG:-beta}
-    container_name: maschera
+    image: maskit:${MASKIT_FASSUNG:-beta}
+    container_name: maskit
     restart: unless-stopped
 
     # ⚠️ NUR auf den Wirt selbst. Der Proxy davor holt es sich von dort.
@@ -38,14 +38,14 @@ services:
     # Der Name hinter einem Reverse Proxy, aus `tools/paket/.env`. Leer
     # heisst: nur die lokalen Namen (127.0.0.1, localhost).
     environment:
-      MASCHERA_WIRT: "${MASCHERA_WIRT:-}"
+      MASKIT_WIRT: "${MASKIT_WIRT:-}"
 
     # Die Einstellungen des Anwenders — Regeln, Vorlagen, Vorlieben.
     # Ohne dieses Volumen sind sie nach jedem Neustart weg, und das
     # waere ein stiller Verlust: die Oberflaeche wuerde weiter anbieten,
     # sie zu sichern.
     volumes:
-      - maschera-config:/home/maschera/.config/maschera
+      - maskit-config:/home/maskit/.config/maskit
 
     # ⚠️ Das Dateisystem bleibt schreibgeschuetzt. Der Grundsatz «nichts
     # wird geschrieben» ist damit nicht mehr nur eine Zusage im Code,
@@ -79,4 +79,4 @@ services:
         max-file: "3"
 
 volumes:
-  maschera-config:
+  maskit-config:

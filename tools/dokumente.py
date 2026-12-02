@@ -39,7 +39,7 @@ from core.hinweise import Abbruch, hinweis
 
 # Die deutschen Namen der Word-Teile, die nicht gelesen werden. Sie stehen
 # hier fuer `hinweis(..., text=...)`; die vier uebrigen Sprachen stehen
-# unter denselben Schluesseln in `maschera.js`.
+# unter denselben Schluesseln in `maskit.js`.
 TEIL_NAMEN = {
     "t_kopfzeilen": "Kopfzeilen",
     "t_fusszeilen": "Fusszeilen",
@@ -751,7 +751,7 @@ def _cp1252_fuer_fehler(fehler: UnicodeDecodeError):
 
 
 import codecs as _codecs  # noqa: E402
-_codecs.register_error("maschera_cp1252", _cp1252_fuer_fehler)
+_codecs.register_error("maskit_cp1252", _cp1252_fuer_fehler)
 
 
 def _teil_text(teil, hinweise: list | None = None) -> str:
@@ -782,7 +782,7 @@ def _teil_text(teil, hinweise: list | None = None) -> str:
                         "kodierung_gemischt",
                         "Text als UTF-8 erklärt, mit einzelnen Bytes in einer "
                         "anderen Kodierung; diese als Windows-1252 gelesen"))
-                return roh.decode("utf-8", "maschera_cp1252")
+                return roh.decode("utf-8", "maskit_cp1252")
         except LookupError:
             pass
     return entschluessle(roh)[0]
@@ -1240,12 +1240,12 @@ def pdf_pruefen(dok) -> None:
 # starten sich dafuer selbst mit eigenen Argumenten, und den Hilfsprozess der
 # Standardbibliothek mussten wir dort schon einmal von Hand abfangen
 # (`windows_start.py`). Hier ist es EIN Aufruf mit EINEM Pfad: eingefroren
-# `<app> --maschera-lesen <art> <pfad>`, sonst `python -s dokumente.py --maschera-lesen
+# `<app> --maskit-lesen <art> <pfad>`, sonst `python -s dokumente.py --maskit-lesen
 # <art> <pfad>`. Das Ergebnis kommt als eine Zeile JSON hinter einer Marke.
 PDF_ZEITLIMIT = 120                 # Sekunden; ein 25-MB-PDF braucht unter 20
 PDF_SPEICHER = 3 * 1024 ** 3        # Adressraum des Lesers, wo es das gibt
-LESER_MARKE = "MASCHERA-LESER:"
-LESER_SCHALTER = "--maschera-lesen"
+LESER_MARKE = "MaskIt-LESER:"
+LESER_SCHALTER = "--maskit-lesen"
 # Seit 2.5.1 auch Word: eine Datei von wenigen KB konnte mit einer Million
 # leerer Elemente oder tief geschachtelten Tabellen Gigabyte belegen
 # (Gegenpruefung 28.11.2026). Im eigenen Prozess trifft das den Leser.
@@ -1862,7 +1862,7 @@ def lies(pfad: Path) -> list[Dokument]:
         quelle = pfad
         with open(pfad, "rb") as f:
             if f.read(3) == b"\xef\xbb\xbf":
-                ordner = tempfile.mkdtemp(prefix="maschera-mbox-")
+                ordner = tempfile.mkdtemp(prefix="maskit-mbox-")
                 quelle = Path(ordner) / "ohne_bom.mbox"
                 with open(quelle, "wb") as aus:
                     shutil.copyfileobj(f, aus)

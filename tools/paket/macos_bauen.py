@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MASCHERA.app und .dmg bauen — das Gegenstueck zu `windows_bauen.py`.
+"""MaskIt.app und .dmg bauen — das Gegenstueck zu `windows_bauen.py`.
 
     python3 tools/paket/macos_bauen.py
 
@@ -7,7 +7,7 @@ Auf einem Mac, im Projektstamm, in einer Umgebung mit
 `requirements-paket.txt`, `pywebview` und `pyinstaller`; das Modell liegt
 unter `runs/ch-v71f` (oder wird vorher geholt, siehe `.github/workflows/`).
 
-Ergebnis: `dist/MASCHERA-<fassung>-<arch>.dmg`, `<arch>` ist `arm64` oder
+Ergebnis: `dist/MaskIt-<fassung>-<arch>.dmg`, `<arch>` ist `arm64` oder
 `x86_64` — das sind zwei Pakete (`MACOS.md` Abschnitt 2).
 
 Seit dem 23.11.2026 unterscheiden sie sich im Laeufer:
@@ -17,7 +17,7 @@ Seit dem 23.11.2026 unterscheiden sie sich im Laeufer:
   x86_64  onnxruntime 1.23.2, dasselbe Modell als ONNX FP32 unter
           `onnx/ch-v71f`, ab macOS 13.4. Fuer x86_64 gibt es kein torch mehr
           (letztes Rad 2.2.2, nur bis Python 3.12), und onnxruntime liefert
-          ab 1.24 nur noch arm64. Den Ordner nennt `MASCHERA_ONNX`, er
+          ab 1.24 nur noch arm64. Den Ordner nennt `MASKIT_ONNX`, er
           entsteht mit `tools/build_release.py --no-trim --no-quantize`.
 
 Das Minimum steht als `LSMinimumSystemVersion` in der Info.plist (macOS
@@ -81,7 +81,7 @@ def symbol_bauen(ziel: Path) -> Path:
     ein `.icns`; `sips` und `iconutil` gehoeren zu macOS und brauchen keine
     zusaetzliche Bibliothek.
     """
-    satz = ziel / "MASCHERA.iconset"
+    satz = ziel / "MaskIt.iconset"
     satz.mkdir(parents=True)
     for kante in (16, 32, 128, 256, 512):
         for faktor in (1, 2):
@@ -90,7 +90,7 @@ def symbol_bauen(ziel: Path) -> Path:
             subprocess.run(["sips", "-z", str(px), str(px), str(SYMBOL_PNG),
                             "--out", str(satz / name)],
                            check=True, capture_output=True)
-    icns = ziel / "MASCHERA.icns"
+    icns = ziel / "MaskIt.icns"
     subprocess.run(["iconutil", "-c", "icns", str(satz), "-o", str(icns)],
                    check=True)
     return icns
@@ -122,7 +122,7 @@ def main() -> int:
         raise SystemExit("Dieses Skript baut unter macOS.")
     zahl = wb.fassung()
     arch = platform.machine()
-    print(f"MASCHERA {zahl} ({arch})")
+    print(f"MaskIt {zahl} ({arch})")
     if arch not in MINIMUM:
         raise SystemExit(f"Unbekannte Architektur: {arch}")
     onnx_quelle = None
@@ -133,9 +133,9 @@ def main() -> int:
             raise SystemExit("x86_64 baut ohne torch: es ist installiert.")
         import onnxruntime
         print(f"   onnxruntime {onnxruntime.__version__}")
-        onnx_quelle = Path(os.environ.get("MASCHERA_ONNX", ""))
+        onnx_quelle = Path(os.environ.get("MASKIT_ONNX", ""))
         if not (onnx_quelle / "model.onnx").is_file():
-            raise SystemExit("MASCHERA_ONNX zeigt nicht auf einen Ordner mit "
+            raise SystemExit("MASKIT_ONNX zeigt nicht auf einen Ordner mit "
                              "model.onnx (tools/build_release.py "
                              "--no-trim --no-quantize).")
     else:
@@ -161,7 +161,7 @@ def main() -> int:
     shutil.copy2(Path(__file__).with_name("windows_start.py"),
                  BAU / "windows_start.py")
 
-    zwischen = BAU / "maschera"
+    zwischen = BAU / "maskit"
     wb.zusammenstellen(zwischen)
     modell = BAU / "modell" / MODELL
     if onnx_quelle is not None:
@@ -169,17 +169,17 @@ def main() -> int:
         for muster in ONNX_DATEIEN:
             for datei in onnx_quelle.glob(muster):
                 shutil.copy2(datei, modell / datei.name)
-        modell_ziel = f"maschera/onnx/{MODELL}"
+        modell_ziel = f"maskit/onnx/{MODELL}"
     else:
         wb.modell_zusammenstellen(modell)
-        modell_ziel = f"maschera/runs/{MODELL}"
+        modell_ziel = f"maskit/runs/{MODELL}"
 
     symbol = symbol_bauen(BAU)
     trenner = os.pathsep
     argumente = [
         str(BAU / "windows_start.py"), "--noconfirm", "--windowed",
-        "--name", "MASCHERA",
-        "--osx-bundle-identifier", "ch.maschera.Maschera",
+        "--name", "MaskIt",
+        "--osx-bundle-identifier", "ch.maskit.MaskIt",
         "--icon", str(symbol),
         "--paths", str(BAU),
         "--distpath", str(BAU / "dist"),
@@ -188,7 +188,7 @@ def main() -> int:
     ]
     for teil in (*wb.DATEN, "tools"):
         argumente += ["--add-data",
-                      f"{zwischen / teil}{trenner}maschera/{teil}"]
+                      f"{zwischen / teil}{trenner}maskit/{teil}"]
     argumente += ["--add-data", f"{modell}{trenner}{modell_ziel}"]
     # Die Lizenztexte fahren mit wie in allen anderen Paketen; das Paket steht
     # unter AGPL-3.0 (LIZENZ.md). Bis 2.5.0 fehlten sie (Gegenpruefung 28.11.2026).
@@ -197,13 +197,13 @@ def main() -> int:
     import PyInstaller.__main__
     PyInstaller.__main__.run(argumente)
 
-    app = BAU / "dist" / "MASCHERA.app"
+    app = BAU / "dist" / "MaskIt.app"
     if not app.is_dir():
-        raise SystemExit("MASCHERA.app ist nicht entstanden")
+        raise SystemExit("MaskIt.app ist nicht entstanden")
     minimum_eintragen(app, MINIMUM[arch])
     ziel = WURZEL / "dist"
     ziel.mkdir(exist_ok=True)
-    dmg = ziel / f"MASCHERA-{zahl}-{arch}.dmg"
+    dmg = ziel / f"MaskIt-{zahl}-{arch}.dmg"
     dmg.unlink(missing_ok=True)
     # `hdiutil` ist Teil von macOS — kein zusaetzliches Werkzeug noetig.
     #
@@ -213,7 +213,7 @@ def main() -> int:
     # fest. Ein bekanntes Verhalten der macOS-Rechner von GitHub, kein
     # Fehler im Bau; ein zweiter Versuch nach einer Pause geht durch.
     for versuch in range(1, 4):
-        lauf = subprocess.run(["hdiutil", "create", "-volname", "MASCHERA",
+        lauf = subprocess.run(["hdiutil", "create", "-volname", "MaskIt",
                                "-srcfolder", str(app), "-ov", "-format", "UDZO",
                                str(dmg)])
         if lauf.returncode == 0:

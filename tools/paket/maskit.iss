@@ -1,4 +1,4 @@
-; MASCHERA — Inno-Setup-Rezept fuer den Windows-Installer.
+; MaskIt — Inno-Setup-Rezept fuer den Windows-Installer.
 ;
 ; Nicht von Hand aufrufen: `tools/paket/windows_bauen.py` setzt die zwei
 ; Werte und ruft ISCC. `Fassung` kommt aus `app/serve.py` — die einzige
@@ -19,21 +19,21 @@
 ; Die Kennung bleibt ueber alle Fassungen gleich — daran erkennt Windows
 ; ein Update statt einer zweiten Installation.
 AppId={{525570EC-5046-4E6B-B22F-10BCDF2732AE}
-AppName=MASCHERA
+AppName=MaskIt
 AppVersion={#Fassung}
-AppVerName=MASCHERA {#Fassung}
-AppPublisher=MASCHERA
-AppPublisherURL=https://www.maschera.ch
-AppSupportURL=https://github.com/semprerudi/maschera/issues
-DefaultDirName={autopf}\MASCHERA
-DefaultGroupName=MASCHERA
+AppVerName=MaskIt {#Fassung}
+AppPublisher=MaskIt
+AppPublisherURL=https://github.com/raulgruber15-afk/MaskIt
+AppSupportURL=https://github.com/raulgruber15-afk/MaskIt/issues
+DefaultDirName={autopf}\MaskIt
+DefaultGroupName=MaskIt
 DisableProgramGroupPage=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
-OutputBaseFilename=MASCHERA-{#Fassung}-x64-setup
+OutputBaseFilename=MaskIt-{#Fassung}-x64-setup
 SetupIconFile=..\..\app\static\favicon.ico
-UninstallDisplayIcon={app}\MASCHERA.exe
+UninstallDisplayIcon={app}\MaskIt.exe
 ; Das Modell (1,2 GB) laesst sich kaum komprimieren — Gewichte sind fast
 ; Zufallszahlen. Es liegt deshalb unkomprimiert im Installer; alles andere
 ; komprimiert, aber nicht als ein einziger Block, sonst muss beim
@@ -56,19 +56,19 @@ Name: "en"; MessagesFile: "compiler:Default.isl"
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
 
 [Files]
-Source: "{#Quelle}\*"; DestDir: "{app}"; Excludes: "\_internal\maschera\runs\*"; Flags: ignoreversion recursesubdirs createallsubdirs
-Source: "{#Quelle}\_internal\maschera\runs\*"; DestDir: "{app}\_internal\maschera\runs"; Flags: ignoreversion recursesubdirs createallsubdirs nocompression
+Source: "{#Quelle}\*"; DestDir: "{app}"; Excludes: "\_internal\maskit\runs\*"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "{#Quelle}\_internal\maskit\runs\*"; DestDir: "{app}\_internal\maskit\runs"; Flags: ignoreversion recursesubdirs createallsubdirs nocompression
 ; Die Lizenztexte — das gebaute Paket steht unter AGPL-3.0.
 Source: "..\..\LICENSE"; DestDir: "{app}\lizenzen"; Flags: ignoreversion
 Source: "..\..\LICENSE-AGPL-3.0.txt"; DestDir: "{app}\lizenzen"; Flags: ignoreversion
 Source: "..\..\LIZENZ.md"; DestDir: "{app}\lizenzen"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\MASCHERA"; Filename: "{app}\MASCHERA.exe"
-Name: "{autodesktop}\MASCHERA"; Filename: "{app}\MASCHERA.exe"; Tasks: desktopicon
+Name: "{autoprograms}\MaskIt"; Filename: "{app}\MaskIt.exe"
+Name: "{autodesktop}\MaskIt"; Filename: "{app}\MaskIt.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\MASCHERA.exe"; Description: "{cm:LaunchProgram,MASCHERA}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\MaskIt.exe"; Description: "{cm:LaunchProgram,MaskIt}"; Flags: nowait postinstall skipifsilent
 
 [Code]
 // ⚠️ Bei hoher Skalierung (gemessen bei 250 %) schneidet Inno Setup das

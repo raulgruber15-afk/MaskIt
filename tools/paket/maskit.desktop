@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=MASCHERA
+Name=MaskIt
 Comment=Lokale Maskierung für Schweizer Dokumente
 Exec=AppRun
-Icon=maschera
+Icon=maskit
 Categories=Office;Utility;
 Terminal=false

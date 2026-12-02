@@ -45,7 +45,7 @@ from dokumente import lies  # noqa: E402
 from serve import Zustand  # noqa: E402
 
 failures: list[str] = []
-TMP = Path(tempfile.mkdtemp(prefix="maschera-scan-"))
+TMP = Path(tempfile.mkdtemp(prefix="maskit-scan-"))
 
 
 def check(ok, msg):
@@ -131,12 +131,12 @@ check("AHVN13" in tags, f"gefunden: {sorted(tags)}")
 print(f"   OK   {len(d['spans'])} Fundstellen: {', '.join(sorted(tags))}")
 
 print("5. Die Oberflaeche zeigt den Grund, nicht nur den Status")
-js = c.get("/maschera.js").get_data(as_text=True)
+js = c.get("/maskit.js").get_data(as_text=True)
 check("e.hinweise" in js,
-      "maschera.js liest die Hinweise aus dem Fehlerkoerper nicht")
+      "maskit.js liest die Hinweise aus dem Fehlerkoerper nicht")
 check("hinweise = d.hinweise" in js.replace(" ", "").replace("\n", "")
       or "d.hinweise" in js,
-      "maschera.js kennt das Feld `hinweise` im Fehlerfall nicht")
+      "maskit.js kennt das Feld `hinweise` im Fehlerfall nicht")
 print("   OK   Hinweise werden ausgewertet")
 
 print("6. Brotli erreicht MuPDF nicht: die rohe Datei")

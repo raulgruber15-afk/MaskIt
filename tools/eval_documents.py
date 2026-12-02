@@ -10,7 +10,7 @@ denselben Vorlagen wie das Training. Er misst Verallgemeinerung ueber WERTE.
 Hier stammt der Satzbau aus einem echten Dokument, das keine Vorlage kennt —
 das misst Verallgemeinerung ueber DOKUMENTARTEN.
 
-## Dateiformat — `$MASCHERA_GOLD/<pack>/real/<id>.json`
+## Dateiformat — `$MASKIT_GOLD/<pack>/real/<id>.json`
 
     {
       "id":       "de-brief-001",
@@ -99,7 +99,7 @@ def lade_gold(pack_name: str, auch_ungeprueft: bool = False,
         # Variablen, die ihn steuert.
         raise SystemExit(
             f"Keine Dokumente in {eval_dir}.\n"
-            f"Liegt das Testset woanders, MASCHERA_GOLD darauf setzen "
+            f"Liegt das Testset woanders, MASKIT_GOLD darauf setzen "
             f"(erwartet wird darunter <pack>/real/).\n"
             "Mit --anlegen eine Vorschlagsdatei erzeugen.")
 
@@ -346,7 +346,7 @@ def main() -> int:
     ap.add_argument("--onnx", default=None)
     ap.add_argument("--pack", default="ch")
     ap.add_argument("--regeln", default=None,
-                    help="eigene Regeln, Vorgabe ~/.config/maschera/regeln.yaml")
+                    help="eigene Regeln, Vorgabe ~/.config/maskit/regeln.yaml")
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--zeige", type=int, default=0,
                     help="so viele maskierte Dokumente ausgeben")

@@ -1,4 +1,4 @@
-# MASCHERA fuer macOS UND Windows bauen — nur auf Knopfdruck, nichts wird
+# MaskIt fuer macOS UND Windows bauen — nur auf Knopfdruck, nichts wird
 # veroeffentlicht.
 #
 # Starten: im Repository den Reiter «Actions», «Pakete bauen», «Run workflow».
@@ -100,15 +100,15 @@ jobs:
         run: python tools/paket/macos_bauen.py
 
       - name: Programmdateien (arm64, hoechstens macOS 14.0)
-        run: python tools/paket/macho_pruefen.py dist/macos-bau/dist/MASCHERA.app --arch arm64 --minimum "$MACOSX_DEPLOYMENT_TARGET"
+        run: python tools/paket/macho_pruefen.py dist/macos-bau/dist/MaskIt.app --arch arm64 --minimum "$MACOSX_DEPLOYMENT_TARGET"
 
       - name: Rauchtest und Referenz
         run: |
           # Kein `--port`: `fenster.py` kennt die Option nicht, die Adresse kommt
           # aus den Einstellungen (Vorgabe 127.0.0.1:4141). Der erste Lauf scheiterte
           # daran, nicht am Paket.
-          MASCHERA_PFAD="dist/macos-bau/dist/MASCHERA.app/Contents/MacOS/MASCHERA"
-          "$MASCHERA_PFAD" --im-browser > rauchtest.log 2>&1 &
+          MASKIT_PFAD="dist/macos-bau/dist/MaskIt.app/Contents/MacOS/MaskIt"
+          "$MASKIT_PFAD" --im-browser > rauchtest.log 2>&1 &
           PID=$!
           ok=0
           for i in $(seq 1 90); do
@@ -140,8 +140,8 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: MASCHERA-macOS-dmg
-          path: dist/MASCHERA-*.dmg
+          name: MaskIt-macOS-dmg
+          path: dist/MaskIt-*.dmg
           retention-days: 7
           # Das .dmg ist schon komprimiert: ein zweites Mal zu packen kostet
           # Zeit beim Hochladen und beim Entpacken und spart nichts.
@@ -221,14 +221,14 @@ jobs:
           path: onnx-fp32
       - name: Bauen
         env:
-          MASCHERA_ONNX: onnx-fp32
+          MASKIT_ONNX: onnx-fp32
         run: python tools/paket/macos_bauen.py
       - name: Programmdateien (x86_64, hoechstens macOS 13.4)
-        run: python tools/paket/macho_pruefen.py dist/macos-bau/dist/MASCHERA.app --arch x86_64 --minimum "$MACOSX_DEPLOYMENT_TARGET"
+        run: python tools/paket/macho_pruefen.py dist/macos-bau/dist/MaskIt.app --arch x86_64 --minimum "$MACOSX_DEPLOYMENT_TARGET"
       - name: Rauchtest und Referenz
         run: |
-          MASCHERA_PFAD="dist/macos-bau/dist/MASCHERA.app/Contents/MacOS/MASCHERA"
-          "$MASCHERA_PFAD" --im-browser > rauchtest.log 2>&1 &
+          MASKIT_PFAD="dist/macos-bau/dist/MaskIt.app/Contents/MacOS/MaskIt"
+          "$MASKIT_PFAD" --im-browser > rauchtest.log 2>&1 &
           PID=$!
           ok=0
           for i in $(seq 1 90); do
@@ -251,8 +251,8 @@ jobs:
           retention-days: 7
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: MASCHERA-macOS-intel-dmg
-          path: dist/MASCHERA-*-x86_64.dmg
+          name: MaskIt-macOS-intel-dmg
+          path: dist/MaskIt-*-x86_64.dmg
           retention-days: 7
           compression-level: 0
 
@@ -266,13 +266,13 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
-          name: MASCHERA-macOS-intel-dmg
+          name: MaskIt-macOS-intel-dmg
           path: dmg
       - name: Unter Rosetta starten
         run: |
           softwareupdate --install-rosetta --agree-to-license || true
-          hdiutil attach dmg/MASCHERA-*-x86_64.dmg -mountpoint /Volumes/MASCHERA -nobrowse
-          /Volumes/MASCHERA/MASCHERA.app/Contents/MacOS/MASCHERA --im-browser > rosetta.log 2>&1 &
+          hdiutil attach dmg/MaskIt-*-x86_64.dmg -mountpoint /Volumes/MaskIt -nobrowse
+          /Volumes/MaskIt/MaskIt.app/Contents/MacOS/MaskIt --im-browser > rosetta.log 2>&1 &
           ok=0
           for i in $(seq 1 120); do
             if curl -fsS http://127.0.0.1:4141/api/zustand; then ok=1; break; fi
@@ -339,7 +339,7 @@ jobs:
       - name: Rauchtest (haelt im Release an)
         continue-on-error: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
-          EXE="dist/windows-bau/dist/MASCHERA/MASCHERA.exe"
+          EXE="dist/windows-bau/dist/MaskIt/MaskIt.exe"
           "$EXE" --im-browser > rauchtest.log 2>&1 &
           PID=$!
           ok=0
@@ -349,7 +349,7 @@ jobs:
             sleep 2
           done
           tail -80 rauchtest.log || true
-          taskkill //F //T //IM MASCHERA.exe 2>/dev/null || true
+          taskkill //F //T //IM MaskIt.exe 2>/dev/null || true
           [ "$ok" = 1 ] || { echo "::error title=Rauchtest Windows::Port 4141 antwortet nicht"; exit 1; }
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -362,7 +362,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: MASCHERA-Windows-setup
-          path: dist/MASCHERA-*-x64-setup.exe
+          name: MaskIt-Windows-setup
+          path: dist/MaskIt-*-x64-setup.exe
           retention-days: 7
           compression-level: 0   # das Modell liegt ohnehin unkomprimiert drin

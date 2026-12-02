@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  AppStream-Beschreibung fuer Flathub.
+
+  ⚠️ OHNE DIESE DATEI GIBT ES KEIN FLATHUB. `flatpak-builder` baut auch
+  ohne sie, und genau das ist die Falle: der lokale Bau ist gruen, die
+  Einreichung faellt durch. Geprueft wird sie mit
+
+      flatpak run org.freedesktop.appstream.cli validate \
+          tools/paket/ch.maskit.MaskIt.metainfo.xml
+
+  ⚠️ DIE DATEI-ID MUSS DER APP-ID GLEICHEN, und der Name der Ikone
+  ebenfalls. Deshalb setzt das Manifest im Bau `Icon=` in der
+  Desktop-Datei um: dort steht `maskit`, weil die AppImage sie so
+  braucht, und unter Flatpak faende das nichts.
+-->
+<component type="desktop-application">
+  <id>ch.maskit.MaskIt</id>
+
+  <name>MaskIt</name>
+  <summary>Mask personal data in documents, entirely offline</summary>
+
+  <metadata_license>MIT</metadata_license>
+  <!--
+    Das Flatpak ist eine ausgelieferte Binaerdatei und traegt PyMuPDF
+    (AGPL-3) und PyQt6 (GPL-3) mit: AGPL-3.0, siehe LIZENZ.md. Der
+    Quellcode allein steht unter MIT.
+  -->
+  <project_license>AGPL-3.0-only</project_license>
+
+  <!--
+    Als Entwickler steht das Projekt, nicht eine Person. «MaskIt-Projekt»
+    und nicht «MaskIt» (Entscheid 17.10.2026): der Software-Store zeigt
+    den Entwickler als Untertitel unter dem Namen, und dort stand zweimal
+    dasselbe Wort.
+  -->
+  <developer id="ch.maskit">
+    <name>MaskIt-Projekt</name>
+  </developer>
+
+  <launchable type="desktop-id">ch.maskit.MaskIt.desktop</launchable>
+
+  <!--
+    ⚠️ `appstreamcli validate` verlangt eine `homepage`. Sie zeigt auf das
+    Repository: alles muss auch ohne eine eigene Webseite funktionieren.
+  -->
+  <url type="homepage">https://github.com/raulgruber15-afk/MaskIt</url>
+  <url type="bugtracker">https://github.com/raulgruber15-afk/MaskIt/issues</url>
+  <url type="vcs-browser">https://github.com/raulgruber15-afk/MaskIt</url>
+
+  <description>
+    <p>
+      MaskIt finds and replaces personal data in documents — names,
+      addresses, dates of birth, social security and case numbers — so a
+      text can be shown, shared or given to an online service without
+      handing over the people in it.
+    </p>
+    <p>
+      Everything happens on the machine. The document is not uploaded,
+      and there is no endpoint that could send it anywhere. The model
+      runs locally; the only time MaskIt uses the network is the one
+      download of that model on first start, and it asks before doing so.
+    </p>
+    <p>
+      Built for Swiss documents, in the three official languages of the
+      Confederation — German, French and Italian — as well as English.
+      Rumantsch is not supported.
+    </p>
+    <p>
+      This is pseudonymisation, not anonymisation: the replacements are
+      kept in a dictionary, so a masked text can be turned back. That is
+      a feature for reviewing a case, and a responsibility for storing
+      the dictionary.
+    </p>
+  </description>
+
+  <categories>
+    <category>Office</category>
+    <category>Utility</category>
+  </categories>
+
+  <keywords>
+    <keyword>anonymisation</keyword>
+    <keyword>pseudonymisation</keyword>
+    <keyword>privacy</keyword>
+    <keyword>GDPR</keyword>
+    <keyword>redaction</keyword>
+  </keywords>
+
+  <content_rating type="oars-1.1" />
+
+  <!--
+    Bildschirmfotos (seit 17.10.2026) von der Projektseite, englisch und
+    hell. Flathub verlangt mindestens eines; ohne zeigte der
+    Software-Store «No Screenshots».
+    ⚠️ Die Adressen muessen erreichbar sein: neue Bilder erst auf die
+    Projektseite, dann den Bau ausliefern.
+  -->
+  <screenshots>
+    <screenshot type="default">
+      <caption>A masked letter: names, AHV number and address replaced by coloured placeholders</caption>
+      <image>https://github.com/raulgruber15-afk/MaskIt/bilder/en/hero.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Choosing the AI service: ChatGPT, Claude, Copilot, Gemini or Mistral</caption>
+      <image>https://github.com/raulgruber15-afk/MaskIt/bilder/en/schritt4-auswahl.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>One finding with its origin: model, pattern or checksum</caption>
+      <image>https://github.com/raulgruber15-afk/MaskIt/bilder/en/herkunft-menu.png</image>
+    </screenshot>
+  </screenshots>
+
+
+  <releases>
+    <!-- Die erste Angabe muss zur Fassung in app/serve.py passen
+         (test_fenster 12). Testbauten tragen `X.Y.Z-test.N` mit
+         type="development"; Software-Stores zeigen das nicht als Release. -->
+    <release version="1.0.0" date="2026-12-02">
+      <description>
+        <p>Erste Fassung von MaskIt: vier Bereiche (Original, Maskiert, Antwort, Finaler Text), eigenes Fenster ohne Vordergrundzwang, schlichte Oberflaeche.</p>
+      </description>
+    </release>
+  </releases>
+</component>

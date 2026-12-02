@@ -28,7 +28,7 @@ Pruefsumme ueber `https://pypi.org/pypi/<name>/<version>/json` — und
 `torch/2.14.0`). Ein Rad von `download.pytorch.org` ist fuer ihn
 unsichtbar.
 
-MASCHERA braucht aber genau dieses Rad: die CUDA-Fassung waere ueber 2 GB
+MaskIt braucht aber genau dieses Rad: die CUDA-Fassung waere ueber 2 GB
 schwerer, und im Sandkasten ist keine Grafikkarte.
 
 `--report` schreibt fuer jedes aufgeloeste Paket Adresse UND Pruefsumme.

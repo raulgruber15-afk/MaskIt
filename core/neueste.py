@@ -27,7 +27,7 @@ import urllib.request
 
 # Das oeffentliche Repository. `tests/test_api.py` prueft, dass der Eintrag
 # «Nach Updates suchen» in `adressen.json` auf dasselbe zeigt.
-REPO = "semprerudi/maschera"
+REPO = "raulgruber15-afk/MaskIt"
 ADRESSE = f"https://api.github.com/repos/{REPO}/releases/latest"
 
 # Die Antwort ist ein paar Kilobyte; mehr wird nicht gelesen.
@@ -88,7 +88,7 @@ def _holen(adresse: str) -> bytes:
         "Accept": "application/vnd.github+json",
         # GitHub weist Anfragen ohne User-Agent ab. Ohne Fassung: die Frage
         # soll nicht verraten, was hier laeuft.
-        "User-Agent": "MASCHERA",
+        "User-Agent": "MaskIt",
     })
     with urllib.request.urlopen(anfrage, timeout=WARTEN_S) as antwort:
         return antwort.read(HOECHSTENS + 1)

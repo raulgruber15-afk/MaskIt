@@ -82,7 +82,7 @@ Sprachmodell schreibt Platzhalter um, und ein still stehen gebliebener
 
 ```mermaid
 flowchart TD
-  A[Start] --> B{"Läuft MASCHERA schon?"}
+  A[Start] --> B{"Läuft MaskIt schon?"}
   B -- ja --> C[Vorhandenes Fenster zeigen, Ende]
   B -- nein --> D{"Modell vorhanden?"}
   D -- nein --> E["Fragen: Quelle, Grösse, Ziel"]

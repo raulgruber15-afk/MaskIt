@@ -7,7 +7,7 @@ Auf einer Windows-Maschine, im Projektstamm, in einer Umgebung mit
 `requirements-paket.txt`, `pywebview` und `pyinstaller` (siehe
 `tools/paket/WINDOWS.md`). Das Modell liegt unter `runs/ch-v71f`.
 
-Ergebnis: `dist/MASCHERA-<fassung>-x64-setup.exe`.
+Ergebnis: `dist/MaskIt-<fassung>-x64-setup.exe`.
 
 Drei Schritte:
 
@@ -179,7 +179,7 @@ def main() -> int:
     if os.name != "nt":
         raise SystemExit("Dieses Skript baut unter Windows.")
     zahl = fassung()
-    print(f"MASCHERA {zahl}")
+    print(f"MaskIt {zahl}")
     torch_pruefen()
     windows_pakete_pruefen()
     if not (WURZEL / "runs" / MODELL / "model.safetensors").is_file():
@@ -200,13 +200,13 @@ def main() -> int:
     shutil.copy2(Path(__file__).with_name("windows_start.py"),
                  BAU / "windows_start.py")
 
-    zwischen = BAU / "maschera"
+    zwischen = BAU / "maskit"
     zusammenstellen(zwischen)
 
     trenner = os.pathsep
     argumente = [
         str(BAU / "windows_start.py"), "--noconfirm", "--windowed",
-        "--name", "MASCHERA",
+        "--name", "MaskIt",
         "--icon", str(WURZEL / "app" / "static" / "favicon.ico"),
         "--paths", str(BAU),
         "--distpath", str(BAU / "dist"),
@@ -215,20 +215,20 @@ def main() -> int:
     ]
     for teil in (*DATEN, "tools"):
         argumente += ["--add-data",
-                      f"{zwischen / teil}{trenner}maschera/{teil}"]
+                      f"{zwischen / teil}{trenner}maskit/{teil}"]
     modell = BAU / "modell" / MODELL
     modell_zusammenstellen(modell)
     argumente += ["--add-data",
-                  f"{modell}{trenner}maschera/runs/{MODELL}"]
+                  f"{modell}{trenner}maskit/runs/{MODELL}"]
     import PyInstaller.__main__
     PyInstaller.__main__.run(argumente)
 
     ziel = WURZEL / "dist"
     subprocess.run([str(iscc()), f"/DFassung={zahl}",
-                    f"/DQuelle={BAU / 'dist' / 'MASCHERA'}",
-                    f"/O{ziel}", str(Path(__file__).with_name("maschera.iss"))],
+                    f"/DQuelle={BAU / 'dist' / 'MaskIt'}",
+                    f"/O{ziel}", str(Path(__file__).with_name("maskit.iss"))],
                    check=True)
-    installer = ziel / f"MASCHERA-{zahl}-x64-setup.exe"
+    installer = ziel / f"MaskIt-{zahl}-x64-setup.exe"
     if not installer.is_file():
         raise SystemExit(f"{installer.name} ist nicht entstanden")
     print(f"FERTIG: {installer}  "

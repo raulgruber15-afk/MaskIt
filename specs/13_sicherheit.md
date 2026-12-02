@@ -8,14 +8,14 @@
 | **Serverseitig nichts aufbewahren** | der Dienst würde sonst zur Klartext-Datenbank |
 | **Nichts nachladen** | keine Schriften, keine Bibliotheken von aussen. Benannte Ausnahmen: die Portprüfung, das Modell im Flatpak nach Zustimmung, «Nach Updates suchen» nur auf Klick über den Dienst |
 | **Nichts senden** | `/api/senden` gibt es nicht; eingefügt wird von Hand |
-| **Hinter einem Reverse Proxy** | nur mit Anmeldung davor; `MASCHERA_WIRT` nennt den Namen |
+| **Hinter einem Reverse Proxy** | nur mit Anmeldung davor; `MASKIT_WIRT` nennt den Namen |
 
 ---
 
 ## Was das Werkzeug auf die Platte schreibt
 
 > **Nichts wird geschrieben ausser den Einstellungen des Anwenders**, alle
-> nach `~/.config/maschera/`, alle nur auf ausdrücklichen Befehl.
+> nach `~/.config/maskit/`, alle nur auf ausdrücklichen Befehl.
 
 | Endpunkt | Datei |
 |---|---|
@@ -37,15 +37,15 @@ Eingabe lässt die bestehende Datei unberührt.
 sieht sie nie.
 
 Dazu kommt ein Ort, der keine Einstellung ist: ein beim ersten Start
-nachgeholtes Modell liegt unter `~/.local/share/maschera/modelle/`.
+nachgeholtes Modell liegt unter `~/.local/share/maskit/modelle/`.
 
 ## Bedrohungen
 
 | Bedrohung | Massnahme |
 |---|---|
-| Klartext verlässt das Gerät über MASCHERA | Kein Sendeweg im Code, `/api/senden` antwortet 404, `T-API-10` hält das fest |
+| Klartext verlässt das Gerät über MaskIt | Kein Sendeweg im Code, `/api/senden` antwortet 404, `T-API-10` hält das fest |
 | Eingeschleuster Code schickt Text fort | Kein `innerHTML` mit Serverdaten, kein `eval`, keine Inline-Skripte, dazu Content Security Policy auf jeder Antwort |
-| Fremde Webseite spricht den lokalen Dienst an (DNS Rebinding) | Wirtsprüfung auf **allen** Endpunkten. `MASCHERA_WIRT` nennt weitere Namen, `*` schaltet sie mit lauter Warnung ab |
+| Fremde Webseite spricht den lokalen Dienst an (DNS Rebinding) | Wirtsprüfung auf **allen** Endpunkten. `MASKIT_WIRT` nennt weitere Namen, `*` schaltet sie mit lauter Warnung ab |
 | Fremde Webseite im selben Browser schickt ein Formular (CSRF) | `POST` und `PUT` nur mit `Sec-Fetch-Site: same-origin` oder `none`, sonst mit passendem `Origin`. Sonst 403 `fremde_seite` (seit 2.5.1, T-API-31) |
 | Dienst ist im Netz erreichbar | Vorgabe `127.0.0.1`. `0.0.0.0` warnt, im Netz nur mit Anmeldung davor |
 | Pfadausbruch beim Hochladen | Der Dateiname wird nie zum Pfad, auch keine Gerätenamen unter Windows |

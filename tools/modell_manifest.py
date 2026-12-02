@@ -48,7 +48,7 @@ def main() -> int:
     ap.add_argument("--aus", required=True,
                     help="Verzeichnis mit dem fertigen Modell")
     ap.add_argument("--repo", required=True,
-                    help="z. B. benutzer/maschera-ch-v71f")
+                    help="z. B. benutzer/maskit-ch-v71f")
     ap.add_argument("--rev", required=True,
                     help="Commit auf Hugging Face, 40 Hexzeichen (nicht main)")
     ap.add_argument("--trocken", action="store_true",

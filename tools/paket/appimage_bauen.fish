@@ -1,5 +1,5 @@
 #!/usr/bin/env fish
-# MASCHERA als AppImage — eine Datei, kein root, kein Paketmanager.
+# MaskIt als AppImage — eine Datei, kein root, kein Paketmanager.
 #
 #     fish tools/paket/appimage_bauen.fish
 #
@@ -48,7 +48,7 @@ end
 
 echo "── 1. Aufraeumen"
 rm -rf $BAU
-mkdir -p $BAU/usr/lib/maschera $BAU/usr/lib/python
+mkdir -p $BAU/usr/lib/maskit $BAU/usr/lib/python
 
 echo "── 2. Eigenstaendiges Python $PYFASSUNG"
 uv python install $PYFASSUNG
@@ -107,42 +107,42 @@ rm -rf $BAU/usr/python/lib/python3.*/site-packages/pip \
        $BAU/usr/python/bin/pip $BAU/usr/python/bin/pip3*
 echo "   ok    torch $torchfassung"
 
-echo "── 4. MASCHERA selbst"
+echo "── 4. MaskIt selbst"
 # ⚠️ Dieselbe Liste wie im Dockerfile, und aus derselben Rechnung:
 # `app/serve.py` importieren und `sys.modules` nach Dateien unter dem
 # Projektstamm durchsehen. Wer hier etwas ergaenzt, ergaenzt es dort auch —
 # sonst laeuft die eine Verpackung und die andere stirbt beim Start.
 for teil in app core packs
-    cp -a $teil $BAU/usr/lib/maschera/
+    cp -a $teil $BAU/usr/lib/maskit/
 end
-mkdir -p $BAU/usr/lib/maschera/tools
+mkdir -p $BAU/usr/lib/maskit/tools
 for datei in dokumente.py filter_document.py evaluate_model.py
-    cp -a tools/$datei $BAU/usr/lib/maschera/tools/
+    cp -a tools/$datei $BAU/usr/lib/maskit/tools/
 end
 # Was die Laufzeit nicht liest — die Liste steht in `draussen.txt`.
-rm -rf $BAU/usr/lib/maschera/packs/*/nomenclatures \
-       $BAU/usr/lib/maschera/packs/*/templates \
-       $BAU/usr/lib/maschera/packs/*/macros.yaml \
-       $BAU/usr/lib/maschera/packs/*/generators \
-       $BAU/usr/lib/maschera/packs/*/eval \
-       $BAU/usr/lib/maschera/packs/*/pack.yaml \
-       $BAU/usr/lib/maschera/core/injector.py
-find $BAU/usr/lib/maschera -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null
+rm -rf $BAU/usr/lib/maskit/packs/*/nomenclatures \
+       $BAU/usr/lib/maskit/packs/*/templates \
+       $BAU/usr/lib/maskit/packs/*/macros.yaml \
+       $BAU/usr/lib/maskit/packs/*/generators \
+       $BAU/usr/lib/maskit/packs/*/eval \
+       $BAU/usr/lib/maskit/packs/*/pack.yaml \
+       $BAU/usr/lib/maskit/core/injector.py
+find $BAU/usr/lib/maskit -name __pycache__ -type d -exec rm -rf {} + 2>/dev/null
 
-mkdir -p $BAU/usr/lib/maschera/runs
-cp -a runs/ch-v71f $BAU/usr/lib/maschera/runs/
-rm -rf $BAU/usr/lib/maschera/runs/ch-v71f/checkpoint-*
+mkdir -p $BAU/usr/lib/maskit/runs
+cp -a runs/ch-v71f $BAU/usr/lib/maskit/runs/
+rm -rf $BAU/usr/lib/maskit/runs/ch-v71f/checkpoint-*
 # Und alles, was Pickle sein kann — `training_args.bin` ist eine. Wird zur
 # Laufzeit nicht gelesen (`core/modell.py`, `PFLICHT`), und eine Pickle-Datei
 # im Paket kann beim Oeffnen Code ausfuehren. Dieselbe Liste: `.dockerignore`,
 # `windows_bauen.py`; `tests/test_fenster.py` Punkt 25 haelt sie zusammen.
-find $BAU/usr/lib/maschera/runs/ch-v71f -type f '(' -name '*.bin' -o -name '*.pt' \
+find $BAU/usr/lib/maskit/runs/ch-v71f -type f '(' -name '*.bin' -o -name '*.pt' \
     -o -name '*.pth' -o -name '*.pkl' -o -name '*.ckpt' -o -name '*.pickle' ')' -delete
 
 # Die Lizenztexte fahren mit — das gebaute Paket steht unter AGPL-3.0, und
 # wer es weitergibt, gibt den Text mit. `tests/test_fenster.py` Punkt 12.
-mkdir -p $BAU/usr/share/licenses/maschera
-cp LICENSE LICENSE-AGPL-3.0.txt LIZENZ.md $BAU/usr/share/licenses/maschera/
+mkdir -p $BAU/usr/share/licenses/maskit
+cp LICENSE LICENSE-AGPL-3.0.txt LIZENZ.md $BAU/usr/share/licenses/maskit/
 
 echo "── 5. Symbol und Eintrag"
 # `maske.svg` liegt in der Oberflaeche; AppImage will PNG.
@@ -164,10 +164,10 @@ set -l SYMBOL_SVG (mktemp --suffix=.svg)
 python3 tools/paket/symbol_quadrat.py app/static/maske.svg $SYMBOL_SVG >/dev/null
 or exit 1
 if command -v rsvg-convert >/dev/null
-    rsvg-convert -w 256 -h 256 $SYMBOL_SVG -o $BAU/maschera.png
+    rsvg-convert -w 256 -h 256 $SYMBOL_SVG -o $BAU/maskit.png
 else if command -v magick >/dev/null
     magick -background none -density 300 $SYMBOL_SVG \
-        -resize 256x256 $BAU/maschera.png
+        -resize 256x256 $BAU/maskit.png
 else
     echo "   ✖ Weder rsvg-convert noch magick — kein Symbol zu rechnen."
     echo "     paru -S librsvg     (oder imagemagick)"
@@ -178,22 +178,22 @@ rm -f $SYMBOL_SVG
 echo "── 6. AppRun und .desktop"
 cp tools/paket/AppRun $BAU/AppRun
 chmod +x $BAU/AppRun
-cp tools/paket/maschera.desktop $BAU/maschera.desktop
+cp tools/paket/maskit.desktop $BAU/maskit.desktop
 
 # Die Fassung in den Eintrag: `X-AppImage-Version` ist der Weg, den die
 # AppImage-Spezifikation dafuer vorsieht, und Gearlever uebernimmt ihn beim
 # Einrichten. Der Dateiname allein genuegt nicht — Gearlever kopiert die
 # Datei beim Einrichten um und wirft den Namen dabei weg.
 #
-# Hier erzeugt, nicht in `tools/paket/maschera.desktop` eingetragen: die
+# Hier erzeugt, nicht in `tools/paket/maskit.desktop` eingetragen: die
 # Fassung hat genau einen Verwalter (`tests/test_fenster.py` Punkt 7).
-echo "X-AppImage-Version=$FASSUNG" >> $BAU/maschera.desktop
+echo "X-AppImage-Version=$FASSUNG" >> $BAU/maskit.desktop
 # Und gleich nachgesehen: ein Tippfehler oder eine leere `$FASSUNG` faende
 # sonst erst der Anwender. Die Pruefung steht HIER und nicht in den
 # Tests, weil nur der Bau weiss, welches `AppDir` frisch ist — eine
 # Pruefung, die von der Lage der Maschine abhaengt, gehoert dorthin, wo die
 # Lage bekannt ist.
-set -l GESCHRIEBEN (grep '^X-AppImage-Version=' $BAU/maschera.desktop)
+set -l GESCHRIEBEN (grep '^X-AppImage-Version=' $BAU/maskit.desktop)
 if test "$GESCHRIEBEN" != "X-AppImage-Version=$FASSUNG"
     echo "   ⚠ HALT: der Eintrag meldet «$GESCHRIEBEN» statt"
     echo "     «X-AppImage-Version=$FASSUNG». Gearlever zeigt dann die"
@@ -203,7 +203,7 @@ end
 
 echo "── 7. Packen"
 mkdir -p $STAMM/dist
-set -l ZIEL $STAMM/dist/MASCHERA-$FASSUNG-x86_64.AppImage
+set -l ZIEL $STAMM/dist/MaskIt-$FASSUNG-x86_64.AppImage
 
 # Die alte Datei ENTFERNEN statt sie zu ueberschreiben. Laeuft gerade eine
 # AppImage aus dieser Datei, scheitert appimagetool sonst mit
@@ -229,18 +229,18 @@ rm -f $ZIEL
 #
 # ⚠️ DER WIRTSNAME GEHOERT NICHT INS REPOSITORY.
 # Die Veroeffentlichungswache weist Rechnernamen zurueck, zu Recht. Er
-# kommt aus `MASCHERA_UPDATE_URL` oder aus `tools/paket/.env` — beides
+# kommt aus `MASKIT_UPDATE_URL` oder aus `tools/paket/.env` — beides
 # ausserhalb von Git.
 #
 # ⚠️ Fehlt er, wird OHNE Update-Angabe gebaut — und das wird GESAGT. Ein
 # stiller Sprung waere der Fehler: BEREIT melden ueber nichts.
-set -l UPDATE_URL $MASCHERA_UPDATE_URL
+set -l UPDATE_URL $MASKIT_UPDATE_URL
 if test -z "$UPDATE_URL"; and test -f $STAMM/tools/paket/.env
-    set UPDATE_URL (string replace -rf '^MASCHERA_UPDATE_URL=' '' \
+    set UPDATE_URL (string replace -rf '^MASKIT_UPDATE_URL=' '' \
                     < $STAMM/tools/paket/.env | string trim -c '"')
 end
 
-set -l STABIL MASCHERA-latest-x86_64.AppImage
+set -l STABIL MaskIt-latest-x86_64.AppImage
 if test -n "$UPDATE_URL"
     echo "   Update-Adresse: $UPDATE_URL/$STABIL.zsync"
     # ⚠️ `--file-url` RELATIV. Die `.zsync` traegt intern eine `URL:`-Zeile;
@@ -251,7 +251,7 @@ if test -n "$UPDATE_URL"
         $BAU $ZIEL
     or exit 1
 else
-    echo "   ⚠ MASCHERA_UPDATE_URL fehlt — gebaut OHNE Update-Angabe."
+    echo "   ⚠ MASKIT_UPDATE_URL fehlt — gebaut OHNE Update-Angabe."
     echo "     Gearlever findet damit keine Aktualisierung."
     echo "     Setze sie in tools/paket/.env (siehe .env.beispiel)."
     env ARCH=x86_64 appimagetool $BAU $ZIEL
@@ -281,7 +281,7 @@ else if test -z "$UPDATE_URL"
     # fehlende Adresse, und ohne `-u` erzeugt `appimagetool` gar keine
     # `.zsync`. Eine Meldung, die die falsche Ursache nennt, schickt den
     # Naechsten in die Irre; das ist teurer als keine Meldung.
-    echo "   $STABIL verknuepft (keine .zsync — ohne MASCHERA_UPDATE_URL"
+    echo "   $STABIL verknuepft (keine .zsync — ohne MASKIT_UPDATE_URL"
     echo "     erzeugt appimagetool keine)"
 else
     echo "   ⚠ $STABIL verknuepft, aber KEINE .zsync — Adresse ist gesetzt,"

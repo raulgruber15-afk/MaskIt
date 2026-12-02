@@ -184,7 +184,7 @@ def main() -> int:
     ap.add_argument("--data", required=True)
     ap.add_argument("--pack", default="ch")
     ap.add_argument("--regeln", default=None,
-                    help="eigene Regeln, Vorgabe ~/.config/maschera/regeln.yaml")
+                    help="eigene Regeln, Vorgabe ~/.config/maskit/regeln.yaml")
     ap.add_argument("--limit", type=int, default=0, help="0 = alle")
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--no-rules", action="store_true",

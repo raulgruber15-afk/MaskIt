@@ -6,7 +6,7 @@
 # eine Weboberflaeche aus — dort waere ein Fenster sinnlos und wuerde das
 # Abbild um rund 500 MB aufblaehen.
 #
-# Warum es ein eigenes Fenster braucht: MASCHERA verspricht, dass nichts das
+# Warum es ein eigenes Fenster braucht: MaskIt verspricht, dass nichts das
 # Geraet verlaesst. Ein Fenster mit Adresszeile, Lesezeichen und Verlauf
 # sagt das Gegenteil. Das Fenster ist die sichtbare Form des Versprechens.
 #

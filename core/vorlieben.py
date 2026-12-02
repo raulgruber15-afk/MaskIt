@@ -4,7 +4,7 @@
     tags = vorlieben.lade()              # {"DATE", "ORG"}
     vorlieben.speichere({"DATE"}, pack)  # prueft gegen die Taxonomie
 
-Aufbewahrt in `~/.config/maschera/klartext.json` — nicht im Projektbaum.
+Aufbewahrt in `~/.config/maskit/klartext.json` — nicht im Projektbaum.
 Es ist eine Einstellung des Anwenders, keine Eigenschaft des Werkzeugs:
 laege sie im Projekt, wanderte sie mit jeder Kopie mit, und ein Entscheid
 fuer EIN Dokument gaelte stillschweigend fuer alle.

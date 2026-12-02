@@ -1,6 +1,6 @@
 # Neubau
 
-So baut jemand MASCHERA aus diesem Katalog neu auf. Massgeblich sind die Kapitel, die
+So baut jemand MaskIt aus diesem Katalog neu auf. Massgeblich sind die Kapitel, die
 Prüfungen im [Testkatalog](erzeugt/testkatalog.md) sagen, wann ein Schritt fertig ist.
 
 ## Was von aussen nötig ist

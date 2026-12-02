@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""MASCHERA als eigenes Fenster — nicht als Webseite im Browser.
+"""MaskIt als eigenes Fenster — nicht als Webseite im Browser.
 
     python3 app/fenster.py --model runs/ch-v71f
 
-Das ist keine Geschmacksfrage. MASCHERA verspricht, dass nichts das
+Das ist keine Geschmacksfrage. MaskIt verspricht, dass nichts das
 Geraet verlaesst — und ein Fenster mit Adresszeile, Lesezeichen und
 Verlauf sagt genau das Gegenteil. Wer nicht sieht, ob er lokal arbeitet,
 traut dem Versprechen zu Recht nicht.
@@ -15,7 +15,7 @@ Beim Schliessen des Fensters endet der Prozess und damit der Dienst.
 
 ## Adresse und Port
 
-Sie kommen aus `~/.config/maschera/einstellungen.json` — derselben Datei,
+Sie kommen aus `~/.config/maskit/einstellungen.json` — derselben Datei,
 die die Oberflaeche unter «Einstellungen» schreibt. Vorgabe 127.0.0.1:4141.
 
 Laesst sich dort nicht binden, weicht das Fenster auf den naechsten freien
@@ -60,7 +60,7 @@ sys.path.insert(0, str(WURZEL))
 sys.path.insert(0, str(WURZEL / "tools"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-TITEL = "MASCHERA"
+TITEL = "MaskIt"
 
 # Die Zwischenablage darf das Fenster nicht toeten.
 #
@@ -111,30 +111,30 @@ def fassung_lesen() -> str:
 # «Lokale Maskierung», nicht «Pseudonymisierung»: nach aussen heisst es
 # Maskierung; dass das Verfahren fachlich eine Pseudonymisierung ist, steht
 # in SPEC.md. Die Quelle desselben Satzes fuer den Schreibtisch ist
-# `tools/paket/maschera.desktop`.
+# `tools/paket/maskit.desktop`.
 #
 # Alles eingebettet: kein Nachladen von aussen, auch nicht die Schrift. In
 # diesen Sekunden gibt es noch keinen Server, von dem etwas kommen koennte.
 STARTSEITE = """<!doctype html>
-<html__THEMA__ lang="de"><head><meta charset="utf-8"><title>MASCHERA</title>
+<html__THEMA__ lang="de"><head><meta charset="utf-8"><title>MaskIt</title>
 <style>
   /* Dieser Bildschirm ist eigenes HTML in Python und wird weder von
-     `maschera.css` noch von den Farbpruefungen fuer Blatt und Skript
+     `maskit.css` noch von den Farbpruefungen fuer Blatt und Skript
      erfasst. Deshalb hier dieselbe Bauart wie im Blatt: Marken oben,
      zwei Einhaengepunkte darunter, EINE Liste. `test_fenster.py`
      Punkt 19 verlangt beide. */
-  :root{--grund:#fff;--schrift:#1d1f20;--matt:#5c5c60;--leise:#8c8c90;
-        --balken:#e7e7ea;--balkenkante:#b7b7ba;--balkenzug:#24523a;
+  :root{--grund:#fff;--schrift:#16213a;--matt:#55607a;--leise:#8790a3;
+        --balken:#e7e7ea;--balkenkante:#b7b7ba;--balkenzug:#0e7a6e;
         --aufschrift:#fff;--fehler:#c0392b}
   @media (prefers-color-scheme: dark){
     :root:not([data-thema="hell"]){
-      --grund:#1a1917;--schrift:#ece9e3;--matt:#a5a29b;--leise:#7d7972;
-      --balken:#2b2a27;--balkenkante:#423f3b;--balkenzug:#4e9a6c;
-      --aufschrift:#12211a;--fehler:#e8836f}}
+      --grund:#151a24;--schrift:#e6e9ef;--matt:#9aa3b2;--leise:#6f7888;
+      --balken:#232a37;--balkenkante:#3a4354;--balkenzug:#3fb8a6;
+      --aufschrift:#0b1f1c;--fehler:#e8836f}}
   :root[data-thema="dunkel"]{
-    --grund:#1a1917;--schrift:#ece9e3;--matt:#a5a29b;--leise:#7d7972;
-    --balken:#2b2a27;--balkenkante:#423f3b;--balkenzug:#4e9a6c;
-    --aufschrift:#12211a;--fehler:#e8836f}
+    --grund:#151a24;--schrift:#e6e9ef;--matt:#9aa3b2;--leise:#6f7888;
+    --balken:#232a37;--balkenkante:#3a4354;--balkenzug:#3fb8a6;
+    --aufschrift:#0b1f1c;--fehler:#e8836f}
   html,body{height:100%;margin:0}
   body{display:flex;align-items:center;justify-content:center;
        background:var(--grund);color:var(--schrift);
@@ -147,8 +147,8 @@ STARTSEITE = """<!doctype html>
          padding:2rem 1.25rem;text-align:center}
   .zeile{display:flex;align-items:center;gap:1.25rem}
   svg{display:block;width:4.5rem;height:auto;max-width:100%}
-  .marke{font-size:2.25rem;letter-spacing:.1em;font-weight:400}
-  .marke b{font-weight:700}
+  .marke{font-size:2.25rem;letter-spacing:-.01em;font-weight:500}
+  .marke b{font-weight:700;color:var(--balkenzug)}
   /* ⚠️ LINKSBUENDIG, nicht mittig. `.mitte` zentriert alles, und damit
      stand der Satz mittig zur Wortmarke statt unter ihrem ersten
      Buchstaben — er ragte links darueber hinaus und sah verrissen aus.
@@ -246,7 +246,7 @@ STARTSEITE = """<!doctype html>
   <div class="zeile">
     __MASKE__
     <div>
-      <div class="marke">MAS<b>CH</b>ERA</div>
+      <div class="marke">Mask<b>It</b></div>
       <p class="satz" id="unter">__SATZ__</p>
     </div>
   </div>
@@ -346,7 +346,7 @@ function malen() {
 
 /* ⚠️ `createElement` und `textContent`, nie `innerHTML` mit Werten. Hier
    kommen `quelle` und `ziel` aus einer Datei auf der Platte — dieselbe
-   Regel wie in `maschera.js`, und sie kennt keine Ausnahme. */
+   Regel wie in `maskit.js`, und sie kennt keine Ausnahme. */
 for (const code of ["de", "fr", "it", "en"]) {
   const k = document.createElement("button");
   k.textContent = code;
@@ -419,7 +419,7 @@ schritt("__SCHRITT__");
 
 # Der Startbildschirm spricht vier Sprachen — die zuletzt gewaehlte.
 #
-# Er ist die einzige Stelle, die ihre Sprache nicht aus `maschera.js`
+# Er ist die einzige Stelle, die ihre Sprache nicht aus `maskit.js`
 # holen kann: er steht, bevor die Oberflaeche geladen ist. Deshalb liest er
 # die Einstellung direkt. Die Saetze unten stehen in keiner anderen Datei.
 #
@@ -432,20 +432,20 @@ START_SAETZE = {
         "laden": "Lokales KI-Modell wird geladen …",
         "erster": "Der erste Start dauert etwas länger.",
         "w_titel": "Willkommen",
-        "w_text": "MASCHERA ersetzt Personendaten in einem Text durch "
+        "w_text": "MaskIt ersetzt Personendaten in einem Text durch "
                   "Platzhalter, damit du ihn einem KI-Werkzeug geben "
                   "kannst, ohne die Daten preiszugeben. Die Antwort setzt "
-                  "MASCHERA anschliessend wieder zurück.",
+                  "MaskIt anschliessend wieder zurück.",
         "w_sprache": "Sprache",
         "w_weiter": "Weiter",
         "m_titel": "Es fehlt noch das Sprach-Modell",
-        "m_text": "Diese Version von MASCHERA benötigt noch das "
+        "m_text": "Diese Version von MaskIt benötigt noch das "
                   "eigentliche Sprach-Modell ({name}, {gb} GB) für die "
                   "lokale Verarbeitung auf diesem Gerät.",
         "m_quelle": "Quelle",
         "m_ziel": "Ziel",
         "m_danach": "Nach dem Download und der Qualitätsprüfung des "
-                    "Modells läuft MASCHERA komplett offline bzw. lokal "
+                    "Modells läuft MaskIt komplett offline bzw. lokal "
                     "auf diesem Gerät, also auch ohne Internet-Verbindung.",
         "m_kosten": "Es werden rund {gb} GB heruntergeladen. Mit Mobilfunk "
                     "und/oder Roaming entstehen womöglich echte "
@@ -453,7 +453,7 @@ START_SAETZE = {
         "m_holen": "Jetzt herunterladen",
         "m_spaeter": "Später",
         "m_laedt": "Wird heruntergeladen und geprüft …",
-        "m_ende": "Ohne Modell kein Betrieb. MASCHERA schliesst sich und "
+        "m_ende": "Ohne Modell kein Betrieb. MaskIt schliesst sich und "
                   "fragt beim nächsten Start wieder.",
         "m_f_abgebrochen":
             "Abgebrochen. Es liegt nichts Halbes auf der Platte.",
@@ -482,20 +482,20 @@ START_SAETZE = {
         "laden": "Chargement du modèle d’IA local …",
         "erster": "Le premier démarrage prend un peu plus de temps.",
         "w_titel": "Bienvenue",
-        "w_text": "MASCHERA remplace les données personnelles d’un texte "
+        "w_text": "MaskIt remplace les données personnelles d’un texte "
                   "par des marqueurs, pour que tu puisses le confier à un "
-                  "outil d’IA sans divulguer ces données. MASCHERA "
+                  "outil d’IA sans divulguer ces données. MaskIt "
                   "rétablit ensuite les valeurs dans la réponse.",
         "w_sprache": "Langue",
         "w_weiter": "Continuer",
         "m_titel": "Le modèle linguistique manque encore",
-        "m_text": "Cette version de MASCHERA a encore besoin du modèle "
+        "m_text": "Cette version de MaskIt a encore besoin du modèle "
                   "linguistique ({name}, {gb} Go) pour le traitement "
                   "local sur cet appareil.",
         "m_quelle": "Source",
         "m_ziel": "Destination",
         "m_danach": "Après le téléchargement et la vérification du "
-                    "modèle, MASCHERA fonctionne entièrement en local sur "
+                    "modèle, MaskIt fonctionne entièrement en local sur "
                     "cet appareil, donc aussi sans connexion Internet.",
         "m_kosten": "Environ {gb} Go seront téléchargés. En itinérance ou "
                     "via le réseau mobile, cela peut entraîner de vrais "
@@ -503,7 +503,7 @@ START_SAETZE = {
         "m_holen": "Télécharger maintenant",
         "m_spaeter": "Plus tard",
         "m_laedt": "Téléchargement et vérification …",
-        "m_ende": "Pas de modèle, pas de fonctionnement. MASCHERA se "
+        "m_ende": "Pas de modèle, pas de fonctionnement. MaskIt se "
                   "ferme et redemandera au prochain démarrage.",
         "m_f_abgebrochen":
             "Interrompu. Rien d’incomplet ne reste sur le disque.",
@@ -532,19 +532,19 @@ START_SAETZE = {
         "laden": "Caricamento del modello IA locale …",
         "erster": "Il primo avvio richiede un po’ più di tempo.",
         "w_titel": "Benvenuto",
-        "w_text": "MASCHERA sostituisce i dati personali di un testo con "
+        "w_text": "MaskIt sostituisce i dati personali di un testo con "
                   "segnaposto, così puoi darlo a uno strumento di IA "
-                  "senza rivelarli. Poi MASCHERA ripristina i valori "
+                  "senza rivelarli. Poi MaskIt ripristina i valori "
                   "nella risposta.",
         "w_sprache": "Lingua",
         "w_weiter": "Avanti",
         "m_titel": "Manca ancora il modello linguistico",
-        "m_text": "Questa versione di MASCHERA ha ancora bisogno del "
+        "m_text": "Questa versione di MaskIt ha ancora bisogno del "
                   "modello linguistico ({name}, {gb} GB) per "
                   "l’elaborazione locale su questo dispositivo.",
         "m_quelle": "Fonte",
         "m_ziel": "Destinazione",
-        "m_danach": "Dopo il download e la verifica del modello, MASCHERA "
+        "m_danach": "Dopo il download e la verifica del modello, MaskIt "
                     "funziona completamente in locale su questo "
                     "dispositivo, quindi anche senza connessione a "
                     "Internet.",
@@ -554,7 +554,7 @@ START_SAETZE = {
         "m_holen": "Scarica ora",
         "m_spaeter": "Più tardi",
         "m_laedt": "Download e verifica in corso …",
-        "m_ende": "Senza modello non si lavora. MASCHERA si chiude e "
+        "m_ende": "Senza modello non si lavora. MaskIt si chiude e "
                   "chiederà di nuovo al prossimo avvio.",
         "m_f_abgebrochen":
             "Interrotto. Sul disco non resta nulla di incompleto.",
@@ -583,19 +583,19 @@ START_SAETZE = {
         "laden": "Loading local AI model …",
         "erster": "The first start takes a little longer.",
         "w_titel": "Welcome",
-        "w_text": "MASCHERA replaces personal data in a text with "
+        "w_text": "MaskIt replaces personal data in a text with "
                   "placeholders, so you can hand it to an AI tool without "
-                  "giving the data away. MASCHERA then puts the real "
+                  "giving the data away. MaskIt then puts the real "
                   "values back into the answer.",
         "w_sprache": "Language",
         "w_weiter": "Continue",
         "m_titel": "The language model is still missing",
-        "m_text": "This version of MASCHERA still needs the language "
+        "m_text": "This version of MaskIt still needs the language "
                   "model ({name}, {gb} GB) for local processing on this "
                   "device.",
         "m_quelle": "Source",
         "m_ziel": "Target",
-        "m_danach": "After the download and the integrity check, MASCHERA "
+        "m_danach": "After the download and the integrity check, MaskIt "
                     "runs completely locally on this device, also "
                     "without an internet connection.",
         "m_kosten": "About {gb} GB will be downloaded. On mobile data "
@@ -603,7 +603,7 @@ START_SAETZE = {
         "m_holen": "Download now",
         "m_spaeter": "Later",
         "m_laedt": "Downloading and verifying …",
-        "m_ende": "No model, no operation. MASCHERA closes and will ask "
+        "m_ende": "No model, no operation. MaskIt closes and will ask "
                   "again on the next start.",
         "m_f_abgebrochen":
             "Cancelled. Nothing half-finished is left on disk.",
@@ -746,7 +746,7 @@ def berechtigungen_richten() -> str:
 #     Oberflaeche laedt ueber einen `blob:`-Verweis herunter, und dessen
 #     Pfad ist eine nackte UUID. Der richtige Name steht in
 #     `downloadFileName()` — Qt fuellt ihn aus dem `download`-Merkmal des
-#     Verweises, und genau das setzt `maschera.js`.
+#     Verweises, und genau das setzt `maskit.js`.
 #   * Wer den Dialog abbricht, liesse die Anfrage haengen. Ohne `cancel()`
 #     wartet Qt auf eine Entscheidung, die nie kommt.
 #
@@ -786,7 +786,7 @@ def downloads_richten() -> str:
         except Exception:  # noqa: BLE001
             pass
         if not name:
-            name = "maschera"
+            name = "maskit"
 
         titel = SPEICHERN_UNTER.get(start_sprache(), SPEICHERN_UNTER["de"])
         ziel, _ = QFileDialog.getSaveFileName(
@@ -1041,7 +1041,7 @@ def neustart_ausloesen(fenster) -> None:
 
 
 def port_uebersteuerung(umgebung=None) -> int | None:
-    """`MASCHERA_PORT` — eine Uebersteuerung fuer DIESEN einen Start.
+    """`MASKIT_PORT` — eine Uebersteuerung fuer DIESEN einen Start.
 
     ⚠️ Das `AppRun` versprach sie («nur als ausdrueckliche Uebersteuerung fuer
     diesen einen Start») und gab sie als `--port` an `fenster.py` weiter, das
@@ -1052,7 +1052,7 @@ def port_uebersteuerung(umgebung=None) -> int | None:
     Gueltig ist eine ganze Zahl von 1 bis 65535; alles andere wird ignoriert
     (und gemeldet), damit ein Tippfehler nicht den Start verhindert.
     """
-    roh = (os.environ if umgebung is None else umgebung).get("MASCHERA_PORT")
+    roh = (os.environ if umgebung is None else umgebung).get("MASKIT_PORT")
     if not roh:
         return None
     try:
@@ -1060,7 +1060,7 @@ def port_uebersteuerung(umgebung=None) -> int | None:
     except ValueError:
         port = 0
     if not 1 <= port <= 65535:
-        print(f"  ⚠ MASCHERA_PORT={roh!r} ist keine Portnummer, ignoriert.")
+        print(f"  ⚠ MASKIT_PORT={roh!r} ist keine Portnummer, ignoriert.")
         return None
     return port
 
@@ -1092,7 +1092,7 @@ def neu_starten() -> None:
     befehl = neustart_befehl(sys.argv, sys.executable,
                              bool(getattr(sys, "frozen", False)),
                              os.environ.get("APPIMAGE"), os.getpid())
-    print(f"MASCHERA: Neustart: {' '.join(befehl)}")
+    print(f"MaskIt: Neustart: {' '.join(befehl)}")
     optionen: dict = {"stdin": subprocess.DEVNULL,
                       "stdout": subprocess.DEVNULL,
                       "stderr": subprocess.DEVNULL, "close_fds": True}
@@ -1149,7 +1149,7 @@ def tray_windows_bauen(fenster, sprache: str = "de"):
     menu = pystray.Menu(
         pystray.MenuItem(zeigen_wort, zeigen, default=True),
         pystray.MenuItem(beenden_wort, beenden))
-    icon = pystray.Icon("maschera", bild, TITEL, menu)
+    icon = pystray.Icon("maskit", bild, TITEL, menu)
     icon.run_detached()
     return icon
 
@@ -1200,16 +1200,16 @@ def fenster_umschalten(w) -> str:
         # Die Lage trotzdem merken. Unter X11 stellt `restoreGeometry` sie wieder
         # her; unter Wayland ist es ein Sicherheitsnetz, das nichts kostet.
         try:
-            w._maschera_lage = w.saveGeometry()
+            w._maskit_lage = w.saveGeometry()
         except Exception:  # noqa: BLE001
-            w._maschera_lage = None
+            w._maskit_lage = None
         w.hide()
         return "versteckt"
 
     w.showNormal()
     # Nach `showNormal()`: auf ein unsichtbares Fenster wirkt
     # `restoreGeometry` nicht.
-    lage = getattr(w, "_maschera_lage", None)
+    lage = getattr(w, "_maskit_lage", None)
     if lage:
         try:
             w.restoreGeometry(lage)
@@ -1236,7 +1236,7 @@ def symbol_richten() -> str:
     sicht = getattr(schicht, "BrowserView", None)
     if sicht is None:
         return "keine WebEngine-Schicht, kein Symbol"
-    if getattr(sicht, "_maschera_symbol", False):
+    if getattr(sicht, "_maskit_symbol", False):
         return "schon gerichtet"
 
     alt = sicht.__init__
@@ -1266,7 +1266,7 @@ def symbol_richten() -> str:
             print(f"  ⚠ Fenstersymbol nicht gesetzt ({type(e).__name__}: {e})")
 
     sicht.__init__ = __init__
-    sicht._maschera_symbol = True
+    sicht._maskit_symbol = True
     return "Maske als Fenstersymbol"
 
 
@@ -1286,7 +1286,7 @@ def zeigen_richten() -> str:
     sicht = getattr(schicht, "BrowserView", None)
     if sicht is None:
         return "keine WebEngine-Schicht, kein Einmal-Start"
-    if getattr(sicht, "_maschera_zeigen", False):
+    if getattr(sicht, "_maskit_zeigen", False):
         return "schon gerichtet"
 
     alt = sicht.__init__
@@ -1308,13 +1308,13 @@ def zeigen_richten() -> str:
             takt = QTimer(self)
             takt.timeout.connect(nachsehen)
             takt.start(250)
-            self._maschera_takt = takt
+            self._maskit_takt = takt
         except Exception as e:  # noqa: BLE001
             print(f"  ⚠ Einmal-Start nicht am Fenster "
                   f"({type(e).__name__}: {e})")
 
     sicht.__init__ = __init__
-    sicht._maschera_zeigen = True
+    sicht._maskit_zeigen = True
     return "zweiter Start zeigt dieses Fenster"
 
 
@@ -1325,7 +1325,7 @@ def tray_richten(sprache: str = "de") -> str:
     sicht = getattr(schicht, "BrowserView", None)
     if sicht is None:
         return "keine WebEngine-Schicht, kein Ablagefach"
-    if getattr(sicht, "_maschera_tray", False):
+    if getattr(sicht, "_maskit_tray", False):
         return "schon gerichtet"
 
     alt = sicht.__init__
@@ -1347,13 +1347,13 @@ def tray_richten(sprache: str = "de") -> str:
             self.close()
 
         try:
-            self._maschera_tray = tray_bauen(
+            self._maskit_tray = tray_bauen(
                 self, lambda: fenster_umschalten(self), beenden, sprache)
         except Exception as e:  # noqa: BLE001
             print(f"  ⚠ Ablagefach nicht gebaut ({type(e).__name__}: {e})")
 
     sicht.__init__ = __init__
-    sicht._maschera_tray = True
+    sicht._maskit_tray = True
     return "Ablagefach am Fenster, auf dem Hauptfaden"
 
 
@@ -1382,7 +1382,7 @@ def naechster_freier(adresse: str, port: int, weite: int = 50) -> int | None:
     Einstellungen, und die Wahl wird gesichert.
 
     ⚠️ Das ist nur tragbar, weil `core/einmalig.py` VORHER prueft, ob
-    MASCHERA schon laeuft. Ein belegter Port heisst hier: ein ANDERES
+    MaskIt schon laeuft. Ein belegter Port heisst hier: ein ANDERES
     Programm. Ohne die Einmal-Pruefung suchte sich jeder weitere Start
     seinen eigenen Port — so gingen einmal drei Fenster auf.
     """
@@ -1462,9 +1462,9 @@ class Onboarding:
         BEENDEN.set()
         faden = self._faden
         if faden is not None and faden.is_alive():
-            print("MASCHERA: Abbruch, es wird aufgeraeumt …")
+            print("MaskIt: Abbruch, es wird aufgeraeumt …")
             faden.join(timeout=15)
-        print("MASCHERA: ohne Modell kein Betrieb. Beendet.")
+        print("MaskIt: ohne Modell kein Betrieb. Beendet.")
         # ⚠️ Damit `laden_und_starten` nicht ewig auf das Onboarding
         # wartet. Es prueft danach `BEENDEN` und kehrt zurueck.
         self._weiter.set()
@@ -1622,7 +1622,7 @@ def main() -> int:
             # Kein schlankes Paket ohne Fenster: `--im-browser` hat keine
             # Anzeigeschicht fuer das Onboarding, und ungefragt zu holen ist
             # ausgeschlossen. Also wird gesagt, was zu tun ist.
-            print(f"MASCHERA: das Modell {_m['name']} fehlt "
+            print(f"MaskIt: das Modell {_m['name']} fehlt "
                   f"({_modell.groesse(_m) / 1e9:.1f} GB).")
             print("  Ohne Fenster wird nicht gefragt und deshalb auch "
                   "nicht geholt.")
@@ -1684,7 +1684,7 @@ def main() -> int:
                     args.regeln)
         dienst = baue_mit_oberflaeche(z)
 
-        print(f"MASCHERA {VERSION} · Pack {args.pack} · "
+        print(f"MaskIt {VERSION} · Pack {args.pack} · "
               f"Labelvertrag {z.pack.get_label_hash()[:8]}")
         if z.ohne_modell:
             # Auch im Fenster: `--ohne-modell` ist kein Betriebszustand, und die
@@ -1746,7 +1746,7 @@ def main() -> int:
             print(f"  ✖ Start fehlgeschlagen: {type(e).__name__}: {e}")
             fenster.load_html(
                 "<body style='font-family:system-ui;padding:2rem;"
-                "line-height:1.5'><h2>MASCHERA konnte nicht starten</h2>"
+                "line-height:1.5'><h2>MaskIt konnte nicht starten</h2>"
                 f"<p><b>{type(e).__name__}</b></p><pre style='white-space:"
                 f"pre-wrap'>{e}</pre></body>")
 
@@ -1762,7 +1762,7 @@ def main() -> int:
     ueberstimmt = port_uebersteuerung()
     if ueberstimmt is not None:
         port = ueberstimmt
-        print(f"  MASCHERA_PORT: Port {port} nur fuer diesen Start.")
+        print(f"  MASKIT_PORT: Port {port} nur fuer diesen Start.")
 
     # Laeuft schon eine? Gefragt wird VOR dem Modell — das laedt Sekunden,
     # und ein zweiter Start soll in einem Wimpernschlag wieder weg sein. Die
@@ -1774,7 +1774,7 @@ def main() -> int:
     if not args.im_browser:
         from core import einmalig
         if einmalig.laeuft_schon():
-            print("MASCHERA laeuft bereits. Das laufende Fenster kommt "
+            print("MaskIt laeuft bereits. Das laufende Fenster kommt "
                   "nach vorne.")
             return 0
         einmalig.horche(ZEIGEN.set)
@@ -1833,7 +1833,7 @@ def main() -> int:
     except ImportError as e:
         return im_browser(f"`pywebview` fehlt ({e})")
 
-    # Schalter von pywebview, auf die MASCHERA baut, AUSDRUECKLICH gesetzt
+    # Schalter von pywebview, auf die MaskIt baut, AUSDRUECKLICH gesetzt
     # (Feedback 26.10.2026). `ALLOW_DOWNLOADS` steht seit pywebview 6 auf
     # `False`: dann verbindet `qt.py` `downloadRequested` gar nicht, Edge
     # bricht ab, WebKit ignoriert — jeder Download-Knopf tat still nichts,

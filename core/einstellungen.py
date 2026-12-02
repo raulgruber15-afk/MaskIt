@@ -4,14 +4,14 @@
     e = einstellungen.lade()
     einstellungen.speichere(e)      # prueft, bevor es schreibt
 
-Aufbewahrt in `~/.config/maschera/einstellungen.json`.
+Aufbewahrt in `~/.config/maskit/einstellungen.json`.
 
 Der Grundsatz dazu: **Nichts wird geschrieben ausser den Einstellungen des
-Anwenders**, alle nach `~/.config/maschera/`, alle nur auf ausdruecklichen
+Anwenders**, alle nach `~/.config/maskit/`, alle nur auf ausdruecklichen
 Befehl. Kein Dokumentinhalt, kein Woerterbuch, kein Protokoll.
 
 **Keine Geheimnisse.** Es gibt kein Feld fuer Endpunkt, Modell oder
-API-Schluessel: MASCHERA sendet nichts selbst (`/api/senden` gibt es
+API-Schluessel: MaskIt sendet nichts selbst (`/api/senden` gibt es
 nicht), und ein Schluessel laege sonst im Klartext auf der Platte, ohne
 etwas zu bewirken.
 """
@@ -27,7 +27,7 @@ PFAD = pfade.konfig("einstellungen.json")
 MAX_DIENSTE = 20
 ERLAUBTE_SCHEMATA = ("https://", "http://")
 
-# Die erlaubten Schriftgroessen. Dieselbe Liste steht in `maschera.js`,
+# Die erlaubten Schriftgroessen. Dieselbe Liste steht in `maskit.js`,
 # im Auswahlfeld von `index.html` und im Vertrag `docs/API_OBERFLAECHE.md`;
 # `tests/test_api.py` Punkt 17 haelt die vier Stellen zusammen.
 GROESSEN = (70, 80, 90, 100, 110, 125, 140)

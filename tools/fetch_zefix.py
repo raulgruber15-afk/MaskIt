@@ -120,7 +120,7 @@ def ask(query: str, timeout: int, verbose: bool = True) -> list[list[str]]:
             try:
                 headers = {
                     "Accept": "text/csv",
-                    "User-Agent": "MASCHERA/0.1 (Nomenklaturaufbau; CH Country Pack)",
+                    "User-Agent": "MaskIt/0.1 (Nomenklaturaufbau; CH Country Pack)",
                 }
                 if method == "POST":
                     data = urllib.parse.urlencode({"query": query}).encode()

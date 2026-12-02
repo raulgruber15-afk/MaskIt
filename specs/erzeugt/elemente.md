@@ -47,19 +47,16 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `kopieren-orig-text` | `span` |  |
 | `knopf-maskieren` | `button` | tat haupt weit |
 | `maskieren-text` | `span` |  |
-| `b05` | `div` | bereich fertig |
-| `titel-05` | `span` | bereich-titel |
-| `gut05` | `span` | gutzeile |
-| `zahl-05` | `span` | bereich-zahl |
-| `offen05` | `div` |  |
-| `leer-05` | `p` | leer |
-| `final` | `textarea` |  |
-| `knopf-leeren-final` | `button` | imfeld loeschen |
-| `leeren-final-text` | `span` |  |
-| `knopf-herunter-final` | `button` | imfeld |
-| `herunter-final-text` | `span` |  |
-| `knopf-final-kopieren` | `button` | tat haupt breit |
-| `final-kopieren-text` | `span` |  |
+| `b04` | `div` | bereich hinaus |
+| `titel-04` | `span` | bereich-titel |
+| `meldung-04` | `span` | kopfmeldung |
+| `antwort04` | `textarea` |  |
+| `knopf-einpflegen04` | `button` | tat einpflegen weit |
+| `einpflegen04-text` | `span` |  |
+| `knopf-leeren-antwort` | `button` | imfeld loeschen |
+| `leeren-antwort-text` | `span` |  |
+| `knopf-einfuegen-antwort` | `button` | imfeld |
+| `einfuegen-antwort-text` | `span` |  |
 | `knopf-neu-unten` | `button` | tat haupt neu-unten |
 | `neu-unten-text` | `span` |  |
 | `b02` | `div` | bereich |
@@ -80,6 +77,21 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `kopieren-text` | `span` |  |
 | `knopf-uebernahme` | `button` | tat haupt weit |
 | `uebernahme-text` | `span` |  |
+| `b05` | `div` | bereich fertig |
+| `titel-05` | `span` | bereich-titel |
+| `gut05` | `span` | gutzeile |
+| `zahl-05` | `span` | bereich-zahl |
+| `offen05` | `div` |  |
+| `leer-05` | `p` | leer |
+| `final` | `textarea` |  |
+| `knopf-leeren-final` | `button` | imfeld loeschen |
+| `leeren-final-text` | `span` |  |
+| `knopf-herunter-final` | `button` | imfeld |
+| `herunter-final-text` | `span` |  |
+| `knopf-final-kopieren` | `button` | tat haupt breit |
+| `final-kopieren-text` | `span` |  |
+| `einpflegen-zeile` | `p` | einpflegen-zeile |
+| `einpflegen-zeile-text` | `span` |  |
 | `bvok` | `div` | bereich vokabular |
 | `titel-vokabular` | `span` | bereich-titel |
 | `meldung-vok` | `span` | kopfmeldung |
@@ -123,18 +135,6 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `senden-text` | `span` |  |
 | `knopf-dienstmenu` | `button` | tat senden pfeil |
 | `dienstmenu` | `div` | dienstmenu |
-| `b04` | `div` | bereich hinaus |
-| `titel-04` | `span` | bereich-titel |
-| `meldung-04` | `span` | kopfmeldung |
-| `antwort04` | `textarea` |  |
-| `knopf-einpflegen04` | `button` | tat einpflegen weit |
-| `einpflegen04-text` | `span` |  |
-| `knopf-leeren-antwort` | `button` | imfeld loeschen |
-| `leeren-antwort-text` | `span` |  |
-| `knopf-einfuegen-antwort` | `button` | imfeld |
-| `einfuegen-antwort-text` | `span` |  |
-| `einpflegen-zeile` | `p` | einpflegen-zeile |
-| `einpflegen-zeile-text` | `span` |  |
 | `fuss-links` | `span` |  |
 | `fuss-status` | `span` |  |
 | `version` | `span` |  |

@@ -3,7 +3,7 @@
 
     python3 tests/test_specs.py
 
-Der Katalog soll reichen, um MASCHERA neu zu bauen. Das haelt er nur, wenn
+Der Katalog soll reichen, um MaskIt neu zu bauen. Das haelt er nur, wenn
 er nicht zurueckbleibt: `SPEC.md` stand vom 26.9. bis 30.10.2026 still, und nichts
 schlug an. Hier schlaegt es an.
 
@@ -215,7 +215,7 @@ _steht("specs/10_oberflaeche.md",
        f"{WIDGET_RAHMEN} Rahmen)",
        f"Grösse {GROESSEN[0]} bis {GROESSEN[-1]} %")
 
-_js = _lies("app/static/maschera.js")
+_js = _lies("app/static/maskit.js")
 _weg = re.findall(r'"([\w-]+)"', re.search(
     r"const ARBEITSWEG = \[(.*?)\];", _js, re.S).group(1))
 _stand = _lies("specs/10_oberflaeche.md").split("## Tastatur")[1]

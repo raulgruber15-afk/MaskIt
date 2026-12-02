@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MASCHERA</title>
+<title>MaskIt</title>
 <!-- Five numbered areas, three columns. 05 sits under 01: that is where
      the flow comes back. 03 and 04 are the only ones that leave the device. -->
 <!-- One mask file for header, start screen and app icon. -->
 <link rel="icon" href="maske.svg">
 <!-- .ico for browsers that cannot use SVG. Built by tools/favicon_bauen.fish. -->
 <link rel="alternate icon" href="favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="stylesheet" href="maschera.css">
+<link rel="stylesheet" href="maskit.css">
 </head>
 <body>
 
@@ -23,7 +23,7 @@
     <div class="zeile">
       <img class="maske" src="maske.svg" alt="">
       <div>
-        <div class="marke">MAS<b>CH</b>ERA</div>
+        <div class="marke">Mask<b>It</b></div>
         <!-- Filled from spruch1/spruch2, four languages. -->
         <p class="spruch" id="start-spruch"></p>
       </div>
@@ -43,9 +43,8 @@
   <!-- Clicking the mark starts over, exactly like the New button. -->
   <button class="links" id="knopf-marke" type="button">
     <i class="logo"></i>
-    <div class="marke">MAS<b>CH</b>ERA</div>
-    <div class="spruch" id="spruch">Maskiere deine Daten, bevor du sie mit
-      anderen teilst! · Lokales Modell · DSG / GDPR</div>
+    <div class="marke">Mask<b>It</b></div>
+    <div class="spruch" id="spruch">Personendaten schützen, bevor sie zur KI gehen. · Lokales Modell · DSG / GDPR</div>
   </button>
   <!-- Test stage only (teststufeZeigen()): "TEST" centred, same type as
        the wordmark. -->
@@ -59,7 +58,7 @@
       <button data-sprache="en">EN</button>
     </div>
     <!-- Narrow screens only (since 2.1): the same choice as a pulldown.
-         maschera.css swaps the two; spracheWaehlen() keeps them in step. -->
+         maskit.css swaps the two; spracheWaehlen() keeps them in step. -->
     <select class="sprachwahl" id="sprachwahl" aria-label="Sprache">
       <option value="de">DE</option>
       <option value="fr">FR</option>
@@ -85,7 +84,7 @@
   </div>
 </header>
 
-<!-- Steps (since 2.0, UX design): filled by maschera.js, follow the work
+<!-- Steps (since 2.0, UX design): filled by maskit.js, follow the work
      and jump to the tile on click. -->
 <!-- «Neu» stands in front of the steps (since 25.11.2026, feedback): at
      the bottom of tile 01 it got lost. zeichneSchritte() keeps it as the
@@ -356,7 +355,7 @@
   </div>
 
   <!-- Nicht mehr sichtbar (Promptzusammenfuehrung, Vokabular). Die Elemente
-       bleiben im Dokument, weil maschera.js sie anspricht. -->
+       bleiben im Dokument, weil maskit.js sie anspricht. -->
   <div class="spalte weg" hidden aria-hidden="true">
     <div id="bvok" class="bereich vokabular">
       <div class="bereich-kopf breit">
@@ -534,7 +533,7 @@
 </main>
 
 <footer>
-  <span id="fuss-links">MASCHERA · Verarbeitung auf diesem Gerät ·
+  <span id="fuss-links">MaskIt · Verarbeitung auf diesem Gerät ·
     kein Upload ohne Klick</span>
   <span id="fuss-status"></span>
   <!-- Filled from /api/zustand. -->
@@ -543,7 +542,7 @@
 
 <!-- ===== Settings ===== -->
 <!-- Help and imprint ship inside the package, never fetched. The body is
-     filled by maschera.js so all four languages come from one source. -->
+     filled by maskit.js so all four languages come from one source. -->
 <div class="einst-hintergrund" id="seite" hidden>
   <div class="einst" role="dialog" aria-modal="true"
        aria-labelledby="seite-titel">
@@ -558,7 +557,7 @@
 </div>
 
 <!-- Welcome screen (since 2.2): five strengths and a closing page. Pages
-     come from seiten.js, built by maschera.js without innerHTML. -->
+     come from seiten.js, built by maskit.js without innerHTML. -->
 <div class="einst-hintergrund" id="willkommen" hidden>
   <div class="einst willkommen" role="dialog" aria-modal="true"
        aria-labelledby="willkommen-titel">
@@ -593,7 +592,7 @@
 
 <!-- How-to (since 2.5): masking, changing the type and removing masks in
      the masked text and in the vocabulary. Same frame as the welcome
-     screen; the small scenes are built by maschera.js without innerHTML. -->
+     screen; the small scenes are built by maskit.js without innerHTML. -->
 <div class="einst-hintergrund" id="anleitung" hidden>
   <div class="einst willkommen anleitung" role="dialog" aria-modal="true"
        aria-labelledby="anleitung-titel">
@@ -670,7 +669,7 @@
         <div class="einst-zeile">
           <!-- A row of buttons, not a select: an <option> cannot carry an
              SVG, and the language row next to it is already built this
-             way. The icons are filled in by maschera.js from one source. -->
+             way. The icons are filled in by maskit.js from one source. -->
           <div class="feld">
             <span id="einst-thema-etikett">Farben</span>
             <div class="themawahl" id="einst-thema" role="radiogroup">
@@ -696,7 +695,7 @@
           <label class="feld">
             <span id="einst-schriftart-etikett">Schriftfamilie</span>
             <!-- Each option is set in the face it names: showing beats
-               labelling. The families repeat SCHRIFTEN in maschera.js;
+               labelling. The families repeat SCHRIFTEN in maskit.js;
                test_api point 21 holds the two together. -->
             <select id="einst-schriftart" class="schriftwahl">
               <option value="werk">IBM Plex</option>
@@ -724,7 +723,7 @@
         </div>
       </section>
 
-      <!-- Window-only switches. maschera.js hides the whole section in the
+      <!-- Window-only switches. maskit.js hides the whole section in the
          browser: a switch that does nothing is worse than none. -->
       <section class="einst-teil" id="teil-allgemein" hidden>
         <h3 id="einst-allgemein-titel">Allgemein</h3>
@@ -744,7 +743,7 @@
       </section>
 
       <!-- Window-only as well: in the browser the page is already served
-         by the service it would configure. maschera.js hides it there. -->
+         by the service it would configure. maskit.js hides it there. -->
       <section class="einst-teil" id="teil-server" hidden>
         <h3 id="einst-server-titel">Server</h3>
         <p class="einst-hilfe" id="einst-server-hilfe">Adresse und Port des
@@ -772,7 +771,7 @@
       <section class="einst-teil">
         <h3 id="einst-dienste-titel">Dienste</h3>
         <p class="einst-hilfe" id="einst-dienste-hilfe">Diese Dienste stehen
-          im Menü neben dem Sendeknopf. Beim Kopieren öffnet MASCHERA die
+          im Menü neben dem Sendeknopf. Beim Kopieren öffnet MaskIt die
           Adresse des gewählten Dienstes. Der zuletzt gewählte bleibt auch
           für künftige Sitzungen gespeichert.</p>
         <div id="einst-dienste"></div>
@@ -798,7 +797,7 @@
       <section class="einst-teil">
         <h3 id="einst-klartext-titel">Klartext-Tags</h3>
         <p class="einst-hilfe" id="einst-klartext-hilfe">Wähle die Typen,
-          die MASCHERA nie maskieren soll. Sie werden weiter erkannt,
+          die MaskIt nie maskieren soll. Sie werden weiter erkannt,
           bleiben im Text aber stehen. Das gilt für jedes Dokument, bis
           du sie wieder abwählst.</p>
         <div class="tagliste" id="einst-tags"></div>
@@ -846,12 +845,12 @@
 <div class="kachel-grund" id="kachel-grund"></div>
 <div class="kontext" id="kontext" hidden></div>
 <!-- Tooltip of a placeholder: original value and source. Filled by
-     tippZeigen() in maschera.js, text only. -->
+     tippZeigen() in maskit.js, text only. -->
 <div class="tipp" id="tipp" role="tooltip" hidden></div>
 <div class="tipp knopftipp" id="knopftipp" role="tooltip" hidden></div>
 
 <!-- Help and imprint: one source, four languages. -->
 <script src="seiten.js"></script>
-<script src="maschera.js"></script>
+<script src="maskit.js"></script>
 </body>
 </html>

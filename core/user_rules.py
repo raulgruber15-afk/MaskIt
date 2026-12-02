@@ -26,8 +26,8 @@ Drei Arten, absteigend nach Sicherheit:
 
 ## Ablageort
 
-Vorgabe `~/.config/maschera/regeln.yaml`, ueberschreibbar ueber
-`MASCHERA_REGELN` oder `--regeln`. Ausserhalb des Repositoriums — die Datei
+Vorgabe `~/.config/maskit/regeln.yaml`, ueberschreibbar ueber
+`MASKIT_REGELN` oder `--regeln`. Ausserhalb des Repositoriums — die Datei
 enthaelt betriebsinterne Bezeichner und geht niemanden sonst etwas an.
 
 ## Format
@@ -453,7 +453,7 @@ def lade(pfad: str | Path | None = None, pack=None,
     `lade()` hat vier Aufrufer, und nur einer interessiert sich dafuer.
     """
     if pfad is None:
-        pfad = (os.environ.get("MASCHERA_REGELN")
+        pfad = (os.environ.get("MASKIT_REGELN")
                 or pfade.konfig("regeln.yaml"))
     pfad = Path(pfad)
     if not pfad.is_file():

@@ -5,7 +5,7 @@
 
 Die Saetze stehen in drei Dateien, und jede hat ihren Grund:
 
-    app/static/maschera.js   `I18N` — Beschriftung, Meldungen, Hinweise
+    app/static/maskit.js   `I18N` — Beschriftung, Meldungen, Hinweise
     app/fenster.py           `START_SAETZE` — der Startbildschirm, der steht,
                              bevor die Oberflaeche geladen ist; dazu
                              `TRAY_WORTE` und `SPEICHERN_UNTER`
@@ -31,19 +31,19 @@ from pathlib import Path
 WURZEL = Path(__file__).resolve().parent.parent
 SPRACHEN = ("de", "fr", "it", "en")
 
-# Holt `I18N` aus `maschera.js`, ohne die Datei auszufuehren — sie braucht
+# Holt `I18N` aus `maskit.js`, ohne die Datei auszufuehren — sie braucht
 # einen Browser. Ausgeschnitten wird der Block von `const I18N = {` bis zur
 # ersten Zeile `};` und als Ausdruck ausgewertet.
 _NODE = r"""
 const fs = require("fs"), vm = require("vm"), path = require("path");
 const w = process.argv[1];
-const js = fs.readFileSync(path.join(w, "app/static/maschera.js"), "utf8");
+const js = fs.readFileSync(path.join(w, "app/static/maskit.js"), "utf8");
 const a = js.indexOf("const I18N = {");
 const b = js.indexOf("\n};", a);
 if (a < 0 || b < 0) { console.error("I18N nicht gefunden"); process.exit(1); }
 const i18n = vm.runInNewContext("(" + js.slice(a + "const I18N = ".length, b + 2) + ")");
 require(path.join(w, "app/static/seiten.js"));
-process.stdout.write(JSON.stringify({ i18n, seiten: globalThis.MASCHERA_SEITEN }));
+process.stdout.write(JSON.stringify({ i18n, seiten: globalThis.MASKIT_SEITEN }));
 """
 
 

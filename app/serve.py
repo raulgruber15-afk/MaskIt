@@ -28,7 +28,7 @@ Oberflaeche darum; die Endpunkte sind dieselben.
      nur im Arbeitsspeicher. Genauer: nichts wird geschrieben ausser den
      EINSTELLUNGEN des Anwenders — `PUT /api/regeln`, `/api/vorlieben`,
      `/api/vorlagen`, `/api/einstellungen` —, alle nach
-     `~/.config/maschera/`, alle nur auf ausdruecklichen Befehl. Kein
+     `~/.config/maskit/`, alle nur auf ausdruecklichen Befehl. Kein
      Dokumentinhalt, kein Woerterbuch, kein Protokoll.
 
   3. **Ein Dokument zur Zeit.** Der Laeufer ist nicht wiedereintrittsfaehig
@@ -68,7 +68,7 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1")
 os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
 # Kein Zugriffsprotokoll: der Entwicklungsserver von Werkzeug schrieb jede
-# Anfrage mit Adresse auf stderr. Inhalte standen nie darin, aber MASCHERA
+# Anfrage mit Adresse auf stderr. Inhalte standen nie darin, aber MaskIt
 # protokolliert nicht (Gegenpruefung 28.11.2026).
 import logging as _logging  # noqa: E402
 _logging.getLogger("werkzeug").setLevel(_logging.ERROR)
@@ -97,7 +97,7 @@ from filter_document import Mitschreiber  # noqa: E402
 # hier heraus. `tests/test_fenster.py` Punkt 7 prueft, dass es bei dieser
 # einen Stelle bleibt. In einem Fehlerbericht sagt sie, welcher Stand
 # gemeint ist.
-VERSION = "2.5.1"
+VERSION = "1.0.0"
 
 # Mehr nimmt der Server nicht an. Ein Dokument ist laut Messung 1500 bis 4500
 # Zeichen, aber ein PDF mit eingescannten Beilagen oder ein Word-Dokument mit
@@ -122,8 +122,8 @@ MAX_UPLOAD = 25 * 1024 * 1024
 # Die Schranke ist deshalb der NAME: ein Wirt, der nicht in dieser Liste
 # steht, bekommt 403. Der Browser schickt den Namen mit, den er meint.
 #
-# Hinter einem Reverse Proxy setzt der Betreiber `MASCHERA_WIRT` auf den
-# Namen, unter dem der Dienst erreichbar ist. `MASCHERA_WIRT=*` schaltet
+# Hinter einem Reverse Proxy setzt der Betreiber `MASKIT_WIRT` auf den
+# Namen, unter dem der Dienst erreichbar ist. `MASKIT_WIRT=*` schaltet
 # die Pruefung ab — ausdruecklich, mit einem Zeichen, das kein Wirtsname
 # sein kann, nicht als Nebenwirkung einer leeren Variablen.
 WIRTE_LOKAL = ("127.0.0.1", "localhost", "::1", "0.0.0.0")
@@ -131,7 +131,7 @@ WIRTE_LOKAL = ("127.0.0.1", "localhost", "::1", "0.0.0.0")
 
 def erlaubte_wirte() -> set[str] | None:
     """Die Namen, unter denen geantwortet wird. `None` heisst: jeder."""
-    gesetzt = (os.environ.get("MASCHERA_WIRT") or "").strip()
+    gesetzt = (os.environ.get("MASKIT_WIRT") or "").strip()
     if gesetzt == "*":
         return None
     namen = set(WIRTE_LOKAL)
@@ -140,7 +140,7 @@ def erlaubte_wirte() -> set[str] | None:
 
 
 def wirt_warnung() -> str | None:
-    """Die Warnung beim Start, wenn `MASCHERA_WIRT=*` die Pruefung abschaltet.
+    """Die Warnung beim Start, wenn `MASKIT_WIRT=*` die Pruefung abschaltet.
 
     EINE Stelle fuer drei Startwege (`app.py`, `serve.py`, `wsgi.py`). Mit `*`
     antwortet der Dienst unter JEDEM Namen — die Schranke gegen DNS-Rebinding
@@ -149,7 +149,7 @@ def wirt_warnung() -> str | None:
     """
     if erlaubte_wirte() is not None:
         return None
-    return ("  ⚠⚠ MASCHERA_WIRT=*: die Wirtspruefung ist AUS. Der Dienst "
+    return ("  ⚠⚠ MASKIT_WIRT=*: die Wirtspruefung ist AUS. Der Dienst "
             "antwortet unter\n"
             "     jedem Namen; eine fremde Webseite koennte ihn ueber "
             "DNS-Rebinding erreichen.\n"
@@ -495,7 +495,7 @@ def baue(z: Zustand) -> Flask:
 
         Traegt die Ausnahme einen eigenen Schluessel (`core.hinweise.Abbruch`),
         geht DER an die Oberflaeche, samt Werten — der Satz dazu steht in vier
-        Sprachen in `maschera.js`. Sonst der allgemeine `schluessel` OHNE den
+        Sprachen in `maskit.js`. Sonst der allgemeine `schluessel` OHNE den
         Text der Ausnahme: der stammt aus einer Bibliothek oder vom
         Betriebssystem, ist englisch oder in der Sprache des Systems und traegt
         mitunter einen temporaeren Pfad.
@@ -521,7 +521,7 @@ def baue(z: Zustand) -> Flask:
 
         Ein gescanntes PDF ohne Textebene ergaebe sonst nur «Der Text ist leer.»
         — und wer die kurze Fassung liest, haelt die Datei fuer kaputt. Richtig
-        ist: die Datei ist in Ordnung, MASCHERA sieht nur nichts davon, und ein
+        ist: die Datei ist in Ordnung, MaskIt sieht nur nichts davon, und ein
         leerer Befund heisst NICHT, dass keine Personendaten drin sind.
 
         `fehler` bleibt der deutsche Satz; daneben stehen `fehler_schluessel` und
@@ -580,7 +580,7 @@ def baue(z: Zustand) -> Flask:
         naechsten Endpunkt wieder unvollstaendig.
 
         Eine ABSAGE mit Grund, keine stille Umleitung: bei einer falsch gesetzten
-        `MASCHERA_WIRT` soll der Betreiber lesen koennen, was los ist.
+        `MASKIT_WIRT` soll der Betreiber lesen koennen, was los ist.
         """
         erlaubt = erlaubte_wirte()
         if erlaubt is None:
@@ -591,7 +591,7 @@ def baue(z: Zustand) -> Flask:
         return fehler(
             f"Dieser Dienst antwortet nicht unter dem Namen «{wirt}». "
             f"Lokal ist er unter 127.0.0.1 erreichbar; hinter einem "
-            f"Proxy gehoert der Name in MASCHERA_WIRT.",
+            f"Proxy gehoert der Name in MASKIT_WIRT.",
             403, schluessel="wirt_unbekannt", wirt=wirt)
 
     # -- Fremde Seiten ------------------------------------------------------
@@ -655,7 +655,7 @@ def baue(z: Zustand) -> Flask:
     # davon, ob der Code sauber ist.
     #
     # `connect-src` kennt Loopback, und nur Loopback. Die Portpruefung in den
-    # Einstellungen (`maschera.js`, markiert «nach-aussen-erlaubt») bleibt fuer
+    # Einstellungen (`maskit.js`, markiert «nach-aussen-erlaubt») bleibt fuer
     # den LOKALEN Dienst erreichbar; eine Adresse im Heimnetz nicht — alles,
     # was die Maschine verlaesst, bleibt gesperrt.
     #
@@ -698,10 +698,10 @@ def baue(z: Zustand) -> Flask:
         """Laeuft der Server, welches Modell, welcher Labelvertrag.
 
         Auch die Portpruefung der Oberflaeche haengt hier: Wer auf 4141
-        antwortet, ist noch lange nicht MASCHERA.
+        antwortet, ist noch lange nicht MaskIt.
         """
         return jsonify({
-            "dienst": "maschera",   # maschinenlesbar, klein
+            "dienst": "maskit",   # maschinenlesbar, klein
             "version": VERSION,
             "pack": z.pack_name,
             "label_hash": z.pack.get_label_hash(),
@@ -1138,7 +1138,7 @@ def baue(z: Zustand) -> Flask:
     # -- Klartext-Vorlieben -------------------------------------------------
     #
     # Lesen und schreiben, was ohne `ohne` gilt. Geschrieben wird nach
-    # `~/.config/maschera/`, nur auf ausdruecklichen Befehl, nie beilaeufig
+    # `~/.config/maskit/`, nur auf ausdruecklichen Befehl, nie beilaeufig
     # beim Maskieren.
 
     @app.get("/api/vorlieben")
@@ -1236,7 +1236,7 @@ def baue(z: Zustand) -> Flask:
     # -- Einstellungen ------------------------------------------------------
     #
     # Adresse, Port, Dienste und die Fensterschalter — nichts, was ein
-    # Geheimnis ist. Ein Feld fuer API-Schluessel gibt es nicht: MASCHERA
+    # Geheimnis ist. Ein Feld fuer API-Schluessel gibt es nicht: MaskIt
     # sendet nichts selbst.
 
     @app.get("/api/einstellungen")
@@ -1284,7 +1284,7 @@ def main() -> int:
     from core import prozess
     prozess.benenne()
 
-    ap = argparse.ArgumentParser(description="Flask-Kern von MASCHERA.")
+    ap = argparse.ArgumentParser(description="Flask-Kern von MaskIt.")
     ap.add_argument("--model", default=None, help="Trainingsordner")
     ap.add_argument("--onnx", default=None, help="Release-Ordner mit model.onnx")
     ap.add_argument("--ohne-modell", action="store_true",
@@ -1292,7 +1292,7 @@ def main() -> int:
     ap.add_argument("--pack", default="ch")
     ap.add_argument("--max-length", type=int, default=512)
     ap.add_argument("--regeln", default=None,
-                    help="eigene Regeln, Vorgabe ~/.config/maschera/regeln.yaml")
+                    help="eigene Regeln, Vorgabe ~/.config/maskit/regeln.yaml")
     ap.add_argument("--host", default="127.0.0.1")
     # ⚠️ Aus `core.einstellungen`, nicht als Zahl hier. Siehe dort.
     ap.add_argument("--port", type=int, default=einstellungen.VORGABE_PORT)
@@ -1304,7 +1304,7 @@ def main() -> int:
     z = Zustand(args.pack, args.model, args.onnx, args.max_length, args.regeln)
     app = baue(z)
 
-    print(f"MASCHERA {VERSION} · Pack {args.pack} · "
+    print(f"MaskIt {VERSION} · Pack {args.pack} · "
           f"Labelvertrag {z.pack.get_label_hash()[:8]}")
     if z.ohne_modell:
         print("  ⚠ OHNE MODELL: Namen, Daten und Adressen bleiben im "
@@ -1318,8 +1318,8 @@ def main() -> int:
         # Und der NAME gehoert dazu. Die Wirtspruefung laesst nur die Namen der
         # eigenen Maschine durch; wer unter einem anderen Namen ankommt, bekommt
         # 403. Das muss beim Start dastehen und nicht erst im Zugriffsprotokoll.
-        if not (os.environ.get("MASCHERA_WIRT") or "").strip():
-            print("    ⚠ MASCHERA_WIRT ist nicht gesetzt. Unter einem "
+        if not (os.environ.get("MASKIT_WIRT") or "").strip():
+            print("    ⚠ MASKIT_WIRT ist nicht gesetzt. Unter einem "
                   "anderen Namen als\n"
                   "      127.0.0.1 antwortet der Dienst mit 403.")
     if wirt_warnung():

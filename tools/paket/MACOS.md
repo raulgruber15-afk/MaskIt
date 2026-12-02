@@ -1,4 +1,4 @@
-# MASCHERA für macOS — das Drehbuch
+# MaskIt für macOS — das Drehbuch
 
 Wie aus diesem Baum eine `.app` und ein `.dmg` werden. Das Gegenstück zu
 `appimage_bauen.fish` für Linux und zu `WINDOWS.md`.
@@ -6,8 +6,8 @@ Wie aus diesem Baum eine `.app` und ein `.dmg` werden. Das Gegenstück zu
 ✅ **Diesen Bau gibt es seit dem 3.10.2026**, und er läuft auf GitHub, nicht auf
 einem eigenen Mac: `.github/workflows/pakete.yml` (nur von Hand zu starten),
 Bauskript `tools/paket/macos_bauen.py`, Symbol `macos-symbol-1024.png`. Das
-Ergebnis sind zwei Artefakte, `MASCHERA-<fassung>-arm64.dmg` und seit dem 23.11.2026
-`MASCHERA-<fassung>-x86_64.dmg` für Intel (Abschnitt 2).
+Ergebnis sind zwei Artefakte, `MaskIt-<fassung>-arm64.dmg` und seit dem 23.11.2026
+`MaskIt-<fassung>-x86_64.dmg` für Intel (Abschnitt 2).
 
 **Was gemessen ist** (erster Lauf noch auf `macos-14`, seither `macos-15`, Python 3.13, pywebview 6.2.1;
 Test auf einem Apple-Silicon-Mac von Hand):
@@ -20,7 +20,7 @@ Test auf einem Apple-Silicon-Mac von Hand):
 | Fenster, Menü-Links, Maskieren | gehen (Handtest) |
 | «Kopieren und … öffnen» | ging zuerst **nicht**: `window.open` verliert nach dem `await` die Nutzergeste, und pywebview baut kein Popup. Seitdem öffnet die Anwendung den Dienst im Standardbrowser (`fenster.dienst_oeffnen`) |
 | Symbol | fehlte zuerst (`--icon`); danach über `iconutil` aus `macos-symbol-1024.png` |
-| Gatekeeper, unsigniert | **Rechtsklick → Öffnen genügt nicht.** Es braucht `xattr -dr com.apple.quarantine /Applications/MASCHERA.app` |
+| Gatekeeper, unsigniert | **Rechtsklick → Öffnen genügt nicht.** Es braucht `xattr -dr com.apple.quarantine /Applications/MaskIt.app` |
 | Einmal-Start (Unix-Sockel), Ablagefach | nicht gemessen; ein Ablagefach gibt es nicht |
 
 ⚠️ **Bekannt:** beim Start meldet ein Hilfsprozess `fenster.py: error:
@@ -42,8 +42,8 @@ und wie man drankommt, gehört nicht in dieses Repository.
 
 | | |
 |---|---|
-| `MASCHERA-<fassung>.dmg` | rund 1,6 GB |
-| enthält | `MASCHERA.app` mit Python, Modell `ch-v71f`, PyTorch (CPU) |
+| `MaskIt-<fassung>.dmg` | rund 1,6 GB |
+| enthält | `MaskIt.app` mit Python, Modell `ch-v71f`, PyTorch (CPU) |
 | lädt im Betrieb | **nichts** |
 | signiert | **nein**, vorerst — siehe Abschnitt 7 |
 
@@ -218,13 +218,13 @@ python -c "import torch; print(torch.__version__)"
 Dann:
 
 ```bash
-pyinstaller --noconfirm --windowed --name MASCHERA \
+pyinstaller --noconfirm --windowed --name MaskIt \
   --add-data "app/static:app/static" \
   --add-data "packs:packs" \
   --add-data "runs/ch-v71f:runs/ch-v71f" \
   app/fenster.py
 
-create-dmg --volname "MASCHERA" dist/MASCHERA.dmg dist/MASCHERA.app
+create-dmg --volname "MaskIt" dist/MaskIt.dmg dist/MaskIt.app
 ```
 
 ⚠️ Die Fassung im Dateinamen kommt aus `VERSION` in `app/serve.py` und
@@ -253,7 +253,7 @@ Bildschirm — dieselbe Grenze wie unter Windows.
 
 ### ✅ Kein Problem: die Pfade
 
-`core/pfade.py` nimmt `~/.config/maschera/`. Unter macOS ist der
+`core/pfade.py` nimmt `~/.config/maskit/`. Unter macOS ist der
 hausübliche Ort `~/Library/Application Support/`, aber `~/.config` ist
 dort seit Jahren gebräuchlich und funktioniert. **Anders als unter
 Windows ist hier nichts kaputt** — höchstens ungewohnt.
@@ -302,13 +302,13 @@ oder stamme von einem nicht verifizierten Entwickler.** Sie ist es nicht.
 Der Weg für den Anwender:
 
 ```
-Rechtsklick auf MASCHERA.app  →  Öffnen  →  im Dialog nochmals Öffnen
+Rechtsklick auf MaskIt.app  →  Öffnen  →  im Dialog nochmals Öffnen
 ```
 
 Oder, wenn das Merkmal hartnäckig ist:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/MASCHERA.app
+xattr -dr com.apple.quarantine /Applications/MaskIt.app
 ```
 
 ⚠️ **Das ist ein schlechter erster Eindruck, und es ist der ehrliche
@@ -331,10 +331,10 @@ bedienen — mit einer Falle:
 
 ```bash
 codesign --deep --force --options runtime \
-  --sign "Developer ID Application: …" dist/MASCHERA.app
-xcrun notarytool submit dist/MASCHERA.dmg --wait \
+  --sign "Developer ID Application: …" dist/MaskIt.app
+xcrun notarytool submit dist/MaskIt.dmg --wait \
   --apple-id … --team-id … --password …
-xcrun stapler staple dist/MASCHERA.dmg
+xcrun stapler staple dist/MaskIt.dmg
 ```
 
 ⚠️ **Über ssh ist der Schlüsselbund GESPERRT.** `codesign` findet das

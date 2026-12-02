@@ -489,7 +489,7 @@ def main() -> int:
     ap.add_argument("--tags", action="store_true",
                     help="Tagliste dieses Packs zeigen und beenden")
     ap.add_argument("--regeln", default=None,
-                    help="eigene Regeln, Vorgabe ~/.config/maschera/regeln.yaml")
+                    help="eigene Regeln, Vorgabe ~/.config/maskit/regeln.yaml")
     ap.add_argument("--ohne-regeln", action="store_true",
                     help="eigene Regeln fuer diesen Lauf nicht laden")
     ap.add_argument("--keine-propagation", action="store_true")

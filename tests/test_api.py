@@ -68,7 +68,7 @@ print("1. Zustand")
 r = c.get("/api/zustand")
 check(r.status_code == 200, f"zustand {r.status_code}")
 d = r.get_json()
-check(d["dienst"] == "maschera", "Dienstname fehlt")
+check(d["dienst"] == "maskit", "Dienstname fehlt")
 check(d["tags"] == 47, f"47 Tags erwartet, {d['tags']}")
 check(len(d["label_hash"]) == 64, "Labelvertrag-Fingerabdruck fehlt")
 check(d["ohne_modell"] is True, "ohne_modell nicht gemeldet")
@@ -415,13 +415,13 @@ print("10b. Ein fremder Wirtsname kommt nicht durch")
 import os as _os2  # noqa: E402
 from serve import erlaubte_wirte as _ew, wirt_von as _wv  # noqa: E402
 
-_wirt_vorher = _os2.environ.get("MASCHERA_WIRT")
+_wirt_vorher = _os2.environ.get("MASKIT_WIRT")
 try:
-    _os2.environ.pop("MASCHERA_WIRT", None)
+    _os2.environ.pop("MASKIT_WIRT", None)
     for _h in ("127.0.0.1:4141", "localhost:4141", "[::1]:4141"):
         check(c.get("/api/zustand", headers={"Host": _h}).status_code == 200,
               f"der eigene Rechner wird abgewiesen: {_h}")
-    for _h in ("boese.example.com", "maschera.example.ch:443"):
+    for _h in ("boese.example.com", "maskit.example.ch:443"):
         _r = c.get("/api/zustand", headers={"Host": _h})
         check(_r.status_code == 403,
               f"fremder Wirt {_h} bekommt {_r.status_code} statt 403")
@@ -431,36 +431,36 @@ try:
     # Der Betriebsfall: hinter dem Proxy antwortet der Dienst unter SEINEM
     # Namen — und der eigene Rechner bleibt trotzdem drin, sonst schluege
     # der HEALTHCHECK des Abbilds fehl, der 127.0.0.1 ruft.
-    _os2.environ["MASCHERA_WIRT"] = "maschera.example.ch"
+    _os2.environ["MASKIT_WIRT"] = "maskit.example.ch"
     check(c.get("/api/zustand",
-                headers={"Host": "maschera.example.ch"}).status_code == 200,
+                headers={"Host": "maskit.example.ch"}).status_code == 200,
           "der eingetragene Wirt wird abgewiesen")
     check(c.get("/api/zustand",
                 headers={"Host": "127.0.0.1:4141"}).status_code == 200,
-          "127.0.0.1 faellt heraus, sobald MASCHERA_WIRT gesetzt ist — "
+          "127.0.0.1 faellt heraus, sobald MASKIT_WIRT gesetzt ist — "
           "dann scheitert der HEALTHCHECK im Abbild")
     check(c.get("/api/zustand",
                 headers={"Host": "boese.example.com"}).status_code == 403,
-          "mit gesetztem MASCHERA_WIRT kommt jeder durch")
+          "mit gesetztem MASKIT_WIRT kommt jeder durch")
 
     # «100% lokal» nur unter einem lokalen Namen; hinter dem Proxy sagt die
     # Oberflaeche «Speichert nichts» (Feedback 25.10.2026).
     for _h, _soll in (("127.0.0.1:4141", True), ("localhost", True),
-                      ("[::1]:4141", True), ("maschera.example.ch", False)):
+                      ("[::1]:4141", True), ("maskit.example.ch", False)):
         _l = c.get("/api/zustand", headers={"Host": _h}).get_json()
         check(_l.get("lokal") is _soll,
               f"lokal unter {_h}: {_l.get('lokal')!r} statt {_soll}")
 
     # Und der Ausweg, ausdruecklich und nicht als Nebenwirkung.
-    _os2.environ["MASCHERA_WIRT"] = "*"
+    _os2.environ["MASKIT_WIRT"] = "*"
     check(_ew() is None, "`*` schaltet die Pruefung nicht ab")
     check(c.get("/api/zustand",
                 headers={"Host": "boese.example.com"}).status_code == 200,
           "`*` wirkt nicht")
 finally:
-    _os2.environ.pop("MASCHERA_WIRT", None)
+    _os2.environ.pop("MASKIT_WIRT", None)
     if _wirt_vorher is not None:
-        _os2.environ["MASCHERA_WIRT"] = _wirt_vorher
+        _os2.environ["MASKIT_WIRT"] = _wirt_vorher
 
 # ⚠️ IPv6 steht im `Host:`-Kopf in Klammern. Ein blosses `rsplit(":", 1)`
 # machte aus `[::1]:4141` ein `[::1` — die Wache haette den eigenen
@@ -468,7 +468,7 @@ finally:
 check(_wv("[::1]:4141") == "::1", "IPv6 in Klammern falsch zerlegt")
 check(_wv("127.0.0.1:4141") == "127.0.0.1", "Port nicht abgeschnitten")
 check(_wv("X.Example.CH:8080") == "x.example.ch", "nicht kleingeschrieben")
-print("   OK   eigener Rechner ja, fremder Name 403, MASCHERA_WIRT und `*`")
+print("   OK   eigener Rechner ja, fremder Name 403, MASKIT_WIRT und `*`")
 
 print("11. Klartext-Vorlieben lesen und schreiben")
 # ⚠️ `/api/anonymisieren` liest die Vorlieben bei fehlendem `ohne` selbst
@@ -708,7 +708,7 @@ print("   OK   beide Laeufer werden im Konstruktor gebaut")
 
 print("17. Die Schriftgroessen haben vier Verwalter, die sich einig sind")
 # Die Liste steht an VIER Stellen — in `core/einstellungen.py`, in
-# `maschera.js`, im Auswahlfeld von `index.html` und im Vertrag.
+# `maskit.js`, im Auswahlfeld von `index.html` und im Vertrag.
 #
 # Fehlt eine, hat der Anwender die Wahl im Feld und bekommt vom Server
 # eine 400 zurueck. Oder umgekehrt: der Server nimmt einen Wert an, den
@@ -718,7 +718,7 @@ print("17. Die Schriftgroessen haben vier Verwalter, die sich einig sind")
 import re as _re  # noqa: E402
 
 _html = (WURZEL / "app" / "static" / "index.html").read_text(encoding="utf-8")
-_js = (WURZEL / "app" / "static" / "maschera.js").read_text(encoding="utf-8")
+_js = (WURZEL / "app" / "static" / "maskit.js").read_text(encoding="utf-8")
 _vertrag = (WURZEL / "specs" / "07_api.md").read_text(encoding="utf-8")
 
 from core.einstellungen import GROESSEN as _QUELLE  # noqa: E402
@@ -729,7 +729,7 @@ check(_feld is not None, "kein Auswahlfeld fuer die Schriftgroesse im HTML")
 _im_feld = tuple(int(x) for x in _re.findall(r'value="(\d+)"', _feld.group(1))) \
     if _feld else ()
 _m_js = _re.search(r"const GROESSEN = \[([^\]]*)\]", _js)
-check(_m_js is not None, "keine GROESSEN in maschera.js")
+check(_m_js is not None, "keine GROESSEN in maskit.js")
 _im_js = tuple(int(x) for x in _re.findall(r"\d+", _m_js.group(1))) \
     if _m_js else ()
 _m_v = _re.search(r'"schriftgroesse": \d+,\s*//([^\n]*)', _vertrag)
@@ -739,7 +739,7 @@ _im_vertrag = tuple(int(x) for x in _re.findall(r"\d+", _m_v.group(1))) \
 check(_im_feld == tuple(_QUELLE),
       f"das Auswahlfeld bietet {_im_feld}, der Server nimmt {tuple(_QUELLE)}")
 check(_im_js == tuple(_QUELLE),
-      f"maschera.js kennt {_im_js}, der Server nimmt {tuple(_QUELLE)}")
+      f"maskit.js kennt {_im_js}, der Server nimmt {tuple(_QUELLE)}")
 check(_im_vertrag == tuple(_QUELLE),
       f"API_OBERFLAECHE.md nennt {_im_vertrag}, der Server nimmt "
       f"{tuple(_QUELLE)}")
@@ -801,7 +801,7 @@ if not failures:
 import re  # noqa: E402
 print("\n18. Jeder Hinweis-Schluessel steht in allen vier Sprachen")
 # ⚠️ Ein Hinweis besteht aus zwei Haelften an zwei Orten: dem Schluessel im
-# Server und den vier Saetzen in `maschera.js`. Wer nur die erste Haelfte
+# Server und den vier Saetzen in `maskit.js`. Wer nur die erste Haelfte
 # schreibt, bekommt keinen Fehler — die Oberflaeche faellt still auf die
 # deutsche Fassung zurueck, und unter einer italienischen Oberflaeche
 # stehen deutsche Zeilen. Diese Pruefung macht das laut.
@@ -815,7 +815,7 @@ benutzt |= set(re.findall(r'"(t_[a-z]+)":',
                           (WURZEL / "tools" / "dokumente.py").read_text()))
 check(len(benutzt) >= 15, f"zu wenige Schluessel gefunden: {sorted(benutzt)}")
 
-js = (WURZEL / "app" / "static" / "maschera.js").read_text()
+js = (WURZEL / "app" / "static" / "maskit.js").read_text()
 bloecke = re.findall(r"hinweise: \{(.*?)\n        \},", js, re.S)
 check(len(bloecke) == 4, f"{len(bloecke)} Hinweistabellen statt vier")
 for nr, block in enumerate(bloecke):
@@ -938,7 +938,7 @@ if not failures:
 print("\n20. Der Einstellungsdialog schickt JEDES Feld zurueck")
 # ⚠️ `PUT /api/einstellungen` prueft das GANZE Objekt und setzt fuer jedes
 # fehlende Feld die Vorgabe ein. Laesst `sichereEinstellungen()` in
-# `maschera.js` ein Feld aus, setzt jedes Schliessen des Dialogs diese
+# `maskit.js` ein Feld aus, setzt jedes Schliessen des Dialogs diese
 # Einstellung still zurueck — «die Einstellung greift nicht, und nach dem
 # Neustart ist sie wieder weg».
 #
@@ -948,7 +948,7 @@ from core.einstellungen import VORGABE as _VORG  # noqa: E402
 
 _m_s = _re.search(r"async function sichereEinstellungen\(\) \{(.*?)\n  \}\);",
                   _js, _re.S)
-check(_m_s is not None, "sichereEinstellungen() in maschera.js nicht gefunden")
+check(_m_s is not None, "sichereEinstellungen() in maskit.js nicht gefunden")
 # ⚠️ NICHT nur zeilenanfangs. `port` steht mitten in einer Zeile —
 # `...(portFeld() ? { port: portFeld() } : {})`, weil ein leeres Feld das
 # Feld absichtlich weglaesst und den Server seine eigene Vorgabe setzen
@@ -969,7 +969,7 @@ check(not _fehlt,
 _abweichend = {"adresse": "127.0.0.2", "port": 9001, "eigenes_fenster": False,
                "dienst": "eigen", "schriftgroesse": 125, "schriftart": "serif",
                "sprache": "it", "tray": False,
-               "fenstermodus": "voll", "thema": "dunkel",
+               "fenstermodus": "widget", "thema": "dunkel",
                "marken": ["beispiel", "willkommen"],
                "dienste": [{"id": "eigen", "name": "Eigene KI",
                             "url": "https://ki.example.ch"}]}
@@ -996,7 +996,7 @@ if not failures:
 
 print("21. Jede Wahlliste hat EINEN Verwalter")
 # ⚠️⚠️ WAHLLISTEN MIT MEHREREN VERWALTERN. `THEMEN` und `SCHRIFTEN` stehen
-# in `maschera.js`, in `core/einstellungen.py` und in `index.html`. Ein
+# in `maskit.js`, in `core/einstellungen.py` und in `index.html`. Ein
 # Wert, der an einer Stelle fehlt, ist ein Knopf ohne Wirkung oder eine
 # Einstellung, die der Server ablehnt.
 #
@@ -1032,7 +1032,7 @@ for _name, _select, _jsmuster in [
           f"{_select} bietet {_im_html}, der Server nimmt {_quelle}")
 
     _m = _re.search(_jsmuster, _js, _re.S)
-    check(_m is not None, f"kein {_name} in maschera.js")
+    check(_m is not None, f"kein {_name} in maskit.js")
     # ⚠️ Zwei Schreibweisen: `THEMEN` ist eine Liste aus Zeichenketten,
     # `SCHRIFTEN` ein Objekt — dort stehen die Namen als SCHLUESSEL, ohne
     # Anfuehrung. Beides einsammeln, sonst prueft die Wache bei einem der
@@ -1041,7 +1041,7 @@ for _name, _select, _jsmuster in [
                    or _re.findall(r'(?m)^\s*([a-z]+)\s*:', _m.group(1))) \
         if _m else ()
     check(set(_im_js) == set(_quelle),
-          f"maschera.js kennt fuer {_name} {_im_js}, der Server nimmt "
+          f"maskit.js kennt fuer {_name} {_im_js}, der Server nimmt "
           f"{_quelle}")
 
 # ⚠️ `FENSTERMODI` hatte zwar eine Wache — sie nagelte aber den WERT fest
@@ -1119,7 +1119,7 @@ print("21c. Die Anwendertexte duzen — in JEDER Sprache")
 # zwei Haenden. Bei einem, das um Vertrauen im Umgang mit Personendaten
 # bittet, ist der Ton kein Beiwerk.
 #
-# ⚠️⚠️ DAS BEISPIELDOKUMENT IST AUSGENOMMEN. `BEISPIEL` in `maschera.js`
+# ⚠️⚠️ DAS BEISPIELDOKUMENT IST AUSGENOMMEN. `BEISPIEL` in `maskit.js`
 # ist ein GESCHAEFTSBRIEF — «Wir bitten um eine Rueckmeldung», «Nous vous
 # prions», «Vi preghiamo». Ein Brief an eine Behoerde siezt, und zwar
 # richtigerweise. Die Wache spricht ueber die Anrede des ANWENDERS durch
@@ -1161,7 +1161,7 @@ def _nur_saetze(text: str) -> str:
 
 
 _gesiezt = []
-for _d in ("app/static/maschera.js", "app/static/seiten.js",
+for _d in ("app/static/maskit.js", "app/static/seiten.js",
            "app/static/index.html", "app/fenster.py"):
     _roh = (WURZEL / _d).read_text(encoding="utf-8")
     _roh = _nur_saetze(_roh) if _d.endswith(".py") else _ohne_beispiel(_roh)
@@ -1320,7 +1320,7 @@ for _roh in (b"<html>", _json21.dumps({"tag_name": "neueste"}).encode(),
           f"unlesbare Antwort {_roh[:20]!r} nicht abgewiesen: {_r.status_code}")
 # Die Anfrage kann KEINE Adresse vorgeben.
 _gefragt.clear()
-_frage21(b'{"tag_name": "v1.0.0"}',
+_frage21(b'{"tag_name": "v0.9.9"}',
          json={"adresse": "http://169.254.169.254/", "url": "http://x/"})
 check(_gefragt == [_neu.ADRESSE],
       f"gefragt wurde nicht die feste Adresse: {_gefragt}")
@@ -1328,7 +1328,7 @@ check(_neu.ADRESSE.startswith("https://api.github.com/repos/"),
       f"feste Adresse unerwartet: {_neu.ADRESSE}")
 # GET loest nichts aus (kein <img> einer fremden Seite).
 _gefragt.clear()
-app.config["NEUESTE_HOLEN"] = _holen21(b'{"tag_name": "v1.0.0"}')
+app.config["NEUESTE_HOLEN"] = _holen21(b'{"tag_name": "v0.9.9"}')
 _r = c.get("/api/neueste")
 app.config.pop("NEUESTE_HOLEN", None)
 check(_r.status_code == 405 and not _gefragt,
@@ -1360,20 +1360,20 @@ if not failures:
     print(f"   OK   {len(_routen)} Endpunkte, alle beschrieben")
 
 
-print("\n25. MASCHERA_WIRT=* meldet sich laut, auf allen drei Startwegen")
+print("\n25. MASKIT_WIRT=* meldet sich laut, auf allen drei Startwegen")
 # Sicherheitspruefung 16.10.2026 (E6). Fehlt die Variable, gab es schon eine
 # Warnung — schaltete `*` die Pruefung ganz ab, sagte niemand etwas.
 import os  # noqa: E402
 from serve import wirt_warnung as _ww  # noqa: E402
-_alt25 = os.environ.get("MASCHERA_WIRT")
-os.environ["MASCHERA_WIRT"] = "*"
-check(bool(_ww()) and "AUS" in _ww(), "MASCHERA_WIRT=* warnt nicht")
-os.environ["MASCHERA_WIRT"] = "maschera.example"
+_alt25 = os.environ.get("MASKIT_WIRT")
+os.environ["MASKIT_WIRT"] = "*"
+check(bool(_ww()) and "AUS" in _ww(), "MASKIT_WIRT=* warnt nicht")
+os.environ["MASKIT_WIRT"] = "maskit.example"
 check(_ww() is None, "ein benannter Wirt loest die Warnung aus")
-os.environ.pop("MASCHERA_WIRT", None)
+os.environ.pop("MASKIT_WIRT", None)
 check(_ww() is None, "ohne Variable warnt wirt_warnung (dafuer gibt es die andere)")
 if _alt25 is not None:
-    os.environ["MASCHERA_WIRT"] = _alt25
+    os.environ["MASKIT_WIRT"] = _alt25
 for _start in ("app/app.py", "app/serve.py", "app/wsgi.py"):
     _q25 = (WURZEL / _start).read_text(encoding="utf-8")
     check("print(wirt_warnung()" in _q25, f"{_start} gibt die Warnung nicht aus")

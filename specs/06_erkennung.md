@@ -246,7 +246,7 @@ ohne Neutraining greifen.
 | **`INSURANCE_CARD`** | Das Muster trifft nur die **ungetrennte** Form der Nummer. Auf der Versichertenkarte steht sie gruppiert; `AHVN13` erlaubt im selben Musterbestand Trenner. Der Entscheid steht aus ([01 Ziele](01_ziele.md)) |
 | **`PERMIT_TYPE`** | im Vertrag vorhanden, in den Vorlagen aber kaum belegt, ein Vorlagen-, kein Vertragsproblem |
 
-## Tags für das Kontextmenü: MASCHERA
+## Tags für das Kontextmenü: MaskIt
 
 47 Tags. Rechtsklick auf markierten Text: Maske setzen oder entfernen.
 
@@ -349,7 +349,7 @@ einer Gruppierung.
 ## Der Zeichenumfang: was in einem Schweizer Namen stehen kann
 
 Welche Zeichen in einem amtlich geführten Schweizer Namen stehen können,
-und wie weit MASCHERA sie trägt.
+und wie weit MaskIt sie trägt.
 
 ### Die Rechtslage
 

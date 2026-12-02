@@ -13,7 +13,7 @@
 #   .dockerignore                     von Hand
 #   tools/paket/PKGBUILD              von Hand (nur im Entwicklungsbaum,
 #                                     nicht im veroeffentlichten Quellcode)
-#   tools/paket/ch.maschera.Maschera.yml  von Hand
+#   tools/paket/ch.maskit.MaskIt.yml  von Hand
 # `tests/test_fenster.py` Punkt 12 verlangt jeden Eintrag an jeder Stelle.
 
 # Namen und Orte fuer die Trainingsdaten (67 MB)

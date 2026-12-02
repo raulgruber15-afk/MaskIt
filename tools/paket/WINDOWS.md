@@ -1,4 +1,4 @@
-# MASCHERA für Windows
+# MaskIt für Windows
 
 Wie aus diesem Baum ein Windows-Installer wird. Das Gegenstück zu
 `appimage_bauen.fish` für Linux und zum `Dockerfile` für den Server.
@@ -20,7 +20,7 @@ Workflow tut. Die Sichtprüfung aus Abschnitt 5 kann GitHub nicht.
 
 | | |
 |---|---|
-| `dist\MASCHERA-<fassung>-x64-setup.exe` | ein Installer, rund 1,4 GB |
+| `dist\MaskIt-<fassung>-x64-setup.exe` | ein Installer, rund 1,4 GB |
 | installiert | ohne Administratorrechte in den Benutzerordner, rund 1,7 GB in gut 5000 Dateien |
 | enthält | Python, das Modell `ch-v71f`, PyTorch (CPU), die Anzeigeschicht Edge (WebView2) |
 | lädt im Betrieb | **nichts** — dieselbe Zusage wie bei der AppImage |
@@ -156,7 +156,7 @@ Das Skript:
    Vorlagen, Generatoren, Messdokumente, `core/injector.py`) — dieselbe
    Auswahl wie Server, AppImage, Flatpak und Arch
    (`tests/test_fenster.py` Punkt 12);
-4. schnürt mit Inno Setup (`tools/paket/maschera.iss`) den Installer.
+4. schnürt mit Inno Setup (`tools/paket/maskit.iss`) den Installer.
 
 Dauer auf einer schnellen Maschine: rund sechs Minuten.
 
@@ -207,7 +207,7 @@ nicht mehr, der Prozess wächst, bis der Speicher voll ist, und überlebt das
 Schliessen. `tests/test_fenster.py` Punkt 23 hält die Brücke zum
 Startbildschirm deshalb auf ihre vier Methoden fest.
 
-**Die Einstellungen** liegen unter `%APPDATA%\maschera`, ein geholtes
+**Die Einstellungen** liegen unter `%APPDATA%\maskit`, ein geholtes
 Modell unter `%LOCALAPPDATA%`. `tests/test_modell.py` Punkt 11 prüft beide
 Wege auf Linux.
 

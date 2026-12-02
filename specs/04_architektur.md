@@ -1,6 +1,6 @@
 # Architektur
 
-MASCHERA ist ein lokaler Python-Dienst mit einer Weboberfläche ohne
+MaskIt ist ein lokaler Python-Dienst mit einer Weboberfläche ohne
 Fremdbibliotheken. Das eigene Fenster, der Browser und der Serverbetrieb zeigen
 dieselbe Oberfläche und sprechen denselben Dienst an.
 
@@ -13,7 +13,7 @@ flowchart TB
     B["Browser<br>app/app.py"]
     W["Serverbetrieb<br>app/wsgi.py, Docker"]
   end
-  UI["Oberfläche<br>app/static: index.html, maschera.css,<br>maschera.js, seiten.js"]
+  UI["Oberfläche<br>app/static: index.html, maskit.css,<br>maskit.js, seiten.js"]
   API["Flask-Kern<br>app/serve.py"]
   subgraph kette[Kette in core/]
     D["Datei lesen<br>tools/dokumente.py"]
@@ -44,7 +44,7 @@ flowchart TB
 
 Die Oberfläche erkennt nichts selbst. Sie liest, zeigt und kopiert; jede
 Erkennung läuft im Dienst. Aus dem Dienst führt kein Weg zu einem Sprachmodell:
-Der Text verlässt MASCHERA nur über die Zwischenablage des Anwenders.
+Der Text verlässt MaskIt nur über die Zwischenablage des Anwenders.
 
 ## Exakte Regeln der Kette
 

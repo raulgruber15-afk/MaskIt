@@ -3,7 +3,7 @@
     from core import prozess
     prozess.benenne()          # so frueh wie moeglich im Start
 
-Ohne Namen heisst MASCHERA `python`, und der einzige Weg, ein haengendes
+Ohne Namen heisst MaskIt `python`, und der einzige Weg, ein haengendes
 Fenster sicher zu beenden, waere `killall python` — das trifft jedes
 andere Python auf der Maschine mit. Bei einem Werkzeug, das im
 Ablagefach sitzt und dessen X nur minimiert, ist das keine Kleinigkeit.
@@ -12,14 +12,14 @@ Drei Plattformen, drei Antworten:
 
   Linux     `prctl(PR_SET_NAME)` setzt den Kernnamen in
             `/proc/PID/comm`. Genau danach suchen `killall` und `pgrep`
-            OHNE `-f`. Hoechstens 15 Zeichen; «maschera» sind acht.
+            OHNE `-f`. Hoechstens 15 Zeichen; «maskit» sind acht.
 
   macOS     kennt kein `prctl`. Dort zaehlt der Name der ausfuehrbaren
-            Datei; im gebauten `.app`-Buendel ist es `MASCHERA` — die
+            Datei; im gebauten `.app`-Buendel ist es `MaskIt` — die
             Verpackung loest es, nicht der Code.
 
   Windows   dasselbe: der Prozessname ist der Dateiname, im gebauten
-            Installer `MASCHERA.exe`.
+            Installer `MaskIt.exe`.
 
 `setproctitle` wird benutzt, wenn es da ist, aber nicht verlangt. Es
 aendert zusaetzlich die Kommandozeile (`ps aux`, `pkill -f`), ist aber
@@ -34,7 +34,7 @@ from __future__ import annotations
 import os
 import sys
 
-NAME = "maschera"
+NAME = "maskit"
 
 # `prctl(2)`, Option 15. Der Kern kuerzt auf 16 Byte einschliesslich der
 # abschliessenden Null — deshalb 15 nutzbare Zeichen.

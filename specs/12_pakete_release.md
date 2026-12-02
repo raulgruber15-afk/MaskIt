@@ -22,8 +22,8 @@ Release-Lauf prüft die Grenze nach dem Bau. Die Paketlisten stehen in
 | Bauweg | Anleitung |
 |---|---|
 | Linux und Docker | `tools/paket/LIESMICH.md`, `appimage_bauen.fish`, `Dockerfile` |
-| Flatpak | `tools/paket/ch.maschera.Maschera.yml`, `flatpak_deps.py` |
-| Windows | `tools/paket/WINDOWS.md`, `windows_bauen.py`, `maschera.iss` |
+| Flatpak | `tools/paket/ch.maskit.MaskIt.yml`, `flatpak_deps.py` |
+| Windows | `tools/paket/WINDOWS.md`, `windows_bauen.py`, `maskit.iss` |
 | macOS | `tools/paket/MACOS.md`, `macos_bauen.py` |
 
 Alle Verpackungen teilen dieselben Listen (`DATEN`, `WERKZEUGE`,
@@ -118,7 +118,7 @@ kommt; die 2,86 GB sind die Summe der Dateien darin.
 | **hf_xet** | 12 MB | 0,4 % | Abhängigkeit von `huggingface_hub` |
 | **tokenizers** | 10 MB | 0,3 % | zerlegt Text in Token |
 | Kleinteile | 59 MB | 2 % | `pygments`, `huggingface_hub`, `mpmath`, `regex`, `yaml`, `rich`, `pywebview`, `setuptools`, … |
-| **MASCHERA selbst** | **1,2 MB** | 0,04 % | `app`, `core`, `packs`, `tools` |
+| **MaskIt selbst** | **1,2 MB** | 0,04 % | `app`, `core`, `packs`, `tools` |
 
 ⚠️ **Der eigene Code ist ein Tausendstel des Pakets.** Alles andere ist
 Modell und Unterbau. Das ist der Preis dafür, dass nichts das Gerät
@@ -145,7 +145,7 @@ welcher Art.
 ⚠️ **Zwei Drittel der Gewichte sind der Wortschatz.** 256 000 Token mal 768
 Dimensionen sind allein 197 Mio Parameter; der eigentliche Rechenteil ist
 mit rund 111 Mio deutlich kleiner. Das Modell ist mehrsprachig ausgelegt,
-während MASCHERA vier Sprachen und einen amtlich begrenzten Zeichensatz
+während MaskIt vier Sprachen und einen amtlich begrenzten Zeichensatz
 braucht.
 
 #### PyTorch: 712 MB
@@ -163,7 +163,7 @@ nicht vorausgesetzt.
 
 #### PyQt6 und Qt 6 bis 515 MB
 
-Das Fenster. MASCHERA läuft im Browser **und** als eigenes Fenster; für das
+Das Fenster. MaskIt läuft im Browser **und** als eigenes Fenster; für das
 Fenster sorgt `pywebview` auf PyQt6.
 
 | | |
