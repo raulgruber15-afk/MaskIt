@@ -120,6 +120,7 @@ py -3.13 -m venv .venv
 ```powershell
 .\.venv\Scripts\python.exe -m pip install torch --no-deps --index-url https://download.pytorch.org/whl/cpu
 .\.venv\Scripts\python.exe -m pip install -r tools\paket\requirements-paket.txt -r tools\paket\requirements-windows.txt pywebview pyinstaller pystray pillow
+.\.venv\Scripts\python.exe -m pip install --no-deps -r requirements-pdf.txt
 ```
 
 ⚠️⚠️ **PYTORCH MUSS DIE CPU-FASSUNG SEIN.** `requirements-paket.txt` nennt
