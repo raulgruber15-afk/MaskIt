@@ -375,6 +375,8 @@ const I18N = {
         verwerfenVok: "Wirklich fortfahren?\n{} Vokabulareinträge gehen verloren.",
         verwerfenText: "Wirklich fortfahren?\nDer Text in Spalte 1 geht verloren.",
         neuAlles: "Willst du wirklich neu beginnen?\nAlle Daten werden zurückgesetzt!",
+        schwaerzen: "Geschwärzt laden",
+        schwaerzenFrage: "Alle maskierten Stellen werden durch schwarze Balken (██████) ersetzt, zum Beispiel zum Ausdrucken.\n\nWICHTIG: Ein geschwärztes Dokument kann NICHT in Feld 03 zurückübersetzt werden. Die echten Werte sind darin nicht mehr enthalten. Für die Rückführung brauchst du die maskierte Fassung. Geschwärzt laden?",
         zipLaden: "Als ZIP laden",
         antwortDateien: "Dateien / ZIP …",
         allesLeeren: "Alles leeren",
@@ -727,6 +729,8 @@ const I18N = {
         verwerfenVok: "Continuer vraiment ?\n{} entrées de vocabulaire seront perdues.",
         verwerfenText: "Continuer vraiment ?\nLe texte de la colonne 1 sera perdu.",
         neuAlles: "Veux-tu vraiment recommencer ?\nToutes les données seront réinitialisées !",
+        schwaerzen: "Charger noirci",
+        schwaerzenFrage: "Tous les passages masqués seront remplacés par des barres noires (██████), par exemple pour l’impression.\n\nIMPORTANT : un document noirci ne peut PAS être retraduit dans le champ 03. Les vraies valeurs n’y figurent plus. Pour la reconversion, il te faut la version masquée. Charger le noirci ?",
         zipLaden: "Charger en ZIP",
         antwortDateien: "Fichiers / ZIP …",
         allesLeeren: "Tout vider",
@@ -1069,6 +1073,8 @@ const I18N = {
         verwerfenVok: "Continuare davvero?\n{} voci di vocabolario andranno perse.",
         verwerfenText: "Continuare davvero?\nIl testo nella colonna 1 andrà perso.",
         neuAlles: "Vuoi davvero ricominciare?\nTutti i dati verranno azzerati!",
+        schwaerzen: "Scarica annerito",
+        schwaerzenFrage: "Tutti i punti mascherati verranno sostituiti da barre nere (██████), ad esempio per la stampa.\n\nIMPORTANTE: un documento annerito NON può essere ritradotto nel campo 03. I valori reali non vi sono più contenuti. Per la conversione inversa serve la versione mascherata. Scaricare l’annerito?",
         zipLaden: "Scarica come ZIP",
         antwortDateien: "File / ZIP …",
         allesLeeren: "Svuota tutto",
@@ -1411,6 +1417,8 @@ const I18N = {
         verwerfenVok: "Really continue?\n{} vocabulary entries will be lost.",
         verwerfenText: "Really continue?\nThe text in column 1 will be lost.",
         neuAlles: "Do you really want to start over?\nAll data will be reset!",
+        schwaerzen: "Download redacted",
+        schwaerzenFrage: "All masked passages will be replaced by black bars (██████), for example for printing.\n\nIMPORTANT: a redacted document can NOT be translated back in field 03. The real values are no longer contained in it. For the reverse step you need the masked version. Download redacted?",
         zipLaden: "Download as ZIP",
         antwortDateien: "Files / ZIP …",
         allesLeeren: "Clear all",
@@ -3317,6 +3325,7 @@ function zeichneBeschriftung() {
   $("neu-text").textContent = s.neu;
   $("alles-leeren-text").textContent = s.allesLeeren;
   $("zip-mask-text").textContent = s.zipLaden;
+  $("schwaerzen-text").textContent = s.schwaerzen;
   $("zip-final-text").textContent = s.zipLaden;
   $("antwort-dateien-text").textContent = s.antwortDateien;
   $("knopf-alles-leeren").title = s.allesLeeren;
@@ -4707,6 +4716,7 @@ function zeichne() {
   $("knopf-leeren-orig").disabled = !z.orig.trim();
   $("knopf-leeren-prompt").disabled = !z.prompt.trim();
   $("knopf-herunter-mask").disabled = !(z.antwort && z.antwort.maskiert);
+  $("knopf-schwaerzen").disabled = !(z.antwort && z.antwort.maskiert);
   // ZIP-Knoepfe nur, wenn der Text aus mehreren Dateien besteht.
   $("knopf-zip-mask").hidden = abschnitte(z.antwort && z.antwort.maskiert).length < 2;
   $("knopf-zip-final").hidden = abschnitte(z.final && z.final.text).length < 2;
@@ -5274,7 +5284,7 @@ function zipBauen(dateien) {
 
 // Den Text als ZIP mit einer Datei je Abschnitt laden. `nenne`: Nummer
 // voranstellen (maskiert: die Namen sind Platzhalter und koennen doppelt sein).
-function zipHerunter(text, name, nenne) {
+function zipHerunter(text, name, nenne, umformen) {
   const teile = abschnitte(text);
   if (!teile.length) return;
   const benutzt = new Set();
@@ -5284,7 +5294,7 @@ function zipHerunter(text, name, nenne) {
       n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, "_" + k++ + ".txt");
     }
     benutzt.add(n.toLowerCase());
-    return { name: n, inhalt: t2.inhalt };
+    return { name: n, inhalt: umformen ? umformen(t2.inhalt) : t2.inhalt };
   });
   const blob = zipBauen(dateien);
   const url = URL.createObjectURL(blob);
@@ -5293,6 +5303,27 @@ function zipHerunter(text, name, nenne) {
   a.download = name + "-" + zeitstempel() + ".zip";
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+// SCHWAERZEN: jeder Platzhalter wird zu einem schwarzen Balken fester Laenge
+// (die Laenge verraet nichts ueber den Wert). Das Woerterbuch geht NICHT mit
+// in die Datei — was geschwaerzt ist, laesst sich nicht zurueckuebersetzen.
+const BALKEN = "\u2588\u2588\u2588\u2588\u2588\u2588";
+function schwaerzen(text) {
+  return String(text || "").replace(PH_RE, BALKEN);
+}
+
+async function schwaerzenHerunter() {
+  const maskiert = z.antwort && z.antwort.maskiert;
+  if (!maskiert) return;
+  // Der Hinweis steht VOR dem Laden und nicht in der Datei: die soll sauber
+  // gedruckt werden koennen.
+  if (!(await frage(t().schwaerzenFrage))) return;
+  if (abschnitte(maskiert).length >= 2) {
+    zipHerunter(maskiert, "maskit-geschwaerzt", true, schwaerzen);
+  } else {
+    textHerunter(schwaerzen(maskiert), "maskit-geschwaerzt");
+  }
 }
 
 // Antworten des KI-Werkzeugs als Dateien (mehrere oder ein ZIP) in Feld 03.
@@ -6390,6 +6421,7 @@ function verbinde() {
     zeichne();
   });
   $("knopf-einfuegen-antwort").addEventListener("click", antwortEinfuegen);
+  $("knopf-schwaerzen").addEventListener("click", schwaerzenHerunter);
   $("knopf-zip-mask").addEventListener("click", () => {
     zipHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert", true);
   });

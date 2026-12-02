@@ -76,6 +76,8 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `maskiert-feld` | `textarea` |  |
 | `knopf-bearbeiten` | `button` | imfeld bearbeiten |
 | `bearbeiten-text` | `span` |  |
+| `knopf-schwaerzen` | `button` | imfeld |
+| `schwaerzen-text` | `span` |  |
 | `knopf-zip-mask` | `button` | imfeld zip-knopf |
 | `zip-mask-text` | `span` |  |
 | `knopf-herunter-mask` | `button` | imfeld |

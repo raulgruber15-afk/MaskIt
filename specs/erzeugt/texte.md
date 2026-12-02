@@ -4,7 +4,7 @@
 
 Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/static/seiten.js`.
 
-415 Schlüssel in 4 Sprachen.
+417 Schlüssel in 4 Sprachen.
 
 | Schlüssel | de | fr | it | en |
 |---|---|---|---|---|
@@ -264,6 +264,8 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `verwerfenVok` | Wirklich fortfahren? {} Vokabulareinträge gehen verloren. | Continuer vraiment ? {} entrées de vocabulaire seront perdues. | Continuare davvero? {} voci di vocabolario andranno perse. | Really continue? {} vocabulary entries will be lost. |
 | `verwerfenText` | Wirklich fortfahren? Der Text in Spalte 1 geht verloren. | Continuer vraiment ? Le texte de la colonne 1 sera perdu. | Continuare davvero? Il testo nella colonna 1 andrà perso. | Really continue? The text in column 1 will be lost. |
 | `neuAlles` | Willst du wirklich neu beginnen? Alle Daten werden zurückgesetzt! | Veux-tu vraiment recommencer ? Toutes les données seront réinitialisées ! | Vuoi davvero ricominciare? Tutti i dati verranno azzerati! | Do you really want to start over? All data will be reset! |
+| `schwaerzen` | Geschwärzt laden | Charger noirci | Scarica annerito | Download redacted |
+| `schwaerzenFrage` | Alle maskierten Stellen werden durch schwarze Balken (██████) ersetzt, zum Beispiel zum Ausdrucken.  WICHTIG: Ein geschwärztes Dokument kann NICHT in Feld 03 zurückübersetzt werden. Die echten Werte sind darin nicht mehr enthalten. Für die Rückführung brauchst du die maskierte Fassung. Geschwärzt laden? | Tous les passages masqués seront remplacés par des barres noires (██████), par exemple pour l’impression.  IMPORTANT : un document noirci ne peut PAS être retraduit dans le champ 03. Les vraies valeurs n’y figurent plus. Pour la reconversion, il te faut la version masquée. Charger le noirci ? | Tutti i punti mascherati verranno sostituiti da barre nere (██████), ad esempio per la stampa.  IMPORTANTE: un documento annerito NON può essere ritradotto nel campo 03. I valori reali non vi sono più contenuti. Per la conversione inversa serve la versione mascherata. Scaricare l’annerito? | All masked passages will be replaced by black bars (██████), for example for printing.  IMPORTANT: a redacted document can NOT be translated back in field 03. The real values are no longer contained in it. For the reverse step you need the masked version. Download redacted? |
 | `zipLaden` | Als ZIP laden | Charger en ZIP | Scarica come ZIP | Download as ZIP |
 | `antwortDateien` | Dateien / ZIP … | Fichiers / ZIP … | File / ZIP … | Files / ZIP … |
 | `allesLeeren` | Alles leeren | Tout vider | Svuota tutto | Clear all |
