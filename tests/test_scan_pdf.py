@@ -696,6 +696,9 @@ def _pdf_ufffe_pruefen():
     sp = [Scored("JOBTITLE", 4, 14, 1.0),
           Scored("JOBTITLE", t.index("Prezi"), t.index("Prezi") + 6, 1.0)]
     assert _ohne_produktnamen(sp, t) == []
+    t3 = "mit Prezi, Canva"
+    assert _ohne_produktnamen([Scored("JOBTITLE", 4, 7, 1.0), Scored("ORG", 7, 9, 1.0)], t3) == []
+    assert len(_ohne_produktnamen([Scored("ORG", 0, 3, 1.0)], t3)) == 1  # «mit»
     t2 = "Prezi,\nCanva"
     assert _ohne_produktnamen([Scored("JOBTITLE", 0, 6, 1.0)], t2) == []
     print("U+FFFE und Produktnamen ok")
