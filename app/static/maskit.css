@@ -4085,3 +4085,93 @@ main.raster { padding-top: 1rem; }
   font-weight: 700; color: var(--gr-flaeche);
 }
 .kopfzeile .marke { font-size: 1.5rem; }
+
+/* DUNKLE MITTE (Wunsch Raul, 02.12.2026): 02 «Maskiert» und 03 «Antwort»
+ * tragen den maskierten Text und stehen deshalb immer dunkel, auch im
+ * hellen Thema. 01 und 04 enthalten Klartext und folgen dem Thema.
+ * Dieselben Werte wie das dunkle Thema oben, nur auf die zwei Kacheln
+ * gelegt; die Kinder erben sie ueber die Variablen.
+ */
+#b02, #b04 {
+    --color-bg: oklch(0.19 0.006 255);
+    --color-surface: oklch(0.215 0.006 255);
+    --color-text: oklch(0.93 0.006 255);
+    --papier: oklch(0.235 0.007 255);
+    --auf-farbe: oklch(0.96 0.006 80);
+    --auf-hinaus: oklch(0.2 0.02 265);
+    --auf-haupt: oklch(0.2 0.006 255);
+    --color-neutral-100: oklch(0.215 0.006 255);
+    --color-neutral-200: oklch(0.26 0.007 255);
+    --color-neutral-300: oklch(0.32 0.008 255);
+    --color-neutral-400: oklch(0.38 0.008 255);
+    --color-neutral-500: oklch(0.5 0.008 255);
+    --color-neutral-600: oklch(0.64 0.008 255);
+    --color-neutral-700: oklch(0.76 0.008 255);
+    --color-neutral-800: oklch(0.86 0.007 255);
+    --color-neutral-900: oklch(0.93 0.006 255);
+    --gr-hell: oklch(0.72 0.13 185);
+    --gr-matt: oklch(0.55 0.08 185);
+    --gr-grund: oklch(0.25 0.03 185);
+    --gr-grund2: oklch(0.3 0.045 185);
+    --gr-grund3: oklch(0.22 0.02 185);
+    --haupt-flaeche: oklch(0.5 0.1 185);
+    --haupt-tief: oklch(0.44 0.09 185);
+    --test-gelb: oklch(0.42 0.09 95);
+    --beispiel-grund: oklch(0.32 0.05 95);
+    --beispiel-kante: oklch(0.45 0.07 90);
+    --beispiel-tief: oklch(0.36 0.06 95);
+    --bx-dunkel: oklch(0.62 0.13 265);
+    --bx-tief: oklch(0.76 0.13 265);
+    --bx-dunkel2: oklch(0.62 0.13 265);
+    --bx-matt: oklch(0.68 0.08 265);
+    --bx-matt2: oklch(0.6 0.07 265);
+    --bx-matt3: oklch(0.55 0.06 265);
+    --bx-aus: oklch(0.5 0.05 265);
+    --bx-kante: oklch(0.52 0.08 265);
+    --bx-kante-hell: oklch(0.45 0.06 265);
+    --bx-kante2: oklch(0.36 0.05 265);
+    --bx-grund: oklch(0.235 0.036 265);
+    --bx-grund4: oklch(0.21 0.02 265);
+    --bx-grund5: oklch(0.24 0.032 265);
+    --bx-aus-flaeche: oklch(0.3 0.026 265);
+    --bx-aus-kante: oklch(0.36 0.038 265);
+    --bx-loeschen: oklch(0.68 0.16 265);
+    --bx-loeschen-kante: oklch(0.6 0.15 265);
+    --bx-senden-aus: oklch(0.3 0.026 265);
+    --bx-senden-aus-kante: oklch(0.36 0.038 265);
+    --manuell: oklch(0.75 0.12 300);
+    --muster: oklch(0.68 0.08 250);
+    --gr-flaeche: oklch(0.62 0.13 185);  --gr-flaeche2: oklch(0.56 0.12 185);  --gr-schrift: oklch(0.78 0.1 185);  --gr-kante: oklch(0.62 0.12 185);  --bx-flaeche: oklch(0.7 0.14 265);  --bx-schrift: oklch(0.8 0.11 265);  --bx-kante-stark: oklch(0.68 0.13 265);  --bx-aus-schrift: oklch(0.55 0.038 265);
+    --schatten-grund: oklch(0 0 0);
+    --color-accent: oklch(0.76 0.1 185);
+    --color-accent-100: oklch(0.28 0.04 185);  --color-accent-600: oklch(0.74 0.1 185);  --color-accent-700: oklch(0.8 0.09 185);  --color-accent-800: oklch(0.88 0.06 185);  --color-accent-2-100: oklch(0.28 0.04 185);  --color-accent-2-800: oklch(0.88 0.06 185);
+    --color-divider: color-mix(in srgb, oklch(0.93 0.008 80) 16%, transparent);
+    --shadow-sm: 0 1px 2px color-mix(in srgb, oklch(0 0 0) 45%, transparent);
+    --shadow-md: 0 3px 10px color-mix(in srgb, oklch(0 0 0) 50%, transparent);
+    --shadow-lg: 0 12px 32px color-mix(in srgb, oklch(0 0 0) 58%, transparent);
+    --ph-gruppe-address-fl: oklch(0.33 0.06 195);  --ph-gruppe-address-ra: oklch(0.33 0.06 195);  --ph-gruppe-address-sc: oklch(0.85 0.1 195);
+    --ph-gruppe-contact-fl: oklch(0.33 0.06 250);  --ph-gruppe-contact-ra: oklch(0.33 0.06 250);  --ph-gruppe-contact-sc: oklch(0.85 0.1 250);
+    --ph-gruppe-finance-fl: oklch(0.33 0.06 110);  --ph-gruppe-finance-ra: oklch(0.33 0.06 110);  --ph-gruppe-finance-sc: oklch(0.85 0.1 110);
+    --ph-gruppe-health-fl: oklch(0.33 0.06 165);  --ph-gruppe-health-ra: oklch(0.33 0.06 165);  --ph-gruppe-health-sc: oklch(0.85 0.1 165);
+    --ph-gruppe-official-fl: oklch(0.33 0.06 20);  --ph-gruppe-official-ra: oklch(0.33 0.06 20);  --ph-gruppe-official-sc: oklch(0.85 0.1 20);
+    --ph-gruppe-origin-fl: oklch(0.33 0.06 340);  --ph-gruppe-origin-ra: oklch(0.33 0.06 340);  --ph-gruppe-origin-sc: oklch(0.85 0.1 340);
+    --ph-gruppe-person-fl: oklch(0.33 0.06 300);  --ph-gruppe-person-ra: oklch(0.33 0.06 300);  --ph-gruppe-person-sc: oklch(0.85 0.1 300);
+    --ph-gruppe-plain-fl: oklch(0.33 0.006 255);  --ph-gruppe-plain-ra: oklch(0.33 0.006 255);  --ph-gruppe-plain-sc: oklch(0.85 0.01 255);
+    --ph-gruppe-process-fl: oklch(0.33 0.06 75);  --ph-gruppe-process-ra: oklch(0.33 0.06 75);  --ph-gruppe-process-sc: oklch(0.85 0.1 75);
+    --ph-rest-1-fl: oklch(0.33 0.06 230);  --ph-rest-1-ra: oklch(0.33 0.06 230);  --ph-rest-1-sc: oklch(0.85 0.1 230);
+    --ph-rest-2-fl: oklch(0.33 0.06 0);  --ph-rest-2-ra: oklch(0.33 0.06 0);  --ph-rest-2-sc: oklch(0.85 0.1 0);
+    --ph-rest-3-fl: oklch(0.33 0.06 140);  --ph-rest-3-ra: oklch(0.33 0.06 140);  --ph-rest-3-sc: oklch(0.85 0.1 140);
+    --ph-rest-4-fl: oklch(0.33 0.06 60);  --ph-rest-4-ra: oklch(0.33 0.06 60);  --ph-rest-4-sc: oklch(0.85 0.1 60);
+    --ph-tag-ahvn13-fl: oklch(0.33 0.06 20);  --ph-tag-ahvn13-ra: oklch(0.33 0.06 20);  --ph-tag-ahvn13-sc: oklch(0.85 0.1 20);
+    --ph-tag-case_id-fl: oklch(0.33 0.06 75);  --ph-tag-case_id-ra: oklch(0.33 0.06 75);  --ph-tag-case_id-sc: oklch(0.85 0.1 75);
+    --ph-tag-city-fl: oklch(0.33 0.06 195);  --ph-tag-city-ra: oklch(0.33 0.06 195);  --ph-tag-city-sc: oklch(0.85 0.1 195);
+    --ph-tag-date-fl: oklch(0.33 0.06 75);  --ph-tag-date-ra: oklch(0.33 0.06 75);  --ph-tag-date-sc: oklch(0.85 0.1 75);
+    --ph-tag-email-fl: oklch(0.33 0.06 250);  --ph-tag-email-ra: oklch(0.33 0.06 250);  --ph-tag-email-sc: oklch(0.85 0.1 250);
+    --ph-tag-fullname-fl: oklch(0.33 0.06 300);  --ph-tag-fullname-ra: oklch(0.33 0.06 300);  --ph-tag-fullname-sc: oklch(0.85 0.1 300);
+    --ph-tag-org-fl: oklch(0.33 0.06 75);  --ph-tag-org-ra: oklch(0.33 0.06 75);  --ph-tag-org-sc: oklch(0.85 0.1 75);
+    --ph-tag-phone-fl: oklch(0.33 0.06 250);  --ph-tag-phone-ra: oklch(0.33 0.06 250);  --ph-tag-phone-sc: oklch(0.85 0.1 250);
+    --ph-tag-street-fl: oklch(0.33 0.06 195);  --ph-tag-street-ra: oklch(0.33 0.06 195);  --ph-tag-street-sc: oklch(0.85 0.1 195);
+    color-scheme: dark;
+    color: var(--color-text);
+    --fokus: var(--gr-flaeche);
+}
