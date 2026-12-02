@@ -154,6 +154,13 @@ patterns:
     # `(0)` nach der Landesvorwahl, wie in Briefkoepfen: +41 (0)44 500 12 34.
     pattern: '(?:\+41|0041|0)[\s./‐-―-]?(?:\(0\)[\s./‐-―-]?)?\(?\d{2}\)?[\s./‐-―-]?\d{3}[\s./‐-―-]?\d{2}[\s./‐-―-]?\d{2}(?!\d)'
 
+  # Spanische Nummern mit Landesvorwahl (seit 02.12.2026). Ohne +34 bleibt
+  # es beim Modell: neun Ziffern allein sind zu oft etwas anderes.
+  PHONE_ES:
+    tag: PHONE
+    stage: 2
+    pattern: '(?:\+34|0034)[\s.‐-―-]?[6789](?:[\s.‐-―-]?\d){8}(?!\d)'
+
   PLATE:
     stage: 2
     pattern: '(?<![A-Z])(?:AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)[\s·-]?(?:\d{1,3}[ ''’]\d{3}|\d{1,6})(?!\d)'
@@ -230,7 +237,7 @@ patterns:
 
   PERMIT_TYPE:
     stage: 2
-    pattern: '(?:Ausweis|Bewilligung|permis|permesso|permit)\s+(?:Ci|[BCLGFNS])(?![\w])'
+    pattern: '(?:Ausweis|Bewilligung|permis|permesso|permit|permiso)\s+(?:Ci|[BCLGFNS])(?![\w])'
     flags: i
 
   IDDOC:
@@ -251,6 +258,17 @@ patterns:
         - carta d'identità
         - passport
         - ID card
+        - pasaporte
+        - documento de identidad
+
+  # Spanischer DNI und NIE (seit 02.12.2026): acht Ziffern bzw. X/Y/Z und
+  # sieben Ziffern, dahinter der Kontrollbuchstabe. Der Buchstabe ist eine
+  # Pruefziffer (Modulo 23) — die Pruefung entscheidet, kein Anker noetig.
+  IDDOC_DNI_NIE:
+    tag: IDDOC
+    stage: 2
+    pattern: '(?<![A-Za-z0-9])(?:\d{8}|[XYZ]\d{7})[\s-]?[A-Z](?![A-Za-z0-9])'
+    validator: DNI_NIE
 
   ZSR_RCC:
     stage: 2
@@ -364,6 +382,11 @@ patterns:
         - lieux d'origine
         - luoghi di attinenza
         - places of origin
+        # Spanisch (seit 02.12.2026)
+        - lugar de origen
+        - lugares de origen
+        - originario de
+        - originaria de
 
   # DATE ist in der Taxonomie Stufe 3 (neuronal). Dieser Erkenner ERSETZT das
   # Modell nicht, er faengt dessen Zerstueckelung ab: ein Modell kann
@@ -588,9 +611,13 @@ patterns:
     # erkannt und maskiert; ihn zusaetzlich einzusammeln schuetzt nichts und
     # bricht die Zusammenfuehrung.
     #
+    # Franzoesische Woerter nur GANZ (`(?!\w)`): sonst nahm «Office de
+    # l'état civil zuständig» das «zust» mit, weil «ä» nicht in der
+    # Zeichenklasse steht, und «[ORG_1]ändig» blieb stehen (02.12.2026).
+    #
     # `(?<!Ges)` haelt «Gesamt» draussen; ohne das waere jedes «Gesamtkosten»
     # eine Behoerde. Mindestlaenge haelt «Beamte» und «Samt» draussen.
-    pattern: '(?<!Ges)\b[A-ZÄÖÜ][a-zäöüß-]{5,}(?:amt|behörde|behoerde|dienste)\b|\b(?:Gemeinde|Stadt|Kantons|Bundes|Steuer|Finanz|Zivilstands)verwaltung\b|\b(?:Einwohnergemeinde|Einwohnerdienste|Gemeindeverwaltung|Staatskanzlei|Regionalgericht|Bezirksgericht|Kreisbüro|Sozialdienst)\b|\bAmt[ \t]+für[ \t]+[A-ZÄÖÜ][a-zäöüß]{3,}|\b[A-ZÄÖÜ][a-zäöüß]{2,}-[ \t]*und[ \t]+[A-ZÄÖÜ][a-zäöüß]{3,}(?:behörde|amt|dienste)\b|(?:Ufficio|Sezione|Dipartimento|Servizio|Registro|Controllo|Settore)[ \t]+(?:(?:dello|della|delle|degli|dei|del)[ \t]+[A-ZÄÖÜÀ-Þa-zàéèìòù''’-]{2,}|(?:di|d''|[a-zàéèìòù''’-]{4,}))(?:[ \t]+(?:dello|della|delle|degli|dei|del|di|e|approvvigionamento|pianificazione|assicurazioni|comunicazione|comunicazioni|contribuzioni|cooperazione|agricoltura|costruzioni|informatica|innovazione|istituzioni|medicamenti|misurazione|popolazione|veterinario|abitazioni|alimentare|educazione|formazione|metrologia|migrazione|patrimonio|protezione|statistica|territorio|topografia|armamenti|aviazione|commercio|giustizia|gestion|gestione|contrôle|controllo|surveillance|financière|financier|technique|administrative|administratif|juridique|finanziaria|finanziario|tecnica|tecnico|amministrativa|amministrativo|giuridica|giuridico|vigilanza|logistica|paesaggio|personale|proprietà|sanitario|sicurezza|trasporti|ambiente|digitale|economia|esercito|gioventù|pubblica|registro|sviluppo|catasto|confini|cultura|energia|finanze|foreste|interni|polizia|ricerca|sociale|sociali|affari|civile|difesa|dogana|dogane|esteri|lavoro|natura|sanità|strade|acque|sport)){0,2}(?<![ \t]di)(?<![ \t]da)(?:[ \t]+e[ \t]+[a-zàéèìòù''’-]{2,})?|\b(?:Civil Registry Office|Debt Enforcement Office|Land Registry|Residents.? Registration|Tax Administration|Federal Chancellery)\b|(?:Amministrazione|Servizio|Ufficio)[ \t]+(?:comunale|sociale|cantonale)\b|(?:Service|Office|Registre)[ \t]+(?:social|communal|foncier)\b|(?:Office|Service|Contrôle|Registre|Administration|Chancellerie|Autorité)[ \t]+(?:de|des|du|d''|foncier|communale|cantonale)(?:[ \t]+[a-zàéèêôûç''’-]{2,}){0,3}(?<![ \t]de)(?<![ \t]du)(?<![ \t]à)(?:[ \t]+et[ \t]+(?:[a-zàéèêôûç''’-]{2,}[ \t]+){0,2}[a-zàéèêôûç''’-]{2,})?'
+    pattern: '(?<!Ges)\b[A-ZÄÖÜ][a-zäöüß-]{5,}(?:amt|behörde|behoerde|dienste)\b|\b(?:Gemeinde|Stadt|Kantons|Bundes|Steuer|Finanz|Zivilstands)verwaltung\b|\b(?:Einwohnergemeinde|Einwohnerdienste|Gemeindeverwaltung|Staatskanzlei|Regionalgericht|Bezirksgericht|Kreisbüro|Sozialdienst)\b|\bAmt[ \t]+für[ \t]+[A-ZÄÖÜ][a-zäöüß]{3,}|\b[A-ZÄÖÜ][a-zäöüß]{2,}-[ \t]*und[ \t]+[A-ZÄÖÜ][a-zäöüß]{3,}(?:behörde|amt|dienste)\b|(?:Ufficio|Sezione|Dipartimento|Servizio|Registro|Controllo|Settore)[ \t]+(?:(?:dello|della|delle|degli|dei|del)[ \t]+[A-ZÄÖÜÀ-Þa-zàéèìòù''’-]{2,}|(?:di|d''|[a-zàéèìòù''’-]{4,}))(?:[ \t]+(?:dello|della|delle|degli|dei|del|di|e|approvvigionamento|pianificazione|assicurazioni|comunicazione|comunicazioni|contribuzioni|cooperazione|agricoltura|costruzioni|informatica|innovazione|istituzioni|medicamenti|misurazione|popolazione|veterinario|abitazioni|alimentare|educazione|formazione|metrologia|migrazione|patrimonio|protezione|statistica|territorio|topografia|armamenti|aviazione|commercio|giustizia|gestion|gestione|contrôle|controllo|surveillance|financière|financier|technique|administrative|administratif|juridique|finanziaria|finanziario|tecnica|tecnico|amministrativa|amministrativo|giuridica|giuridico|vigilanza|logistica|paesaggio|personale|proprietà|sanitario|sicurezza|trasporti|ambiente|digitale|economia|esercito|gioventù|pubblica|registro|sviluppo|catasto|confini|cultura|energia|finanze|foreste|interni|polizia|ricerca|sociale|sociali|affari|civile|difesa|dogana|dogane|esteri|lavoro|natura|sanità|strade|acque|sport)){0,2}(?<![ \t]di)(?<![ \t]da)(?:[ \t]+e[ \t]+[a-zàéèìòù''’-]{2,})?|\b(?:Civil Registry Office|Debt Enforcement Office|Land Registry|Residents.? Registration|Tax Administration|Federal Chancellery)\b|(?:Amministrazione|Servizio|Ufficio)[ \t]+(?:comunale|sociale|cantonale)\b|(?:Service|Office|Registre)[ \t]+(?:social|communal|foncier)\b|(?:Office|Service|Contrôle|Registre|Administration|Chancellerie|Autorité)[ \t]+(?:de|des|du|d''|foncier|communale|cantonale)(?:[ \t]+[a-zàéèêôûç''’-]{2,}(?!\w)){0,3}(?<![ \t]de)(?<![ \t]du)(?<![ \t]à)(?:[ \t]+et[ \t]+(?:[a-zàéèêôûç''’-]{2,}[ \t]+){0,2}[a-zàéèêôûç''’-]{2,})?'
 
   ORG_BEHOERDE_KANTON:
     tag: ORG

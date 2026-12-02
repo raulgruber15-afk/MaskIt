@@ -94,7 +94,8 @@ for e in generate(800, seed=5):
         # Vorlagen, und «Adoptivsoehne lebt» enthielt als Zeichenfolge «ne le».
         # «née le» fehlte, obwohl der Injektor es kennt.
         if re.search(r"\b(geboren|geburtsdatum|naissance|née? le|ne le|"
-                     r"nat[oa] il|nascita|birth|born on)\b", before):
+                     r"nat[oa] il|nascita|birth|born on|"
+                     r"nacid[oa] el|nací el|nació el|nacimiento)\b", before):
             birth_years.append(d.year)
         else:
             ordinary.append(d)

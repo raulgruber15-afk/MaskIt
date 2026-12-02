@@ -1,0 +1,5 @@
+Redacción: Así es mi familia
+
+Me llamo [[GIVENNAME:Lena]] [[FULLNAME:Baumgartner]] y este año cumplo [[AGE:16]]. Desde hace tres años vivimos en [[CITY:Wädenswil]], en una casa vieja al lado del lago. Mi [[FAMILYROLE:madre]] es de [[CITY:Valparaíso]] y por eso en casa hablamos español y alemán mezclados. Ella da clases de piano en [[ORG:Musikschule Zimmerberg]]. Mi [[FAMILYROLE:padre]], [[GIVENNAME:Thomas]], es [[JOBTITLE:electricista]] y trabaja casi siempre los sábados.
+
+Tengo un [[FAMILYROLE:hermano]] pequeño, [[GIVENNAME:Joel]], que todavía va a la guardería. Lo más bonito del año son las Navidades, cuando viajamos a Chile y vemos a mi [[FAMILYROLE:abuela]] [[GIVENNAME:Rosa]]. Ella tiene [[AGE:81]] años y sigue cocinando para veinte personas.

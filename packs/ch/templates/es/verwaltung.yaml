@@ -1,0 +1,209 @@
+# Vorlagen ES — Register, Verwaltung, Verfuegung, Justiz (seit 02.12.2026).
+# Gegenstueck zu de/register.yaml, de/registerauszug.yaml, de/verwaltung.yaml,
+# de/verfuegung.yaml, de/justiz.yaml.
+#
+# Schweizer Amtsdokumente in spanischer Uebersetzung (Konsulat, Einwohner-
+# kontrolle fuer spanischsprachige Familien) und spanische Dokumente.
+# Seltene Tags tagweise: RELIGION, VOTING_RIGHTS, RESIDENCE_STATUS,
+# PLACE_OF_ORIGIN, PERMIT_TYPE, EGID, EWID. Jede Vorlage mit Heimatort hat
+# auch einen Wohnort. Alle Werte synthetisch.
+
+templates:
+  - id: es_register_certificado
+    doc_type: einwohnerregister
+    text: |
+      {ORG}, {CITY}
+      Certificado de inscripción en el registro de habitantes
+
+      Apellidos: {FULLNAME}
+      Nombre: {GIVENNAME}
+      Fecha de nacimiento: {DATE}
+      Lugar de nacimiento: {CITY}
+      Sexo: {SEX}
+      Estado civil: {MARITALSTATUS}
+      Lugar de origen: {PLACE_OF_ORIGIN}
+      Nacionalidad: {NATIONALITY}
+      Confesión: {RELIGION}
+      Tipo de residencia: {RESIDENCE_STATUS}
+      Domicilio: {@address}
+      Número de municipio: {MUNICIPALITY_ID}, cantón {CANTON}
+      Número AVS: {AHVN13}
+
+      Expedido en {CITY} el {DATE}. Se cobra {~amount}.
+
+  - id: es_register_extranjeria
+    doc_type: einwohnerregister
+    text: |
+      Datos de la persona extranjera
+
+      {@person_feld}
+      Nacionalidad: {NATIONALITY}
+      Permiso: {PERMIT_TYPE}
+      Situación: {RESIDENCE_STATUS}
+      NIE / pasaporte: {IDDOC}
+      Domicilio en Suiza: {@address}
+      Llegada a Suiza: {DATE}
+      Estado civil: {MARITALSTATUS}, sexo: {SEX}
+
+      Observaciones: el permiso vence el {DATE}; renovar {~deadline}.
+
+  - id: es_register_voto
+    doc_type: politische_rechte
+    text: |
+      Municipio de {CITY}, n.º OFS {MUNICIPALITY_ID}
+      Tarjeta de votación para la votación del {DATE}
+
+      {@person}
+      {@address}
+
+      Derecho de voto: {VOTING_RIGHTS}
+      Tipo de residencia: {RESIDENCE_STATUS}
+
+      Devuelva el material de votación {~deadline}.
+
+  - id: es_register_vivienda
+    doc_type: registro_viviendas
+    text: |
+      Notificación de mudanza
+
+      {GIVENNAME} {FULLNAME}, con lugar de origen {PLACE_OF_ORIGIN}, se
+      traslada el {DATE} de {@address} a {@address}.
+
+      Edificio (EGID): {EGID}
+      Vivienda (EWID): {EWID}
+      Parcela: {PARCEL}
+
+      Lo comunica: {GIVENNAME} {FULLNAME}, {JOBTITLE}, {ORG}
+
+      Según {~legal}, la mudanza debe notificarse {~deadline}.
+
+  - id: es_registerauszug_padron
+    doc_type: Registerauszug
+    text: |
+      {ORG}
+      VOLANTE DE EMPADRONAMIENTO
+
+      D./D.ª {GIVENNAME} {FULLNAME}, con DNI {IDDOC}, figura inscrito/a en
+      el padrón municipal de habitantes de {CITY} en el domicilio
+      {@address} desde el {DATE}.
+
+      Personas en la misma hoja padronal:
+      {GIVENNAME} {FULLNAME} ({FAMILYROLE}), nacida el {DATE}
+      {GIVENNAME} {FULLNAME} ({FAMILYROLE}), nacido el {DATE}
+
+      {CITY}, {DATE}
+
+      Documento válido {~deadline} desde su expedición ({~number}).
+
+  - id: es_verwaltung_beca
+    doc_type: Verwaltungsbrief
+    text: |
+      {ORG}
+      {@address}
+
+      {GIVENNAME} {FULLNAME}
+      {@address}
+
+      {CITY}, {DATE}
+      Expediente: {CASE_ID}
+
+      Solicitud de beca
+
+      Estimada señora {FULLNAME}:
+
+      Hemos recibido su solicitud de beca para {GIVENNAME} {FULLNAME}. Para
+      completar el expediente necesitamos la declaración de impuestos de
+      los dos {FAMILYROLE=progenitores} y el número de cuenta (IBAN {IBAN}).
+      Conforme a {~legal}, la beca máxima es de {AMOUNT}.
+
+      Envíe los documentos {~deadline}.
+
+      Atentamente,
+      {GIVENNAME} {FULLNAME}
+      {JOBTITLE}
+
+  - id: es_verwaltung_seguro
+    doc_type: Versicherung
+    text: |
+      {ORG} — Notificación de prestación
+
+      Persona asegurada: {GIVENNAME} {FULLNAME}, {DATE}
+      Número AVS: {AHVN13}
+      Tarjeta de seguro: {INSURANCE_CARD}
+      Póliza: {INSURANCE_POLICY}
+      Caja de compensación: {SOCIAL_INSURANCE}
+      Médico: {GIVENNAME} {FULLNAME}, GLN {GLN}, RCC {ZSR_RCC}
+      Centro: {HEALTHCARE_ORG}, paciente n.º {PATIENT_ID}
+
+      Importe reembolsado: {AMOUNT}. Se aplica {~amount}.
+
+  - id: es_verwaltung_empresa
+    doc_type: Handelsregister
+    text: |
+      Extracto del registro mercantil
+
+      Razón social: {ORG}
+      Número de identificación (UID): {UID}
+      Domicilio: {@address}
+      Persona con firma: {GIVENNAME} {FULLNAME}, originario de {PLACE_OF_ORIGIN},
+      con domicilio en {CITY}, {JOBTITLE}
+      Cuenta: {IBAN}
+
+      Inscripción conforme a {~legal}.
+
+  - id: es_verfuegung_resolucion
+    doc_type: Verfügung
+    text: |
+      {ORG}
+      Resolución de {DATE}
+
+      en el asunto de
+      {GIVENNAME} {FULLNAME}, nacido el {DATE}, de {NATIONALITY},
+      domiciliado en {@address}
+
+      relativo a {~fachwort}
+
+      Hechos:
+      1. Por escrito de {DATE}, el solicitante pidió {~fachwort}.
+      2. Según {~legal}, la autoridad debe decidir {~deadline}.
+
+      Se resuelve:
+      1. Se concede la solicitud.
+      2. Se impone una tasa de {AMOUNT}.
+      3. Notifíquese a {GIVENNAME} {FULLNAME} y a {ORG}.
+
+      {GIVENNAME} {FULLNAME}, {JOBTITLE}
+
+  - id: es_justiz_demanda
+    doc_type: Gerichtsakte
+    text: |
+      {ORG}
+      Procedimiento n.º {CASE_ID}
+
+      Demandante: {GIVENNAME} {FULLNAME}, {@address},
+      representada por el {JOBTITLE=abogado} {GIVENNAME} {FULLNAME}, {ORG}
+      Demandado: {GIVENNAME} {FULLNAME}, {@address}
+
+      Objeto: {~verwandt}
+
+      La demandante solicita que el demandado pague a sus dos
+      {FAMILYROLE=hijos} una pensión mensual de {AMOUNT}. Según {~legal},
+      el plazo para contestar es {~deadline}.
+
+      {CITY}, {DATE}
+
+  - id: es_justiz_denuncia
+    doc_type: Polizeirapport
+    text: |
+      Atestado policial {CASE_ID}
+
+      El {DATE}, a las {TIME}, se presentó en {ORG} {GIVENNAME}
+      {FULLNAME}, nacida el {DATE}, con domicilio en {@address}, teléfono
+      {PHONE}, y denunció el robo de su bicicleta delante de {ORG}.
+
+      Testigo: {GIVENNAME} {FULLNAME}, {JOBTITLE}, {AGE} años.
+      Vehículo implicado: matrícula {PLATE}.
+
+      Agente: {GIVENNAME} {FULLNAME}
+
+      Se informa a {~personenwort} conforme a {~legal}.

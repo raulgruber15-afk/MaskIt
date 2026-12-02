@@ -1,0 +1,169 @@
+# Vorlagen ES — Sitzungsprotokolle, IT-Support, Weiteres (seit 02.12.2026).
+# Gegenstueck zu de/protokoll.yaml, de/it_support.yaml, de/weitere.yaml.
+# Protokollkoepfe tragen `protokoll_kopf` in der Kennung wie in DE.
+# {ROLLE} ist ein Rollenkuerzel (JOBTITLE), {EINHEIT} das Kuerzel einer
+# Einheit (ORG); {~systemkuerzel} und {~fachwort} bleiben O.
+# Alle Werte synthetisch.
+
+templates:
+  - id: es_protokoll_kopf_departamento
+    doc_type: Sitzungsprotokoll
+    text: |
+      Acta de la reunión del departamento de español
+      Fecha:	{DATE}
+      Hora:	{TIME}
+      Lugar:	{ORG}, aula {~systemkuerzel}
+      Preside:	{GIVENNAME} {FULLNAME}, {ROLLE}
+      Acta:	{GIVENNAME} {FULLNAME}, {ROLLE}
+      Asistentes:	{GIVENNAME} {FULLNAME}; {GIVENNAME} {FULLNAME}, {ROLLE};	{GIVENNAME} {FULLNAME}
+      Excusados:	{GIVENNAME} {FULLNAME}, {ROLLE}
+
+      Orden del día
+      1	Bienvenida
+      2	{~fachwort}
+      3	Intercambio con {ORG}
+      4	Varios
+
+      Acuerdo: {~personenwort} aprueba {~fachwort}.
+
+  - id: es_protokoll_kopf_listas
+    doc_type: Sitzungsprotokoll
+    text: |
+      Acta n.º {CASE_ID} — Comité del proyecto {EINHEIT}
+      {DATE}, {TIME}
+
+      Presentes:
+      {GIVENNAME} {FULLNAME}, {ROLLE}
+      {GIVENNAME} {FULLNAME}, {ROLLE} {EINHEIT}
+      {GIVENNAME} {FULLNAME} ({ROLLE})
+      {FULLNAME}
+      Ausentes: {GIVENNAME} {FULLNAME}; {GIVENNAME} {FULLNAME}, {ROLLE}
+
+      1. {GIVENNAME} informa sobre {~fachwort}. {FULLNAME} añade que
+         {~systemkuerzel} estará listo el {DATE}.
+      2. {GIVENNAME} y {GIVENNAME} revisan {~fachwort}.
+      3. Acuerdo: {~personenwort} aprueba {~fachwort}.
+
+  - id: es_protokoll_conferencia_notas
+    doc_type: Sitzungsprotokoll
+    text: |
+      Conferencia de notas, clase {~schulklasse}, {DATE}
+
+      Presentes: {GIVENNAME} {FULLNAME} ({ROLLE}), {GIVENNAME} {FULLNAME},
+      {GIVENNAME} {FULLNAME} ({ROLLE})
+
+      {GIVENNAME} {FULLNAME}: promoción provisional. Insuficiente en
+      español y matemáticas. Se informa a su {FAMILYROLE}.
+      {GIVENNAME} {FULLNAME}: problemas de salud ({HEALTHCARE_ORG}); se
+      acuerda una prórroga hasta el {DATE}.
+      {GIVENNAME} {FULLNAME}: sin observaciones.
+
+      Acta: {GIVENNAME} {FULLNAME}
+
+  - id: es_it_ticket
+    doc_type: IT-Ticket
+    text: |
+      Incidencia {CASE_ID}
+      Abierta por: {GIVENNAME} {FULLNAME} ({USERNAME})
+      Correo: {EMAIL}
+      Equipo: {~systemkuerzel}, IP {IPADDRESS}
+      Fecha: {DATE} {TIME}
+
+      Descripción: Al iniciar sesión en {URL} aparece {~technical}. El
+      registro muestra {~trace}. Ya reinicié el equipo dos veces.
+
+      Respuesta de {GIVENNAME} ({ROLLE}): He restablecido la contraseña del
+      usuario {USERNAME}. Por favor, pruebe de nuevo y llame al {PHONE} si
+      persiste {~technical}.
+
+  - id: es_it_registro
+    doc_type: Logauszug
+    text: |
+      {DATE} {TIME} INFO  login ok user={USERNAME} ip={IPADDRESS}
+      {DATE} {TIME} WARN  {~technical}
+      {DATE} {TIME} ERROR {~trace}
+      {DATE} {TIME} INFO  mail enviado a {EMAIL} ({GIVENNAME} {FULLNAME})
+
+      Nota de soporte: {GIVENNAME} {FULLNAME} confirma que el problema
+      afecta solo al equipo {~systemkuerzel}; no tiene relación con
+      {~technical}.
+
+  - id: es_it_cuenta_nueva
+    doc_type: IT-Mail
+    text: |
+      Asunto: Tu cuenta de {ORG}
+
+      Hola {GIVENNAME}:
+
+      Tu cuenta ya está activa.
+      Usuario: {USERNAME}
+      Correo: {EMAIL}
+      Acceso a la plataforma: {URL}
+
+      La contraseña inicial te la enviamos por SMS al {PHONE}. Debes
+      cambiarla {~deadline}.
+
+      Soporte informático, {ORG}
+
+  - id: es_weitere_contrato_alquiler
+    doc_type: Mietvertrag
+    text: |
+      CONTRATO DE ARRENDAMIENTO DE VIVIENDA
+
+      En {CITY}, a {DATE}.
+
+      De una parte, D. {GIVENNAME} {FULLNAME}, con DNI {IDDOC}, domiciliado
+      en {@address}, como arrendador.
+      De otra parte, D.ª {GIVENNAME} {FULLNAME}, con NIE {IDDOC}, de
+      nacionalidad {NATIONALITY}, como arrendataria.
+
+      Objeto: vivienda situada en {@address}.
+      Renta mensual: {AMOUNT}, pagadera en la cuenta {IBAN}.
+      Fianza: {~amount}.
+
+  - id: es_weitere_receta
+    doc_type: Arztbericht
+    text: |
+      {HEALTHCARE_ORG}
+      Informe de alta
+
+      Paciente: {GIVENNAME} {FULLNAME}, {SEX}, {AGE} años
+      N.º de historia: {PATIENT_ID}
+      Ingreso: {DATE} — Alta: {DATE}
+
+      Acompañante: su {FAMILYROLE}, {GIVENNAME} {FULLNAME}, tel. {PHONE}.
+      Médico responsable: {GIVENNAME} {FULLNAME}, {JOBTITLE}.
+
+      Control en {~deadline}.
+
+  - id: es_weitere_reserva
+    doc_type: Buchung
+    text: |
+      Confirmación de reserva {CASE_ID}
+
+      Titular: {GIVENNAME} {FULLNAME}
+      Correo: {EMAIL} · Teléfono: {PHONE}
+      Hotel: {ORG}, {@address}
+      Llegada: {DATE} · Salida: {DATE}
+      Huéspedes: {GIVENNAME} {FULLNAME} y {GIVENNAME} {FULLNAME}
+      Pagado con tarjeta {CREDITCARD}: {AMOUNT}
+
+      Cancelación gratuita {~deadline}. Tasa turística: no incluida.
+
+  - id: es_weitere_anuncio
+    doc_type: Inserat
+    text: |
+      Se alquila habitación en piso compartido en {CITY}, {STREET}, cerca
+      de {ORG}. {AMOUNT} al mes, gastos incluidos. Preguntar por
+      {GIVENNAME} ({PHONE}) o escribir a {EMAIL}. Más fotos: {URL}
+
+      Fianza: {~amount}. Mínimo seis meses.
+
+  - id: es_weitere_decoys
+    doc_type: Fliesstext
+    text: |
+      Para el examen de {~schulklasse} repasad {~fachwort}, {~fachwort} y
+      {~fachwort} ({~number}). La entrega es {~deadline}; según {~legal},
+      los trabajos fuera de plazo no cuentan. {~personenwort} y
+      {~personenwort} pueden pedir ayuda en la biblioteca. La excursión cuesta
+      {~amount}.

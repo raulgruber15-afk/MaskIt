@@ -37,6 +37,7 @@ from pathlib import Path
 import yaml
 
 from core.masking import Span
+from packs.ch.generators import spanisch
 from packs.ch.generators.identifiers import GENERATORS
 
 PACK_DIR = Path(__file__).resolve().parent.parent / "packs" / "ch"
@@ -243,7 +244,8 @@ def _weighted(tag: str) -> tuple[list, list]:
 # (Formulare in Grossschrift).
 _UMLAUTE = {"ä": "ae", "ö": "oe", "ü": "ue", "Ä": "Ae", "Ö": "Oe", "Ü": "Ue",
             "à": "a", "é": "e", "è": "e", "ê": "e", "î": "i", "ô": "o",
-            "û": "u", "ç": "c"}
+            "û": "u", "ç": "c", "á": "a", "í": "i", "ó": "o", "ú": "u",
+            "ñ": "n", "Á": "A", "É": "E", "Ó": "O"}
 
 
 def verrausche(wert: str, rng: random.Random) -> str:
@@ -333,7 +335,15 @@ def _pick(tag: str, rng: random.Random, lang: str = "de") -> str:
     `VOTING_RIGHTS`, `PERMIT_TYPE`). Namen und Orte sind sprachneutral —
     ein Tessiner Nachname steht auch in einer deutschen Vorlage.
     """
-    wert = _pick_roh(tag, rng, lang)
+    wert = None
+    if lang == "es":
+        # Spanische Vorlagen: ein Anteil der Werte aus Spanien und
+        # Lateinamerika, der Rest Schweizer Werte wie in jeder Vorlage.
+        anteil = spanisch.ANTEIL.get(tag)
+        if anteil and rng.random() < anteil:
+            wert = spanisch.pick(tag, rng, _zonenmodus)
+    if wert is None:
+        wert = _pick_roh(tag, rng, lang)
     if _rauschrate and tag in VERRAUSCHBAR and rng.random() < _rauschrate:
         return verrausche(wert, rng)
     return wert
@@ -460,6 +470,8 @@ _BIRTH_MARKERS = (
     "né le", "née le", "date de naissance", "naissance",
     "nato il", "nata il", "data di nascita",
     "born on", "date of birth",
+    "nacido el", "nacida el", "nació el", "nací el", "fecha de nacimiento", "nacido",
+    "nacida", "f. de nacimiento", "fecha nac",
 )
 
 # Marker in derselben Form wie das Suchfenster: Satzzeichen zu Leerraum.
@@ -478,6 +490,8 @@ _MONTHS = {
            "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
     "en": ["January", "February", "March", "April", "May", "June", "July",
            "August", "September", "October", "November", "December"],
+    "es": ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+           "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
 }
 
 
@@ -504,7 +518,16 @@ def _format_date(d: datetime.date, rng: random.Random, lang: str = "de") -> str:
         "fr": f"{d.day} {month} {d.year}",
         "it": f"{d.day} {month} {d.year}",
         "en": f"{d.day} {month} {d.year}",
+        "es": f"{d.day} de {month} de {d.year}",
     }[lang if lang in _MONTHS else "de"]
+    if lang == "es":
+        # Spanisch schreibt mit Schraegstrich (12/03/2024); in Schweizer
+        # Schulen steht aber genauso oft der Punkt, den die Lernenden aus
+        # dem Deutschen mitbringen.
+        return rng.choice([f"{d.day:02d}/{d.month:02d}/{d.year}",
+                           f"{d.day}/{d.month}/{d.year}", written, written,
+                           f"{d.day:02d}.{d.month:02d}.{d.year}",
+                           f"{d.day} {month} {d.year}"])
     numeric = (f"{d.year}-{d.month:02d}-{d.day:02d}" if lang == "en"
                else f"{d.day:02d}.{d.month:02d}.{d.year}")
     return rng.choice([f"{d.day:02d}.{d.month:02d}.{d.year}", written, numeric])
@@ -532,6 +555,11 @@ DECOYS = {
         "en": ["the tax-free allowance of CHF 4,000",
                "the fee of CHF 50.00",
                "a flat rate of CHF 300.00"],
+        "es": ["la franquicia de 300 francos",
+               "la tasa de 50 euros",
+               "el importe máximo de CHF 1'200.00",
+               "una tarifa plana de 30 euros",
+               "la cuota de inscripción de 120 francos"],
     },
     "legal": {
         "de": ["Art. 6 Abs. 1 Bst. i RHG (SR 431.02)",
@@ -545,6 +573,10 @@ DECOYS = {
                "fondato sull'art. 5 CC"],
         "en": ["Art. 6 para. 1 let. i RHA (SR 431.02)",
                "Art. 12 para. 3 FADP (SR 235.1)"],
+        "es": ["el art. 6 apdo. 1 letra i de la LArR (RS 431.02)",
+               "el art. 12 apdo. 3 de la LPD (RS 235.1)",
+               "el artículo 5 del Código Civil",
+               "el art. 13 del reglamento escolar"],
     },
     "deadline": {
         "de": ["innert 30 Tagen", "binnen 10 Arbeitstagen",
@@ -555,6 +587,9 @@ DECOYS = {
                "entro 3 mesi"],
         "en": ["within 30 days", "within 10 working days",
                "within 3 months"],
+        "es": ["en un plazo de 30 días", "en un plazo de 10 días hábiles",
+               "dentro de los próximos 3 meses", "antes de las vacaciones",
+               "en dos semanas"],
     },
     "number": {
         "de": ["Version 2.1", "Seite 3 von 12", "Formular 1150",
@@ -565,6 +600,9 @@ DECOYS = {
                "ufficio 204", "casella postale 3001"],
         "en": ["version 2.1", "page 3 of 12", "form 1150",
                "room 204", "P.O. Box 3001"],
+        "es": ["versión 2.1", "página 3 de 12", "formulario 1150",
+               "aula 204", "apartado de correos 3001", "unidad 7",
+               "ejercicio 4b", "nivel B1", "tema 12", "página 87"],
     },
     # IT-Support ist der schwierigste Fall: Technik steht direkt neben
     # Personendaten, und vieles SIEHT aus wie ein Identifikator. Ohne diese
@@ -583,6 +621,9 @@ DECOYS = {
         "en": ["exit code 137", "port 5432", "HTTP 502 Bad Gateway",
                "build 2024.3.1-rc2", "PID 18442", "commit a3f91c",
                "timed out after 30000 ms"],
+        "es": ["código de salida 137", "puerto 5432", "HTTP 502 Bad Gateway",
+               "build 2024.3.1-rc2", "PID 18442", "commit a3f91c",
+               "tiempo de espera agotado tras 30000 ms"],
     },
     "trace": {
         "de": ["at ch.example.registry.PersonService.load(PersonService.java:214)",
@@ -597,6 +638,9 @@ DECOYS = {
                "java.sql.SQLException: ORA-01722: invalid number"],
         "en": ["at ch.example.registry.PersonService.load(PersonService.java:214)",
                "NullPointerException at line 88",
+               "java.sql.SQLException: ORA-01722: invalid number"],
+        "es": ["at ch.example.registry.PersonService.load(PersonService.java:214)",
+               "NullPointerException en la línea 88",
                "java.sql.SQLException: ORA-01722: invalid number"],
     },
     # Seit 25.11.2026: allgemeine Personen- und Leitungswoerter, die KEIN
@@ -622,6 +666,12 @@ DECOYS = {
                "the participants", "the data subject", "the applicant",
                "the employees", "the management", "the project management team",
                "the employer", "the team"],
+        "es": ["los alumnos", "las alumnas", "el alumnado", "la clase",
+               "el profesorado", "la profesora", "el profesor",
+               "los padres de familia", "la dirección", "el equipo docente",
+               "los participantes", "la persona interesada", "el cliente",
+               "la familia anfitriona", "el grupo", "los compañeros",
+               "el jurado", "la secretaría"],
     },
     # Seit 25.11.2026: Woerter, die eine Familienbeziehung ENTHALTEN, aber
     # keine sind. Sie bleiben O, damit FAMILYROLE nicht auf «Mutter» in
@@ -649,6 +699,12 @@ DECOYS = {
                "the divorce proceedings", "the visitation rights",
                "the child allowance", "the parental authority",
                "the maintenance contribution"],
+        "es": ["la empresa matriz", "la lengua materna", "la patria",
+               "la guardería", "la baja por maternidad", "la filial",
+               "el día de la madre", "la reunión de padres",
+               "la asociación de madres y padres", "la patria potestad",
+               "la familia de palabras", "el árbol genealógico",
+               "el libro de familia", "la pensión alimenticia"],
     },
     # Seit 25.11.2026 (Feedback Test 2, Sitzungsprotokoll): Fachwoerter aus
     # Projekt-, IT- und Verwaltungstexten und Gruppen von Behoerden. Das
@@ -679,12 +735,31 @@ DECOYS = {
                "the feasibility study", "the interface", "the migration",
                "the initiation phase", "the status report", "the tender",
                "the acceptance test"],
+        "es": ["el subjuntivo", "el pretérito indefinido", "la comprensión lectora",
+               "la expresión escrita", "el examen de recuperación",
+               "el trabajo de fin de curso", "la evaluación continua",
+               "la programación didáctica", "el intercambio escolar",
+               "la base de datos", "el análisis de riesgos", "los cantones",
+               "las comunas", "el plan de estudios", "la prueba oral",
+               "el vocabulario", "la gramática", "el diccionario",
+               "la Selectividad", "el DELE B1", "el Bachillerato"],
+    },
+    # Seit 02.12.2026: Klassen- und Kursbezeichnungen in Schultexten
+    # («4b», «2.º de Bachillerato», «G3c»). Sie bleiben O: eine Klasse ist
+    # keine Person, und ohne Gegenbeispiel maskierte das Modell sie als
+    # CASE_ID oder ORG.
+    "schulklasse": {
+        "de": ["4b", "3a", "G3c", "W2a", "M4b", "1Ma"],
+        "es": ["4b", "3a", "G3c", "W2a", "M4b", "6c", "2.º B",
+               "1.º de Bachillerato", "4.º de ESO", "B1-2", "A2 grupo 3",
+               "nivel B2", "optativa de español", "grupo de la tarde"],
     },
     "place": {
         "de": ["im Sinne von Art. 2", "gemaess Ziffer 4.2"],
         "fr": ["au sens de l'art. 2", "selon le chiffre 4.2"],
         "it": ["ai sensi dell'art. 2", "secondo la cifra 4.2"],
         "en": ["within the meaning of Art. 2", "under section 4.2"],
+        "es": ["en el sentido del art. 2", "según el punto 4.2"],
     },
 }
 
@@ -744,7 +819,9 @@ def _expand_macro(name: str, rng: random.Random, lang: str = "de") -> list:
 SEED_KOEDER = {"de": ["Müller", "Weber", "Schneider", "Fischer", "Koch"],
                "fr": ["Berger", "Mercier", "Boulanger"],
                "it": ["Sarto", "Pastore", "Fabbro"],
-               "en": ["Tanner", "Smith", "Baker"]}
+               "en": ["Tanner", "Smith", "Baker"],
+               "es": ["Herrero", "Pastor", "Zapatero", "Molinero",
+                      "Carpintero", "Barbero", "Cantero", "Labrador"]}
 
 
 # Rollen in Sitzungsprotokollen, meist als Kuerzel hinter dem Namen
@@ -762,6 +839,11 @@ ROLLEN = {
            "segretaria", "responsabile tecnico", "rappresentante degli utenti"],
     "en": ["PM", "PO", "BA", "SM", "deputy PM", "SC member", "CIO", "CISO",
            "project manager", "business analyst", "user representative"],
+    # Spanisch: Fachschafts- und Konferenzprotokolle in Schulen.
+    "es": ["coord.", "coordinadora", "coordinador", "tutora", "tutor",
+           "jefa de departamento", "jefe de departamento", "jefe de estudios",
+           "jefa de estudios", "secretaria", "secretario", "presidenta",
+           "presidente", "vocal", "directora", "director", "JP", "PO", "BA"],
 }
 
 
@@ -822,6 +904,10 @@ def inject(template: dict, rng: random.Random) -> Example | None:
         if wert is not None:
             value = wert
         elif tag in ("STREET", "ZIPCODE", "CITY") and canonical:
+            if not context and lang == "es" and \
+                    rng.random() < spanisch.ANTEIL["ADRESSE"]:
+                # Spanische Adresse, Strasse bis Ort aus einem Datensatz.
+                context.update(spanisch.adresse(rng))
             if not context:
                 # Ganze Adresse aus einem Datensatz. Nur wenn kein
                 # Strassenverzeichnis da ist, faellt es auf getrennte Quellen
@@ -836,6 +922,9 @@ def inject(template: dict, rng: random.Random) -> Example | None:
                     context["ZIPCODE"], context["CITY"] = plz, ort
                     context["STREET"] = _pick("STREET", rng)
             value = context.get(tag) or _pick(tag, rng, lang)
+        elif tag == "BUILDINGNUM" and canonical and context.get("BUILDINGNUM"):
+            # Nur spanische Adressen tragen eine eigene Nummer («12, 3.º B»).
+            value = context["BUILDINGNUM"]
         else:
             value = _pick(tag, rng, lang)
         out.append(value)
@@ -990,7 +1079,8 @@ def normalize_template(t: dict) -> dict:
 # ist unmoeglich.
 _ETIKETT_VOR_DECOY = re.compile(
     r"(?i)\b(?:Geb(?:ü|ue)hr(?:enrahmen)?|Betrag|Kosten|Preis|Summe|Ansatz|"
-    r"(?:é|e)molument|taxe|frais|montant|tassa|importo|spese|fee|amount)"
+    r"(?:é|e)molument|taxe|frais|montant|tassa|importo|spese|fee|amount|"
+    r"tasa|importe|cuota|precio|coste|tarifa)"
     r"\s*:?\s*\{~amount\}"
 )
 

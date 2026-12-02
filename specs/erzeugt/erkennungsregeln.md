@@ -131,6 +131,14 @@ stage: 2
 pattern: (?:\+41|0041|0)[\s./‐-―-]?(?:\(0\)[\s./‐-―-]?)?\(?\d{2}\)?[\s./‐-―-]?\d{3}[\s./‐-―-]?\d{2}[\s./‐-―-]?\d{2}(?!\d)
 ```
 
+## PHONE_ES
+
+```yaml
+tag: PHONE
+stage: 2
+pattern: (?:\+34|0034)[\s.‐-―-]?[6789](?:[\s.‐-―-]?\d){8}(?!\d)
+```
+
 ## PLATE
 
 ```yaml
@@ -186,7 +194,7 @@ anchor_not:
 
 ```yaml
 stage: 2
-pattern: (?:Ausweis|Bewilligung|permis|permesso|permit)\s+(?:Ci|[BCLGFNS])(?![\w])
+pattern: (?:Ausweis|Bewilligung|permis|permesso|permit|permiso)\s+(?:Ci|[BCLGFNS])(?![\w])
 flags: i
 ```
 
@@ -210,6 +218,17 @@ anchor:
   - carta d'identità
   - passport
   - ID card
+  - pasaporte
+  - documento de identidad
+```
+
+## IDDOC_DNI_NIE
+
+```yaml
+tag: IDDOC
+stage: 2
+pattern: (?<![A-Za-z0-9])(?:\d{8}|[XYZ]\d{7})[\s-]?[A-Z](?![A-Za-z0-9])
+validator: DNI_NIE
 ```
 
 ## ZSR_RCC
@@ -323,6 +342,10 @@ anchor:
   - lieux d'origine
   - luoghi di attinenza
   - places of origin
+  - lugar de origen
+  - lugares de origen
+  - originario de
+  - originaria de
 ```
 
 ## DATE
@@ -430,7 +453,7 @@ pattern: (?<!Ges)\b[A-ZÄÖÜ][a-zäöüß-]{5,}(?:amt|behörde|behoerde|dienste
   Office|Debt Enforcement Office|Land Registry|Residents.? Registration|Tax
   Administration|Federal Chancellery)\b|(?:Amministrazione|Servizio|Ufficio)[
   \t]+(?:comunale|sociale|cantonale)\b|(?:Service|Office|Registre)[ \t]+(?:social|communal|foncier)\b|(?:Office|Service|Contrôle|Registre|Administration|Chancellerie|Autorité)[
-  \t]+(?:de|des|du|d'|foncier|communale|cantonale)(?:[ \t]+[a-zàéèêôûç'’-]{2,}){0,3}(?<![
+  \t]+(?:de|des|du|d'|foncier|communale|cantonale)(?:[ \t]+[a-zàéèêôûç'’-]{2,}(?!\w)){0,3}(?<![
   \t]de)(?<![ \t]du)(?<![ \t]à)(?:[ \t]+et[ \t]+(?:[a-zàéèêôûç'’-]{2,}[
   \t]+){0,2}[a-zàéèêôûç'’-]{2,})?
 ```

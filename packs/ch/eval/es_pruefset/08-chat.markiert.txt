@@ -1,0 +1,7 @@
+[[GIVENNAME:Mia]]: alguien sabe cuándo es la presentación??
+[[GIVENNAME:Leandro]]: el lunes creo
+[[GIVENNAME:Mia]]: ok y con quién estás tú?
+[[GIVENNAME:Leandro]]: con [[GIVENNAME:Ronja]] y [[GIVENNAME:Kevin]] [[FULLNAME:Ademi]]
+[[GIVENNAME:Mia]]: pásame el link del drive porfa
+[[GIVENNAME:Leandro]]: [[URL:https://drive.example.com/d/9f3kx2]]
+[[GIVENNAME:Mia]]: gracias!! mi correo nuevo es [[EMAIL:mia.schnyder@stud.ksbeispiel.ch]]

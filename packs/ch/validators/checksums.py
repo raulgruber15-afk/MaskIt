@@ -184,6 +184,22 @@ def is_valid_creditcard(value: str) -> bool:
     return luhn_check_digit(d[:-1]) == int(d[-1])
 
 
+DNI_LETRAS = "TRWAGMYFPDXBNJZSQVHLCKE"
+
+
+def is_valid_dni_nie(value: str) -> bool:
+    """DNI (8 Ziffern + Buchstabe) oder NIE (X/Y/Z + 7 Ziffern + Buchstabe)."""
+    w = _NON_ALNUM.sub("", value).upper()
+    if len(w) != 9:
+        return False
+    kopf, buchstabe = w[:8], w[8]
+    if kopf[0] in "XYZ":
+        kopf = str("XYZ".index(kopf[0])) + kopf[1:]
+    if not kopf.isdigit() or not buchstabe.isalpha():
+        return False
+    return DNI_LETRAS[int(kopf) % 23] == buchstabe
+
+
 # ---------------------------------------------------------------------------
 # Registrierung: Tag -> Validator (wird von den Recognizern konsumiert)
 # ---------------------------------------------------------------------------
@@ -198,4 +214,6 @@ VALIDATORS = {
     "IBAN": lambda wert: is_valid_iban(wert, countries=()),
     "QR_REFERENCE": is_valid_qr_reference,
     "CREDITCARD": is_valid_creditcard,
+    # Spanischer DNI/NIE, Kontrollbuchstabe Modulo 23 (seit 02.12.2026).
+    "DNI_NIE": is_valid_dni_nie,
 }

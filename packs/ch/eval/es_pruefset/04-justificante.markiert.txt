@@ -1,0 +1,9 @@
+[[CITY:Uster]], [[DATE:9.10.2026]]
+
+Estimado señor [[FULLNAME:Huber]]:
+
+Le informo de que mi [[FAMILYROLE:hija]] [[GIVENNAME:Alina]] [[FULLNAME:Morales Keller]] no pudo venir a la clase de español del martes. Tenía fiebre y la llevamos a la [[JOBTITLE:doctora]] [[FULLNAME:Steiner]] en [[HEALTHCARE_ORG:Praxis am Bahnhof]].
+
+Atentamente,
+[[GIVENNAME:Carmen]] [[FULLNAME:Morales]]
+[[STREET:Florastrasse]] [[BUILDINGNUM:17]], [[ZIPCODE:8610]] [[CITY:Uster]]
