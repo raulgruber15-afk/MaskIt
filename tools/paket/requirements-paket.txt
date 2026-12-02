@@ -46,7 +46,7 @@ jinja2>=3.1.6         # Vorlagen von Flask, siehe oben
 gunicorn>=27.0        # der Server im Betrieb, nicht der Entwicklungsserver
 pyyaml>=6.0           # taxonomy.yaml, patterns.yaml, eigene Regeln
 tokenizers>=0.15      # wird von transformers ohnehin gezogen
-# PDF: PyMuPDF steht in `requirements-pdf.txt` und wird mit --no-deps
+# PDF: pypdfium2 und pypdf stehen in `requirements-pdf.txt` und werden mit --no-deps
 # installiert (seit 2.5.1, EN-033). Hier wuerde es onnxruntime nachziehen.
 # Outlook `.msg` ist OLE2, nicht MIME. Eine einzelne Python-Datei, BSD,
 # ohne eigene Abhaengigkeiten.

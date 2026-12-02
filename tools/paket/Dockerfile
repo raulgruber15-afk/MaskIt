@@ -14,7 +14,7 @@ FROM python:3.13-slim AS bau
 # Die Laufzeitliste des Pakets, `requirements-paket.txt`, nicht
 # `requirements.txt`. Warum es zwei Listen gibt, sagt ihr eigener Kopf.
 COPY tools/paket/requirements-paket.txt /bau/requirements.txt
-# PyMuPDF ohne Abhaengigkeiten, sonst kaeme onnxruntime mit (EN-033).
+# PDF-Bibliotheken ohne Abhaengigkeiten (requirements-pdf.txt).
 COPY requirements-pdf.txt /bau/requirements-pdf.txt
 #
 # torch kommt EINZELN vom CPU-Index, ohne Abhaengigkeiten, und wird als

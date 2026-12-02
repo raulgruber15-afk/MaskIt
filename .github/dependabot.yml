@@ -30,7 +30,7 @@ updates:
     # --no-deps installiert; ab 2.0 kaeme sonst onnxruntime mit (EN-029,
     # EN-033). Ein Sprung auf 3 ist eine Entscheidung, kein Vorschlag.
     ignore:
-      - dependency-name: "pymupdf"
+      - dependency-name: "pypdfium2"
         versions: [">=3"]
 
   - package-ecosystem: "pip"
@@ -42,7 +42,7 @@ updates:
     # --no-deps installiert; ab 2.0 kaeme sonst onnxruntime mit (EN-029,
     # EN-033). Ein Sprung auf 3 ist eine Entscheidung, kein Vorschlag.
     ignore:
-      - dependency-name: "pymupdf"
+      - dependency-name: "pypdfium2"
         versions: [">=3"]
       # Das Mac-Paket fuer Intel (`requirements-macos-intel.txt`): ab 1.24
       # liefert onnxruntime keine x86_64-Raeder fuer macOS mehr (23.11.2026).

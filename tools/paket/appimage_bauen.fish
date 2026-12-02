@@ -78,7 +78,7 @@ $BAU/usr/python/bin/python3 -m pip install --quiet --no-cache-dir \
     --target $BAU/usr/lib/python \
     -r tools/paket/requirements-appimage.txt $TORCHRAD/torch-*.whl
 or exit 1
-# PyMuPDF ohne Abhaengigkeiten, sonst kaeme onnxruntime mit (EN-033).
+# PDF-Bibliotheken ohne Abhaengigkeiten (requirements-pdf.txt).
 $BAU/usr/python/bin/python3 -m pip install --quiet --no-cache-dir \
     --target $BAU/usr/lib/python --no-deps -r requirements-pdf.txt
 or exit 1

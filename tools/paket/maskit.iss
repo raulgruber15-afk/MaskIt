@@ -58,9 +58,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "{#Quelle}\*"; DestDir: "{app}"; Excludes: "\_internal\maskit\runs\*"; Flags: ignoreversion recursesubdirs createallsubdirs
 Source: "{#Quelle}\_internal\maskit\runs\*"; DestDir: "{app}\_internal\maskit\runs"; Flags: ignoreversion recursesubdirs createallsubdirs nocompression
-; Die Lizenztexte — das gebaute Paket steht unter AGPL-3.0.
+; Die Lizenztexte. Das Windows-Paket traegt keine AGPL- oder GPL-Bibliothek.
 Source: "..\..\LICENSE"; DestDir: "{app}\lizenzen"; Flags: ignoreversion
-Source: "..\..\LICENSE-AGPL-3.0.txt"; DestDir: "{app}\lizenzen"; Flags: ignoreversion
 Source: "..\..\LIZENZ.md"; DestDir: "{app}\lizenzen"; Flags: ignoreversion
 
 [Icons]

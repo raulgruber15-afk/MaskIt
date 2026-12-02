@@ -1226,12 +1226,12 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 - Dockerfile setzt ORT_DISABLE_TELEMETRY nicht
 - core/inference.py schaltet die Telemetrie von onnxruntime nicht ab
 - …: pymupdf in einer aufgeloesten Liste zieht onnxruntime nach
-- requirements-pdf.txt: pymupdf ohne Untergrenze >=2.2 (Brotli 1.2.1, CVE-2026-111497)
-- requirements-pdf-macos-intel.txt traegt nicht genau pymupdf==1.28.2
+- requirements-pdf.txt: pypdfium2 und pypdf erwartet, kein PyMuPDF
+- requirements-pdf-macos-intel.txt traegt nicht pypdfium2
 - die Intel-Liste fuer PyMuPDF steht nicht genau einmal, nur im Intel-Job, mit --no-deps --only-binary
 - …: … statt … Installationen von requirements-pdf.txt mit --no-deps
 - Flatpak installiert mit Aufloesung: PyMuPDF holte die Zusatzpakete
-- Flatpak traegt nicht PyMuPDF 2.x
+- Flatpak traegt nicht pypdfium2 oder noch PyMuPDF
 - Flatpak traegt onnxruntime oder die Zusatzpakete von PyMuPDF
 - …: Rueckgriff auf `import fitz` (nur `fitz` hatten Fassungen vor 1.24)
 - …: pywebview nicht auf >=6.2.1,<7 festgelegt (…)

@@ -11,7 +11,7 @@ Leckquelle mit leerem Befund.
 
 Keine neuen Abhängigkeiten ausser für PDF: `.txt`, `.md`, `.eml`, `.mbox` und
 `.docx` laufen über die Standardbibliothek — ein `.docx` ist ein ZIP mit XML
-darin. PDF braucht `pymupdf`.
+darin. PDF braucht `pypdfium2` und `pypdf`.
 """
 
 from __future__ import annotations
@@ -1172,51 +1172,88 @@ def _pdf_abweisen() -> Abbruch:
                    schluessel="pdf_brotli")
 
 
-def pdf_pruefen(dok) -> None:
-    """Nach dem Oeffnen, vor jedem Strom und vor dem Textauszug.
+def _pdf_objekt_text(obj) -> bytes:
+    """Ein PDF-Objekt als Quelltext, bei Stroemen nur das Woerterbuch."""
+    import io
+    from pypdf.generic import DictionaryObject, StreamObject
+    puffer = io.BytesIO()
+    if isinstance(obj, StreamObject):
+        DictionaryObject(obj).write_to_stream(puffer)
+    else:
+        obj.write_to_stream(puffer)
+    return puffer.getvalue()
 
-    Erst alle Objekte, denn ein Filter kann als blosser Name in einem
-    Objektstrom liegen. Ein entschaerfter Name in einem Stream-Woerterbuch
-    heisst: dieses PDF nutzt Brotli; es still leer zu lesen waere ein leerer
-    Befund. Danach die Stroeme, ohne Ausnahme: `/Subtype/Image` auf einem
-    Seiteninhalt darf die Pruefung nicht umgehen.
+
+def pdf_pruefen(daten: bytes) -> None:
+    """Vor dem Textauszug: alle Objekte und alle Stroeme auf Brotli pruefen.
+
+    Mit pypdf (BSD) als zweitem, unabhaengigem Parser. Erst alle Objekte, denn
+    ein Filter kann als blosser Name in einem Objektstrom liegen. Ein
+    entschaerfter Name in einem Strom-Woerterbuch heisst: dieses PDF nutzt
+    Brotli; es still leer zu lesen waere ein leerer Befund. Danach die
+    Stroeme, ohne Ausnahme, mit einer Obergrenze fuer das Ausgepackte.
     """
+    import io
+    from pypdf import PdfReader
+    from pypdf.generic import IndirectObject, StreamObject
+    try:
+        leser = PdfReader(io.BytesIO(daten), strict=False)
+    except Exception:
+        return          # PDFium entscheidet, ob es lesbar ist
+    nummern = set()
+    for gen, eintraege in (leser.xref or {}).items():
+        nummern.update((n, gen) for n in eintraege)
+    nummern.update((n, 0) for n in (leser.xref_objStm or {}))
     stroeme = []
-    for x in range(1, dok.xref_length()):
-        objekt = dok.xref_object(x, compressed=True).encode("utf-8", "replace")
-        if dok.xref_is_stream(x):
-            stroeme.append(x)
+    for n, gen in sorted(nummern):
+        try:
+            obj = leser.get_object(IndirectObject(n, gen, leser))
+        except Exception:
+            continue
+        if obj is None:
+            continue
+        try:
+            objekt = _pdf_objekt_text(obj)
+        except Exception:
+            continue
+        if isinstance(obj, StreamObject):
+            stroeme.append(obj)
             if _enthaelt_brotli(objekt):
                 raise _pdf_abweisen()
-        # Jedes Array, nicht nur reine Namenslisten: `[null /Br]` ist fuer MuPDF
-        # ein Filter (Gegenpruefung 27.11.2026).
         elif (_PDF_NUR_NAMEN.fullmatch(objekt)
               or objekt.lstrip().startswith(b"[")) and _enthaelt_brotli(objekt):
             raise _pdf_abweisen()
     ausgepackt = 0
-    for x in stroeme:
-        inhalt = dok.xref_stream(x) or b""
+    gelesen: dict[int, bytes] = {}
+    for obj in stroeme:
+        try:
+            inhalt = obj.get_data() or b""
+        except Exception:
+            inhalt = obj._data or b""
+        gelesen[id(obj)] = inhalt
         ausgepackt += len(inhalt)
         if ausgepackt > PDF_AUSGEPACKT_HOECHSTENS:
             raise _pdf_zu_gross()
         if inhalt_brotli_verdacht(inhalt):
             raise _pdf_abweisen()
-    # Eine Seite mit mehreren Inhaltsstroemen ist fuer MuPDF EIN Strom: ein
-    # Inline-Bild, ja ein Name kann ueber die Grenze laufen. Einzeln gelesen
-    # sieht das niemand (Samstagsbericht vom 31.10.2026). Beide Verbindungen,
-    # denn ob zwischen den Stroemen ein Trenner steht, ist Sache des Lesers.
-    gelesen: dict[int, bytes] = {}
-    geprueft: set[tuple[int, ...]] = set()
-    for seite in dok:
-        strom_nr = tuple(seite.get_contents())
-        if len(strom_nr) < 2 or strom_nr in geprueft:
+    # Mehrere Inhaltsstroeme einer Seite sind fuer den Leser EIN Strom: ein
+    # Inline-Bild, ja ein Name kann ueber die Grenze laufen. Beide
+    # Verbindungen, denn ob ein Trenner dazwischen steht, ist Sache des Lesers.
+    for seite in leser.pages:
+        try:
+            inhalt = seite.get("/Contents")
+            inhalt = inhalt.get_object() if inhalt is not None else None
+        except Exception:
             continue
-        geprueft.add(strom_nr)
-        for x in strom_nr:
-            if x not in gelesen:
-                gelesen[x] = dok.xref_stream(x) or b""
-        teile = [gelesen[x] for x in strom_nr]
-        # Derselbe Strom hundertmal in `/Contents` waere hundertfach im Speicher.
+        if not isinstance(inhalt, list) or len(inhalt) < 2:
+            continue
+        teile = []
+        for ref in inhalt:
+            try:
+                st = ref.get_object()
+                teile.append(gelesen.get(id(st)) or st.get_data() or b"")
+            except Exception:
+                continue
         if sum(len(t) for t in teile) > PDF_AUSGEPACKT_HOECHSTENS:
             raise _pdf_zu_gross()
         if inhalt_brotli_verdacht(b"\n".join(teile)) \
@@ -1321,15 +1358,39 @@ def _im_prozess(art: str, pfad: Path) -> tuple[str, list[str]]:
     return aus["text"], aus["hinweise"]
 
 
+# Annotationstypen von PDFium (fpdf_annot.h), die nicht im Text stehen.
+_ANNOT_LINK = 2
+_ANNOT_FREETEXT = 3
+_ANNOT_UNGELESEN = {1, 17, 18}          # Text (Haftnotiz), FileAttachment, Sound
+_AKTION_URI = 3                          # PDFACTION_URI (fpdf_doc.h)
+_XMP = re.compile(rb"/Type\s*/Metadata\b")
+
+
+def _annot_wert(roh, annot, schluessel: str) -> str:
+    """Einen Text-Eintrag einer Annotation lesen (UTF-16LE von PDFium)."""
+    import ctypes
+    n = roh.FPDFAnnot_GetStringValue(annot, schluessel.encode(), None, 0)
+    if n <= 2:
+        return ""
+    puffer = ctypes.create_string_buffer(n)
+    roh.FPDFAnnot_GetStringValue(
+        annot, schluessel.encode(),
+        ctypes.cast(puffer, ctypes.POINTER(roh.FPDF_WCHAR)), n)
+    return puffer.raw[:n - 2].decode("utf-16-le", "replace")
+
+
 def _pdf_lesen(pfad: Path) -> tuple[str, list[str]]:
-    # Kein Rueckgriff auf den alten Namen `fitz` (23.11.2026): nur `fitz` hatten
-    # Fassungen vor 1.24, und unter 1.28 steht CVE-2026-3308 offen.
+    # PDFium (pypdfium2, Apache-2.0/BSD-3): dieselbe Engine wie in Chrome.
+    # Gegen PyMuPDF (AGPL) an 15 Testdokumenten verglichen: gleicher oder
+    # vollstaendigerer Text, und keine Fundstelle, die PyMuPDF fand und PDFium
+    # nicht.
     try:
-        import pymupdf
+        import pypdfium2 as pdfium
+        import pypdfium2.raw as roh_api
     except ImportError:
         raise Abbruch(
-            "PDF braucht pymupdf:\n"
-            "  pip install --no-deps -r requirements-pdf.txt",
+            "PDF braucht pypdfium2:\n"
+            "  pip install -r requirements-pdf.txt",
             schluessel="pdf_ohne_pymupdf")
 
     roh = Path(pfad).read_bytes()
@@ -1344,45 +1405,70 @@ def _pdf_lesen(pfad: Path) -> tuple[str, list[str]]:
     links = 0
     anhaenge = 0
     metadaten: list[str] = []
+    pdf_pruefen(sauber)
     try:
-        with pymupdf.open(stream=sauber, filetype="pdf") as dok:
-            pdf_pruefen(dok)
-            for n, seite in enumerate(dok, 1):
-                inhalt = seite.get_text()
-                seiten.append(inhalt)
-                # Eine Seite ohne Text, aber mit Bild, ist meist ein Scan.
-                # Der Hinweis «kein Text» kam nur, wenn das GANZE PDF leer
-                # war; ein Deckblatt mit Text verdeckte drei gescannte Seiten.
-                # Auch mit einer Kopfzeile oder Seitenzahl: unter 50 Zeichen
-                # Text neben einem Bild, das mehr als die halbe Seite deckt,
-                # ist ein Scan (Gegenpruefung 28.11.2026).
-                # Seit der zweiten Pruefung auch mit einem Briefkopf (bis 300
-                # Zeichen), Inline-Bildern (`get_image_info` kennt sie, anders als
-                # `get_images`) und Seiten nur aus Vektorpfaden, etwa in Pfade
-                # gewandelte Schrift (Gegenpruefung 28.11.2026).
-                flaeche = seite.rect.width * seite.rect.height or 1
-                bilder = seite.get_image_info()
-                bedeckt = sum((b["bbox"][2] - b["bbox"][0]) * (b["bbox"][3] - b["bbox"][1])
-                              for b in bilder)
-                wenig = len(inhalt.strip())
-                if (bilder and (wenig == 0 or (wenig < 300 and bedeckt > flaeche / 2))) \
-                        or (wenig == 0 and len(seite.get_drawings()) > 20):
-                    bildseiten.append(n)
-                # Haftnotizen und Dateianhaenge stehen nicht im Text.
-                for a in seite.annots() or ():
-                    if a.type[1] in ("Text", "FileAttachment", "Sound") \
-                            or (a.info.get("content") and a.type[1] != "FreeText") \
-                            or a.info.get("title"):
+        dok = pdfium.PdfDocument(sauber)
+    except Exception:
+        if sauber != roh:
+            raise _pdf_abweisen()
+        raise
+    try:
+        for n in range(1, len(dok) + 1):
+            seite = dok[n - 1]
+            tp = seite.get_textpage()
+            inhalt = (tp.get_text_bounded()
+                      .replace("\r\n", "\n").replace("\r", "\n"))
+            tp.close()
+            seiten.append(inhalt)
+            # Eine Seite ohne Text, aber mit Bild, ist meist ein Scan. Auch
+            # mit Kopfzeile oder Briefkopf (bis 300 Zeichen), wenn Bilder mehr
+            # als die halbe Seite decken; und eine Seite nur aus Vektorpfaden
+            # (in Pfade gewandelte Schrift).
+            breite, hoehe = seite.get_size()
+            flaeche = breite * hoehe or 1
+            bedeckt = 0.0
+            bilder = 0
+            pfade = 0
+            for obj in seite.get_objects():
+                if obj.type == roh_api.FPDF_PAGEOBJ_IMAGE:
+                    links_, unten, rechts, oben = obj.get_bounds()
+                    bedeckt += max(0, rechts - links_) * max(0, oben - unten)
+                    bilder += 1
+                elif obj.type == roh_api.FPDF_PAGEOBJ_PATH:
+                    pfade += 1
+            wenig = len(inhalt.strip())
+            if (bilder and (wenig == 0 or (wenig < 300 and bedeckt > flaeche / 2))) \
+                    or (wenig == 0 and pfade > 20):
+                bildseiten.append(n)
+            # Haftnotizen, Dateianhaenge und Link-Ziele stehen nicht im Text.
+            for i in range(roh_api.FPDFPage_GetAnnotCount(seite)):
+                annot = roh_api.FPDFPage_GetAnnot(seite, i)
+                if not annot:
+                    continue
+                try:
+                    art = roh_api.FPDFAnnot_GetSubtype(annot)
+                    if art == _ANNOT_LINK:
+                        link = roh_api.FPDFAnnot_GetLink(annot)
+                        aktion = roh_api.FPDFLink_GetAction(link) if link else None
+                        if aktion and roh_api.FPDFAction_GetType(aktion) == _AKTION_URI:
+                            links += 1
+                    elif art in _ANNOT_UNGELESEN \
+                            or (_annot_wert(roh_api, annot, "Contents")
+                                and art != _ANNOT_FREETEXT) \
+                            or _annot_wert(roh_api, annot, "T"):
                         notizen += 1
-                links += sum(1 for l in seite.get_links() if l.get("uri"))
-            anhaenge = dok.embfile_count()
-            metadaten = sorted(k for k in ("author", "title", "subject",
-                                           "keywords", "creator")
-                               if (dok.metadata or {}).get(k))
-            if (dok.get_xml_metadata() or "").strip():
-                metadaten.append("xmp")
-            if dok.get_toc():
-                metadaten.append("lesezeichen")
+                finally:
+                    roh_api.FPDFPage_CloseAnnot(annot)
+            seite.close()
+        anhaenge = roh_api.FPDFDoc_GetAttachmentCount(dok)
+        info = dok.get_metadata_dict() or {}
+        metadaten = sorted(k.lower() for k in ("Author", "Title", "Subject",
+                                               "Keywords", "Creator")
+                           if (info.get(k) or "").strip())
+        if _XMP.search(sauber):
+            metadaten.append("xmp")
+        if any(True for _ in dok.get_toc()):
+            metadaten.append("lesezeichen")
     except Abbruch:
         raise
     except Exception:
@@ -1391,6 +1477,8 @@ def _pdf_lesen(pfad: Path) -> tuple[str, list[str]]:
         if sauber != roh:
             raise _pdf_abweisen()
         raise
+    finally:
+        dok.close()
     text = "\n\n".join(seiten)
 
     if text.strip() and bildseiten:

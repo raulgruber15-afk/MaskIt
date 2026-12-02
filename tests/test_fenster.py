@@ -551,8 +551,11 @@ for _verpackung in ("appimage_bauen.fish", "ch.maskit.MaskIt.yml",
                             .read_text(encoding="utf-8"))
     if _verpackung == "maskit.iss":
         _code = re.sub(r"(?m)^\s*;.*$", "", _code)
-    _fehlt = [n for n in ("LICENSE-AGPL-3.0.txt", "LIZENZ.md")
-              if n not in _code]
+    # Windows traegt seit MaskIt keine AGPL-/GPL-Bibliothek mehr (PDF ueber
+    # pypdfium2, Fenster ueber WebView2): dort genuegen LICENSE und LIZENZ.md.
+    _noetig = ("LICENSE", "LIZENZ.md") if _verpackung == "maskit.iss" \
+        else ("LICENSE-AGPL-3.0.txt", "LIZENZ.md")
+    _fehlt = [n for n in _noetig if n not in _code]
     check(not _fehlt, f"{_verpackung} liefert {_fehlt} nicht mit")
 
 # ⚠️ Jede Fassung, die eine Verpackung nennt, ist die aus
@@ -1830,16 +1833,15 @@ for _f31 in ("requirements.txt", "tools/paket/requirements-paket.txt",
              "tools/paket/requirements-appimage.txt"):
     check(re.search(r"^pymupdf", (WURZEL / _f31).read_text(encoding="utf-8"), re.M) is None,
           f"{_f31}: pymupdf in einer aufgeloesten Liste zieht onnxruntime nach")
-_z31 = re.search(r"^pymupdf([^\s#]*)", (WURZEL / "requirements-pdf.txt").read_text(encoding="utf-8"), re.M)
-_unten31 = re.search(r">=\s*(\d+)\.(\d+)", _z31.group(1)) if _z31 else None
-check(_unten31 is not None and (int(_unten31[1]), int(_unten31[2])) >= (2, 2),
-      "requirements-pdf.txt: pymupdf ohne Untergrenze >=2.2 (Brotli 1.2.1, CVE-2026-111497)")
-# Das Intel-Mac-Paket nimmt seit 2.5.1 eine eigene Liste: PyMuPDF 2.x hat kein
-# Rad fuer macOS x86_64. Sie traegt genau 1.28.2 und wird nur ohne
-# Abhaengigkeiten und nur als Rad installiert; jede andere Stelle bleibt bei >=2.2.
+# MaskIt: PDF ueber pypdfium2 und pypdf (beide ohne AGPL), nicht PyMuPDF.
+_pdf31 = (WURZEL / "requirements-pdf.txt").read_text(encoding="utf-8")
+check(re.search(r"^pypdfium2>=", _pdf31, re.M) and re.search(r"^pypdf>=", _pdf31, re.M)
+      and not re.search(r"^pymupdf", _pdf31, re.M),
+      "requirements-pdf.txt: pypdfium2 und pypdf erwartet, kein PyMuPDF")
 _intel31 = (WURZEL / "tools/paket/requirements-pdf-macos-intel.txt").read_text(encoding="utf-8")
-check(re.search(r"^pymupdf==1\.28\.2$", _intel31, re.M) is not None,
-      "requirements-pdf-macos-intel.txt traegt nicht genau pymupdf==1.28.2")
+check(re.search(r"^pypdfium2>=", _intel31, re.M) is not None
+      and not re.search(r"^pymupdf", _intel31, re.M),
+      "requirements-pdf-macos-intel.txt traegt nicht pypdfium2")
 _pk31 = (WURZEL / ".github/workflows/pakete.yml").read_text(encoding="utf-8")
 check(len(re.findall(r"pip install --no-deps --only-binary=:all: -r tools/paket/requirements-pdf-macos-intel\.txt", _pk31)) == 1
       and "requirements-pdf-macos-intel" not in _pk31.split("  macos-intel:", 1)[0]
@@ -1853,7 +1855,8 @@ for _f31, _soll31 in ((".github/workflows/pakete.yml", 3), (".github/workflows/t
 _fp31 = (WURZEL / "tools/paket/flatpak-python-deps.json").read_text(encoding="utf-8")
 check("pip3 install --no-index --no-deps" in _fp31,
       "Flatpak installiert mit Aufloesung: PyMuPDF holte die Zusatzpakete")
-check(re.search(r"pymupdf-2\.\d+[^\"]*\.whl", _fp31) is not None, "Flatpak traegt nicht PyMuPDF 2.x")
+check(re.search(r"pypdfium2-[\d.]+[^\"]*\.whl", _fp31) is not None
+      and "pymupdf" not in _fp31, "Flatpak traegt nicht pypdfium2 oder noch PyMuPDF")
 check(not re.search(r"onnxruntime|pymupdf_layout|pymupdf-layout|pymupdf4llm", _fp31),
       "Flatpak traegt onnxruntime oder die Zusatzpakete von PyMuPDF")
 for _f31 in ("tools/dokumente.py", "tests/test_scan_pdf.py"):
@@ -1868,7 +1871,7 @@ for _f31 in ("tools/paket/requirements-appimage.txt", "tools/paket/requirements-
     check(_angaben31 and all(">=6.2.1,<7" in a for a in _angaben31),
           f"{_f31}: pywebview nicht auf >=6.2.1,<7 festgelegt ({_angaben31})")
 if len(failures) == _vor31:
-    print("   OK   Schalter an fuenf Einstiegen, AppRun, Dockerfile; pymupdf >=2.2 nur mit --no-deps; pywebview festgelegt")
+    print("   OK   Schalter an fuenf Einstiegen, AppRun, Dockerfile; PDF ohne AGPL nur mit --no-deps; pywebview festgelegt")
 
 print("\n32. Kein Zusatzindex: torch einzeln vom CPU-Index, alles andere von PyPI")
 # Befund Lockpick, 28.10.2026: `--extra-index-url download.pytorch.org` in
