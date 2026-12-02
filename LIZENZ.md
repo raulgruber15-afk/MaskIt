@@ -5,7 +5,7 @@
 | Quellcode | MIT | `LICENSE` |
 | Gebaute Pakete (Windows-Installer, Docker) | MIT; mitgelieferte Bibliotheken unter ihren eigenen Lizenzen | `LICENSE` |
 
-PDF werden mit pypdfium2 (Apache-2.0 / BSD-3) und pypdf (BSD-3) gelesen.
+PDF werden mit pypdfium2 (Apache-2.0 / BSD-3) und pypdf (BSD-3) gelesen. Bildschirmfotos liest unter Windows die eingebaute Texterkennung, angebunden über pywinrt (MIT).
 Keine mitgelieferte Bibliothek steht unter AGPL. Ausnahme: das Linux-Paket
 (AppImage, Flatpak) bringt PyQt6 (GPL-3) fuer das Fenster mit.
 

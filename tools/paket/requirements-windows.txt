@@ -1,0 +1,10 @@
+# Nur fuer das Windows-Paket, zusaetzlich zu requirements-paket.txt.
+# Texterkennung fuer eingefuegte Bildschirmfotos, nur unter Windows
+# (`core/texterkennung.py`). pywinrt, MIT.
+winrt-runtime>=3.2
+winrt-Windows.Foundation>=3.2
+winrt-Windows.Foundation.Collections>=3.2
+winrt-Windows.Globalization>=3.2
+winrt-Windows.Graphics.Imaging>=3.2
+winrt-Windows.Media.Ocr>=3.2
+winrt-Windows.Storage.Streams>=3.2

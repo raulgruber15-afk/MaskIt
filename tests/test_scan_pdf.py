@@ -605,3 +605,23 @@ if failures:
     print(f"{len(failures)} Pruefung(en) fehlgeschlagen.")
     raise SystemExit(1)
 print("Gescanntes PDF: der Nullbefund ist nicht mehr stumm.")
+
+# Ein Bild (eingefuegtes Bildschirmfoto) geht an die Texterkennung. Ausserhalb
+# von Windows gibt es keine: dann eine klare Absage mit Schluessel, kein
+# leerer Befund.
+import io as _io_b, tempfile as _tf_b, sys as _sys_b  # noqa: E402
+from pathlib import Path as _P_b  # noqa: E402
+from tools import dokumente as _dok_b  # noqa: E402
+check(".png" in _dok_b.ALLE and ".jpg" in _dok_b.ALLE, "Bilder stehen nicht in ALLE")
+if _sys_b.platform != "win32":
+    from PIL import Image as _Img_b
+    with _tf_b.TemporaryDirectory() as _o_b:
+        _p_b = _P_b(_o_b) / "bild.png"
+        _Img_b.new("RGB", (40, 20), "white").save(_p_b)
+        try:
+            _dok_b.lies(_p_b)
+            check(False, "Bild ohne Texterkennung wurde gelesen")
+        except _dok_b.Abbruch as _e_b:
+            check(getattr(_e_b, "schluessel", None) == "bild_ohne_ocr",
+                  f"falscher Schluessel {getattr(_e_b, 'schluessel', None)}")
+print("   OK   Bilder: Texterkennung angebunden, klare Absage ohne Windows")

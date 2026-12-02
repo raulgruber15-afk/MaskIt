@@ -4,7 +4,7 @@
 
 Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/static/seiten.js`.
 
-399 Schlüssel in 4 Sprachen.
+402 Schlüssel in 4 Sprachen.
 
 | Schlüssel | de | fr | it | en |
 |---|---|---|---|---|
@@ -127,7 +127,7 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `hinausFolgtKnapp` | folgt 02 | suit 02 | segue 02 | follows 02 |
 | `sendenZu` | Alles kopieren und {} öffnen | Tout copier et ouvrir {} | Copia tutto e apri {} | Copy all and open {} |
 | `onlineWarnung` | In {} arbeitest du online, sei vorsichtig! | Dans {}, tu travailles en ligne, sois prudent ! | In {} lavori online, fai attenzione! | In {} you are working online, be careful! |
-| `origPlatz` | Originaltext hier einfügen … | Coller ici le texte original … | Incolla qui il testo originale … | Paste the original text here … |
+| `origPlatz` | Originaltext oder Bildschirmfoto hier einfügen … | Coller ici le texte original ou une capture d’écran … | Incolla qui il testo originale o uno screenshot … | Paste the original text or a screenshot here … |
 | `promptPlatz` | Dein Prompt, z. B. «Beantworte diese E-Mail freundlich.» | Ton prompt, p. ex. « Réponds à ce courriel poliment. » | Il tuo prompt, p. es. «Rispondi a questa e-mail gentilmente.» | Your prompt, e.g. «Reply to this e-mail politely.» |
 | `hinausLeer` | Erst «Übernahme in Prompt», dann steht hier, was hinausgeht. | D’abord « Reprise dans le prompt », ensuite tu verras ici ce qui sort. | Prima «Riprendi nel prompt», poi qui vedrai cosa esce. | First «Take into prompt», then you see here what goes out. |
 | `spalteId` | ID | ID | ID | ID |
@@ -252,7 +252,7 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `leer02` | Noch nichts maskiert. Text in Spalte 1 einfügen und «Maskieren» drücken. | Rien de masqué. Colle un texte dans la colonne 1 puis presse « Masquer ». | Niente mascherato. Incolla un testo nella colonna 1 e premi «Maschera». | Nothing masked yet. Paste text into column 1 and press «Mask». |
 | `dropN` | Klicken oder Textdatei bzw. Mail hierher ziehen | Cliquer ou glisser ici un fichier texte ou un courriel | Clicca o trascina qui un file di testo o un’e-mail | Click or drop a text file or e-mail here |
 | `dropGross` | Hier ablegen | Déposer ici | Rilascia qui | Drop here |
-| `dropT` | Unterstützt: PDF, DOCX, TXT, MD, LOG, CSV, JSON und Mails als EML, MSG oder MBOX. Ein Klick öffnet die Dateiauswahl. | Pris en charge : PDF, DOCX, TXT, MD, LOG, CSV, JSON et courriels EML, MSG ou MBOX. Un clic ouvre le choix de fichier. | Supportati: PDF, DOCX, TXT, MD, LOG, CSV, JSON ed e-mail EML, MSG o MBOX. Un clic apre la scelta del file. | Supported: PDF, DOCX, TXT, MD, LOG, CSV, JSON and e-mails as EML, MSG or MBOX. A click opens the file picker. |
+| `dropT` | Unterstützt: PDF, DOCX, TXT, MD, LOG, CSV, JSON, Mails als EML, MSG oder MBOX sowie Bilder (PNG, JPG), deren Text erkannt wird. Ein Klick öffnet die Dateiauswahl. | Pris en charge : PDF, DOCX, TXT, MD, LOG, CSV, JSON, courriels EML, MSG ou MBOX et images (PNG, JPG), dont le texte est reconnu. Un clic ouvre le choix de fichier. | Supportati: PDF, DOCX, TXT, MD, LOG, CSV, JSON, e-mail EML, MSG o MBOX e immagini (PNG, JPG), di cui si riconosce il testo. Un clic apre la scelta del file. | Supported: PDF, DOCX, TXT, MD, LOG, CSV, JSON, e-mails as EML, MSG or MBOX, and images (PNG, JPG) whose text is recognised. A click opens the file picker. |
 | `laeuft` | läuft … | en cours … | in corso … | running … |
 | `lWartet` | Text wird vorbereitet … | Préparation du texte … | Preparazione del testo … | Preparing the text … |
 | `lModell` | Fenster {} von {} | Fenêtre {} sur {} | Finestra {} di {} | Window {} of {} |
@@ -296,6 +296,7 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `hinweise.docx_leer` | kein Text im Dokument. Ein leerer Befund heisst hier NICHT, dass keine Personendaten drin sind. | aucun texte dans le document. Un résultat vide ne signifie PAS qu’il n’y a pas de données personnelles. | nessun testo nel documento. Un esito vuoto NON significa che non ci siano dati personali. | no text in the document. An empty finding does NOT mean there is no personal data in it. |
 | `hinweise.kodierung` | Kodierung {kodierung} | Encodage {kodierung} | Codifica {kodierung} | Encoding {kodierung} |
 | `hinweise.bom` | Byte-Order-Mark am Textanfang, entfernt | marque d’ordre des octets en tête, supprimée | byte order mark all’inizio del testo, rimosso | byte order mark at the start of the text, removed |
+| `hinweise.bild_ocr` | Text aus einem Bild ausgelesen. Bitte kurz prüfen, ob Namen und Nummern richtig erkannt wurden. | Texte lu dans une image. Vérifie rapidement que les noms et les numéros ont été bien reconnus. | Testo letto da un’immagine. Controlla brevemente che nomi e numeri siano stati riconosciuti correttamente. | Text read from an image. Please check quickly that names and numbers were recognised correctly. |
 | `hinweise.t_kopfzeilen` | Kopfzeilen | En-têtes | Intestazioni | Headers |
 | `hinweise.t_fusszeilen` | Fusszeilen | Pieds de page | Piè di pagina | Footers |
 | `hinweise.t_kommentare` | Kommentare | Commentaires | Commenti | Comments |
@@ -406,4 +407,6 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `meldungen.docx_xml` | Das Word-Dokument ist beschädigt: sein Inhalt ist kein lesbares XML. In Word oder LibreOffice öffnen und neu speichern. | Le document Word est endommagé : son contenu n’est pas du XML lisible. L’ouvrir dans Word ou LibreOffice et l’enregistrer à nouveau. | Il documento Word è danneggiato: il contenuto non è XML leggibile. Aprilo in Word o LibreOffice e salvalo di nuovo. | The Word document is damaged: its content is not readable XML. Open it in Word or LibreOffice and save it again. |
 | `meldungen.docx_dtd` | Das Word-Dokument enthält eine DTD; das kommt in echten Word-Dateien nicht vor und wird nicht gelesen. | Le document Word contient une DTD ; cela n'existe pas dans un vrai fichier Word et n'est pas lu. | Il documento Word contiene una DTD; nei veri file Word non esiste e non viene letto. | The Word document declares a DTD; real Word files never do, so it is not read. |
 | `meldungen.word_alt` | Das alte Word-Format (.doc) wird nicht gelesen. In Word oder LibreOffice als .docx speichern. | L'ancien format Word (.doc) n'est pas lu. Enregistre-le en .docx dans Word ou LibreOffice. | Il vecchio formato Word (.doc) non viene letto. Salvalo come .docx in Word o LibreOffice. | The old Word format (.doc) is not read. Save it as .docx in Word or LibreOffice. |
+| `meldungen.bild_ohne_ocr` | Bilder werden nur unter Windows gelesen (Windows-Texterkennung). | Les images ne sont lues que sous Windows (reconnaissance de texte de Windows). | Le immagini vengono lette solo su Windows (riconoscimento testo di Windows). | Images are read only on Windows (Windows text recognition). |
+| `meldungen.bild_ohne_text` | Im Bild wurde kein Text erkannt. | Aucun texte reconnu dans l’image. | Nessun testo riconosciuto nell’immagine. | No text was recognised in the image. |
 | `leer` | Noch nichts maskiert. | Rien de masqué pour l’instant. | Niente mascherato finora. | Nothing masked yet. |

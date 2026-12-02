@@ -97,7 +97,7 @@ schwarze Schrift der roten Spalte nimmt sie aus (`T-OBERFLAECHE-97`).
 ### 01 Originaltext
 
 - Datei wählen oder ablegen: `.pdf`, `.docx`, `.txt`, `.md`, `.log`, `.csv`,
-  `.json`, `.eml`, `.msg`, `.mbox`. Die Ablage ist mit der Tastatur erreichbar,
+  `.json`, `.eml`, `.msg`, `.mbox` sowie Bilder `.png`, `.jpg`, `.jpeg`, `.bmp` (Texterkennung von Windows; ein eingefügtes Bildschirmfoto geht denselben Weg). Die Ablage ist mit der Tastatur erreichbar,
   Enter oder Leertaste öffnet die Dateiwahl.
 - Zieht man eine Datei über das Fenster, wächst die grosse Ablagefläche über die
   Kachel. Sie bleibt offen, bis die Datei abgelegt ist oder das Fenster verlässt.

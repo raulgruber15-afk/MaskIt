@@ -30,7 +30,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_patterns.py` | 12 | 19 |
 | `tests/test_rauschen.py` | 7 | 15 |
 | `tests/test_regressionen.py` | 1 | 14 |
-| `tests/test_scan_pdf.py` | 11 | 41 |
+| `tests/test_scan_pdf.py` | 11 | 44 |
 | `tests/test_schreibweisen.py` | 1 | 0 |
 | `tests/test_schriften.py` | 6 | 15 |
 | `tests/test_specs.py` | 12 | 34 |
@@ -39,7 +39,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **428** | **1871** |
+| **Summe** | **428** | **1874** |
 
 ## `tests/test_alignment.py`
 
@@ -2987,6 +2987,9 @@ Ein gescanntes PDF ohne Textebene, der stille Nullbefund.
 
 - nicht erkannt: …
 - … fehlt: …
+- Bilder stehen nicht in ALLE
+- Bild ohne Texterkennung wurde gelesen
+- falscher Schluessel …
 
 ## `tests/test_schreibweisen.py`
 

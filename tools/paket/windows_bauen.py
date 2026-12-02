@@ -225,7 +225,10 @@ def main() -> int:
     # sieht sie nicht; ohne sie bricht die fertige App beim Start ab mit
     # «Cannot load dependency data, is `kernels` correctly installed?».
     import importlib.util
-    for paket in ("kernels",):
+    # `winrt` ist die Anbindung an die Texterkennung von Windows
+    # (`core/texterkennung.py`); seine Teile sind Namensraumpakete mit
+    # eigenen .pyd, die die Analyse nicht alle findet.
+    for paket in ("kernels", "winrt"):
         if importlib.util.find_spec(paket) is not None:
             argumente += ["--collect-all", paket, "--copy-metadata", paket]
     import PyInstaller.__main__

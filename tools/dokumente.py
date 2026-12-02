@@ -71,6 +71,9 @@ OLE2 = bytes.fromhex("d0cf11e0a1b11ae1")
 PDFENDUNGEN = {".pdf"}
 DOCXENDUNGEN = {".docx"}
 SAMMELENDUNGEN = {".mbox"}
+# Bilder, etwa ein eingefuegtes Bildschirmfoto: gelesen mit der
+# Texterkennung von Windows (`core/texterkennung.py`).
+BILDENDUNGEN = {".png", ".jpg", ".jpeg", ".bmp"}
 
 # ⚠️ `.doc` ist das alte binaere Word-Format und steht NICHT in `ALLE`. Ohne
 # diesen Eintrag fiele es in die Textendungen — `entschluessle` faende
@@ -80,7 +83,7 @@ SAMMELENDUNGEN = {".mbox"}
 ALTE_WORDENDUNGEN = {".doc", ".dot"}
 
 ALLE = (TEXTENDUNGEN | MAILENDUNGEN | PDFENDUNGEN | DOCXENDUNGEN
-        | SAMMELENDUNGEN)
+        | SAMMELENDUNGEN | BILDENDUNGEN)
 
 # Reihenfolge zaehlt: utf-8-sig vor utf-8, sonst bleibt die Byte-Order-Mark als
 # unsichtbares Zeichen am Textanfang stehen und verschiebt alle Offsets um eins.
@@ -1992,6 +1995,22 @@ def lies(pfad: Path) -> list[Dokument]:
     if endung in DOCXENDUNGEN:
         text, hinweise = _im_prozess("docx", pfad)
         return [Dokument(text, pfad.name, "docx", hinweise)]
+
+    if endung in BILDENDUNGEN:
+        from core.texterkennung import KeineErkennung, bild_zu_text
+        try:
+            text = bild_zu_text(pfad.read_bytes())
+        except KeineErkennung as e:
+            raise Abbruch(f"Bild nicht lesbar: {e}",
+                          schluessel="bild_ohne_ocr") from e
+        if not text.strip():
+            raise Abbruch("Im Bild wurde kein Text erkannt.",
+                          schluessel="bild_ohne_text")
+        # Die Erkennung kann sich verlesen. Ein verlesener Name wird auch
+        # nicht maskiert — deshalb steht der Hinweis IMMER da.
+        return [Dokument(text, pfad.name, "bild", [hinweis(
+            "bild_ocr", "Text aus einem Bild ausgelesen. Bitte kurz prüfen, "
+            "ob Namen und Nummern richtig erkannt wurden.")])]
 
     # ⚠️ Vor dem Textzweig abfangen, nicht danach. `entschluessle` scheitert
     # bei einer `.doc` nicht — cp1252 nimmt jedes Byte an —, und der Filter

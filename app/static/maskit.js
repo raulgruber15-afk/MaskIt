@@ -278,7 +278,7 @@ const I18N = {
         offenText: "{} Platzhalter blieben stehen. Im fertigen Text nachsehen:",
         gutText: "{} Platzhalter zurückgesetzt.",
         hinausT: "Prompt & maskierter Text", trenner: "den oberen Prompt auf folgenden Text anwenden",
-        hinausFolgt: "übernommen · folgt deinen Änderungen in 02", hinausFolgtKurz: "übernommen · folgt 02", hinausFolgtKnapp: "folgt 02", sendenZu: "Alles kopieren und {} öffnen", onlineWarnung: "In {} arbeitest du online, sei vorsichtig!", origPlatz: "Originaltext hier einfügen …", promptPlatz: "Dein Prompt, z. B. «Beantworte diese E-Mail freundlich.»", hinausLeer: "Erst «Übernahme in Prompt», dann steht hier, was hinausgeht.",
+        hinausFolgt: "übernommen · folgt deinen Änderungen in 02", hinausFolgtKurz: "übernommen · folgt 02", hinausFolgtKnapp: "folgt 02", sendenZu: "Alles kopieren und {} öffnen", onlineWarnung: "In {} arbeitest du online, sei vorsichtig!", origPlatz: "Originaltext oder Bildschirmfoto hier einfügen …", promptPlatz: "Dein Prompt, z. B. «Beantworte diese E-Mail freundlich.»", hinausLeer: "Erst «Übernahme in Prompt», dann steht hier, was hinausgeht.",
         spalteId: "ID",
         spalteWert: "Originalwert", spalteTyp: "Typ", anteilW: "Maskierter Anteil",
         keinVokabular: "Noch kein Vokabular. Es entsteht beim Maskieren.",
@@ -368,7 +368,7 @@ const I18N = {
               + "zurückübersetzt.",
         leer02: "Noch nichts maskiert. Text in Spalte 1 einfügen und "
               + "«Maskieren» drücken.",
-        dropN: "Klicken oder Textdatei bzw. Mail hierher ziehen", dropGross: "Hier ablegen", dropT: "Unterstützt: PDF, DOCX, TXT, MD, LOG, CSV, JSON und Mails als EML, MSG oder MBOX. Ein Klick öffnet die Dateiauswahl.",
+        dropN: "Klicken oder Textdatei bzw. Mail hierher ziehen", dropGross: "Hier ablegen", dropT: "Unterstützt: PDF, DOCX, TXT, MD, LOG, CSV, JSON, Mails als EML, MSG oder MBOX sowie Bilder (PNG, JPG), deren Text erkannt wird. Ein Klick öffnet die Dateiauswahl.",
         laeuft: "läuft …", lWartet: "Text wird vorbereitet …", lModell: "Fenster {} von {}", lMaskieren: "Maskieren, Wörterbuch wird gebaut …", lRest: "noch etwa {}", drop: "Datei hierher ziehen oder wählen",
         portFehlt: "Kein Port angegeben.",
         verwerfenVok: "Wirklich fortfahren?\n{} Vokabulareinträge gehen verloren.",
@@ -409,6 +409,7 @@ const I18N = {
           docx_leer: "kein Text im Dokument. Ein leerer Befund heisst hier NICHT, dass keine Personendaten drin sind.",
           kodierung: "Kodierung {kodierung}",
           bom: "Byte-Order-Mark am Textanfang, entfernt",
+          bild_ocr: "Text aus einem Bild ausgelesen. Bitte kurz prüfen, ob Namen und Nummern richtig erkannt wurden.",
           t_kopfzeilen: "Kopfzeilen",
           t_fusszeilen: "Fusszeilen",
           t_kommentare: "Kommentare",
@@ -530,6 +531,8 @@ const I18N = {
           docx_xml: "Das Word-Dokument ist beschädigt: sein Inhalt ist kein lesbares XML. In Word oder LibreOffice öffnen und neu speichern.",
           docx_dtd: "Das Word-Dokument enthält eine DTD; das kommt in echten Word-Dateien nicht vor und wird nicht gelesen.",
           word_alt: "Das alte Word-Format (.doc) wird nicht gelesen. In Word oder LibreOffice als .docx speichern.",
+          bild_ohne_ocr: "Bilder werden nur unter Windows gelesen (Windows-Texterkennung).",
+          bild_ohne_text: "Im Bild wurde kein Text erkannt.",
         },
         leer: "Noch nichts maskiert." },
   fr: { uebernahme: "Reprise dans le prompt",
@@ -614,7 +617,7 @@ const I18N = {
         offenText: "{} substituts sont restés. À vérifier dans le texte final :",
         gutText: "{} substituts rétablis.",
         hinausT: "Prompt & texte masqué", trenner: "appliquer le prompt ci-dessus au texte suivant",
-        hinausFolgt: "repris · suit tes modifications dans 02", hinausFolgtKurz: "repris · suit 02", hinausFolgtKnapp: "suit 02", sendenZu: "Tout copier et ouvrir {}", onlineWarnung: "Dans {}, tu travailles en ligne, sois prudent !", origPlatz: "Coller ici le texte original …", promptPlatz: "Ton prompt, p. ex. « Réponds à ce courriel poliment. »", hinausLeer: "D’abord « Reprise dans le prompt », ensuite tu verras ici ce qui sort.",
+        hinausFolgt: "repris · suit tes modifications dans 02", hinausFolgtKurz: "repris · suit 02", hinausFolgtKnapp: "suit 02", sendenZu: "Tout copier et ouvrir {}", onlineWarnung: "Dans {}, tu travailles en ligne, sois prudent !", origPlatz: "Coller ici le texte original ou une capture d’écran …", promptPlatz: "Ton prompt, p. ex. « Réponds à ce courriel poliment. »", hinausLeer: "D’abord « Reprise dans le prompt », ensuite tu verras ici ce qui sort.",
         spalteId: "ID",
         spalteWert: "Valeur d’origine", spalteTyp: "Type", anteilW: "Part masquée",
         keinVokabular: "Pas encore de vocabulaire. Il naît au masquage.",
@@ -704,7 +707,7 @@ const I18N = {
               + "réponse.",
         leer02: "Rien de masqué. Colle un texte dans la colonne 1 puis "
               + "presse « Masquer ».",
-        dropN: "Cliquer ou glisser ici un fichier texte ou un courriel", dropGross: "Déposer ici", dropT: "Pris en charge : PDF, DOCX, TXT, MD, LOG, CSV, JSON et courriels EML, MSG ou MBOX. Un clic ouvre le choix de fichier.",
+        dropN: "Cliquer ou glisser ici un fichier texte ou un courriel", dropGross: "Déposer ici", dropT: "Pris en charge : PDF, DOCX, TXT, MD, LOG, CSV, JSON, courriels EML, MSG ou MBOX et images (PNG, JPG), dont le texte est reconnu. Un clic ouvre le choix de fichier.",
         laeuft: "en cours …", lWartet: "Préparation du texte …", lModell: "Fenêtre {} sur {}", lMaskieren: "Masquage, création du glossaire …", lRest: "encore environ {}", drop: "Glisser un fichier ou choisir",
         portFehlt: "Aucun port indiqué.",
         verwerfenVok: "Continuer vraiment ?\n{} entrées de vocabulaire seront perdues.",
@@ -745,6 +748,7 @@ const I18N = {
           docx_leer: "aucun texte dans le document. Un résultat vide ne signifie PAS qu’il n’y a pas de données personnelles.",
           kodierung: "Encodage {kodierung}",
           bom: "marque d’ordre des octets en tête, supprimée",
+          bild_ocr: "Texte lu dans une image. Vérifie rapidement que les noms et les numéros ont été bien reconnus.",
           t_kopfzeilen: "En-têtes",
           t_fusszeilen: "Pieds de page",
           t_kommentare: "Commentaires",
@@ -857,6 +861,8 @@ const I18N = {
           docx_xml: "Le document Word est endommagé : son contenu n’est pas du XML lisible. L’ouvrir dans Word ou LibreOffice et l’enregistrer à nouveau.",
           docx_dtd: "Le document Word contient une DTD ; cela n'existe pas dans un vrai fichier Word et n'est pas lu.",
           word_alt: "L'ancien format Word (.doc) n'est pas lu. Enregistre-le en .docx dans Word ou LibreOffice.",
+          bild_ohne_ocr: "Les images ne sont lues que sous Windows (reconnaissance de texte de Windows).",
+          bild_ohne_text: "Aucun texte reconnu dans l’image.",
         },
         leer: "Rien de masqué pour l’instant." },
   it: { uebernahme: "Riprendi nel prompt",
@@ -941,7 +947,7 @@ const I18N = {
         offenText: "{} segnaposto sono rimasti. Da controllare nel testo finale:",
         gutText: "{} segnaposto ripristinati.",
         hinausT: "Prompt & testo mascherato", trenner: "applica il prompt qui sopra al testo seguente",
-        hinausFolgt: "ripreso · segue le tue modifiche in 02", hinausFolgtKurz: "ripreso · segue 02", hinausFolgtKnapp: "segue 02", sendenZu: "Copia tutto e apri {}", onlineWarnung: "In {} lavori online, fai attenzione!", origPlatz: "Incolla qui il testo originale …", promptPlatz: "Il tuo prompt, p. es. «Rispondi a questa e-mail gentilmente.»", hinausLeer: "Prima «Riprendi nel prompt», poi qui vedrai cosa esce.",
+        hinausFolgt: "ripreso · segue le tue modifiche in 02", hinausFolgtKurz: "ripreso · segue 02", hinausFolgtKnapp: "segue 02", sendenZu: "Copia tutto e apri {}", onlineWarnung: "In {} lavori online, fai attenzione!", origPlatz: "Incolla qui il testo originale o uno screenshot …", promptPlatz: "Il tuo prompt, p. es. «Rispondi a questa e-mail gentilmente.»", hinausLeer: "Prima «Riprendi nel prompt», poi qui vedrai cosa esce.",
         spalteId: "ID",
         spalteWert: "Valore originale", spalteTyp: "Tipo", anteilW: "Quota mascherata",
         keinVokabular: "Nessun vocabolario. Nasce con la mascheratura.",
@@ -1030,7 +1036,7 @@ const I18N = {
         leer05: "Il testo finale apparirà qui appena ritraduci la risposta.",
         leer02: "Niente mascherato. Incolla un testo nella colonna 1 e premi "
               + "«Maschera».",
-        dropN: "Clicca o trascina qui un file di testo o un’e-mail", dropGross: "Rilascia qui", dropT: "Supportati: PDF, DOCX, TXT, MD, LOG, CSV, JSON ed e-mail EML, MSG o MBOX. Un clic apre la scelta del file.",
+        dropN: "Clicca o trascina qui un file di testo o un’e-mail", dropGross: "Rilascia qui", dropT: "Supportati: PDF, DOCX, TXT, MD, LOG, CSV, JSON, e-mail EML, MSG o MBOX e immagini (PNG, JPG), di cui si riconosce il testo. Un clic apre la scelta del file.",
         laeuft: "in corso …", lWartet: "Preparazione del testo …", lModell: "Finestra {} di {}", lMaskieren: "Mascheratura, creazione del glossario …", lRest: "ancora circa {}", drop: "Trascina un file o scegli",
         portFehlt: "Nessuna porta indicata.",
         verwerfenVok: "Continuare davvero?\n{} voci di vocabolario andranno perse.",
@@ -1071,6 +1077,7 @@ const I18N = {
           docx_leer: "nessun testo nel documento. Un esito vuoto NON significa che non ci siano dati personali.",
           kodierung: "Codifica {kodierung}",
           bom: "byte order mark all’inizio del testo, rimosso",
+          bild_ocr: "Testo letto da un’immagine. Controlla brevemente che nomi e numeri siano stati riconosciuti correttamente.",
           t_kopfzeilen: "Intestazioni",
           t_fusszeilen: "Piè di pagina",
           t_kommentare: "Commenti",
@@ -1183,6 +1190,8 @@ const I18N = {
           docx_xml: "Il documento Word è danneggiato: il contenuto non è XML leggibile. Aprilo in Word o LibreOffice e salvalo di nuovo.",
           docx_dtd: "Il documento Word contiene una DTD; nei veri file Word non esiste e non viene letto.",
           word_alt: "Il vecchio formato Word (.doc) non viene letto. Salvalo come .docx in Word o LibreOffice.",
+          bild_ohne_ocr: "Le immagini vengono lette solo su Windows (riconoscimento testo di Windows).",
+          bild_ohne_text: "Nessun testo riconosciuto nell’immagine.",
         },
         leer: "Niente mascherato finora." },
   en: { uebernahme: "Take into prompt",
@@ -1267,7 +1276,7 @@ const I18N = {
         offenText: "{} placeholders remained. Check them in the final text:",
         gutText: "{} placeholders restored.",
         hinausT: "Prompt & masked text", trenner: "apply the prompt above to the following text",
-        hinausFolgt: "taken over · follows your edits in 02", hinausFolgtKurz: "taken over · follows 02", hinausFolgtKnapp: "follows 02", sendenZu: "Copy all and open {}", onlineWarnung: "In {} you are working online, be careful!", origPlatz: "Paste the original text here …", promptPlatz: "Your prompt, e.g. \u00abReply to this e-mail politely.\u00bb", hinausLeer: "First «Take into prompt», then you see here what goes out.",
+        hinausFolgt: "taken over · follows your edits in 02", hinausFolgtKurz: "taken over · follows 02", hinausFolgtKnapp: "follows 02", sendenZu: "Copy all and open {}", onlineWarnung: "In {} you are working online, be careful!", origPlatz: "Paste the original text or a screenshot here …", promptPlatz: "Your prompt, e.g. \u00abReply to this e-mail politely.\u00bb", hinausLeer: "First «Take into prompt», then you see here what goes out.",
         spalteId: "ID",
         spalteWert: "Original value", spalteTyp: "Type", anteilW: "Masked share",
         keinVokabular: "No vocabulary yet. It appears when you mask.",
@@ -1356,7 +1365,7 @@ const I18N = {
         leer05: "The final text appears here once you translate the answer back.",
         leer02: "Nothing masked yet. Paste text into column 1 and press "
               + "\u00abMask\u00bb.",
-        dropN: "Click or drop a text file or e-mail here", dropGross: "Drop here", dropT: "Supported: PDF, DOCX, TXT, MD, LOG, CSV, JSON and e-mails as EML, MSG or MBOX. A click opens the file picker.",
+        dropN: "Click or drop a text file or e-mail here", dropGross: "Drop here", dropT: "Supported: PDF, DOCX, TXT, MD, LOG, CSV, JSON, e-mails as EML, MSG or MBOX, and images (PNG, JPG) whose text is recognised. A click opens the file picker.",
         laeuft: "running …", lWartet: "Preparing the text …", lModell: "Window {} of {}", lMaskieren: "Masking, building the glossary …", lRest: "about {} left", drop: "Drop a file or choose one",
         portFehlt: "No port given.",
         verwerfenVok: "Really continue?\n{} vocabulary entries will be lost.",
@@ -1397,6 +1406,7 @@ const I18N = {
           docx_leer: "no text in the document. An empty finding does NOT mean there is no personal data in it.",
           kodierung: "Encoding {kodierung}",
           bom: "byte order mark at the start of the text, removed",
+          bild_ocr: "Text read from an image. Please check quickly that names and numbers were recognised correctly.",
           t_kopfzeilen: "Headers",
           t_fusszeilen: "Footers",
           t_kommentare: "Comments",
@@ -1509,6 +1519,8 @@ const I18N = {
           docx_xml: "The Word document is damaged: its content is not readable XML. Open it in Word or LibreOffice and save it again.",
           docx_dtd: "The Word document declares a DTD; real Word files never do, so it is not read.",
           word_alt: "The old Word format (.doc) is not read. Save it as .docx in Word or LibreOffice.",
+          bild_ohne_ocr: "Images are read only on Windows (Windows text recognition).",
+          bild_ohne_text: "No text was recognised in the image.",
         },
         leer: "Nothing masked yet." }
 };
@@ -5838,6 +5850,20 @@ function verbinde() {
   // `setTimeout(…, 0)`: im `paste`-Ereignis steht der neue Text noch nicht im
   // Feld. Es abzufangen und selbst einzusetzen waere kuerzer und schlechter —
   // dann ginge das Rueckgaengigmachen des Browsers verloren.
+  // Ein Bildschirmfoto (Snipping Tool, Druck-Taste) in 01 einfuegen: das
+  // Bild geht wie eine abgelegte Datei an `/api/lesen`, dort liest die
+  // Texterkennung von Windows den Text, und er landet hier. Nur wenn die
+  // Zwischenablage KEINEN Text traegt — sonst gilt das gewoehnliche
+  // Einfuegen samt Rueckgaengig.
+  $("orig").addEventListener("paste", (e) => {
+    const ablage = e.clipboardData;
+    if (!ablage || ablage.getData("text/plain")) return;
+    const bild = [...(ablage.files || [])].find((f) => /^image\//.test(f.type));
+    if (!bild) return;
+    e.preventDefault();
+    const endung = bild.type === "image/jpeg" ? "jpg" : "png";
+    ablegen(new File([bild], "bildschirmfoto." + endung, { type: bild.type }));
+  });
   $("antwort04").addEventListener("paste", () => {
     setTimeout(() => antwortUebernehmen($("antwort04").value), 0);
   });
