@@ -416,7 +416,7 @@ PRODUKTNAMEN = frozenset(n.lower() for n in (
 def _ohne_produktnamen(spannen: list, text: str) -> list:
     return [s for s in spannen
             if not (s.tag in ("JOBTITLE", "ORG", "GIVENNAME", "FULLNAME")
-                    and text[s.start:s.end].strip().lower() in PRODUKTNAMEN)]
+                    and text[s.start:s.end].strip(" ,.;:()\"'«»").lower() in PRODUKTNAMEN)]
 
 
 def filter_text(

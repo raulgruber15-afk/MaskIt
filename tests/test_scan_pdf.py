@@ -684,3 +684,19 @@ def _pdf_ergaenzungsstrich_pruefen():
 
 
 _pdf_ergaenzungsstrich_pruefen()
+
+
+def _pdf_ufffe_pruefen():
+    from tools.dokumente import pdf_text_bereinigen as b
+    assert b("zur Studien￾und Berufswahl") == "zur Studien- und Berufswahl"
+    assert b("Laut Studienwahl￾Fahrplan der") == "Laut Studienwahl-Fahrplan der"
+    assert b("Klassen￾lehrpersonen") == "Klassenlehrpersonen"
+    from core.inference import Scored, _ohne_produktnamen
+    t = "mit PowerPoint, Prezi, Canva"
+    sp = [Scored("JOBTITLE", 4, 14, 1.0),
+          Scored("JOBTITLE", t.index("Prezi"), t.index("Prezi") + 6, 1.0)]
+    assert _ohne_produktnamen(sp, t) == []
+    print("U+FFFE und Produktnamen ok")
+
+
+_pdf_ufffe_pruefen()
