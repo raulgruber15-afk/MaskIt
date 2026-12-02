@@ -53,6 +53,16 @@
     <!-- Sichtbarer Weg zurueck auf Anfang (Wunsch 02.12.2026): leert alle
          Felder, Meldungen und das Woerterbuch, fragt vorher nach. Dieselbe
          Handlung wie die Wortmarke, aber als Knopf erkennbar. -->
+    <!-- Nur unter Windows sichtbar (verschluesselt mit dem Windows-Konto);
+         schreibt erst, wenn der Anwender es ausdruecklich einschaltet. -->
+    <button class="alles-leeren" id="knopf-sitzung" type="button" hidden
+            aria-pressed="false">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11"
+           width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+      <span id="sitzung-text">Sitzung sichern</span>
+    </button>
     <button class="alles-leeren" id="knopf-alles-leeren" type="button">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="2" stroke-linecap="round"

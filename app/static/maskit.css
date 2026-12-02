@@ -4203,3 +4203,6 @@ main.raster { padding-top: 1rem; }
 
 /* ZIP-Knoepfe: nur da, wenn der Text aus mehreren Dateien besteht. */
 .imfeld.zip-knopf[hidden] { display: none !important; }
+
+.alles-leeren[aria-pressed="true"] { background: var(--color-neutral-200); border-color: var(--color-neutral-600); }
+.alles-leeren[hidden] { display: none; }

@@ -375,6 +375,12 @@ const I18N = {
         verwerfenVok: "Wirklich fortfahren?\n{} Vokabulareinträge gehen verloren.",
         verwerfenText: "Wirklich fortfahren?\nDer Text in Spalte 1 geht verloren.",
         neuAlles: "Willst du wirklich neu beginnen?\nAlle Daten werden zurückgesetzt!",
+        sitzungSichern: "Sitzung sichern",
+        sitzungGesichert: "Sitzung gesichert",
+        sitzungFrageAn: "Sitzung zwischenspeichern?\n\nOriginal, maskierter Text, Wörterbuch und Antwort werden verschlüsselt auf diesem Computer gespeichert (mit deinem Windows-Konto, nur du kannst sie hier lesen). So kannst du nach einer Pause oder einem Neustart weiterarbeiten und zurückübersetzen. Nach 7 Tagen wird sie automatisch gelöscht; mit «Alles leeren» oder diesem Knopf löschst du sie sofort. Sie enthält Personendaten.",
+        sitzungFrageAus: "Zwischenspeichern beenden und die gespeicherte Sitzung löschen?",
+        sitzungFortsetzen: "Es gibt eine gespeicherte Sitzung vom {zeit}. Fortsetzen?\n\nWenn du abbrichst, bleibt sie gespeichert (wird nach 7 Tagen automatisch gelöscht).",
+        sitzungFehler: "Die Sitzung konnte nicht gespeichert werden.",
         schwaerzen: "Geschwärzt laden",
         schwaerzenFrage: "Alle maskierten Stellen werden durch schwarze Balken (██████) ersetzt, zum Beispiel zum Ausdrucken.\n\nWICHTIG: Ein geschwärztes Dokument kann NICHT in Feld 03 zurückübersetzt werden. Die echten Werte sind darin nicht mehr enthalten. Für die Rückführung brauchst du die maskierte Fassung. Geschwärzt laden?",
         zipLaden: "Als ZIP laden",
@@ -547,6 +553,10 @@ const I18N = {
           zip_defekt: "Das ZIP ist beschädigt und wird nicht gelesen.",
           zip_leer: "Im ZIP wurde keine lesbare Datei gefunden.",
           zip_zu_viele: "Das ZIP enthält {anzahl} Dateien, mehr als {hoechstens}.",
+          sitzung_fehlt: "Keine gespeicherte Sitzung.",
+          sitzung_inhalt: "Es fehlt der Inhalt der Sitzung.",
+          sitzung_nicht_moeglich: "Eine verschlüsselte Sitzung gibt es nur unter Windows.",
+          sitzung_unlesbar: "Die gespeicherte Sitzung ist nicht lesbar (anderes Windows-Konto oder beschädigt).",
           bild_ohne_text: "Im Bild wurde kein Text erkannt.",
         },
         leer: "Noch nichts maskiert." },
@@ -729,6 +739,12 @@ const I18N = {
         verwerfenVok: "Continuer vraiment ?\n{} entrées de vocabulaire seront perdues.",
         verwerfenText: "Continuer vraiment ?\nLe texte de la colonne 1 sera perdu.",
         neuAlles: "Veux-tu vraiment recommencer ?\nToutes les données seront réinitialisées !",
+        sitzungSichern: "Enregistrer la session",
+        sitzungGesichert: "Session enregistrée",
+        sitzungFrageAn: "Mettre la session en mémoire ?\n\nLe texte original, le texte masqué, le dictionnaire et la réponse sont enregistrés chiffrés sur cet ordinateur (avec ton compte Windows, toi seul peux les lire ici). Tu peux ainsi continuer après une pause ou un redémarrage. Elle est supprimée automatiquement après 7 jours ; « Tout vider » ou ce bouton la supprime tout de suite. Elle contient des données personnelles.",
+        sitzungFrageAus: "Arrêter l’enregistrement et supprimer la session enregistrée ?",
+        sitzungFortsetzen: "Une session enregistrée du {zeit} existe. La reprendre ?\n\nSi tu annules, elle reste enregistrée (supprimée automatiquement après 7 jours).",
+        sitzungFehler: "La session n’a pas pu être enregistrée.",
         schwaerzen: "Charger noirci",
         schwaerzenFrage: "Tous les passages masqués seront remplacés par des barres noires (██████), par exemple pour l’impression.\n\nIMPORTANT : un document noirci ne peut PAS être retraduit dans le champ 03. Les vraies valeurs n’y figurent plus. Pour la reconversion, il te faut la version masquée. Charger le noirci ?",
         zipLaden: "Charger en ZIP",
@@ -892,6 +908,10 @@ const I18N = {
           zip_defekt: "Le ZIP est endommagé et n’est pas lu.",
           zip_leer: "Aucun fichier lisible dans le ZIP.",
           zip_zu_viele: "Le ZIP contient {anzahl} fichiers, plus que {hoechstens}.",
+          sitzung_fehlt: "Aucune session enregistrée.",
+          sitzung_inhalt: "Le contenu de la session manque.",
+          sitzung_nicht_moeglich: "Une session chiffrée n’existe que sous Windows.",
+          sitzung_unlesbar: "La session enregistrée est illisible (autre compte Windows ou endommagée).",
           bild_ohne_text: "Aucun texte reconnu dans l’image.",
         },
         leer: "Rien de masqué pour l’instant." },
@@ -1073,6 +1093,12 @@ const I18N = {
         verwerfenVok: "Continuare davvero?\n{} voci di vocabolario andranno perse.",
         verwerfenText: "Continuare davvero?\nIl testo nella colonna 1 andrà perso.",
         neuAlles: "Vuoi davvero ricominciare?\nTutti i dati verranno azzerati!",
+        sitzungSichern: "Salva la sessione",
+        sitzungGesichert: "Sessione salvata",
+        sitzungFrageAn: "Salvare la sessione?\n\nTesto originale, testo mascherato, dizionario e risposta vengono salvati cifrati su questo computer (con il tuo account Windows, solo tu puoi leggerli qui). Così puoi continuare dopo una pausa o un riavvio. Dopo 7 giorni viene eliminata automaticamente; con «Svuota tutto» o questo pulsante la elimini subito. Contiene dati personali.",
+        sitzungFrageAus: "Terminare il salvataggio ed eliminare la sessione salvata?",
+        sitzungFortsetzen: "Esiste una sessione salvata del {zeit}. Continuare?\n\nSe annulli, resta salvata (eliminata automaticamente dopo 7 giorni).",
+        sitzungFehler: "Impossibile salvare la sessione.",
         schwaerzen: "Scarica annerito",
         schwaerzenFrage: "Tutti i punti mascherati verranno sostituiti da barre nere (██████), ad esempio per la stampa.\n\nIMPORTANTE: un documento annerito NON può essere ritradotto nel campo 03. I valori reali non vi sono più contenuti. Per la conversione inversa serve la versione mascherata. Scaricare l’annerito?",
         zipLaden: "Scarica come ZIP",
@@ -1236,6 +1262,10 @@ const I18N = {
           zip_defekt: "Lo ZIP è danneggiato e non viene letto.",
           zip_leer: "Nessun file leggibile nello ZIP.",
           zip_zu_viele: "Lo ZIP contiene {anzahl} file, più di {hoechstens}.",
+          sitzung_fehlt: "Nessuna sessione salvata.",
+          sitzung_inhalt: "Manca il contenuto della sessione.",
+          sitzung_nicht_moeglich: "Una sessione cifrata esiste solo su Windows.",
+          sitzung_unlesbar: "La sessione salvata non è leggibile (altro account Windows o danneggiata).",
           bild_ohne_text: "Nessun testo riconosciuto nell’immagine.",
         },
         leer: "Niente mascherato finora." },
@@ -1417,6 +1447,12 @@ const I18N = {
         verwerfenVok: "Really continue?\n{} vocabulary entries will be lost.",
         verwerfenText: "Really continue?\nThe text in column 1 will be lost.",
         neuAlles: "Do you really want to start over?\nAll data will be reset!",
+        sitzungSichern: "Save session",
+        sitzungGesichert: "Session saved",
+        sitzungFrageAn: "Save the session?\n\nOriginal text, masked text, dictionary and answer are stored encrypted on this computer (with your Windows account, only you can read them here). This lets you continue after a break or restart. It is deleted automatically after 7 days; “Clear all” or this button deletes it at once. It contains personal data.",
+        sitzungFrageAus: "Stop saving and delete the saved session?",
+        sitzungFortsetzen: "There is a saved session from {zeit}. Continue it?\n\nIf you cancel, it stays saved (deleted automatically after 7 days).",
+        sitzungFehler: "The session could not be saved.",
         schwaerzen: "Download redacted",
         schwaerzenFrage: "All masked passages will be replaced by black bars (██████), for example for printing.\n\nIMPORTANT: a redacted document can NOT be translated back in field 03. The real values are no longer contained in it. For the reverse step you need the masked version. Download redacted?",
         zipLaden: "Download as ZIP",
@@ -1580,6 +1616,10 @@ const I18N = {
           zip_defekt: "The ZIP is damaged and is not read.",
           zip_leer: "No readable file found in the ZIP.",
           zip_zu_viele: "The ZIP contains {anzahl} files, more than {hoechstens}.",
+          sitzung_fehlt: "No saved session.",
+          sitzung_inhalt: "The session content is missing.",
+          sitzung_nicht_moeglich: "An encrypted session exists only on Windows.",
+          sitzung_unlesbar: "The saved session cannot be read (different Windows account or damaged).",
           bild_ohne_text: "No text was recognised in the image.",
         },
         leer: "Nothing masked yet." }
@@ -1672,6 +1712,7 @@ const BEISPIEL = {
 /* --- Zustand ------------------------------------------------------------ */
 
 const z = {
+  sitzungAn: false,
   sprache: "de",
   // Filter im Vokabular (seit 2.0): «alle» oder eine Gruppe aus TAG_GRUPPEN.
   vokFilter: "alle",
@@ -3324,6 +3365,7 @@ function zeichneBeschriftung() {
   $("knopf-einstellungen").title = s.einst;
   $("neu-text").textContent = s.neu;
   $("alles-leeren-text").textContent = s.allesLeeren;
+  $("sitzung-text").textContent = z.sitzungAn ? s.sitzungGesichert : s.sitzungSichern;
   $("zip-mask-text").textContent = s.zipLaden;
   $("schwaerzen-text").textContent = s.schwaerzen;
   $("zip-final-text").textContent = s.zipLaden;
@@ -4617,6 +4659,7 @@ function zeichneSchritte() {
 }
 
 function zeichne() {
+  sitzungVormerken();
   zeichneBeschriftung();
   zeichneSchritte();
   zeichneBurger();
@@ -5303,6 +5346,92 @@ function zipHerunter(text, name, nenne, umformen) {
   a.download = name + "-" + zeitstempel() + ".zip";
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+// --- Sitzung zwischenspeichern (verschluesselt, nur auf Befehl) --------------
+// Server: `core/sitzung.py`. Hier nur der Schalter, das Sichern nach
+// Aenderungen (entprellt) und das Fortsetzen beim Start.
+let sitzungUhr = null, sitzungLetzte = "";
+
+function sitzungInhalt() {
+  if (!z.antwort && !(z.orig || "").trim()) return null;
+  return { orig: z.orig || "", antwort: z.antwort || null,
+           antwort04: z.antwort04 || "" };
+}
+
+function sitzungVormerken() {
+  if (!z.sitzungAn) return;
+  clearTimeout(sitzungUhr);
+  sitzungUhr = setTimeout(sitzungSichern, 1500);
+}
+
+async function sitzungSichern() {
+  const inhalt = sitzungInhalt();
+  if (!z.sitzungAn || !inhalt) return;
+  const roh = JSON.stringify(inhalt);
+  if (roh === sitzungLetzte) return;
+  try {
+    const a = await fetch("/api/sitzung", { method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ inhalt: inhalt }) });
+    if (!a.ok) throw new Error(String(a.status));
+    sitzungLetzte = roh;
+  } catch (e) {
+    z.sitzungAn = false;
+    sitzungKnopfMalen();
+    $("fehler").replaceChildren(el("p", "fehler-text", t().sitzungFehler));
+  }
+}
+
+async function sitzungLoeschen() {
+  sitzungLetzte = "";
+  clearTimeout(sitzungUhr);
+  try { await fetch("/api/sitzung", { method: "DELETE" }); } catch (e) { /* nichts */ }
+}
+
+function sitzungKnopfMalen() {
+  const k = $("knopf-sitzung");
+  k.setAttribute("aria-pressed", z.sitzungAn ? "true" : "false");
+  $("sitzung-text").textContent = z.sitzungAn ? t().sitzungGesichert : t().sitzungSichern;
+}
+
+async function sitzungSchalten() {
+  if (!z.sitzungAn) {
+    if (!(await frage(t().sitzungFrageAn))) return;
+    z.sitzungAn = true;
+    sitzungKnopfMalen();
+    sitzungVormerken();
+  } else {
+    if (!(await frage(t().sitzungFrageAus))) return;
+    z.sitzungAn = false;
+    sitzungKnopfMalen();
+    await sitzungLoeschen();
+  }
+}
+
+async function sitzungStart() {
+  let st;
+  try { st = await (await fetch("/api/sitzung")).json(); } catch (e) { return; }
+  if (!st || !st.moeglich) return;          // ohne Windows: kein Knopf
+  $("knopf-sitzung").hidden = false;
+  if (!st.vorhanden) return;
+  const zeit = new Date(st.zeit * 1000).toLocaleString();
+  if (!(await frage(t().sitzungFortsetzen.replace("{zeit}", zeit)))) return;
+  try {
+    const d = await (await fetch("/api/sitzung?inhalt=1")).json();
+    const i = d && d.inhalt;
+    if (!i) return;
+    z.orig = i.orig || ""; $("orig").value = z.orig;
+    z.antwort = i.antwort || null;
+    z.antwort04 = i.antwort04 || ""; $("antwort04").value = z.antwort04;
+    z.sitzungAn = true;
+    sitzungLetzte = JSON.stringify(sitzungInhalt() || {});
+    sitzungKnopfMalen();
+    zeichne();
+    if (z.antwort && z.antwort04.trim() && hatWoerterbuch()) einpflegen(z.antwort04);
+  } catch (e) {
+    $("fehler").replaceChildren(el("p", "fehler-text", fehlerText(e)));
+  }
 }
 
 // SCHWAERZEN: jeder Platzhalter wird zu einem schwarzen Balken fester Laenge
@@ -6422,6 +6551,8 @@ function verbinde() {
   });
   $("knopf-einfuegen-antwort").addEventListener("click", antwortEinfuegen);
   $("knopf-schwaerzen").addEventListener("click", schwaerzenHerunter);
+  $("knopf-sitzung").addEventListener("click", sitzungSchalten);
+  setTimeout(sitzungStart, 1500);
   $("knopf-zip-mask").addEventListener("click", () => {
     zipHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert", true);
   });
@@ -6820,6 +6951,9 @@ function allesLeeren() {
   try { window.sessionStorage.removeItem(ZULETZT_SPEICHER); }
   catch (e) { /* kein Speicher, nichts zu leeren */ }
   $("fehler").replaceChildren();
+  // Der gespeicherte Stand gehoert zum Formular: wer alles leert, will auch
+  // ihn los sein.
+  if (z.sitzungAn || sitzungLetzte) sitzungLoeschen();
 }
 
 async function verwerfenOk() {

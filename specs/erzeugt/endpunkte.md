@@ -22,5 +22,8 @@ Aus den Dekoratoren in `app/app.py` und `app/serve.py`. Der Vertrag steht in [07
 | PUT | `/api/vorlieben` | `app/serve.py` |  |
 | GET | `/api/vorlagen` | `app/serve.py` |  |
 | PUT | `/api/vorlagen` | `app/serve.py` |  |
+| GET | `/api/sitzung` | `app/serve.py` |  |
+| PUT | `/api/sitzung` | `app/serve.py` |  |
+| DELETE | `/api/sitzung` | `app/serve.py` |  |
 | GET | `/api/einstellungen` | `app/serve.py` |  |
 | PUT | `/api/einstellungen` | `app/serve.py` |  |

@@ -350,6 +350,27 @@ Tags verlangen `auch_bspd`. Wäre das hier schwächer, liesse sich die Wache
 umgehen, indem man einen Tag dauerhaft setzt, statt ihn einmal
 mitzuschicken.
 
+### `GET|PUT|DELETE /api/sitzung`
+
+Die Sitzung zwischenspeichern (`core/sitzung.py`): Original, maskierter Text,
+Wörterbuch und Antwort, damit nach einer Pause oder einem Neustart noch
+zurückübersetzt werden kann.
+
+```jsonc
+// GET: Status, ohne zu entschlüsseln
+{ "moeglich": true, "vorhanden": true, "zeit": 1796239048.9, "tage": 7 }
+// GET ?inhalt=1: dazu { "inhalt": { "orig": "…", "antwort": {…}, "antwort04": "…" } }
+// PUT { "inhalt": {…} }  -> Status;   DELETE -> Status
+```
+
+⚠️ **Hier kommt Klartext auf die Platte.** Darum: nur auf ausdrücklichen
+Befehl der Oberfläche (Schalter «Sitzung sichern»); verschlüsselt mit dem
+Windows-Benutzerkonto (DPAPI, nur dieses Konto auf diesem Gerät kann lesen);
+ohne Windows `moeglich: false` und 501, denn ein Schlüssel neben der Datei
+wäre nur ein Anschein; automatisch gelöscht nach 7 Tagen; löschbar mit
+`DELETE` und über «Alles leeren». Eine unlesbare Datei wird gemeldet, nicht
+still verworfen.
+
 ### `GET|PUT /api/vorlagen`
 
 Benannte Prompts, die der Anwender wiederverwendet
@@ -521,7 +542,7 @@ prüft, dass `/api/senden` mit 404 antwortet.
 | **`zurueckwandeln` hat `hinweise`** | steht `[FULLNAME_1]` im Wörterbuch und `[fullname_1]` im Text, wird **nicht** stillschweigend ersetzt, aber gemeldet. Stilles Beheben hiesse: der Server ersetzt etwas, das so nie vergeben wurde |
 | **Ein Dokument zur Zeit** | der Läufer merkt sich die Vertrauenswerte des letzten Laufs. Zwei gleichzeitige Anfragen würden sie vermischen. `/api/zustand` und `/api/fortschritt` bleiben daneben erreichbar |
 | **Nur `127.0.0.1`** | `--host 0.0.0.0` ist möglich und warnt. Der Betrieb hinter einem Reverse Proxy braucht es, der Arbeitsplatz nicht |
-| **Nichts wird geschrieben** | kein Protokoll, keine Zwischendatei. Ausnahmen sind die Einstellungen des Anwenders: `PUT /api/regeln`, `/api/vorlieben`, `/api/vorlagen`, `/api/einstellungen`, alle nach `~/.config/maskit/`, alle nur auf ausdrücklichen Befehl |
+| **Nichts wird geschrieben** | kein Protokoll, keine Zwischendatei. Ausnahmen sind die Einstellungen des Anwenders: `PUT /api/regeln`, `/api/vorlieben`, `/api/vorlagen`, `/api/einstellungen`, alle nach `~/.config/maskit/`, alle nur auf ausdrücklichen Befehl; dazu `PUT /api/sitzung` (verschlüsselt, nur Windows, siehe dort) |
 | **Höchstens 25 MB** | darüber 413. Gilt für jede Datei, auch PDF und Word |
 | **Mehrere Nachrichten in einer `.mbox`** | nur die erste wird verarbeitet, die Antwort sagt es. Stapel bleibt Sache der Kommandozeile |
 
