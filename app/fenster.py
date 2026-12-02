@@ -123,18 +123,18 @@ STARTSEITE = """<!doctype html>
      erfasst. Deshalb hier dieselbe Bauart wie im Blatt: Marken oben,
      zwei Einhaengepunkte darunter, EINE Liste. `test_fenster.py`
      Punkt 19 verlangt beide. */
-  :root{--grund:#fff;--schrift:#16213a;--matt:#55607a;--leise:#8790a3;
-        --balken:#e7e7ea;--balkenkante:#b7b7ba;--balkenzug:#0e7a6e;
+  :root{--grund:#fff;--schrift:#000;--matt:#555;--leise:#888;
+        --balken:#ececec;--balkenkante:#b5b5b5;--balkenzug:#000;
         --aufschrift:#fff;--fehler:#c0392b}
   @media (prefers-color-scheme: dark){
     :root:not([data-thema="hell"]){
-      --grund:#151a24;--schrift:#e6e9ef;--matt:#9aa3b2;--leise:#6f7888;
-      --balken:#232a37;--balkenkante:#3a4354;--balkenzug:#3fb8a6;
-      --aufschrift:#0b1f1c;--fehler:#e8836f}}
+      --grund:#000;--schrift:#fff;--matt:#aaa;--leise:#777;
+      --balken:#1c1c1c;--balkenkante:#444;--balkenzug:#fff;
+      --aufschrift:#000;--fehler:#e8836f}}
   :root[data-thema="dunkel"]{
-    --grund:#151a24;--schrift:#e6e9ef;--matt:#9aa3b2;--leise:#6f7888;
-    --balken:#232a37;--balkenkante:#3a4354;--balkenzug:#3fb8a6;
-    --aufschrift:#0b1f1c;--fehler:#e8836f}
+    --grund:#000;--schrift:#fff;--matt:#aaa;--leise:#777;
+    --balken:#1c1c1c;--balkenkante:#444;--balkenzug:#fff;
+    --aufschrift:#000;--fehler:#e8836f}
   html,body{height:100%;margin:0}
   body{display:flex;align-items:center;justify-content:center;
        background:var(--grund);color:var(--schrift);
@@ -148,7 +148,7 @@ STARTSEITE = """<!doctype html>
   .zeile{display:flex;align-items:center;gap:1.25rem}
   svg{display:block;width:4.5rem;height:auto;max-width:100%}
   .marke{font-size:2.25rem;letter-spacing:-.01em;font-weight:500}
-  .marke b{font-weight:700;color:var(--balkenzug)}
+  .marke b{font-weight:700}
   /* ⚠️ LINKSBUENDIG, nicht mittig. `.mitte` zentriert alles, und damit
      stand der Satz mittig zur Wortmarke statt unter ihrem ersten
      Buchstaben — er ragte links darueber hinaus und sah verrissen aus.
@@ -161,20 +161,22 @@ STARTSEITE = """<!doctype html>
      eng wird, stapelt die Zeile ohnehin (siehe unten); dann darf der Satz
      brechen. */
   .satz{margin:.25rem 0 0;font-size:.875rem;color:var(--matt)}
-  .balken{width:100%;height:.5rem;background:var(--balken);
-          border:1px solid var(--balkenkante);overflow:hidden}
-  .balken i{display:block;height:100%;width:32%;background:var(--balkenzug);
-            animation:wandern 1.5s ease-in-out infinite}
-  @keyframes wandern{0%{transform:translateX(-110%)}
-                     50%{transform:translateX(220%)}
-                     100%{transform:translateX(-110%)}}
+  /* Statt eines Balkens ein Satz, der sich Zeichen fuer Zeichen in
+     Hieroglyphen verwandelt: genau das tut MaskIt mit Personendaten.
+     Die Breite ist fest (`min-height`), damit nichts springt. Der Satz
+     ist erfunden und gehoert niemandem. */
+  .chiffre{width:100%;min-height:2.75rem;display:flex;align-items:center;
+           justify-content:center;font-size:1.0625rem;letter-spacing:.04em;white-space:nowrap;
+           line-height:1.5;color:var(--schrift);
+           font-family:"Segoe UI Historic","Noto Sans Egyptian Hieroglyphs",
+                       "Segoe UI Symbol",system-ui,sans-serif;
+           overflow-wrap:anywhere}
   p{margin:0;font-size:.9375rem;color:var(--matt);line-height:1.5}
   /* Der Satz unter dem Balken ist Beiwerk: kleiner und mit Abstand, sonst
      klebt er am Balken und wirkt wie dessen Beschriftung. */
   #t_laden{margin-top:1.5rem;font-size:.8125rem;line-height:1.6}
   .fassung{font-size:.8125rem;color:var(--leise)}
-  @media (prefers-reduced-motion: reduce){
-    .balken i{animation:none;width:100%;opacity:.5}}
+
   /* ⚠️ SCHMAL WIRD GESTAPELT, wie beim Startbild der Oberflaeche und an
      derselben Grenze (33em). Maske neben Wortmarke braucht rund 400 px;
      der Widget-Modus hat 380. Dann steht die Maske oben und die Marke
@@ -254,7 +256,7 @@ STARTSEITE = """<!doctype html>
   <!-- Der Ladebildschirm. Bei einem gewoehnlichen Start das Einzige,
        was zu sehen ist. -->
   <div id="s_laden">
-    <div class="balken"><i></i></div>
+    <div class="chiffre" id="chiffre" aria-hidden="true"></div>
     <p id="t_laden">__LADEN__<br>__ERSTER__</p>
   </div>
 
@@ -297,6 +299,38 @@ const ORTE   = __ORTE__;
 let sprache  = "__SPRACHE__";
 let letzterFehler = null;
 let laeuft = false;
+
+/* Der Satz, der sich verwandelt. Von links nach rechts kippt Zeichen fuer
+   Zeichen in Hieroglyphen, bleibt einen Moment unlesbar und kehrt dann
+   zurueck. Bei reduzierter Bewegung steht er still, schon unlesbar. */
+const SATZ_BEISPIEL = "Anna Meier, Seestrasse 12, Zürich";
+const HIERO = __HIERO__;
+(function chiffre() {
+  const ziel = document.getElementById("chiffre");
+  const text = Array.from(SATZ_BEISPIEL);
+  const zufall = () => HIERO[Math.floor(Math.random() * HIERO.length)];
+  const still = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (still) { ziel.textContent = text.map((c) => c === " " ? c : zufall()).join(""); return; }
+  const LESBAR = 1400, WELLE = 1800, UNLESBAR = 1100, TAKT = 70;
+  let start = performance.now();
+  const festgelegt = text.map(() => zufall());
+  function bild(jetzt) {
+    const t = (jetzt - start) % (LESBAR + WELLE + UNLESBAR);
+    let aus = "";
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (c === " " || c === ",") { aus += c; continue; }
+      const kippt = LESBAR + (i / text.length) * WELLE;
+      if (t < kippt) aus += c;
+      else if (t < kippt + 260) aus += zufall();      /* flackert beim Kippen */
+      else aus += festgelegt[i];
+    }
+    ziel.textContent = aus;
+  }
+  bild(start);
+  setInterval(() => bild(performance.now()), TAKT);
+})();
 
 function schritt(name) {
   for (const s of ["s_laden", "s_willkommen", "s_modell"]) {
@@ -415,6 +449,15 @@ malen();
 schritt("__SCHRITT__");
 </script>
 </body></html>"""
+
+
+# Die Zeichen, in die der Satz auf dem Startbildschirm kippt: aegyptische
+# Hieroglyphen (U+13000 ff.), unter Windows aus «Segoe UI Historic». Als
+# `\\u`-Folge geschrieben, damit die Quelldatei lesbar bleibt.
+HIEROGLYPHEN = [chr(c) for c in (
+    0x13000, 0x13021, 0x1303F, 0x13080, 0x130A0, 0x130B8, 0x13121, 0x13153,
+    0x13171, 0x131B2, 0x13216, 0x13250, 0x1327A, 0x13291, 0x132AA, 0x13319,
+    0x13362, 0x1338D, 0x13403, 0x1342E)]
 
 
 # Der Startbildschirm spricht vier Sprachen — die zuletzt gewaehlte.
@@ -697,6 +740,7 @@ def startseite(schritt: str = "s_laden", modell: dict | None = None) -> str:
                       # sonst das Skript (Gegenpruefung 28.11.2026).
                       .replace("__ORTE__", json.dumps(orte, ensure_ascii=False)
                                .replace("</", "<\\/"))
+                      .replace("__HIERO__", json.dumps(HIEROGLYPHEN))
                       .replace("__SPRACHE__", spr)
                       .replace("__SCHRITT__", schritt))
 
