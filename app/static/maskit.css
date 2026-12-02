@@ -4086,6 +4086,20 @@ main.raster { padding-top: 1rem; }
 }
 .kopfzeile .marke { font-size: 1.5rem; }
 
+/* LOGO IN DER APP (Wunsch Raul, 02.12.2026): in der Kopfzeile steht die
+ * Wortmarke «Mas» mit dem Tuch. Das Symbol mit dem «M» (`maske.svg`) bleibt
+ * fuer Desktop, Taskleiste und Browser-Tab. Der Schriftzug daneben
+ * entfaellt, die Wortmarke traegt den Namen.
+ */
+.kopfzeile .logo,
+:root[data-thema="dunkel"] .kopfzeile .logo,
+:root[data-thema="hell"] .kopfzeile .logo {
+  background-image: url("logo-wort.png");
+  width: 4.6rem; height: 2.625rem; margin-right: 0.25rem;
+}
+.kopfzeile .marke { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* DUNKLE MITTE (Wunsch Raul, 02.12.2026): 02 «Maskiert» und 03 «Antwort»
  * tragen den maskierten Text und stehen deshalb immer dunkel, auch im
  * hellen Thema. 01 und 04 enthalten Klartext und folgen dem Thema.
