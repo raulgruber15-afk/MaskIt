@@ -42,6 +42,12 @@ UninstallDisplayIcon={app}\MaskIt.exe
 Compression=lzma2
 SolidCompression=no
 WizardStyle=modern
+; Eine laufende MaskIt sperrt MaskIt.exe («DeleteFile Code 5»). Das Setup
+; schliesst sie selbst: zuerst hoeflich ueber den Restart Manager, und
+; falls sie im Infobereich weiterlaeuft, in PrepareToInstall hart.
+CloseApplications=force
+CloseApplicationsFilter=MaskIt.exe
+RestartApplications=no
 ; Die Sprache nach der Region, nicht nach der Oberflaechensprache: eine
 ; englische Oberflaeche mit Region Schweiz waehlte sonst Italienisch.
 ; Gemessen an einem Probe-Installer: mit `locale` kommt Deutsch.
@@ -79,4 +85,17 @@ procedure InitializeWizard;
 begin
   WizardForm.TasksList.Offset := WizardForm.TasksList.Offset + ScaleX(6);
   WizardForm.RunList.Offset := WizardForm.RunList.Offset + ScaleX(6);
+end;
+
+// Sitzt MaskIt nur im Infobereich, antwortet sie dem Restart Manager
+// nicht. Dann bleibt die Sperre — also vor dem Kopieren beenden. Nur
+// Prozesse namens MaskIt.exe; ein Fehlschlag haelt das Setup nicht auf.
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+var
+  Ergebnis: Integer;
+begin
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /T /IM MaskIt.exe', '',
+       SW_HIDE, ewWaitUntilTerminated, Ergebnis);
+  Sleep(1000);
+  Result := '';
 end;
