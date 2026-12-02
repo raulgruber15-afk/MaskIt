@@ -1,0 +1,29 @@
+# Laufzeit der ANWENDUNG. Nicht des Trainings.
+#
+# Absichtlich kurz: jede Zeile kostet Groesse und eine Lizenzfrage.
+#
+# `torch` steht NICHT hier: diese Liste beschreibt den schlanken Weg ueber
+# ONNX (`--onnx`). Die ausgelieferten Pakete fahren mit torch — siehe
+# `tools/paket/requirements-paket.txt`.
+
+flask>=3.1.3          # der Kern, app/serve.py; ab 3.1.3 ohne bekannte Luecke
+# Werkzeug und Jinja2 stehen hier AUSDRUECKLICH, obwohl Flask sie ohnehin
+# mitbringt: Flask 3.1.3 verlangt selbst nur `werkzeug>=3.1.0` und
+# `jinja2>=3.1.2`, und beide Untergrenzen erlauben Fassungen mit bekannten
+# Luecken (pip-audit, 3.10.2026; Werkzeug seit 11.10.2026 auf 3.1.9 wegen
+# CVE-2026-102598, Windows-DoS ueber `send_from_directory`). Die zwei Zeilen
+# heben nur die Schranke auf die kleinste Fassung ohne bekannte Luecke; sie
+# ziehen nichts Neues nach.
+werkzeug>=3.1.9       # Unterbau von Flask, siehe oben
+jinja2>=3.1.6         # Vorlagen von Flask, siehe oben
+pyyaml>=6.0           # taxonomy.yaml, patterns.yaml, eigene Regeln
+onnxruntime>=1.17     # Stufe 3 beim Anwender
+tokenizers>=0.15      # Zerlegung, ohne transformers
+# PDF: PyMuPDF steht in `requirements-pdf.txt` und wird mit --no-deps
+# installiert (seit 2.5.1, EN-033). Hier wuerde es onnxruntime nachziehen.
+# Zweite Ausnahme von «keine neuen Abhaengigkeiten»: Outlook speichert
+# `.msg` als OLE2-Verbunddokument, nicht als MIME. `olefile` ist die
+# kleinste moegliche Antwort — eine einzelne Python-Datei, BSD, ohne eigene
+# Abhaengigkeiten. `extract_msg` haette `compressed_rtf`, `beautifulsoup4`
+# und `tzlocal` mitgebracht.
+olefile>=0.46         # Outlook .msg. Ohne sie laufen alle anderen weiter.

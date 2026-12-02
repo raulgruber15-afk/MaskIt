@@ -1,0 +1,27 @@
+{
+  "name": "ch-v71f",
+  "quelle": "https://huggingface.co/semprerudi/maschera-ch-v71f/resolve/8dc1d9f3b3bde185c17cd997775bf2d397347552/{datei}",
+  "bytes": 1264799350,
+  "dateien": {
+    "config.json": {
+      "bytes": 6313,
+      "sha256": "4ddd350506e2c8f0824a8c44b3fa3280faaad3e7c7bb05dae57c4f440a7bfd8e"
+    },
+    "model.safetensors": {
+      "bytes": 1230427500,
+      "sha256": "7f95281a5c4b60278024095c522c4eeab974018af89de05693d25b93bc9645e2"
+    },
+    "tokenizer.json": {
+      "bytes": 34363286,
+      "sha256": "f34b44a6dc8a0eef651bfa10e8325057530152606a69d9c3b6ae02efb1558f0a"
+    },
+    "tokenizer_config.json": {
+      "bytes": 574,
+      "sha256": "14b147f2a4f939d9b12ab36e9633917040dd948fa78ce283b03402e4cf2c9cba"
+    },
+    "pack.json": {
+      "bytes": 1677,
+      "sha256": "e045717462d7e72a59bdb069e626f6ef8685deb4e83bc1f5801accbf186e04a4"
+    }
+  }
+}

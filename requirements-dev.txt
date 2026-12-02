@@ -1,0 +1,34 @@
+# Entwicklermaschine. NICHT die Laufzeit der Anwendung — die steht in
+# `requirements.txt` und bleibt absichtlich kurz.
+#
+# Hier steht, was Training, Ausfuhr und Pruefungen zusaetzlich brauchen —
+# etwa `onnxscript` fuer `tools/build_release.py`. Eine Abhaengigkeit, die
+# nirgends angemeldet ist, faellt erst auf, wenn jemand den Befehl von Hand
+# aufruft.
+#
+#     pip install -r requirements.txt -r requirements-dev.txt
+
+-r requirements.txt
+
+# --- Training ---------------------------------------------------------
+# Untergrenzen = kleinste Fassung ohne bekannte Luecke (pip-audit,
+# 3.10.2026): torch < 2.6 CVE-2025-32434, torch < 2.10 CVE-2026-24747,
+# transformers 4.56 bis 5.2 CVE-2026-4372.
+torch>=2.13               # nur fuer `--model` gegen einen Trainingsordner
+transformers>=5.10        # Trainer, AutoModelForTokenClassification
+
+# --- Ausfuhr nach ONNX (tools/build_release.py) -----------------------
+onnx>=1.22                # Modellformat; ab 1.22 ohne bekannte Luecke
+onnxscript>=0.1           # `torch.onnx.export` braucht es ab torch 2.6
+
+# --- Auswertung -------------------------------------------------------
+pyyaml>=6.0               # steht auch in der Laufzeit, hier fuer Werkzeuge
+
+# --- Pruefungen -------------------------------------------------------
+# `tests/test_schriften.py` Punkt 5 liest die Schriften. Ohne `fonttools`
+# bleibt er aus und sagt es; ohne `brotli` scheitert er an JEDER Datei,
+# weil alle `.woff2` sind.
+fonttools>=4.60.2
+brotli>=1.2.1               # WOFF2 entpacken
+
+markdown-it-py        # Leseansicht des Katalogs, tools/specs_bauen.py --html

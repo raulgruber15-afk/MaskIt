@@ -1,0 +1,42 @@
+# Laufzeit des FLATPAKS.
+#
+# Warum diese Datei fuer sich steht und kein `-r` benutzt:
+# `flatpak-pip-generator` und der Bau im Sandkasten sehen nur `/tmp` und
+# nehmen die Zeile `-r requirements-paket.txt` woertlich mit; pip sucht sie
+# dann neben der Zwischendatei, findet nichts und bricht ab.
+#
+# Damit stehen die Pakete an zwei Orten. Deshalb haelt
+# `tests/test_fenster.py` Punkt 22 fest, dass diese Datei und
+# `requirements-paket.txt` dieselben Pakete mit denselben Schranken fuehren
+# — abzueglich der hier benannten Unterschiede.
+#
+# KEIN PyQt: `flatpak-pip-generator` bricht ab, sobald PyQt in der
+# Aufloesung auftaucht, und verweist auf den BaseApp
+# com.riverbankcomputing.PyQt.BaseApp. Der bringt PyQt6 und
+# PyQt6-WebEngine mit; ein zweites PyQt ueber pip waeren 525 MB doppelt.
+
+flask>=3.1.3              # der Kern, app/serve.py; ab 3.1.3 ohne bekannte Luecke
+# Werkzeug und Jinja2 ausdruecklich: Flask verlangt selbst nur 3.1.0 bzw.
+# 3.1.2, beide Schranken erlauben Fassungen mit bekannten Luecken. Die
+# Begruendung steht ausfuehrlich in `requirements.txt`.
+werkzeug>=3.1.9
+jinja2>=3.1.6
+# KEIN gunicorn: das Flatpak startet nur das Fenster (`maschera-start` ->
+# app/fenster.py), der Dienst laeuft im Abbild (Gegenpruefung 28.11.2026).
+pyyaml>=6.0               # taxonomy.yaml, patterns.yaml, eigene Regeln
+tokenizers>=0.15
+# PDF: PyMuPDF steht in `requirements-pdf.txt` und wird mit --no-deps
+# installiert (seit 2.5.1, EN-033). Hier wuerde es onnxruntime nachziehen.
+olefile>=0.46             # Outlook .msg
+
+# NUR die CPU-Fassung. Das Rad kommt getrennt vom CPU-Index, nicht ueber
+# einen Zusatzindex hier; warum, steht in `requirements-paket.txt`, wie,
+# im Kopf von `flatpak_deps.py`.
+torch>=2.13
+transformers>=5.10
+
+# ⚠️ OHNE `[qt]`. Das Extra zieht PyQt6 nach, und genau das darf nicht
+# passieren. pywebview findet den Unterbau ueber `qtpy` und das PyQt6
+# aus dem BaseApp.
+pywebview>=6.2.1,<7       # festgelegt, siehe requirements-appimage.txt
+qtpy>=2.4
