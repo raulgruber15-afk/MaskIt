@@ -409,7 +409,7 @@ const I18N = {
           docx_leer: "kein Text im Dokument. Ein leerer Befund heisst hier NICHT, dass keine Personendaten drin sind.",
           kodierung: "Kodierung {kodierung}",
           bom: "Byte-Order-Mark am Textanfang, entfernt",
-          bild_ocr: "Text aus einem Bild ausgelesen. Bitte kurz prüfen, ob Namen und Nummern richtig erkannt wurden.",
+          bild_ocr: "Text aus einem Bild ausgelesen. Handschrift wird oft falsch gelesen: Namen und Nummern unbedingt kontrollieren. Was falsch gelesen wird, kann nicht maskiert werden.",
           t_kopfzeilen: "Kopfzeilen",
           t_fusszeilen: "Fusszeilen",
           t_kommentare: "Kommentare",
@@ -748,7 +748,7 @@ const I18N = {
           docx_leer: "aucun texte dans le document. Un résultat vide ne signifie PAS qu’il n’y a pas de données personnelles.",
           kodierung: "Encodage {kodierung}",
           bom: "marque d’ordre des octets en tête, supprimée",
-          bild_ocr: "Texte lu dans une image. Vérifie rapidement que les noms et les numéros ont été bien reconnus.",
+          bild_ocr: "Texte lu dans une image. L’écriture manuscrite est souvent mal lue : vérifie absolument les noms et les numéros. Ce qui est mal lu ne peut pas être masqué.",
           t_kopfzeilen: "En-têtes",
           t_fusszeilen: "Pieds de page",
           t_kommentare: "Commentaires",
@@ -1077,7 +1077,7 @@ const I18N = {
           docx_leer: "nessun testo nel documento. Un esito vuoto NON significa che non ci siano dati personali.",
           kodierung: "Codifica {kodierung}",
           bom: "byte order mark all’inizio del testo, rimosso",
-          bild_ocr: "Testo letto da un’immagine. Controlla brevemente che nomi e numeri siano stati riconosciuti correttamente.",
+          bild_ocr: "Testo letto da un’immagine. La scrittura a mano viene spesso letta male: controlla sempre nomi e numeri. Ciò che viene letto male non può essere mascherato.",
           t_kopfzeilen: "Intestazioni",
           t_fusszeilen: "Piè di pagina",
           t_kommentare: "Commenti",
@@ -1406,7 +1406,7 @@ const I18N = {
           docx_leer: "no text in the document. An empty finding does NOT mean there is no personal data in it.",
           kodierung: "Encoding {kodierung}",
           bom: "byte order mark at the start of the text, removed",
-          bild_ocr: "Text read from an image. Please check quickly that names and numbers were recognised correctly.",
+          bild_ocr: "Text read from an image. Handwriting is often misread: always check names and numbers. Anything misread cannot be masked.",
           t_kopfzeilen: "Headers",
           t_fusszeilen: "Footers",
           t_kommentare: "Comments",
@@ -5081,6 +5081,9 @@ async function laufen() {
   }
 }
 
+// Die Endungen, die `/api/lesen` nimmt (wie `accept` an der Ablage).
+const DATEIENDUNGEN = /\.(pdf|docx|txt|md|log|csv|json|eml|msg|mbox|png|jpe?g|bmp)$/i;
+
 async function ablegen(datei) {
   // Ablegen liest EIN und maskiert NICHT. Maskieren ist die Handlung, um
   // die es hier geht; sie hat einen eigenen Knopf, weil sie eine Entscheidung
@@ -5858,11 +5861,19 @@ function verbinde() {
   $("orig").addEventListener("paste", (e) => {
     const ablage = e.clipboardData;
     if (!ablage || ablage.getData("text/plain")) return;
-    const bild = [...(ablage.files || [])].find((f) => /^image\//.test(f.type));
-    if (!bild) return;
+    // Ein Bildschirmfoto ODER eine im Explorer kopierte Datei (Strg+C auf der
+    // Datei, Strg+V hier) — beides wie eine abgelegte Datei.
+    const dateien = [...(ablage.files || [])];
+    const bild = dateien.find((f) => /^image\//.test(f.type));
+    const datei = bild || dateien.find((f) => DATEIENDUNGEN.test(f.name || ""));
+    if (!datei) return;
     e.preventDefault();
-    const endung = bild.type === "image/jpeg" ? "jpg" : "png";
-    ablegen(new File([bild], "bildschirmfoto." + endung, { type: bild.type }));
+    if (bild && !DATEIENDUNGEN.test(bild.name || "")) {
+      const endung = bild.type === "image/jpeg" ? "jpg" : "png";
+      ablegen(new File([bild], "bildschirmfoto." + endung, { type: bild.type }));
+    } else {
+      ablegen(datei);
+    }
   });
   $("antwort04").addEventListener("paste", () => {
     setTimeout(() => antwortUebernehmen($("antwort04").value), 0);

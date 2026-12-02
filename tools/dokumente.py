@@ -2009,8 +2009,9 @@ def lies(pfad: Path) -> list[Dokument]:
         # Die Erkennung kann sich verlesen. Ein verlesener Name wird auch
         # nicht maskiert — deshalb steht der Hinweis IMMER da.
         return [Dokument(text, pfad.name, "bild", [hinweis(
-            "bild_ocr", "Text aus einem Bild ausgelesen. Bitte kurz prüfen, "
-            "ob Namen und Nummern richtig erkannt wurden.")])]
+            "bild_ocr", "Text aus einem Bild ausgelesen. Handschrift wird oft "
+            "falsch gelesen: Namen und Nummern unbedingt kontrollieren. Was "
+            "falsch gelesen wird, kann nicht maskiert werden.")])]
 
     # ⚠️ Vor dem Textzweig abfangen, nicht danach. `entschluessle` scheitert
     # bei einer `.doc` nicht — cp1252 nimmt jedes Byte an —, und der Filter
