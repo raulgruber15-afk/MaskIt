@@ -1,4 +1,6 @@
-# MaskIt
+<p align="center"><img src="docs/bilder/logo.png" alt="MaskIt" width="360"></p>
+
+[English](README.md) · **Deutsch**
 
 **Personendaten schützen, bevor sie zur KI gehen.** MaskIt ersetzt Namen,
 Adressen, IBAN, AHV-Nummern und andere Personendaten in einem Text durch
