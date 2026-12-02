@@ -50,6 +50,17 @@
        the wordmark. -->
   <div class="teststufe-marke" id="teststufe-marke" aria-hidden="true">TEST</div>
   <div class="rechts">
+    <!-- Sichtbarer Weg zurueck auf Anfang (Wunsch 02.12.2026): leert alle
+         Felder, Meldungen und das Woerterbuch, fragt vorher nach. Dieselbe
+         Handlung wie die Wortmarke, aber als Knopf erkennbar. -->
+    <button class="alles-leeren" id="knopf-alles-leeren" type="button">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path
+           d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path
+           d="M10 11v5"/><path d="M14 11v5"/></svg>
+      <span id="alles-leeren-text">Alles leeren</span>
+    </button>
     <div class="lokalzeiger" id="lokalpille"><i></i><span id="lokalzeiger">100% lokal</span></div>
     <div class="gruppe sprachgruppe" id="sprachen">
       <button data-sprache="de" class="aktiv">DE</button>

@@ -375,6 +375,7 @@ const I18N = {
         verwerfenVok: "Wirklich fortfahren?\n{} Vokabulareinträge gehen verloren.",
         verwerfenText: "Wirklich fortfahren?\nDer Text in Spalte 1 geht verloren.",
         neuAlles: "Willst du wirklich neu beginnen?\nAlle Daten werden zurückgesetzt!",
+        allesLeeren: "Alles leeren",
         neuLaden: "Neu laden (alles leeren)",
         beispiel: "Beispiel", kopieren: "Kopieren",
         kopiert: "Kopiert", vokabular: "Vokabular",
@@ -724,6 +725,7 @@ const I18N = {
         verwerfenVok: "Continuer vraiment ?\n{} entrées de vocabulaire seront perdues.",
         verwerfenText: "Continuer vraiment ?\nLe texte de la colonne 1 sera perdu.",
         neuAlles: "Veux-tu vraiment recommencer ?\nToutes les données seront réinitialisées !",
+        allesLeeren: "Tout vider",
         neuLaden: "Recharger (tout vider)",
         beispiel: "Exemple", kopieren: "Copier",
         kopiert: "Copié", vokabular: "Vocabulaire",
@@ -1063,6 +1065,7 @@ const I18N = {
         verwerfenVok: "Continuare davvero?\n{} voci di vocabolario andranno perse.",
         verwerfenText: "Continuare davvero?\nIl testo nella colonna 1 andrà perso.",
         neuAlles: "Vuoi davvero ricominciare?\nTutti i dati verranno azzerati!",
+        allesLeeren: "Svuota tutto",
         neuLaden: "Ricarica (svuota tutto)",
         beispiel: "Esempio", kopieren: "Copia",
         kopiert: "Copiato", vokabular: "Vocabolario",
@@ -1402,6 +1405,7 @@ const I18N = {
         verwerfenVok: "Really continue?\n{} vocabulary entries will be lost.",
         verwerfenText: "Really continue?\nThe text in column 1 will be lost.",
         neuAlles: "Do you really want to start over?\nAll data will be reset!",
+        allesLeeren: "Clear all",
         neuLaden: "Reload (clear everything)",
         beispiel: "Example", kopieren: "Copy",
         kopiert: "Copied", vokabular: "Vocabulary",
@@ -3303,6 +3307,8 @@ function zeichneBeschriftung() {
     document.createTextNode(s.spruch2));
   $("knopf-einstellungen").title = s.einst;
   $("neu-text").textContent = s.neu;
+  $("alles-leeren-text").textContent = s.allesLeeren;
+  $("knopf-alles-leeren").title = s.allesLeeren;
   $("neu-unten-text").textContent = s.neu;
   $("beispiel-text").textContent = s.beispiel;
   $("maskieren-text").textContent = z.laeuft ? s.laeuft : s.run;
@@ -5388,7 +5394,8 @@ function verbinde() {
   // Handlung driften auseinander, und dann fragt der eine nach und der
   // andere nicht — bei einem Knopf, der ein Woerterbuch wegwirft, ist das die
   // teure Richtung.
-  for (const kennung of ["knopf-neu", "knopf-neu-unten", "knopf-marke"]) {
+  for (const kennung of ["knopf-neu", "knopf-neu-unten", "knopf-marke",
+                          "knopf-alles-leeren"]) {
     $(kennung).addEventListener("click", async () => {
       if (!(await neuOk())) return;
       allesLeeren();
