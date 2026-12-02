@@ -5327,11 +5327,12 @@ function zipBauen(dateien) {
 
 // Den Text als ZIP mit einer Datei je Abschnitt laden. `nenne`: Nummer
 // voranstellen (maskiert: die Namen sind Platzhalter und koennen doppelt sein).
-function zipHerunter(text, name, nenne, umformen) {
+function zipHerunter(text, name, nenne, umformen, namenUmformen) {
   const teile = abschnitte(text);
   if (!teile.length) return;
   const benutzt = new Set();
   const dateien = teile.map((t2, i) => {
+    if (namenUmformen) t2 = { ...t2, name: namenUmformen(t2.name) };
     let n = sauberName(t2.name, i + 1, nenne), k = 2;
     while (benutzt.has(n.toLowerCase())) {
       n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, "_" + k++ + ".txt");
@@ -6557,7 +6558,13 @@ function verbinde() {
     zipHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert", true);
   });
   $("knopf-zip-final").addEventListener("click", () => {
-    zipHerunter(finalText(), "maskit-final", false);
+    // Die Namen der Antwortdateien tragen den Platzhalter ohne Klammern
+    // («01_FULLNAME_1.txt»): auch sie kommen aus dem Woerterbuch zurueck.
+    const wb = (z.antwort && z.antwort.woerterbuch) || {};
+    const namen = (n) => n.replace(
+      /(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9]*_\d+[a-z]*)(?![A-Za-z0-9])/g,
+      (m) => (wb["[" + m + "]"] !== undefined ? wb["[" + m + "]"] : m));
+    zipHerunter(finalText(), "maskit-final", false, null, namen);
   });
   $("knopf-antwort-dateien").addEventListener("click", () => $("antwort-datei").click());
   $("antwort-datei").addEventListener("change", (e) => {
