@@ -657,3 +657,19 @@ def _zip_pruefen():
 
 
 _zip_pruefen()
+
+
+# --- PDF-Text: Trennstriche und Steuerzeichen ---------------------------------
+def _pdf_bereinigen_pruefen():
+    from tools.dokumente import pdf_text_bereinigen as b
+    ein = ("Schü­ler*innen o. ä.\u0002 Klassenstun‐\nden\n"
+           " Punkt\nweiter\u0002\nlaufend\nNeu￾\n")
+    aus = b(ein)
+    assert "Schüler*innen o. ä. Klassenstunden" in aus, aus
+    assert "weiterlaufend" in aus and "• Punkt" in aus, aus
+    assert not any(c in aus for c in "­\u0002‐￾"), aus
+    assert "Punkt\nweiter" in aus   # normale Zeilenumbrueche bleiben
+    print("PDF-Text bereinigt ok")
+
+
+_pdf_bereinigen_pruefen()

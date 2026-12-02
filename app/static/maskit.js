@@ -383,7 +383,7 @@ const I18N = {
         sitzungFehler: "Die Sitzung konnte nicht gespeichert werden.",
         schwaerzen: "Geschwärzt laden",
         schwaerzenFrage: "Alle maskierten Stellen werden durch schwarze Balken (██████) ersetzt, zum Beispiel zum Ausdrucken.\n\nWICHTIG: Ein geschwärztes Dokument kann NICHT in Feld 03 zurückübersetzt werden. Die echten Werte sind darin nicht mehr enthalten. Für die Rückführung brauchst du die maskierte Fassung. Geschwärzt laden?",
-        zipLaden: "Als ZIP laden",
+        zipLaden: "Als Word laden",
         antwortDateien: "Dateien / ZIP …",
         allesLeeren: "Alles leeren",
         neuLaden: "Neu laden (alles leeren)",
@@ -747,7 +747,7 @@ const I18N = {
         sitzungFehler: "La session n’a pas pu être enregistrée.",
         schwaerzen: "Charger noirci",
         schwaerzenFrage: "Tous les passages masqués seront remplacés par des barres noires (██████), par exemple pour l’impression.\n\nIMPORTANT : un document noirci ne peut PAS être retraduit dans le champ 03. Les vraies valeurs n’y figurent plus. Pour la reconversion, il te faut la version masquée. Charger le noirci ?",
-        zipLaden: "Charger en ZIP",
+        zipLaden: "Charger en Word",
         antwortDateien: "Fichiers / ZIP …",
         allesLeeren: "Tout vider",
         neuLaden: "Recharger (tout vider)",
@@ -1101,7 +1101,7 @@ const I18N = {
         sitzungFehler: "Impossibile salvare la sessione.",
         schwaerzen: "Scarica annerito",
         schwaerzenFrage: "Tutti i punti mascherati verranno sostituiti da barre nere (██████), ad esempio per la stampa.\n\nIMPORTANTE: un documento annerito NON può essere ritradotto nel campo 03. I valori reali non vi sono più contenuti. Per la conversione inversa serve la versione mascherata. Scaricare l’annerito?",
-        zipLaden: "Scarica come ZIP",
+        zipLaden: "Scarica come Word",
         antwortDateien: "File / ZIP …",
         allesLeeren: "Svuota tutto",
         neuLaden: "Ricarica (svuota tutto)",
@@ -1455,7 +1455,7 @@ const I18N = {
         sitzungFehler: "The session could not be saved.",
         schwaerzen: "Download redacted",
         schwaerzenFrage: "All masked passages will be replaced by black bars (██████), for example for printing.\n\nIMPORTANT: a redacted document can NOT be translated back in field 03. The real values are no longer contained in it. For the reverse step you need the masked version. Download redacted?",
-        zipLaden: "Download as ZIP",
+        zipLaden: "Download as Word",
         antwortDateien: "Files / ZIP …",
         allesLeeren: "Clear all",
         neuLaden: "Reload (clear everything)",
@@ -4761,8 +4761,8 @@ function zeichne() {
   $("knopf-herunter-mask").disabled = !(z.antwort && z.antwort.maskiert);
   $("knopf-schwaerzen").disabled = !(z.antwort && z.antwort.maskiert);
   // ZIP-Knoepfe nur, wenn der Text aus mehreren Dateien besteht.
-  $("knopf-zip-mask").hidden = abschnitte(z.antwort && z.antwort.maskiert).length < 2;
-  $("knopf-zip-final").hidden = abschnitte(z.final && z.final.text).length < 2;
+  $("knopf-zip-mask").hidden = !(z.antwort && z.antwort.maskiert);
+  $("knopf-zip-final").hidden = !finalText();
   const fertig = !!(z.final && z.final.text);
   $("knopf-herunter-final").disabled = !fertig;
   $("knopf-final-kopieren").disabled = !fertig;
@@ -5288,7 +5288,7 @@ function crc32(b) {
 }
 
 // Ein ZIP ohne Kompression. Namen und Inhalt als UTF-8 (Bit 11 gesetzt).
-function zipBauen(dateien) {
+async function zipBauen(dateien) {
   const kodiere = new TextEncoder();
   const d = new Date();
   const zeit = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
@@ -5296,7 +5296,8 @@ function zipBauen(dateien) {
   const teile = [], zentral = [];
   let versatz = 0;
   for (const f of dateien) {
-    const name = kodiere.encode(f.name), daten = kodiere.encode(f.inhalt);
+    const name = kodiere.encode(f.name);
+    const daten = f.bytes ? new Uint8Array(await f.bytes.arrayBuffer()) : kodiere.encode(f.inhalt);
     const crc = crc32(daten);
     const kopf = new DataView(new ArrayBuffer(30));
     kopf.setUint32(0, 0x04034b50, true); kopf.setUint16(4, 20, true);
@@ -5325,9 +5326,72 @@ function zipBauen(dateien) {
                   { type: "application/zip" });
 }
 
+// Word-Datei (.docx) aus Text: ein Absatz je Zeile. Ein .docx ist ein ZIP mit
+// drei kleinen XML-Teilen — hier ohne Bibliothek und ohne Kompression gebaut.
+function xmlSicher(t2) {
+  return String(t2).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+async function docxBauen(text) {
+  const absaetze = String(text).replace(/\r\n?/g, "\n").replace(/\n+$/, "").split("\n")
+    .map((z2) => '<w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" '
+      + 'w:cs="Calibri"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'
+      + xmlSicher(z2) + "</w:t></w:r></w:p>").join("");
+  const kopf = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  return await zipBauen([
+    { name: "[Content_Types].xml", inhalt: kopf
+      + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      + '<Default Extension="xml" ContentType="application/xml"/>'
+      + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+      + "</Types>" },
+    { name: "_rels/.rels", inhalt: kopf
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+      + "</Relationships>" },
+    { name: "word/document.xml", inhalt: kopf
+      + '<w:document xmlns:w="' + W + '"><w:body>' + absaetze + "</w:body></w:document>" },
+  ]);
+}
+const DOCX_ART = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+function blobLaden(blob, dateiname) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = dateiname; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+// Als Word laden: bei mehreren Dateien ein ZIP mit einer .docx je Datei, sonst
+// eine einzelne .docx. `umformen` wirkt auf den Inhalt (Schwaerzen),
+// `namenUmformen` auf die Namen (Rueckuebersetzen).
+async function wordHerunter(text, name, nenne, umformen, namenUmformen) {
+  if (!text) return;
+  const teile = abschnitte(text);
+  if (!teile.length) {
+    blobLaden(await docxBauen(umformen ? umformen(text) : text),
+              name + "-" + zeitstempel() + ".docx");
+    return;
+  }
+  const benutzt = new Set();
+  const dateien = [];
+  for (let i = 0; i < teile.length; i++) {
+    let t2 = teile[i];
+    if (namenUmformen) t2 = { ...t2, name: namenUmformen(t2.name) };
+    let n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, ".docx"), k = 2;
+    while (benutzt.has(n.toLowerCase())) {
+      n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, "_" + k++ + ".docx");
+    }
+    benutzt.add(n.toLowerCase());
+    dateien.push({ name: n, bytes: await docxBauen(umformen ? umformen(t2.inhalt) : t2.inhalt) });
+  }
+  blobLaden(await zipBauen(dateien), name + "-" + zeitstempel() + ".zip");
+}
+
 // Den Text als ZIP mit einer Datei je Abschnitt laden. `nenne`: Nummer
 // voranstellen (maskiert: die Namen sind Platzhalter und koennen doppelt sein).
-function zipHerunter(text, name, nenne, umformen, namenUmformen) {
+async function zipHerunter(text, name, nenne, umformen, namenUmformen) {
   const teile = abschnitte(text);
   if (!teile.length) return;
   const benutzt = new Set();
@@ -5340,7 +5404,7 @@ function zipHerunter(text, name, nenne, umformen, namenUmformen) {
     benutzt.add(n.toLowerCase());
     return { name: n, inhalt: umformen ? umformen(t2.inhalt) : t2.inhalt };
   });
-  const blob = zipBauen(dateien);
+  const blob = await zipBauen(dateien);
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -5450,9 +5514,9 @@ async function schwaerzenHerunter() {
   // gedruckt werden koennen.
   if (!(await frage(t().schwaerzenFrage))) return;
   if (abschnitte(maskiert).length >= 2) {
-    zipHerunter(maskiert, "maskit-geschwaerzt", true, schwaerzen);
+    await wordHerunter(maskiert, "maskit-geschwaerzt", true, schwaerzen);
   } else {
-    textHerunter(schwaerzen(maskiert), "maskit-geschwaerzt");
+    await wordHerunter(maskiert, "maskit-geschwaerzt", true, schwaerzen);
   }
 }
 
@@ -6555,7 +6619,7 @@ function verbinde() {
   $("knopf-sitzung").addEventListener("click", sitzungSchalten);
   setTimeout(sitzungStart, 1500);
   $("knopf-zip-mask").addEventListener("click", () => {
-    zipHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert", true);
+    wordHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert", true);
   });
   $("knopf-zip-final").addEventListener("click", () => {
     // Die Namen der Antwortdateien tragen den Platzhalter ohne Klammern
@@ -6564,7 +6628,7 @@ function verbinde() {
     const namen = (n) => n.replace(
       /(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9]*_\d+[a-z]*)(?![A-Za-z0-9])/g,
       (m) => (wb["[" + m + "]"] !== undefined ? wb["[" + m + "]"] : m));
-    zipHerunter(finalText(), "maskit-final", false, null, namen);
+    wordHerunter(finalText(), "maskit-final", false, null, namen);
   });
   $("knopf-antwort-dateien").addEventListener("click", () => $("antwort-datei").click());
   $("antwort-datei").addEventListener("change", (e) => {

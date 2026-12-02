@@ -1389,6 +1389,37 @@ def _annot_wert(roh, annot, schluessel: str) -> str:
     return puffer.raw[:n - 2].decode("utf-16-le", "replace")
 
 
+# PDF-Text aufraeumen -------------------------------------------------------
+#
+# ⚠️ Was PDFium aus Silbentrennung und Zeilenumbruch macht, sieht das Modell
+# als Zeichen mitten im Wort. Gemessen an einem Schuldokument (02.12.2026):
+# «Schü<Trennstrich>ler*innen» wurde zu «Schü[FAMILYROLE_3]*innen», «o. ä.»
+# zu «o[ORG_7] ä[ORG_11]», und Wortteile wie «Berufswahl» zu Organisationen.
+# Weiche Trennstriche kommen als U+00AD, als U+0002 oder (bei Trennung am
+# Zeilenende) als U+2010 mit Zeilenumbruch; Aufzaehlungszeichen als Zeichen
+# der privaten Zone. Ohne Aufraeumen sieht das Modell ein anderes Dokument
+# als der Mensch.
+_PDF_WEICH = "\u00ad\u0002\u001f"
+_PDF_STEUER = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffe\uffff\u200b\u2060\ufeff]")
+_PDF_PRIVAT = re.compile("[\ue000-\uf8ff]")
+_PDF_LIGATUR = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl",
+                "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st",
+                "\ufb06": "st"}
+
+
+def pdf_text_bereinigen(text: str) -> str:
+    # Trennstrich am Zeilenende mit Wortfortsetzung: das Wort wieder zusammen.
+    text = re.sub(r"[" + _PDF_WEICH + r"]\s*\n\s*(?=\S)", "", text)
+    text = re.sub(r"(?<=[a-zäöüß])\u2010\s*\n\s*(?=[a-zäöüß])", "", text)
+    text = re.sub(r"[" + _PDF_WEICH + r"]", "", text)
+    for lig, ersatz in _PDF_LIGATUR.items():
+        text = text.replace(lig, ersatz)
+    # Aufzaehlungszeichen aus privaten Schriftzeichen -> einfacher Punkt.
+    text = _PDF_PRIVAT.sub("•", text)
+    text = _PDF_STEUER.sub("", text)
+    return text
+
+
 def _pdf_lesen(pfad: Path) -> tuple[str, list[str]]:
     # PDFium (pypdfium2, Apache-2.0/BSD-3): dieselbe Engine wie in Chrome.
     # Gegen PyMuPDF (AGPL) an 15 Testdokumenten verglichen: gleicher oder
@@ -1489,7 +1520,7 @@ def _pdf_lesen(pfad: Path) -> tuple[str, list[str]]:
         raise
     finally:
         dok.close()
-    text = "\n\n".join(seiten)
+    text = pdf_text_bereinigen("\n\n".join(seiten))
 
     if text.strip() and bildseiten:
         hinweise.append(hinweis(
