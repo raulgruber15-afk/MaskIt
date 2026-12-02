@@ -1423,8 +1423,10 @@ def pdf_text_bereinigen(text: str) -> str:
     text = re.sub(r"(?:[" + _PDF_WEICH + r"\u2010])[ \t]*\n[ \t]*(\S+)",
                   _trennung, text)
     # PDFium meldet einen Bindestrich am Zeilenende (aus dem Satz, nicht aus
-    # der Silbentrennung) oft als U+FFFE, OHNE Zeilenumbruch: «Studien\ufffeund».
-    text = re.sub(r"\ufffe[ \t]*(?:\n[ \t]*)?(\S+)", _trennung, text)
+    # der Silbentrennung) als U+FFFE (get_text_range) oder U+0002
+    # (get_text_bounded), oft OHNE Zeilenumbruch: «Studien\x02und». Ein Leerzeichen
+    # ist nur direkt vor dem Umbruch erlaubt, sonst frisst das Muster den Satz.
+    text = re.sub(r"[\ufffe\x02](?:[ \t]*\n[ \t]*)?(\S+)", _trennung, text)
     text = re.sub(r"[" + _PDF_WEICH + r"]", "", text)
     for lig, ersatz in _PDF_LIGATUR.items():
         text = text.replace(lig, ersatz)
