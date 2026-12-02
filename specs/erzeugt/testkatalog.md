@@ -33,13 +33,14 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_scan_pdf.py` | 11 | 44 |
 | `tests/test_schreibweisen.py` | 1 | 0 |
 | `tests/test_schriften.py` | 6 | 15 |
+| `tests/test_sitzung.py` | 1 | 7 |
 | `tests/test_specs.py` | 12 | 34 |
 | `tests/test_streuung.py` | 4 | 12 |
 | `tests/test_user_rules.py` | 12 | 48 |
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **428** | **1874** |
+| **Summe** | **429** | **1881** |
 
 ## `tests/test_alignment.py`
 
@@ -3034,6 +3035,20 @@ Schriften, vorhanden, lokal, und was sie abdecken.
 ### T-SCHRIFTEN-6: Die vier Sprachen kommen vollstaendig durch
 
 - … fehlen: …
+
+## `tests/test_sitzung.py`
+
+Die zwischengespeicherte Sitzung: Ablage, Ablauf nach 7 Tagen, Loeschen. Die Verschluesselung (DPAPI) gibt es nur unter Windows; hier steht eine Umkehrung an ihrer Stelle, geprueft wird alles Uebrige.
+
+### T-SITZUNG-0: Ohne eigenen Punkt
+
+- ohne Windows darf nichts moeglich sein
+- ohne Windows wurde geschrieben
+- ohne Windows liegt eine Datei da
+- nach dem Speichern nicht vorhanden
+- Inhalt kommt nicht unveraendert zurueck
+- eine abgelaufene Sitzung wurde nicht geloescht
+- loeschen hat nicht geloescht
 
 ## `tests/test_specs.py`
 
