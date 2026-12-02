@@ -375,6 +375,7 @@ const I18N = {
         verwerfenVok: "Wirklich fortfahren?\n{} Vokabulareinträge gehen verloren.",
         verwerfenText: "Wirklich fortfahren?\nDer Text in Spalte 1 geht verloren.",
         neuAlles: "Willst du wirklich neu beginnen?\nAlle Daten werden zurückgesetzt!",
+        neuLaden: "Neu laden (alles leeren)",
         beispiel: "Beispiel", kopieren: "Kopieren",
         kopiert: "Kopiert", vokabular: "Vokabular",
         ohneModell: "OHNE MODELL: nur Prüfsummen und Muster. Namen, "
@@ -723,6 +724,7 @@ const I18N = {
         verwerfenVok: "Continuer vraiment ?\n{} entrées de vocabulaire seront perdues.",
         verwerfenText: "Continuer vraiment ?\nLe texte de la colonne 1 sera perdu.",
         neuAlles: "Veux-tu vraiment recommencer ?\nToutes les données seront réinitialisées !",
+        neuLaden: "Recharger (tout vider)",
         beispiel: "Exemple", kopieren: "Copier",
         kopiert: "Copié", vokabular: "Vocabulaire",
         ohneModell: "SANS MODÈLE : seulement sommes de contrôle et motifs. "
@@ -1061,6 +1063,7 @@ const I18N = {
         verwerfenVok: "Continuare davvero?\n{} voci di vocabolario andranno perse.",
         verwerfenText: "Continuare davvero?\nIl testo nella colonna 1 andrà perso.",
         neuAlles: "Vuoi davvero ricominciare?\nTutti i dati verranno azzerati!",
+        neuLaden: "Ricarica (svuota tutto)",
         beispiel: "Esempio", kopieren: "Copia",
         kopiert: "Copiato", vokabular: "Vocabolario",
         ohneModell: "SENZA MODELLO: solo checksum e pattern. Nomi, date e "
@@ -1399,6 +1402,7 @@ const I18N = {
         verwerfenVok: "Really continue?\n{} vocabulary entries will be lost.",
         verwerfenText: "Really continue?\nThe text in column 1 will be lost.",
         neuAlles: "Do you really want to start over?\nAll data will be reset!",
+        neuLaden: "Reload (clear everything)",
         beispiel: "Example", kopieren: "Copy",
         kopiert: "Copied", vokabular: "Vocabulary",
         ohneModell: "NO MODEL: checksums and patterns only. Names, dates "
@@ -5120,6 +5124,23 @@ async function laufen() {
 // Die Endungen, die `/api/lesen` nimmt (wie `accept` an der Ablage).
 const DATEIENDUNGEN = /\.(pdf|docx|txt|md|log|csv|json|eml|msg|mbox|png|jpe?g|bmp|zip)$/i;
 
+// Ein Knopf unter einer Fehlermeldung: leert ALLES und laedt die Seite neu.
+// Wer in einem Fehlerzustand haengt, soll nicht raten muessen, wie er
+// herauskommt. Fragt wie «Neu» nach, wenn etwas zu verlieren ist; scheitert
+// das Leeren selbst, wird trotzdem neu geladen.
+function neuLadenKnopf() {
+  const b = el("button", "tat neu-laden", t().neuLaden);
+  b.type = "button";
+  b.addEventListener("click", async () => {
+    try {
+      if (!(await neuOk())) return;
+      allesLeeren();
+    } catch (e) { /* trotzdem neu laden */ }
+    window.location.reload();
+  });
+  return b;
+}
+
 // Alle lesbaren Dateien aus abgelegten Eintraegen, Ordner samt Unterordnern.
 // Begrenzt auf 300 Dateien; versteckte Dateien (.xyz) und Fremdes bleiben weg.
 async function dateienAusEintraegen(eintraege) {
@@ -5213,6 +5234,7 @@ async function ablegen(eingabe) {
       if ((h && h.text) === e.message || h === e.message) continue;
       $("fehler").append(el("p", "hinweis", hinweisText(h)));
     }
+    $("fehler").append(neuLadenKnopf());
   } finally {
     z.laeuft = false;
     zeichne();
@@ -5433,7 +5455,8 @@ function verbinde() {
       try { gesammelt = await dateienAusEintraegen(eintraege); }
       catch (err) { gesammelt = []; }
       if (!gesammelt.length) {
-        $("fehler").replaceChildren(el("p", "fehler-text", t().ordner_leer));
+        $("fehler").replaceChildren(el("p", "fehler-text", t().ordner_leer),
+                                    neuLadenKnopf());
         return;
       }
       if (await verwerfenOk()) ablegen(gesammelt.length === 1 ? gesammelt[0] : gesammelt);
@@ -5452,7 +5475,8 @@ function verbinde() {
     const typen = Array.prototype.slice.call(
       (e.dataTransfer && e.dataTransfer.types) || []).join(", ");
     $("fehler").replaceChildren(
-      el("p", "fehler-text", t().drop_ohne_datei + (typen ? " (" + typen + ")" : "")));
+      el("p", "fehler-text", t().drop_ohne_datei + (typen ? " (" + typen + ")" : "")),
+      neuLadenKnopf());
   }
 
   // ZWEI Dinge auf der ganzen Seite, nicht nur auf der Flaeche.
