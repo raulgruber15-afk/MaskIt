@@ -300,6 +300,7 @@ const I18N = {
         herunterladen: "Herunterladen", hochladen: "Hochladen", einfuegen: "Einfügen",
         einfuegenHinweis: "Zwischenablage gesperrt. Bitte Ctrl+V drücken.",
         drop_ohne_datei: "Aus diesem Programm kommt keine Datei an. Ziehe die Nachricht zuerst auf den Schreibtisch und dann hierher.",
+        ordner_leer: "Im Ordner wurde keine lesbare Datei gefunden (möglich: PDF, Word, Text, Mail, Bild, ZIP).",
         mVersionen: "Versionshinweise", versionenLeer: "Die Versionshinweise fehlen in diesem Paket.",
         mUpdate: "Nach Updates suchen", neuesteSucht: "Frage GitHub nach der neuesten Fassung …", neuesteAktuell: "Du hast {aktuell}. Das ist die neueste Fassung.", neuesteNeu: "Fassung {neueste} ist da. Du hast {aktuell}.", neuesteSeite: "Zur Download-Seite",
         kAusschneiden: "Ausschneiden", kKopieren: "Kopieren", kEinfuegen: "Einfügen",
@@ -647,6 +648,7 @@ const I18N = {
         herunterladen: "Télécharger", hochladen: "Téléverser", einfuegen: "Coller",
         einfuegenHinweis: "Presse-papiers bloqué. Utilise Ctrl+V.",
         drop_ohne_datei: "Ce programme ne fournit aucun fichier. Glisse d’abord le message sur le bureau, puis ici.",
+        ordner_leer: "Aucun fichier lisible dans le dossier (possible : PDF, Word, texte, e-mail, image, ZIP).",
         mVersionen: "Notes de version", versionenLeer: "Les notes de version manquent dans ce paquet.",
         mUpdate: "Rechercher des mises à jour", neuesteSucht: "Je demande à GitHub la version la plus récente …", neuesteAktuell: "Tu as la {aktuell}. C’est la version la plus récente.", neuesteNeu: "La version {neueste} est disponible. Tu as la {aktuell}.", neuesteSeite: "Vers la page de téléchargement",
         kAusschneiden: "Couper", kKopieren: "Copier", kEinfuegen: "Coller",
@@ -985,6 +987,7 @@ const I18N = {
         herunterladen: "Scarica", hochladen: "Carica", einfuegen: "Incolla",
         einfuegenHinweis: "Appunti bloccati. Usa Ctrl+V.",
         drop_ohne_datei: "Da questo programma non arriva alcun file. Trascina prima il messaggio sulla scrivania, poi qui.",
+        ordner_leer: "Nessun file leggibile nella cartella (possibili: PDF, Word, testo, e-mail, immagine, ZIP).",
         mVersionen: "Note di rilascio", versionenLeer: "Le note di rilascio mancano in questo pacchetto.",
         mUpdate: "Cerca aggiornamenti", neuesteSucht: "Chiedo a GitHub la versione più recente …", neuesteAktuell: "Hai la {aktuell}. È la versione più recente.", neuesteNeu: "È disponibile la versione {neueste}. Tu hai la {aktuell}.", neuesteSeite: "Alla pagina di download",
         kAusschneiden: "Taglia", kKopieren: "Copia", kEinfuegen: "Incolla",
@@ -1322,6 +1325,7 @@ const I18N = {
         herunterladen: "Download", hochladen: "Upload", einfuegen: "Paste",
         einfuegenHinweis: "Clipboard blocked. Press Ctrl+V.",
         drop_ohne_datei: "This program does not hand over a file. Drag the message to the desktop first, then here.",
+        ordner_leer: "No readable file found in the folder (possible: PDF, Word, text, email, image, ZIP).",
         mVersionen: "Release notes", versionenLeer: "The release notes are missing from this package.",
         mUpdate: "Check for updates", neuesteSucht: "Asking GitHub for the newest version …", neuesteAktuell: "You have {aktuell}. That is the newest version.", neuesteNeu: "Version {neueste} is out. You have {aktuell}.", neuesteSeite: "To the download page",
         kAusschneiden: "Cut", kKopieren: "Copy", kEinfuegen: "Paste",
@@ -5116,6 +5120,33 @@ async function laufen() {
 // Die Endungen, die `/api/lesen` nimmt (wie `accept` an der Ablage).
 const DATEIENDUNGEN = /\.(pdf|docx|txt|md|log|csv|json|eml|msg|mbox|png|jpe?g|bmp|zip)$/i;
 
+// Alle lesbaren Dateien aus abgelegten Eintraegen, Ordner samt Unterordnern.
+// Begrenzt auf 300 Dateien; versteckte Dateien (.xyz) und Fremdes bleiben weg.
+async function dateienAusEintraegen(eintraege) {
+  const gefunden = [];
+  const HOECHSTENS = 300;
+  const lesen = (x) => new Promise((ok, nein) => x.file(ok, nein));
+  const alle = async (leser) => {
+    const teil = [];
+    for (;;) {
+      const stapel = await new Promise((ok, nein) => leser.readEntries(ok, nein));
+      if (!stapel.length) return teil;
+      teil.push(...stapel);
+    }
+  };
+  async function gehe(x) {
+    if (!x || gefunden.length >= HOECHSTENS) return;
+    if (x.isFile) {
+      if (x.name.startsWith(".") || !DATEIENDUNGEN.test(x.name)) return;
+      gefunden.push(await lesen(x));
+    } else if (x.isDirectory) {
+      for (const k of await alle(x.createReader())) await gehe(k);
+    }
+  }
+  for (const x of eintraege) await gehe(x);
+  return gefunden;
+}
+
 async function ablegen(eingabe) {
   // Eine Datei oder mehrere (Exam.net: die Antworten einer Klasse). Mehrere
   // werden nacheinander gelesen und als EIN Text mit einer Kopfzeile je Datei
@@ -5391,6 +5422,23 @@ function verbinde() {
     e.preventDefault(); ablage.classList.remove("drueber");
     ablageGross.classList.remove("drueber");
     schleierAus();
+    // ORDNER: der Browser gibt einen Ordner als «Datei» ohne Inhalt, und ein
+    // Lesen scheitert dann mit «Keine Verbindung». Die Eintraege muessen
+    // SYNCHRON geholt werden (sie verfallen nach dem ersten `await`).
+    const eintraege = e.dataTransfer && e.dataTransfer.items
+      ? [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry())
+      : [];
+    if (eintraege.some((x) => x && x.isDirectory)) {
+      let gesammelt;
+      try { gesammelt = await dateienAusEintraegen(eintraege); }
+      catch (err) { gesammelt = []; }
+      if (!gesammelt.length) {
+        $("fehler").replaceChildren(el("p", "fehler-text", t().ordner_leer));
+        return;
+      }
+      if (await verwerfenOk()) ablegen(gesammelt.length === 1 ? gesammelt[0] : gesammelt);
+      return;
+    }
     const liste = e.dataTransfer && e.dataTransfer.files
       ? [...e.dataTransfer.files] : [];
     if (liste.length) {
