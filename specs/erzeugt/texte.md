@@ -4,7 +4,7 @@
 
 Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/static/seiten.js`.
 
-413 Schlüssel in 4 Sprachen.
+415 Schlüssel in 4 Sprachen.
 
 | Schlüssel | de | fr | it | en |
 |---|---|---|---|---|
@@ -264,6 +264,8 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `verwerfenVok` | Wirklich fortfahren? {} Vokabulareinträge gehen verloren. | Continuer vraiment ? {} entrées de vocabulaire seront perdues. | Continuare davvero? {} voci di vocabolario andranno perse. | Really continue? {} vocabulary entries will be lost. |
 | `verwerfenText` | Wirklich fortfahren? Der Text in Spalte 1 geht verloren. | Continuer vraiment ? Le texte de la colonne 1 sera perdu. | Continuare davvero? Il testo nella colonna 1 andrà perso. | Really continue? The text in column 1 will be lost. |
 | `neuAlles` | Willst du wirklich neu beginnen? Alle Daten werden zurückgesetzt! | Veux-tu vraiment recommencer ? Toutes les données seront réinitialisées ! | Vuoi davvero ricominciare? Tutti i dati verranno azzerati! | Do you really want to start over? All data will be reset! |
+| `zipLaden` | Als ZIP laden | Charger en ZIP | Scarica come ZIP | Download as ZIP |
+| `antwortDateien` | Dateien / ZIP … | Fichiers / ZIP … | File / ZIP … | Files / ZIP … |
 | `allesLeeren` | Alles leeren | Tout vider | Svuota tutto | Clear all |
 | `neuLaden` | Neu laden (alles leeren) | Recharger (tout vider) | Ricarica (svuota tutto) | Reload (clear everything) |
 | `beispiel` | Beispiel | Exemple | Esempio | Example |

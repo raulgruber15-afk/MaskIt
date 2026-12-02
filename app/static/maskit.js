@@ -375,6 +375,8 @@ const I18N = {
         verwerfenVok: "Wirklich fortfahren?\n{} Vokabulareinträge gehen verloren.",
         verwerfenText: "Wirklich fortfahren?\nDer Text in Spalte 1 geht verloren.",
         neuAlles: "Willst du wirklich neu beginnen?\nAlle Daten werden zurückgesetzt!",
+        zipLaden: "Als ZIP laden",
+        antwortDateien: "Dateien / ZIP …",
         allesLeeren: "Alles leeren",
         neuLaden: "Neu laden (alles leeren)",
         beispiel: "Beispiel", kopieren: "Kopieren",
@@ -725,6 +727,8 @@ const I18N = {
         verwerfenVok: "Continuer vraiment ?\n{} entrées de vocabulaire seront perdues.",
         verwerfenText: "Continuer vraiment ?\nLe texte de la colonne 1 sera perdu.",
         neuAlles: "Veux-tu vraiment recommencer ?\nToutes les données seront réinitialisées !",
+        zipLaden: "Charger en ZIP",
+        antwortDateien: "Fichiers / ZIP …",
         allesLeeren: "Tout vider",
         neuLaden: "Recharger (tout vider)",
         beispiel: "Exemple", kopieren: "Copier",
@@ -1065,6 +1069,8 @@ const I18N = {
         verwerfenVok: "Continuare davvero?\n{} voci di vocabolario andranno perse.",
         verwerfenText: "Continuare davvero?\nIl testo nella colonna 1 andrà perso.",
         neuAlles: "Vuoi davvero ricominciare?\nTutti i dati verranno azzerati!",
+        zipLaden: "Scarica come ZIP",
+        antwortDateien: "File / ZIP …",
         allesLeeren: "Svuota tutto",
         neuLaden: "Ricarica (svuota tutto)",
         beispiel: "Esempio", kopieren: "Copia",
@@ -1405,6 +1411,8 @@ const I18N = {
         verwerfenVok: "Really continue?\n{} vocabulary entries will be lost.",
         verwerfenText: "Really continue?\nThe text in column 1 will be lost.",
         neuAlles: "Do you really want to start over?\nAll data will be reset!",
+        zipLaden: "Download as ZIP",
+        antwortDateien: "Files / ZIP …",
         allesLeeren: "Clear all",
         neuLaden: "Reload (clear everything)",
         beispiel: "Example", kopieren: "Copy",
@@ -3308,6 +3316,9 @@ function zeichneBeschriftung() {
   $("knopf-einstellungen").title = s.einst;
   $("neu-text").textContent = s.neu;
   $("alles-leeren-text").textContent = s.allesLeeren;
+  $("zip-mask-text").textContent = s.zipLaden;
+  $("zip-final-text").textContent = s.zipLaden;
+  $("antwort-dateien-text").textContent = s.antwortDateien;
   $("knopf-alles-leeren").title = s.allesLeeren;
   $("neu-unten-text").textContent = s.neu;
   $("beispiel-text").textContent = s.beispiel;
@@ -4696,6 +4707,9 @@ function zeichne() {
   $("knopf-leeren-orig").disabled = !z.orig.trim();
   $("knopf-leeren-prompt").disabled = !z.prompt.trim();
   $("knopf-herunter-mask").disabled = !(z.antwort && z.antwort.maskiert);
+  // ZIP-Knoepfe nur, wenn der Text aus mehreren Dateien besteht.
+  $("knopf-zip-mask").hidden = abschnitte(z.antwort && z.antwort.maskiert).length < 2;
+  $("knopf-zip-final").hidden = abschnitte(z.final && z.final.text).length < 2;
   const fertig = !!(z.final && z.final.text);
   $("knopf-herunter-final").disabled = !fertig;
   $("knopf-final-kopieren").disabled = !fertig;
@@ -5147,6 +5161,160 @@ function neuLadenKnopf() {
   return b;
 }
 
+// Eine oder mehrere Dateien zu EINEM Text. Mehrere werden nacheinander
+// gelesen und stehen unter je einer Kopfzeile `===== Name =====`. Gibt `null`
+// zurueck, wenn nichts lesbar war (die Fehler stehen dann schon im Feld).
+async function dateienZuText(dateien) {
+  if (dateien.length === 1) return await liesDatei(dateien[0]);
+  const teile = [];
+  const hinweise = [];
+  const gesehen = new Set();
+  let nicht = 0;
+  for (const f of dateien) {
+    try {
+      const r = await liesDatei(f);
+      teile.push("===== " + (f.name || "?") + " =====\n" + (r.original || ""));
+      for (const h of (r.hinweise || [])) {
+        const k = JSON.stringify([hinweisSchluessel(h), h.werte || h.text]);
+        if (!gesehen.has(k)) { gesehen.add(k); hinweise.push(h); }
+      }
+    } catch (e) {
+      nicht++;
+      $("fehler").append(el("p", "fehler-text",
+        (f.name || "?") + ": " + fehlerText(e)));
+    }
+  }
+  if (!teile.length) return null;
+  if (nicht) {
+    hinweise.unshift({ schluessel: "mehrere_nicht_gelesen",
+      werte: { anzahl: nicht }, text: nicht + " Datei(en) nicht gelesen." });
+  }
+  hinweise.unshift({ schluessel: "mehrere_dateien",
+    werte: { anzahl: teile.length },
+    text: teile.length + " Dateien gelesen, jede unter einer Kopfzeile." });
+  return { original: teile.join("\n\n"), hinweise: hinweise };
+}
+
+// --- Dateien je Abschnitt: ZIP schreiben ------------------------------------
+// Ein Text mit Kopfzeilen `===== Name =====` (mehrere Dateien auf einmal
+// eingelesen) laesst sich wieder in Einzeldateien zerlegen und als ZIP
+// laden — ohne Bibliothek: ein ZIP ohne Kompression ist schnell geschrieben.
+const KOPFZEILE = /^===== (.*) =====[ \t]*$/gm;
+
+function abschnitte(text) {
+  const treffer = [...String(text || "").matchAll(KOPFZEILE)];
+  if (treffer.length < 2) return [];
+  return treffer.map((m, i) => {
+    const von = m.index + m[0].length;
+    const bis = i + 1 < treffer.length ? treffer[i + 1].index : text.length;
+    return { name: m[1], inhalt: text.slice(von, bis).replace(/^\r?\n/, "").replace(/\s+$/, "") + "\n" };
+  });
+}
+
+function sauberName(name, nr, nenne) {
+  let n = String(name).replace(/[\\/:*?"<>|\[\]\u0000-\u001f]+/g, "_").trim();
+  n = n.replace(/\.(txt|md|log|csv|json|eml|msg|mbox|pdf|docx|png|jpe?g|bmp|zip)$/i, "");
+  n = n.replace(/^[._\s]+|[._\s]+$/g, "").slice(0, 80);
+  if (!n) n = "datei";
+  return (nenne ? String(nr).padStart(2, "0") + "_" : "") + n + ".txt";
+}
+
+const CRC_TAB = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(b) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < b.length; i++) c = CRC_TAB[(c ^ b[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+// Ein ZIP ohne Kompression. Namen und Inhalt als UTF-8 (Bit 11 gesetzt).
+function zipBauen(dateien) {
+  const kodiere = new TextEncoder();
+  const d = new Date();
+  const zeit = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const tag = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const teile = [], zentral = [];
+  let versatz = 0;
+  for (const f of dateien) {
+    const name = kodiere.encode(f.name), daten = kodiere.encode(f.inhalt);
+    const crc = crc32(daten);
+    const kopf = new DataView(new ArrayBuffer(30));
+    kopf.setUint32(0, 0x04034b50, true); kopf.setUint16(4, 20, true);
+    kopf.setUint16(6, 0x0800, true); kopf.setUint16(8, 0, true);
+    kopf.setUint16(10, zeit, true); kopf.setUint16(12, tag, true);
+    kopf.setUint32(14, crc, true); kopf.setUint32(18, daten.length, true);
+    kopf.setUint32(22, daten.length, true); kopf.setUint16(26, name.length, true);
+    kopf.setUint16(28, 0, true);
+    teile.push(new Uint8Array(kopf.buffer), name, daten);
+    const z2 = new DataView(new ArrayBuffer(46));
+    z2.setUint32(0, 0x02014b50, true); z2.setUint16(4, 20, true);
+    z2.setUint16(6, 20, true); z2.setUint16(8, 0x0800, true);
+    z2.setUint16(10, 0, true); z2.setUint16(12, zeit, true);
+    z2.setUint16(14, tag, true); z2.setUint32(16, crc, true);
+    z2.setUint32(20, daten.length, true); z2.setUint32(24, daten.length, true);
+    z2.setUint16(28, name.length, true); z2.setUint32(42, versatz, true);
+    zentral.push(new Uint8Array(z2.buffer), name);
+    versatz += 30 + name.length + daten.length;
+  }
+  const zentralLaenge = zentral.reduce((a, b) => a + b.length, 0);
+  const ende = new DataView(new ArrayBuffer(22));
+  ende.setUint32(0, 0x06054b50, true);
+  ende.setUint16(8, dateien.length, true); ende.setUint16(10, dateien.length, true);
+  ende.setUint32(12, zentralLaenge, true); ende.setUint32(16, versatz, true);
+  return new Blob([...teile, ...zentral, new Uint8Array(ende.buffer)],
+                  { type: "application/zip" });
+}
+
+// Den Text als ZIP mit einer Datei je Abschnitt laden. `nenne`: Nummer
+// voranstellen (maskiert: die Namen sind Platzhalter und koennen doppelt sein).
+function zipHerunter(text, name, nenne) {
+  const teile = abschnitte(text);
+  if (!teile.length) return;
+  const benutzt = new Set();
+  const dateien = teile.map((t2, i) => {
+    let n = sauberName(t2.name, i + 1, nenne), k = 2;
+    while (benutzt.has(n.toLowerCase())) {
+      n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, "_" + k++ + ".txt");
+    }
+    benutzt.add(n.toLowerCase());
+    return { name: n, inhalt: t2.inhalt };
+  });
+  const blob = zipBauen(dateien);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name + "-" + zeitstempel() + ".zip";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+// Antworten des KI-Werkzeugs als Dateien (mehrere oder ein ZIP) in Feld 03.
+async function antwortDateien(dateien) {
+  if (z.laeuft || !dateien.length) return;
+  z.laeuft = true;
+  $("fehler").replaceChildren();
+  try {
+    const d = await dateienZuText(dateien);
+    if (!d) return;
+    antwortUebernehmen(d.original || "");
+    for (const h of (d.hinweise || [])) {
+      $("fehler").append(el("p", "hinweis", hinweisText(h)));
+    }
+  } catch (e) {
+    $("fehler").append(el("p", "fehler-text", fehlerText(e)), neuLadenKnopf());
+  } finally {
+    z.laeuft = false;
+    zeichne();
+  }
+}
+
 // Alle lesbaren Dateien aus abgelegten Eintraegen, Ordner samt Unterordnern.
 // Begrenzt auf 300 Dateien; versteckte Dateien (.xyz) und Fremdes bleiben weg.
 async function dateienAusEintraegen(eintraege) {
@@ -5187,38 +5355,8 @@ async function ablegen(eingabe) {
   zeichne();
   $("fehler").replaceChildren();
   try {
-    let d;
-    if (dateien.length === 1) {
-      d = await liesDatei(dateien[0]);
-    } else {
-      const teile = [];
-      const hinweise = [];
-      const gesehen = new Set();
-      let nicht = 0;
-      for (const f of dateien) {
-        try {
-          const r = await liesDatei(f);
-          teile.push("===== " + (f.name || "?") + " =====\n" + (r.original || ""));
-          for (const h of (r.hinweise || [])) {
-            const k = JSON.stringify([hinweisSchluessel(h), h.werte || h.text]);
-            if (!gesehen.has(k)) { gesehen.add(k); hinweise.push(h); }
-          }
-        } catch (e) {
-          nicht++;
-          $("fehler").append(el("p", "fehler-text",
-            (f.name || "?") + ": " + fehlerText(e)));
-        }
-      }
-      if (!teile.length) return;
-      if (nicht) {
-        hinweise.unshift({ schluessel: "mehrere_nicht_gelesen",
-          werte: { anzahl: nicht }, text: nicht + " Datei(en) nicht gelesen." });
-      }
-      hinweise.unshift({ schluessel: "mehrere_dateien",
-        werte: { anzahl: teile.length },
-        text: teile.length + " Dateien gelesen, jede unter einer Kopfzeile." });
-      d = { original: teile.join("\n\n"), hinweise: hinweise };
-    }
+    const d = await dateienZuText(dateien);
+    if (!d) return;
     z.orig = d.original || "";
     $("orig").value = z.orig;
     // Was vorher da war, gehoert nicht zu diesem Text.
@@ -6028,7 +6166,12 @@ function verbinde() {
       ablegen(datei);
     }
   });
-  $("antwort04").addEventListener("paste", () => {
+  $("antwort04").addEventListener("paste", (e) => {
+    // Dateien aus dem Explorer (Strg+C auf mehreren Dateien, Strg+V hier).
+    const cd = e.clipboardData;
+    const dateien = cd && !cd.getData("text/plain")
+      ? [...(cd.files || [])].filter((f) => DATEIENDUNGEN.test(f.name || "")) : [];
+    if (dateien.length) { e.preventDefault(); antwortDateien(dateien); return; }
     setTimeout(() => antwortUebernehmen($("antwort04").value), 0);
   });
   $("knopf-leeren-antwort").addEventListener("click", () => {
@@ -6247,6 +6390,38 @@ function verbinde() {
     zeichne();
   });
   $("knopf-einfuegen-antwort").addEventListener("click", antwortEinfuegen);
+  $("knopf-zip-mask").addEventListener("click", () => {
+    zipHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert", true);
+  });
+  $("knopf-zip-final").addEventListener("click", () => {
+    zipHerunter(finalText(), "maskit-final", false);
+  });
+  $("knopf-antwort-dateien").addEventListener("click", () => $("antwort-datei").click());
+  $("antwort-datei").addEventListener("change", (e) => {
+    const l = [...(e.target.files || [])];
+    e.target.value = "";
+    antwortDateien(l);
+  });
+  $("antwort04").addEventListener("dragover", (e) => {
+    if (e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files")) e.preventDefault();
+  });
+  $("antwort04").addEventListener("drop", async (e) => {
+    const eintraege = e.dataTransfer && e.dataTransfer.items
+      ? [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry()) : [];
+    const liste = e.dataTransfer && e.dataTransfer.files ? [...e.dataTransfer.files] : [];
+    if (!liste.length) return;
+    e.preventDefault(); e.stopPropagation();
+    schleierAus();
+    let dateien = liste;
+    if (eintraege.some((x) => x && x.isDirectory)) {
+      try { dateien = await dateienAusEintraegen(eintraege); } catch (err) { dateien = []; }
+    }
+    if (!dateien.length) {
+      $("fehler").replaceChildren(el("p", "fehler-text", t().ordner_leer), neuLadenKnopf());
+      return;
+    }
+    antwortDateien(dateien);
+  });
   $("knopf-herunter-mask").addEventListener("click", () => {
     textHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert");
   });

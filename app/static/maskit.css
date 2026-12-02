@@ -4200,3 +4200,6 @@ main.raster { padding-top: 1rem; }
     color: var(--color-text);
     --fokus: var(--gr-flaeche);
 }
+
+/* ZIP-Knoepfe: nur da, wenn der Text aus mehreren Dateien besteht. */
+.imfeld.zip-knopf[hidden] { display: none !important; }
