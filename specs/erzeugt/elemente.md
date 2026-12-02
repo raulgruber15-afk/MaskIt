@@ -15,6 +15,8 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `knopf-marke` | `button` | links |
 | `spruch` | `div` | spruch |
 | `teststufe-marke` | `div` | teststufe-marke |
+| `knopf-alles-leeren` | `button` | alles-leeren |
+| `alles-leeren-text` | `span` |  |
 | `lokalpille` | `div` | lokalzeiger |
 | `lokalzeiger` | `span` |  |
 | `sprachen` | `div` | gruppe sprachgruppe |

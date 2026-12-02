@@ -4,7 +4,7 @@
 
 Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/static/seiten.js`.
 
-410 Schlüssel in 4 Sprachen.
+413 Schlüssel in 4 Sprachen.
 
 | Schlüssel | de | fr | it | en |
 |---|---|---|---|---|
@@ -163,6 +163,7 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `einfuegen` | Einfügen | Coller | Incolla | Paste |
 | `einfuegenHinweis` | Zwischenablage gesperrt. Bitte Ctrl+V drücken. | Presse-papiers bloqué. Utilise Ctrl+V. | Appunti bloccati. Usa Ctrl+V. | Clipboard blocked. Press Ctrl+V. |
 | `drop_ohne_datei` | Aus diesem Programm kommt keine Datei an. Ziehe die Nachricht zuerst auf den Schreibtisch und dann hierher. | Ce programme ne fournit aucun fichier. Glisse d’abord le message sur le bureau, puis ici. | Da questo programma non arriva alcun file. Trascina prima il messaggio sulla scrivania, poi qui. | This program does not hand over a file. Drag the message to the desktop first, then here. |
+| `ordner_leer` | Im Ordner wurde keine lesbare Datei gefunden (möglich: PDF, Word, Text, Mail, Bild, ZIP). | Aucun fichier lisible dans le dossier (possible : PDF, Word, texte, e-mail, image, ZIP). | Nessun file leggibile nella cartella (possibili: PDF, Word, testo, e-mail, immagine, ZIP). | No readable file found in the folder (possible: PDF, Word, text, email, image, ZIP). |
 | `mVersionen` | Versionshinweise | Notes de version | Note di rilascio | Release notes |
 | `versionenLeer` | Die Versionshinweise fehlen in diesem Paket. | Les notes de version manquent dans ce paquet. | Le note di rilascio mancano in questo pacchetto. | The release notes are missing from this package. |
 | `mUpdate` | Nach Updates suchen | Rechercher des mises à jour | Cerca aggiornamenti | Check for updates |
@@ -263,6 +264,8 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `verwerfenVok` | Wirklich fortfahren? {} Vokabulareinträge gehen verloren. | Continuer vraiment ? {} entrées de vocabulaire seront perdues. | Continuare davvero? {} voci di vocabolario andranno perse. | Really continue? {} vocabulary entries will be lost. |
 | `verwerfenText` | Wirklich fortfahren? Der Text in Spalte 1 geht verloren. | Continuer vraiment ? Le texte de la colonne 1 sera perdu. | Continuare davvero? Il testo nella colonna 1 andrà perso. | Really continue? The text in column 1 will be lost. |
 | `neuAlles` | Willst du wirklich neu beginnen? Alle Daten werden zurückgesetzt! | Veux-tu vraiment recommencer ? Toutes les données seront réinitialisées ! | Vuoi davvero ricominciare? Tutti i dati verranno azzerati! | Do you really want to start over? All data will be reset! |
+| `allesLeeren` | Alles leeren | Tout vider | Svuota tutto | Clear all |
+| `neuLaden` | Neu laden (alles leeren) | Recharger (tout vider) | Ricarica (svuota tutto) | Reload (clear everything) |
 | `beispiel` | Beispiel | Exemple | Esempio | Example |
 | `kopieren` | Kopieren | Copier | Copia | Copy |
 | `kopiert` | Kopiert | Copié | Copiato | Copied |
