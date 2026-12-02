@@ -864,8 +864,14 @@ from core import einstellungen as _E  # noqa: E402
 # das prueft der Rest dieses Punkts.
 check(_E.VORGABE["tray"] is True,
       "das Ablagefach ist vorgabemaessig aus")
-check(_E.VORGABE["fenstermodus"] == "widget",
-      "das schmale Fenster ist nicht die Vorgabe")
+# Seit der schlichten Fassung ist das volle Fenster die Vorgabe, und
+# KEIN Fenster liegt mehr immer oben (`on_top`): andere Programme und das
+# Andocken von Windows sollen daneben Platz haben.
+check(_E.VORGABE["fenstermodus"] == "voll",
+      "das volle Fenster ist nicht die Vorgabe")
+check("on_top=True" not in (WURZEL / "app" / "fenster.py").read_text(
+          encoding="utf-8"),
+      "ein Fenster liegt wieder immer im Vordergrund (on_top)")
 check(_E.FENSTERMODI == ("voll", "widget"),
       f"unerwartete Fenstermodi: {_E.FENSTERMODI}")
 # ⚠️ 380 px. Unter etwa 340 passt in Maschera kein lesbarer Satz — das
@@ -889,12 +895,12 @@ check(_E.WIDGET_BREITE == _E.GEMESSENE_MINDESTBREITE + _E.WIDGET_RAHMEN,
       "Zahl ist die, die man beim naechsten Mal vergisst")
 # ⚠️ Die Untergrenze des Fensters darf nicht unter die Oeffnungsbreite
 # fallen — sonst laesst es sich unter die gemessene Grenze ziehen.
-_m_widget = _re.search(r"breite = einstellungen\.WIDGET_BREITE(.*?)on_top=True",
+_m_widget = _re.search(r"breite = einstellungen\.WIDGET_BREITE(.*?)min_size=\(breite, 480\)\)",
                        (WURZEL / "app" / "fenster.py").read_text(
                            encoding="utf-8"), _re.S)
 check(_m_widget is not None, "der Widget-Zweig ist nicht mehr zu finden")
 if _m_widget:
-    _mg = _re.search(r"min_size=\((\w+|\d+),", _m_widget.group(1))
+    _mg = _re.search(r"min_size=\((\w+|\d+),", _m_widget.group(0))
     check(_mg is not None, "der Widget-Modus setzt keine Untergrenze")
     if _mg:
         _wert = _mg.group(1)

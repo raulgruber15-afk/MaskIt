@@ -4035,3 +4035,40 @@ main.raster > .spalte > #bvok.bereich.gross, #bvok.bereich.gross {
   .anl-szene .anl-ziel > :last-child { opacity: 1; }
 }
 
+
+/* =============================================================================
+ * SCHLICHTE ANSICHT
+ *
+ * Vier Kacheln statt sechs: oben 1 Original | 2 Maskiert, unten 3 Antwort |
+ * 4 Finaler Text. Promptzusammenfuehrung und Vokabular sind weg; das
+ * Woerterbuch bleibt im Arbeitsspeicher und macht die Rueckfuehrung weiter.
+ *
+ * Die Elemente bleiben im Dokument und werden hier versteckt, weil
+ * `maschera.js` sie anspricht — sie zu loeschen hiesse, jede dieser Stellen
+ * anzufassen.
+ * ============================================================================= */
+.spalte.weg,
+#schritte,
+#knopf-neu, #knopf-neu-unten, button.tat.neu-unten,
+#knopf-beispiel,
+#knopf-kopieren-orig,
+#knopf-bearbeiten, #knopf-herunter-mask, #knopf-uebernahme,
+#knopf-herunter-final,
+#knopf-uebernahme-vok,
+.gross-knopf { display: none !important; }
+
+/* Ohne «Beispiel» nimmt die Ablage die ganze Zeile. */
+#b01 .ablagezeile { grid-template-columns: 1fr; }
+#b01 .ablagezeile .ablage { min-height: 2.75rem; }
+
+/* Zwei gleich hohe Reihen statt 1.25 : 1. */
+main.raster > .spalte { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+main.raster { padding-top: 1rem; }
+
+/* Gestapelt (schmales oder angedocktes Fenster): Ablauf 1-2-3-4. */
+@media (max-width: 59.99em) {
+  #b01 { order: 1; }
+  #b02 { order: 2; }
+  #b04 { order: 3; }
+  #b05 { order: 4; }
+}

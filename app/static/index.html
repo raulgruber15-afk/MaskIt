@@ -102,7 +102,7 @@
 
 <main class="raster" id="raster">
 
-  <!-- ===== Column 1: 01 original text / 05 final text ===== -->
+  <!-- ===== Schlichte Ansicht: oben 1 Original | 2 Maskiert, unten 3 Antwort | 4 Final ===== -->
   <div class="spalte">
     <div id="b01" class="bereich">
       <div class="bereich-kopf">
@@ -170,58 +170,52 @@
       </div>
     </div>
 
-    <div id="b05" class="bereich fertig">
+    <div id="b04" class="bereich hinaus">
       <div class="bereich-kopf">
         <div class="titelgruppe">
-          <span class="bereich-nr">05</span>
-          <span class="bereich-titel" id="titel-05">Finaler Text</span>
-          <span class="gutzeile" id="gut05"></span>
+          <span class="bereich-nr">03</span>
+          <span class="bereich-titel" id="titel-04">Antwort</span>
+          <span class="kopfmeldung" id="meldung-04" aria-live="polite"></span>
         </div>
-        <span class="bereich-zahl" id="zahl-05">0 Zeichen</span>
-        <button class="gross-knopf" type="button" data-kachel="b05"
+        <button class="gross-knopf" type="button" data-kachel="b04"
                 aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24"
           fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
           stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path
           d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg></button>
       </div>
-      <div id="offen05"></div>
       <div class="rumpf">
-        <p class="leer" id="leer-05">Hier landet der fertige Text, sobald du
-          das Vokabular einpflegst.</p>
-        <!-- A real textarea: plain text must be selectable in the app window. -->
-        <textarea id="final" spellcheck="false" autocomplete="off"
-                  hidden></textarea>
+        <textarea id="antwort04" spellcheck="false" autocomplete="off"
+          placeholder="Antwort deines KI-Werkzeugs hier einfügen (Ctrl+V) …"
+          ></textarea>
       </div>
-      <div class="fuss fuss-05">
+      <div class="fuss fuss-04">
+        <button class="tat einpflegen weit" id="knopf-einpflegen04" disabled>
+          <svg class="richtung rand-r" width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+            stroke-linejoin="round"><path
+            d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><span
+            id="einpflegen04-text">Zurückübersetzen</span>
+        </button>
         <div class="feldknoepfe">
-        <!-- Clear the final text when the answer was not good enough. -->
-        <button class="imfeld loeschen" id="knopf-leeren-final" data-rang="4" disabled>
+        <button class="imfeld loeschen" id="knopf-leeren-antwort" data-rang="3" disabled>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round"
             stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/>
             <path d="M19 6l-1 14H6L5 6"/></svg>
-          <span id="leeren-final-text">Leeren</span>
+          <span id="leeren-antwort-text">Leeren</span>
         </button>
-        <button class="imfeld" id="knopf-herunter-final" data-rang="3" disabled>
+        <button class="imfeld" id="knopf-einfuegen-antwort" data-rang="2">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
             stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round"><path d="M12 3v13"/>
-            <path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
-          <span id="herunter-final-text">Herunterladen</span>
+            stroke-linejoin="round"><rect x="8" y="2" width="8" height="4"
+            rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0
+            0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          <span id="einfuegen-antwort-text">Einfügen</span>
         </button>
         </div>
-        <button class="tat haupt breit" id="knopf-final-kopieren" disabled>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round"><rect x="9" y="9" width="11" height="11"
-            rx="1"/><path
-            d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-          <span id="final-kopieren-text">Kopieren</span>
-        </button>
       </div>
     </div>
-    <!-- Stacked view only: the way back to the top from the end of the flow.
-         Outside tile 05: starting over is not part of the final text. -->
+
     <button class="tat haupt neu-unten" id="knopf-neu-unten">
       <svg class="rand-r-schmal" width="15" height="15" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -231,7 +225,6 @@
     </button>
   </div>
 
-  <!-- ===== Column 2: 02 masked / vocabulary ===== -->
   <div class="spalte">
     <div id="b02" class="bereich">
       <div class="bereich-kopf">
@@ -305,6 +298,66 @@
       </div>
     </div>
 
+    <div id="b05" class="bereich fertig">
+      <div class="bereich-kopf">
+        <div class="titelgruppe">
+          <span class="bereich-nr">04</span>
+          <span class="bereich-titel" id="titel-05">Finaler Text</span>
+          <span class="gutzeile" id="gut05"></span>
+        </div>
+        <span class="bereich-zahl" id="zahl-05">0 Zeichen</span>
+        <button class="gross-knopf" type="button" data-kachel="b05"
+                aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path
+          d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg></button>
+      </div>
+      <div id="offen05"></div>
+      <div class="rumpf">
+        <p class="leer" id="leer-05">Hier landet der fertige Text, sobald du
+          das Vokabular einpflegst.</p>
+        <!-- A real textarea: plain text must be selectable in the app window. -->
+        <textarea id="final" spellcheck="false" autocomplete="off"
+                  hidden></textarea>
+      </div>
+      <div class="fuss fuss-05">
+        <div class="feldknoepfe">
+        <!-- Clear the final text when the answer was not good enough. -->
+        <button class="imfeld loeschen" id="knopf-leeren-final" data-rang="4" disabled>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/>
+            <path d="M19 6l-1 14H6L5 6"/></svg>
+          <span id="leeren-final-text">Leeren</span>
+        </button>
+        <button class="imfeld" id="knopf-herunter-final" data-rang="3" disabled>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round"><path d="M12 3v13"/>
+            <path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          <span id="herunter-final-text">Herunterladen</span>
+        </button>
+        </div>
+        <button class="tat haupt breit" id="knopf-final-kopieren" disabled>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round"><rect x="9" y="9" width="11" height="11"
+            rx="1"/><path
+            d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+          <span id="final-kopieren-text">Kopieren</span>
+        </button>
+      </div>
+    </div>
+    <p class="einpflegen-zeile" id="einpflegen-zeile"><i class="dreher"
+      aria-hidden="true"></i><svg class="haken" width="16" height="16"
+      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path
+      d="M5 12.5 10 17.5 19 7"/></svg><span id="einpflegen-zeile-text"></span></p>
+  </div>
+
+  <!-- Nicht mehr sichtbar (Promptzusammenfuehrung, Vokabular). Die Elemente
+       bleiben im Dokument, weil maschera.js sie anspricht. -->
+  <div class="spalte weg" hidden aria-hidden="true">
     <div id="bvok" class="bereich vokabular">
       <div class="bereich-kopf breit">
         <div class="titelgruppe">
@@ -359,10 +412,7 @@
         </button>
       </div>
     </div>
-  </div>
 
-  <!-- ===== Column 3: 03 prompt / 04 answer — this is what leaves ===== -->
-  <div class="spalte hinaus">
     <div id="b03" class="bereich hinaus">
       <div class="bereich-kopf">
         <div class="titelgruppe">
@@ -478,57 +528,6 @@
         </div>
       </div>
     </div>
-
-    <div id="b04" class="bereich hinaus">
-      <div class="bereich-kopf">
-        <div class="titelgruppe">
-          <span class="bereich-nr">04</span>
-          <span class="bereich-titel" id="titel-04">Antwort</span>
-          <span class="kopfmeldung" id="meldung-04" aria-live="polite"></span>
-        </div>
-        <button class="gross-knopf" type="button" data-kachel="b04"
-                aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24"
-          fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
-          stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path
-          d="M9 21H3v-6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/></svg></button>
-      </div>
-      <div class="rumpf">
-        <textarea id="antwort04" spellcheck="false" autocomplete="off"
-          placeholder="Antwort deines KI-Werkzeugs hier einfügen (Ctrl+V) …"
-          ></textarea>
-      </div>
-      <div class="fuss fuss-04">
-        <button class="tat einpflegen weit" id="knopf-einpflegen04" disabled>
-          <svg class="richtung rand-r" width="17" height="17" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
-            stroke-linejoin="round"><path
-            d="M19 12H5"/><path d="m11 18-6-6 6-6"/></svg><span
-            id="einpflegen04-text">Vokabular einpflegen</span>
-        </button>
-        <div class="feldknoepfe">
-        <button class="imfeld loeschen" id="knopf-leeren-antwort" data-rang="3" disabled>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/>
-            <path d="M19 6l-1 14H6L5 6"/></svg>
-          <span id="leeren-antwort-text">Leeren</span>
-        </button>
-        <button class="imfeld" id="knopf-einfuegen-antwort" data-rang="2">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none"
-            stroke="currentColor" stroke-width="2" stroke-linecap="round"
-            stroke-linejoin="round"><rect x="8" y="2" width="8" height="4"
-            rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0
-            0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
-          <span id="einfuegen-antwort-text">Einfügen</span>
-        </button>
-        </div>
-      </div>
-    </div>
-    <p class="einpflegen-zeile" id="einpflegen-zeile"><i class="dreher"
-      aria-hidden="true"></i><svg class="haken" width="16" height="16"
-      viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path
-      d="M5 12.5 10 17.5 19 7"/></svg><span id="einpflegen-zeile-text"></span></p>
   </div>
 
 

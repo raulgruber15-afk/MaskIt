@@ -318,7 +318,10 @@ check('id="lokalzeiger"' in seite2, "kein Lokalzeiger im Kopf")
 check(seite2.count("plakette online") == 0,
       f"{seite2.count('plakette online')} ONLINE-Plaketten — sie sind zum "
       f"Sendeknopf gewandert")
-check("spalte hinaus" in seite2, "Spalte 3 ist nicht abgesetzt")
+# Schlichte Ansicht: keine eigene Spalte 3 mehr. Die Grenze zeigt die
+# Antwort-Kachel, die als einzige von aussen kommt — sie traegt `hinaus`.
+check('id="b04" class="bereich hinaus"' in seite2,
+      "die Antwort-Kachel ist nicht abgesetzt")
 check('id="onlinewarnung"' in seite2,
       "kein staendiger ONLINE-Hinweis am Sendeknopf")
 # ⚠️ Der Hinweis muss in ALLEN VIER Sprachen dastehen und den Dienst nennen.

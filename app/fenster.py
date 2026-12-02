@@ -1882,9 +1882,11 @@ def main() -> int:
         # Das Fenster traegt zuerst die STARTSEITE und nicht die Adresse: den
         # Dienst gibt es noch gar nicht. Es steht damit nach rund einer Sekunde da.
         #
-        # Zwei Masse, ein Fenster: der Widget-Modus ist dasselbe Fenster schmal
-        # und im Vordergrund. Die einspaltige Ansicht greift ab 59.99em und damit
-        # hier von selbst.
+        # Zwei Masse, ein Fenster: der Widget-Modus ist dasselbe Fenster schmal.
+        # NICHT mehr im Vordergrund (`on_top`): ein Fenster, das immer oben
+        # liegt, verdeckt jedes andere Programm und vertraegt sich nicht mit
+        # dem Andocken von Windows. Die einspaltige Ansicht greift ab 59.99em
+        # und damit hier von selbst.
         # Ohne Onboarding die kleine Bruecke — sonst haette die laufende
         # Oberflaeche keinen Weg zu «Speichern & neu starten».
         _bruecke = _onboarding if _onboarding is not None else Bruecke()
@@ -1897,12 +1899,18 @@ def main() -> int:
                 TITEL, html=startseite(_schritt, _orte),
                 js_api=_bruecke,
                 width=breite, height=900,
-                min_size=(breite, 480), on_top=True)
+                min_size=(breite, 480))
         else:
+            # Kein `on_top` und eine kleine Untergrenze: das Fenster soll sich
+            # wie jedes andere verhalten — andere Programme duerfen davor
+            # liegen, und Windows-Andocken (Win+Pfeil, Snap-Layouts) muss es
+            # auf eine halbe Bildschirmbreite ziehen koennen. Mit 900 px
+            # Untergrenze passte es bei 125 % Skalierung nicht in eine Haelfte.
             fenster = webview.create_window(
                 TITEL, html=startseite(_schritt, _orte),
                 js_api=_bruecke,
-                width=1400, height=900, min_size=(900, 600))
+                width=1400, height=900,
+                min_size=(einstellungen.WIDGET_BREITE, 480))
         # Die Bruecke braucht das Fenster, um in die Seite zu melden — und es
         # gibt es erst jetzt. Ohne diese Zeile stuende der Balken still.
         _bruecke._fenster = fenster

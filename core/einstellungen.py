@@ -122,7 +122,7 @@ VORGABE = {
     # gibt `beim_schliessen` in `app/fenster.py` das Schliessen frei.
     # `tests/test_fenster.py` Punkt 17 prueft genau diesen Fall.
     "tray": True,
-    "fenstermodus": "widget",
+    "fenstermodus": "voll",
     "thema": "automatisch",
     "marken": [],
     # Alphabetisch nach Name. Gewaehlt ist trotzdem `dienst` (oben): Claude.
