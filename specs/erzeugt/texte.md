@@ -4,7 +4,7 @@
 
 Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/static/seiten.js`.
 
-402 Schlüssel in 4 Sprachen.
+410 Schlüssel in 4 Sprachen.
 
 | Schlüssel | de | fr | it | en |
 |---|---|---|---|---|
@@ -297,6 +297,11 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `hinweise.kodierung` | Kodierung {kodierung} | Encodage {kodierung} | Codifica {kodierung} | Encoding {kodierung} |
 | `hinweise.bom` | Byte-Order-Mark am Textanfang, entfernt | marque d’ordre des octets en tête, supprimée | byte order mark all’inizio del testo, rimosso | byte order mark at the start of the text, removed |
 | `hinweise.bild_ocr` | Text aus einem Bild ausgelesen. Handschrift wird oft falsch gelesen: Namen und Nummern unbedingt kontrollieren. Was falsch gelesen wird, kann nicht maskiert werden. | Texte lu dans une image. L’écriture manuscrite est souvent mal lue : vérifie absolument les noms et les numéros. Ce qui est mal lu ne peut pas être masqué. | Testo letto da un’immagine. La scrittura a mano viene spesso letta male: controlla sempre nomi e numeri. Ciò che viene letto male non può essere mascherato. | Text read from an image. Handwriting is often misread: always check names and numbers. Anything misread cannot be masked. |
+| `hinweise.mehrere_dateien` | {anzahl} Dateien gelesen, jede unter einer Kopfzeile «===== Name =====». Ein gemeinsames Wörterbuch. | {anzahl} fichiers lus, chacun sous un en-tête « ===== Nom ===== ». Un dictionnaire commun. | {anzahl} file letti, ciascuno sotto un’intestazione «===== Nome =====». Un dizionario comune. | {anzahl} files read, each under a header “===== Name =====”. One shared dictionary. |
+| `hinweise.mehrere_nicht_gelesen` | {anzahl} Datei(en) konnten nicht gelesen werden. | {anzahl} fichier(s) n’ont pas pu être lus. | {anzahl} file non hanno potuto essere letti. | {anzahl} file(s) could not be read. |
+| `hinweise.zip_dateien` | {anzahl} Datei(en) aus dem ZIP gelesen, jede unter einer Kopfzeile «===== Name =====». | {anzahl} fichier(s) lus dans le ZIP, chacun sous un en-tête « ===== Nom ===== ». | {anzahl} file letti dallo ZIP, ciascuno sotto un’intestazione «===== Nome =====». | {anzahl} file(s) read from the ZIP, each under a header “===== Name =====”. |
+| `hinweise.zip_uebersprungen` | {anzahl} Datei(en) im ZIP NICHT gelesen (unlesbar, leer oder zu gross): {namen} | {anzahl} fichier(s) du ZIP NON lus (illisibles, vides ou trop gros) : {namen} | {anzahl} file nello ZIP NON letti (illeggibili, vuoti o troppo grandi): {namen} | {anzahl} file(s) in the ZIP NOT read (unreadable, empty or too large): {namen} |
+| `hinweise.zip_nicht_gelesen` | {anzahl} Datei(en) im ZIP mit nicht unterstützter Endung übergangen. | {anzahl} fichier(s) du ZIP ignorés (extension non prise en charge). | {anzahl} file nello ZIP ignorati (estensione non supportata). | {anzahl} file(s) in the ZIP skipped (unsupported extension). |
 | `hinweise.t_kopfzeilen` | Kopfzeilen | En-têtes | Intestazioni | Headers |
 | `hinweise.t_fusszeilen` | Fusszeilen | Pieds de page | Piè di pagina | Footers |
 | `hinweise.t_kommentare` | Kommentare | Commentaires | Commenti | Comments |
@@ -408,5 +413,8 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `meldungen.docx_dtd` | Das Word-Dokument enthält eine DTD; das kommt in echten Word-Dateien nicht vor und wird nicht gelesen. | Le document Word contient une DTD ; cela n'existe pas dans un vrai fichier Word et n'est pas lu. | Il documento Word contiene una DTD; nei veri file Word non esiste e non viene letto. | The Word document declares a DTD; real Word files never do, so it is not read. |
 | `meldungen.word_alt` | Das alte Word-Format (.doc) wird nicht gelesen. In Word oder LibreOffice als .docx speichern. | L'ancien format Word (.doc) n'est pas lu. Enregistre-le en .docx dans Word ou LibreOffice. | Il vecchio formato Word (.doc) non viene letto. Salvalo come .docx in Word o LibreOffice. | The old Word format (.doc) is not read. Save it as .docx in Word or LibreOffice. |
 | `meldungen.bild_ohne_ocr` | Bilder werden nur unter Windows gelesen (Windows-Texterkennung). | Les images ne sont lues que sous Windows (reconnaissance de texte de Windows). | Le immagini vengono lette solo su Windows (riconoscimento testo di Windows). | Images are read only on Windows (Windows text recognition). |
+| `meldungen.zip_defekt` | Das ZIP ist beschädigt und wird nicht gelesen. | Le ZIP est endommagé et n’est pas lu. | Lo ZIP è danneggiato e non viene letto. | The ZIP is damaged and is not read. |
+| `meldungen.zip_leer` | Im ZIP wurde keine lesbare Datei gefunden. | Aucun fichier lisible dans le ZIP. | Nessun file leggibile nello ZIP. | No readable file found in the ZIP. |
+| `meldungen.zip_zu_viele` | Das ZIP enthält {anzahl} Dateien, mehr als {hoechstens}. | Le ZIP contient {anzahl} fichiers, plus que {hoechstens}. | Lo ZIP contiene {anzahl} file, più di {hoechstens}. | The ZIP contains {anzahl} files, more than {hoechstens}. |
 | `meldungen.bild_ohne_text` | Im Bild wurde kein Text erkannt. | Aucun texte reconnu dans l’image. | Nessun testo riconosciuto nell’immagine. | No text was recognised in the image. |
 | `leer` | Noch nichts maskiert. | Rien de masqué pour l’instant. | Niente mascherato finora. | Nothing masked yet. |

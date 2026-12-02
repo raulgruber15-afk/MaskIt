@@ -410,6 +410,11 @@ const I18N = {
           kodierung: "Kodierung {kodierung}",
           bom: "Byte-Order-Mark am Textanfang, entfernt",
           bild_ocr: "Text aus einem Bild ausgelesen. Handschrift wird oft falsch gelesen: Namen und Nummern unbedingt kontrollieren. Was falsch gelesen wird, kann nicht maskiert werden.",
+          mehrere_dateien: "{anzahl} Dateien gelesen, jede unter einer Kopfzeile «===== Name =====». Ein gemeinsames Wörterbuch.",
+          mehrere_nicht_gelesen: "{anzahl} Datei(en) konnten nicht gelesen werden.",
+          zip_dateien: "{anzahl} Datei(en) aus dem ZIP gelesen, jede unter einer Kopfzeile «===== Name =====».",
+          zip_uebersprungen: "{anzahl} Datei(en) im ZIP NICHT gelesen (unlesbar, leer oder zu gross): {namen}",
+          zip_nicht_gelesen: "{anzahl} Datei(en) im ZIP mit nicht unterstützter Endung übergangen.",
           t_kopfzeilen: "Kopfzeilen",
           t_fusszeilen: "Fusszeilen",
           t_kommentare: "Kommentare",
@@ -532,6 +537,9 @@ const I18N = {
           docx_dtd: "Das Word-Dokument enthält eine DTD; das kommt in echten Word-Dateien nicht vor und wird nicht gelesen.",
           word_alt: "Das alte Word-Format (.doc) wird nicht gelesen. In Word oder LibreOffice als .docx speichern.",
           bild_ohne_ocr: "Bilder werden nur unter Windows gelesen (Windows-Texterkennung).",
+          zip_defekt: "Das ZIP ist beschädigt und wird nicht gelesen.",
+          zip_leer: "Im ZIP wurde keine lesbare Datei gefunden.",
+          zip_zu_viele: "Das ZIP enthält {anzahl} Dateien, mehr als {hoechstens}.",
           bild_ohne_text: "Im Bild wurde kein Text erkannt.",
         },
         leer: "Noch nichts maskiert." },
@@ -749,6 +757,11 @@ const I18N = {
           kodierung: "Encodage {kodierung}",
           bom: "marque d’ordre des octets en tête, supprimée",
           bild_ocr: "Texte lu dans une image. L’écriture manuscrite est souvent mal lue : vérifie absolument les noms et les numéros. Ce qui est mal lu ne peut pas être masqué.",
+          mehrere_dateien: "{anzahl} fichiers lus, chacun sous un en-tête « ===== Nom ===== ». Un dictionnaire commun.",
+          mehrere_nicht_gelesen: "{anzahl} fichier(s) n’ont pas pu être lus.",
+          zip_dateien: "{anzahl} fichier(s) lus dans le ZIP, chacun sous un en-tête « ===== Nom ===== ».",
+          zip_uebersprungen: "{anzahl} fichier(s) du ZIP NON lus (illisibles, vides ou trop gros) : {namen}",
+          zip_nicht_gelesen: "{anzahl} fichier(s) du ZIP ignorés (extension non prise en charge).",
           t_kopfzeilen: "En-têtes",
           t_fusszeilen: "Pieds de page",
           t_kommentare: "Commentaires",
@@ -862,6 +875,9 @@ const I18N = {
           docx_dtd: "Le document Word contient une DTD ; cela n'existe pas dans un vrai fichier Word et n'est pas lu.",
           word_alt: "L'ancien format Word (.doc) n'est pas lu. Enregistre-le en .docx dans Word ou LibreOffice.",
           bild_ohne_ocr: "Les images ne sont lues que sous Windows (reconnaissance de texte de Windows).",
+          zip_defekt: "Le ZIP est endommagé et n’est pas lu.",
+          zip_leer: "Aucun fichier lisible dans le ZIP.",
+          zip_zu_viele: "Le ZIP contient {anzahl} fichiers, plus que {hoechstens}.",
           bild_ohne_text: "Aucun texte reconnu dans l’image.",
         },
         leer: "Rien de masqué pour l’instant." },
@@ -1078,6 +1094,11 @@ const I18N = {
           kodierung: "Codifica {kodierung}",
           bom: "byte order mark all’inizio del testo, rimosso",
           bild_ocr: "Testo letto da un’immagine. La scrittura a mano viene spesso letta male: controlla sempre nomi e numeri. Ciò che viene letto male non può essere mascherato.",
+          mehrere_dateien: "{anzahl} file letti, ciascuno sotto un’intestazione «===== Nome =====». Un dizionario comune.",
+          mehrere_nicht_gelesen: "{anzahl} file non hanno potuto essere letti.",
+          zip_dateien: "{anzahl} file letti dallo ZIP, ciascuno sotto un’intestazione «===== Nome =====».",
+          zip_uebersprungen: "{anzahl} file nello ZIP NON letti (illeggibili, vuoti o troppo grandi): {namen}",
+          zip_nicht_gelesen: "{anzahl} file nello ZIP ignorati (estensione non supportata).",
           t_kopfzeilen: "Intestazioni",
           t_fusszeilen: "Piè di pagina",
           t_kommentare: "Commenti",
@@ -1191,6 +1212,9 @@ const I18N = {
           docx_dtd: "Il documento Word contiene una DTD; nei veri file Word non esiste e non viene letto.",
           word_alt: "Il vecchio formato Word (.doc) non viene letto. Salvalo come .docx in Word o LibreOffice.",
           bild_ohne_ocr: "Le immagini vengono lette solo su Windows (riconoscimento testo di Windows).",
+          zip_defekt: "Lo ZIP è danneggiato e non viene letto.",
+          zip_leer: "Nessun file leggibile nello ZIP.",
+          zip_zu_viele: "Lo ZIP contiene {anzahl} file, più di {hoechstens}.",
           bild_ohne_text: "Nessun testo riconosciuto nell’immagine.",
         },
         leer: "Niente mascherato finora." },
@@ -1407,6 +1431,11 @@ const I18N = {
           kodierung: "Encoding {kodierung}",
           bom: "byte order mark at the start of the text, removed",
           bild_ocr: "Text read from an image. Handwriting is often misread: always check names and numbers. Anything misread cannot be masked.",
+          mehrere_dateien: "{anzahl} files read, each under a header “===== Name =====”. One shared dictionary.",
+          mehrere_nicht_gelesen: "{anzahl} file(s) could not be read.",
+          zip_dateien: "{anzahl} file(s) read from the ZIP, each under a header “===== Name =====”.",
+          zip_uebersprungen: "{anzahl} file(s) in the ZIP NOT read (unreadable, empty or too large): {namen}",
+          zip_nicht_gelesen: "{anzahl} file(s) in the ZIP skipped (unsupported extension).",
           t_kopfzeilen: "Headers",
           t_fusszeilen: "Footers",
           t_kommentare: "Comments",
@@ -1520,6 +1549,9 @@ const I18N = {
           docx_dtd: "The Word document declares a DTD; real Word files never do, so it is not read.",
           word_alt: "The old Word format (.doc) is not read. Save it as .docx in Word or LibreOffice.",
           bild_ohne_ocr: "Images are read only on Windows (Windows text recognition).",
+          zip_defekt: "The ZIP is damaged and is not read.",
+          zip_leer: "No readable file found in the ZIP.",
+          zip_zu_viele: "The ZIP contains {anzahl} files, more than {hoechstens}.",
           bild_ohne_text: "No text was recognised in the image.",
         },
         leer: "Nothing masked yet." }
@@ -5082,9 +5114,13 @@ async function laufen() {
 }
 
 // Die Endungen, die `/api/lesen` nimmt (wie `accept` an der Ablage).
-const DATEIENDUNGEN = /\.(pdf|docx|txt|md|log|csv|json|eml|msg|mbox|png|jpe?g|bmp)$/i;
+const DATEIENDUNGEN = /\.(pdf|docx|txt|md|log|csv|json|eml|msg|mbox|png|jpe?g|bmp|zip)$/i;
 
-async function ablegen(datei) {
+async function ablegen(eingabe) {
+  // Eine Datei oder mehrere (Exam.net: die Antworten einer Klasse). Mehrere
+  // werden nacheinander gelesen und als EIN Text mit einer Kopfzeile je Datei
+  // in 01 gelegt — so bleibt das Woerterbuch gemeinsam.
+  const dateien = Array.isArray(eingabe) ? eingabe : [eingabe];
   // Ablegen liest EIN und maskiert NICHT. Maskieren ist die Handlung, um
   // die es hier geht; sie hat einen eigenen Knopf, weil sie eine Entscheidung
   // ist.
@@ -5093,7 +5129,38 @@ async function ablegen(datei) {
   zeichne();
   $("fehler").replaceChildren();
   try {
-    const d = await liesDatei(datei);
+    let d;
+    if (dateien.length === 1) {
+      d = await liesDatei(dateien[0]);
+    } else {
+      const teile = [];
+      const hinweise = [];
+      const gesehen = new Set();
+      let nicht = 0;
+      for (const f of dateien) {
+        try {
+          const r = await liesDatei(f);
+          teile.push("===== " + (f.name || "?") + " =====\n" + (r.original || ""));
+          for (const h of (r.hinweise || [])) {
+            const k = JSON.stringify([hinweisSchluessel(h), h.werte || h.text]);
+            if (!gesehen.has(k)) { gesehen.add(k); hinweise.push(h); }
+          }
+        } catch (e) {
+          nicht++;
+          $("fehler").append(el("p", "fehler-text",
+            (f.name || "?") + ": " + fehlerText(e)));
+        }
+      }
+      if (!teile.length) return;
+      if (nicht) {
+        hinweise.unshift({ schluessel: "mehrere_nicht_gelesen",
+          werte: { anzahl: nicht }, text: nicht + " Datei(en) nicht gelesen." });
+      }
+      hinweise.unshift({ schluessel: "mehrere_dateien",
+        werte: { anzahl: teile.length },
+        text: teile.length + " Dateien gelesen, jede unter einer Kopfzeile." });
+      d = { original: teile.join("\n\n"), hinweise: hinweise };
+    }
     z.orig = d.original || "";
     $("orig").value = z.orig;
     // Was vorher da war, gehoert nicht zu diesem Text.
@@ -5298,9 +5365,9 @@ function verbinde() {
   });
 
   $("datei").addEventListener("change", async (e) => {
-    const d = e.target.files && e.target.files[0];
-    if (!d || !(await verwerfenOk())) { e.target.value = ""; return; }
-    ablegen(d);
+    const d = e.target.files && [...e.target.files];
+    if (!d || !d.length || !(await verwerfenOk())) { e.target.value = ""; return; }
+    ablegen(d.length === 1 ? d[0] : d);
     e.target.value = "";
   });
 
@@ -5324,9 +5391,10 @@ function verbinde() {
     e.preventDefault(); ablage.classList.remove("drueber");
     ablageGross.classList.remove("drueber");
     schleierAus();
-    const d = e.dataTransfer && e.dataTransfer.files &&
-              e.dataTransfer.files[0];
-    if (d) {
+    const liste = e.dataTransfer && e.dataTransfer.files
+      ? [...e.dataTransfer.files] : [];
+    if (liste.length) {
+      const d = liste.length === 1 ? liste[0] : liste;
       if (await verwerfenOk()) ablegen(d);
       return;
     }
@@ -5865,7 +5933,13 @@ function verbinde() {
     // Datei, Strg+V hier) — beides wie eine abgelegte Datei.
     const dateien = [...(ablage.files || [])];
     const bild = dateien.find((f) => /^image\//.test(f.type));
-    const datei = bild || dateien.find((f) => DATEIENDUNGEN.test(f.name || ""));
+    const lesbar = dateien.filter((f) => DATEIENDUNGEN.test(f.name || ""));
+    if (!bild && lesbar.length > 1) {
+      e.preventDefault();
+      ablegen(lesbar);
+      return;
+    }
+    const datei = bild || lesbar[0];
     if (!datei) return;
     e.preventDefault();
     if (bild && !DATEIENDUNGEN.test(bild.name || "")) {

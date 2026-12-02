@@ -74,6 +74,13 @@ SAMMELENDUNGEN = {".mbox"}
 # Bilder, etwa ein eingefuegtes Bildschirmfoto: gelesen mit der
 # Texterkennung von Windows (`core/texterkennung.py`).
 BILDENDUNGEN = {".png", ".jpg", ".jpeg", ".bmp"}
+# Ein ZIP mit mehreren Dateien (etwa die Antworten einer Klasse aus Exam.net):
+# jede lesbare Datei darin wird gelesen, alle zusammen als EIN Text mit einer
+# Kopfzeile je Datei. So bleibt das Woerterbuch gemeinsam.
+ZIPENDUNGEN = {".zip"}
+ZIP_DATEIEN_HOECHSTENS = 300
+ZIP_EINZEL_HOECHSTENS = 64 * 1_000_000
+ZIP_AUSGEPACKT_HOECHSTENS = 256 * 1_000_000
 
 # ⚠️ `.doc` ist das alte binaere Word-Format und steht NICHT in `ALLE`. Ohne
 # diesen Eintrag fiele es in die Textendungen — `entschluessle` faende
@@ -83,7 +90,7 @@ BILDENDUNGEN = {".png", ".jpg", ".jpeg", ".bmp"}
 ALTE_WORDENDUNGEN = {".doc", ".dot"}
 
 ALLE = (TEXTENDUNGEN | MAILENDUNGEN | PDFENDUNGEN | DOCXENDUNGEN
-        | SAMMELENDUNGEN | BILDENDUNGEN)
+        | SAMMELENDUNGEN | BILDENDUNGEN | ZIPENDUNGEN)
 
 # Reihenfolge zaehlt: utf-8-sig vor utf-8, sonst bleibt die Byte-Order-Mark als
 # unsichtbares Zeichen am Textanfang stehen und verschiebt alle Offsets um eins.
@@ -1935,6 +1942,102 @@ def docx_zu_text(pfad: Path) -> tuple[str, list[str]]:
 # Einstieg
 # ---------------------------------------------------------------------------
 
+def _kopfname(name: str) -> str:
+    """Ein Dateiname aus einem ZIP als Kopfzeile: ohne Steuerzeichen, kurz.
+    Der Name ist fremd — er darf keine Zeile umbrechen oder vortaeuschen."""
+    sauber = "".join(c if c.isprintable() else " " for c in name).strip()
+    return sauber[:120] or "(ohne Name)"
+
+
+def _zip_lesen(pfad: Path) -> Dokument:
+    """Alle lesbaren Dateien eines ZIP zu EINEM Text.
+
+    Je Datei eine Kopfzeile `===== Name =====`. Die Dateien werden nur als
+    Bytes gelesen und unter einem festen Namen in einen temporaeren Ordner
+    gelegt — der Name im ZIP bestimmt nie einen Pfad (kein `../`). Die Mengen
+    sind begrenzt: Anzahl, jede Datei, alles zusammen.
+    """
+    import tempfile
+    import zipfile
+    try:
+        archiv = zipfile.ZipFile(pfad)
+    except zipfile.BadZipFile as e:
+        raise Abbruch("Das ZIP ist beschaedigt und wird nicht gelesen.",
+                      schluessel="zip_defekt") from e
+    teile: list[str] = []
+    hinweise = []
+    uebersprungen: list[str] = []
+    nicht_gelesen = 0
+    ausgepackt = 0
+    with archiv:
+        eintraege = [i for i in archiv.infolist() if not i.is_dir()
+                     and not i.filename.startswith("__MACOSX/")
+                     and not Path(i.filename).name.startswith((".", "~$"))]
+        if len(eintraege) > ZIP_DATEIEN_HOECHSTENS:
+            raise Abbruch(
+                f"Das ZIP enthaelt {len(eintraege)} Dateien, mehr als "
+                f"{ZIP_DATEIEN_HOECHSTENS}.", schluessel="zip_zu_viele",
+                anzahl=len(eintraege), hoechstens=ZIP_DATEIEN_HOECHSTENS)
+        for info in sorted(eintraege, key=lambda i: i.filename):
+            name = _kopfname(info.filename)
+            ende = Path(info.filename).suffix.lower()
+            if ende not in ALLE or ende in ZIPENDUNGEN or ende == "":
+                nicht_gelesen += 1
+                continue
+            if info.file_size > ZIP_EINZEL_HOECHSTENS \
+                    or ausgepackt + info.file_size > ZIP_AUSGEPACKT_HOECHSTENS:
+                uebersprungen.append(name)
+                continue
+            try:
+                with archiv.open(info) as quelle:
+                    roh = quelle.read(ZIP_EINZEL_HOECHSTENS + 1)
+                if len(roh) > ZIP_EINZEL_HOECHSTENS:
+                    uebersprungen.append(name)
+                    continue
+                ausgepackt += len(roh)
+                with tempfile.TemporaryDirectory() as ordner:
+                    ziel = Path(ordner) / ("eingabe" + ende)
+                    ziel.write_bytes(roh)
+                    dokumente = lies(ziel)
+            except (Exception, SystemExit):  # noqa: BLE001
+                uebersprungen.append(name)
+                continue
+            inhalt = "\n\n".join(d.text for d in dokumente).strip()
+            if not inhalt:
+                uebersprungen.append(name)
+                continue
+            teile.append(f"===== {name} =====\n{inhalt}")
+            for d in dokumente:
+                hinweise.extend(d.hinweise)
+    if not teile:
+        raise Abbruch("Im ZIP wurde keine lesbare Datei gefunden.",
+                      schluessel="zip_leer")
+    kopf = [hinweis("zip_dateien",
+                    f"{len(teile)} Datei(en) aus dem ZIP gelesen, jede unter "
+                    f"einer Kopfzeile «===== Name =====».", anzahl=len(teile))]
+    if uebersprungen:
+        kopf.append(hinweis(
+            "zip_uebersprungen",
+            f"{len(uebersprungen)} Datei(en) NICHT gelesen (unlesbar, leer "
+            f"oder zu gross): {', '.join(uebersprungen[:5])}"
+            + (" …" if len(uebersprungen) > 5 else ""),
+            anzahl=len(uebersprungen), namen=", ".join(uebersprungen[:5])
+            + (" …" if len(uebersprungen) > 5 else "")))
+    if nicht_gelesen:
+        kopf.append(hinweis(
+            "zip_nicht_gelesen",
+            f"{nicht_gelesen} Datei(en) mit nicht unterstuetzter Endung "
+            f"uebergangen.", anzahl=nicht_gelesen))
+    # Doppelte Hinweise (je Datei dieselbe Bild-Warnung) nur einmal.
+    gesehen, rest = set(), []
+    for h in hinweise:
+        k = (h.get("schluessel"), tuple(sorted(h.get("werte", {}).items())))
+        if k not in gesehen:
+            gesehen.add(k)
+            rest.append(h)
+    return Dokument("\n\n".join(teile), pfad.name, "zip", kopf + rest)
+
+
 def lies(pfad: Path) -> list[Dokument]:
     """Eine Datei zu einem oder mehreren Dokumenten. `.mbox` liefert viele."""
     endung = pfad.suffix.lower()
@@ -1995,6 +2098,9 @@ def lies(pfad: Path) -> list[Dokument]:
     if endung in DOCXENDUNGEN:
         text, hinweise = _im_prozess("docx", pfad)
         return [Dokument(text, pfad.name, "docx", hinweise)]
+
+    if endung in ZIPENDUNGEN:
+        return [_zip_lesen(pfad)]
 
     if endung in BILDENDUNGEN:
         from core.texterkennung import KeineErkennung, bild_zu_text

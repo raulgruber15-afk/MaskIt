@@ -625,3 +625,35 @@ if _sys_b.platform != "win32":
             check(getattr(_e_b, "schluessel", None) == "bild_ohne_ocr",
                   f"falscher Schluessel {getattr(_e_b, 'schluessel', None)}")
 print("   OK   Bilder: Texterkennung angebunden, klare Absage ohne Windows")
+
+
+# --- ZIP mit mehreren Dateien (Exam.net: Antworten einer Klasse) ---------------
+def _zip_pruefen():
+    import tempfile
+    import zipfile
+    from pathlib import Path
+    from tools.dokumente import lies
+    ordner = Path(tempfile.mkdtemp())
+    z = ordner / "klasse.zip"
+    with zipfile.ZipFile(z, "w") as a:
+        a.writestr("anna.txt", "Anna Meier wohnt in Zuerich.")
+        a.writestr("../../boris.txt", "Boris Keller")
+        a.writestr("b.exe", "x")
+        a.writestr("leer.txt", "")
+    dok = lies(z)
+    assert len(dok) == 1 and dok[0].format == "zip"
+    assert "===== anna.txt =====" in dok[0].text and "Boris Keller" in dok[0].text
+    schl = {h["schluessel"] for h in dok[0].hinweise}
+    assert {"zip_dateien", "zip_uebersprungen", "zip_nicht_gelesen"} <= schl
+    assert not (ordner.parent / "boris.txt").exists()
+    (ordner / "kaputt.zip").write_bytes(b"nein")
+    try:
+        lies(ordner / "kaputt.zip")
+    except SystemExit as e:
+        assert e.schluessel == "zip_defekt"
+    else:
+        raise AssertionError("defektes ZIP gelesen")
+    print("ZIP ok")
+
+
+_zip_pruefen()
