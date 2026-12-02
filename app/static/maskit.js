@@ -1815,7 +1815,7 @@ function $(id) { return document.getElementById(id); }
  *
  * ⚠️ KEIN `window.confirm`, KEIN `window.prompt`. Die Rueckfrage des
  * Browsers traegt einen Titel, den die Seite nicht setzen kann
- * («127.0.0.1:4141 says»), Knoepfe in der Sprache des Browsers statt der
+ * («127.0.0.1:4343 says»), Knoepfe in der Sprache des Browsers statt der
  * Oberflaeche («OK / Cancel» unter einer italienischen Frage) und eine
  * feste Breite, die im schmalen Fenster ueber den Rand ragt.
  * `tests/test_oberflaeche.js` Punkt 79 verbietet beide.
@@ -5638,7 +5638,7 @@ function verbinde() {
   // Rueckfrage: ein Klick neben den Kasten ist ein Nein, nie ein Ja.
   hintergrundSchliesst($("einst"), einstellungenAbbrechen);
 
-  // Die Portpruefung fragt wirklich nach und liest `dienst`. Wer auf 4141
+  // Die Portpruefung fragt wirklich nach und liest `dienst`. Wer auf 4343
   // antwortet, ist noch lange nicht MaskIt.
   for (const feld of ["einst-adresse", "einst-port"]) {
     $(feld).addEventListener("input", () => zeichnePruefknopf());
@@ -7823,7 +7823,7 @@ async function start() {
   // danach bleibt unbeschriftet und unverdrahtet, ohne dass am Server etwas
   // auffaellt.
   $("startbild").hidden = true;
-  // ⚠️ Wer auf 4141 antwortet, ist noch lange nicht MaskIt.
+  // ⚠️ Wer auf 4343 antwortet, ist noch lange nicht MaskIt.
   if (z.zustand.dienst !== "maskit") {
     // `falscherDienst` gibt es in allen vier Sprachen — die Portpruefung in den
     // Einstellungen benutzt denselben Satz.

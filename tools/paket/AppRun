@@ -43,7 +43,7 @@ MODELL="$HERE/usr/lib/maskit/runs/ch-v71f"
 
 # EIN EIGENES FENSTER, kein Browser. `app/fenster.py` traegt den Dienst in
 # einem Faden und das Fenster im Hauptprogramm; Adresse und Port kommen aus
-# den Einstellungen (Vorgabe 127.0.0.1:4141). Schliesst der Anwender das
+# den Einstellungen (Vorgabe 127.0.0.1:4343). Schliesst der Anwender das
 # Fenster, endet der Dienst mit.
 #
 # Der Umweg ueber den Browser bleibt erreichbar — `--im-browser` —, aber er

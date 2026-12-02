@@ -17,8 +17,9 @@
 
 [Setup]
 ; Die Kennung bleibt ueber alle Fassungen gleich — daran erkennt Windows
-; ein Update statt einer zweiten Installation.
-AppId={{525570EC-5046-4E6B-B22F-10BCDF2732AE}
+; ein Update statt einer zweiten Installation. Eigene Kennung, damit
+; MaskIt nie in einen fremden Programmordner installiert.
+AppId={{F326AF18-7016-4F4D-AB7B-37E30C40064F}
 AppName=MaskIt
 AppVersion={#Fassung}
 AppVerName=MaskIt {#Fassung}

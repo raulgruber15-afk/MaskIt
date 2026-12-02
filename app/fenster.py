@@ -16,7 +16,7 @@ Beim Schliessen des Fensters endet der Prozess und damit der Dienst.
 ## Adresse und Port
 
 Sie kommen aus `~/.config/maskit/einstellungen.json` — derselben Datei,
-die die Oberflaeche unter «Einstellungen» schreibt. Vorgabe 127.0.0.1:4141.
+die die Oberflaeche unter «Einstellungen» schreibt. Vorgabe 127.0.0.1:4343.
 
 Laesst sich dort nicht binden, weicht das Fenster auf den naechsten freien
 Port aus. Was gewaehlt wird, wird SOFORT gesichert und gilt beim naechsten

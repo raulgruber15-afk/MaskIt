@@ -14,7 +14,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_dist_frisch.py` | 4 | 4 |
 | `tests/test_dokumente_docx.py` | 18 | 74 |
 | `tests/test_evaluate.py` | 8 | 21 |
-| `tests/test_fenster.py` | 36 | 238 |
+| `tests/test_fenster.py` | 36 | 240 |
 | `tests/test_gold_berufe.py` | 3 | 14 |
 | `tests/test_gold_ersetzen.py` | 7 | 17 |
 | `tests/test_gold_markup.py` | 7 | 15 |
@@ -39,7 +39,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **428** | **1869** |
+| **Summe** | **428** | **1871** |
 
 ## `tests/test_alignment.py`
 
@@ -955,7 +955,7 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 
 ### T-FENSTER-3: Die Wahl ueberlebt die Sitzung
 
-- die Vorgabe ist nicht 127.0.0.1:4141, sondern …:…
+- die Vorgabe ist nicht 127.0.0.1:4343, sondern …:…
 - nach dem Sichern steht …, erwartet 5099
 - die Adresse ging verloren: …
 - beim Sichern von Adresse und Port sind die Dienste verschwunden
@@ -1279,6 +1279,8 @@ Das eigene Fenster: Adresse, Port und dass die Wahl bleibt.
 - die AppImage behaelt pip
 - das Flatpak bringt gunicorn mit, startet aber nie den Dienst
 - windows_bauen.importe liest die Werkstattdateien aus draussen.txt mit
+- maskit.iss: AppId ist nicht die eigene MaskIt-Kennung
+- maskit.iss: Installationsordner ist nicht MaskIt
 
 ## `tests/test_gold_berufe.py`
 

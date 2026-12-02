@@ -22,7 +22,7 @@ into *Applications*, run once in *Terminal*:
 `xattr -dr com.apple.quarantine /Applications/MaskIt.app`.
 
 ```fish
-docker run -d --name maskit -p 127.0.0.1:4141:4141 \
+docker run -d --name maskit -p 127.0.0.1:4343:4343 \
     ghcr.io/raulgruber15-afk/maskit:{FASSUNG}
 ```
 

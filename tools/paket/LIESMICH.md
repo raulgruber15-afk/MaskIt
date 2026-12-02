@@ -61,7 +61,7 @@ das ganze Modell ein zweites Mal in eine neue Schicht.
 docker compose -f tools/paket/compose.yaml up -d
 ```
 
-Danach hört der Dienst auf `127.0.0.1:4141` **des Wirts** — und sonst
+Danach hört der Dienst auf `127.0.0.1:4343` **des Wirts** — und sonst
 nirgends.
 
 ### Prüfen, dass es wirklich läuft
@@ -75,7 +75,7 @@ Und die Kette selbst — die Prüfsumme muss greifen, nicht nur das Modell:
 ```fish
 curl -s -X POST -H "Content-Type: application/json" \
   -d '{"text":"Planzer Paket AG in Lugano, AHV 756.9217.0769.85"}' \
-  http://127.0.0.1:4141/api/anonymisieren
+  http://127.0.0.1:4343/api/anonymisieren
 ```
 
 Erwartet: `[ORG_1], AHV [AHVN13_1]`.
@@ -85,9 +85,9 @@ Und dass die Einstellungen einen Neustart überleben:
 ```fish
 curl -s -X PUT -H "Content-Type: application/json" \
   -d '{"vorlagen":[{"name":"Probe","text":"kurz"}]}' \
-  http://127.0.0.1:4141/api/vorlagen
+  http://127.0.0.1:4343/api/vorlagen
 and docker compose -f tools/paket/compose.yaml restart
-and curl -s http://127.0.0.1:4141/api/vorlagen
+and curl -s http://127.0.0.1:4343/api/vorlagen
 ```
 
 Das Verzeichnis für die Einstellungen muss im Abbild existieren und dem
@@ -131,7 +131,7 @@ statt vorausgesetzt.
 
 ```yaml
 ports:
-  - "127.0.0.1:4141:4141"
+  - "127.0.0.1:4343:4343"
 ```
 
 Ohne das `127.0.0.1:` veröffentlicht Docker den Port auf **allen**
@@ -165,7 +165,7 @@ maskit.example.ch {
     request_body {
         max_size 50MB
     }
-    reverse_proxy 127.0.0.1:4141
+    reverse_proxy 127.0.0.1:4343
 }
 ```
 
@@ -241,7 +241,7 @@ Für Aktualisierungen über Gearlever und andere AppImage-Verwalter:
 
 Beide kommen aus `~/.config/maskit/einstellungen.json` — **derselben
 Datei**, die die Oberfläche unter «Einstellungen» schreibt. Vorgabe
-`127.0.0.1:4141`. `tests/test_fenster.py` Punkt 5 hält fest, dass das
+`127.0.0.1:4343`. `tests/test_fenster.py` Punkt 5 hält fest, dass das
 Fenster keinen eigenen Port wählt.
 
 Lässt sich dort nicht binden — meist, weil MaskIt schon läuft oder das

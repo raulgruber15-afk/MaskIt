@@ -280,7 +280,7 @@ MaskIt läuft. Prüfung: T-FENSTER-19, T-FENSTER-20, T-FENSTER-21.
 
 ### FA-061 Portwahl
 
-Vorgabe `127.0.0.1:4141`. Ist er belegt, weicht MaskIt ohne Rückfrage auf den nächsten
+Vorgabe `127.0.0.1:4343`. Ist er belegt, weicht MaskIt ohne Rückfrage auf den nächsten
 freien der folgenden 50 Ports aus und sichert die Wahl sofort, kein Zufallsport. Prüfung:
 T-FENSTER-1, T-FENSTER-2, T-FENSTER-3, T-FENSTER-4, T-FENSTER-5.
 

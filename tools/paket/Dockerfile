@@ -131,7 +131,7 @@ ENV HOME=/home/maskit
 RUN mkdir -p /home/maskit/.config/maskit
 VOLUME ["/home/maskit/.config/maskit"]
 
-EXPOSE 4141
+EXPOSE 4343
 
 # `--host 0.0.0.0` IST hier richtig, und nur hier. Der Container hat
 # seinen eigenen Netzwerkraum; ohne die Fahne ist der Dienst nicht einmal
@@ -144,7 +144,7 @@ EXPOSE 4141
 # Warnung bleibt im Protokoll stehen.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=3 \
   CMD python -c "import urllib.request as u; \
-u.urlopen('http://127.0.0.1:4141/api/zustand', timeout=4)" || exit 1
+u.urlopen('http://127.0.0.1:4343/api/zustand', timeout=4)" || exit 1
 
 # gunicorn, nicht `app/app.py`: der Flask-Entwicklungsserver ist fuer den
 # Betrieb nicht gedacht.
@@ -166,5 +166,5 @@ ENTRYPOINT ["gunicorn"]
 # app/serve.py (Gegenpruefung 28.11.2026). gunicorn schreibt ohne die Flagge
 # nur Start, Stopp und Fehler.
 CMD ["--workers", "1", "--threads", "8", "--timeout", "300", \
-     "--bind", "0.0.0.0:4141", \
+     "--bind", "0.0.0.0:4343", \
      "app.wsgi:anwendung"]

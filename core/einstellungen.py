@@ -80,12 +80,12 @@ WIDGET_BREITE = GEMESSENE_MINDESTBREITE + WIDGET_RAHMEN
 # Die einzige Quelle fuer den Vorgabeport. Keine andere Datei nennt die
 # Zahl; `tests/test_fenster.py` Punkt 6 haelt das fest.
 #
-# Warum 4141: 5005 ist in `/etc/services` `avt-profile-2` und in der Praxis
+# Warum 4343: 5005 ist in `/etc/services` `avt-profile-2` und in der Praxis
 # der uebliche Port fuer Java-Fernfehlersuche (JDWP). 5555 waere
-# `personal-agent` und in der Praxis ADB ueber TCP. 4141 traegt `oirtgsvc`,
+# `personal-agent` und in der Praxis ADB ueber TCP. 4343 traegt `oirtgsvc`,
 # einen toten Eintrag, und liegt unter der fluechtigen Portspanne
 # (32768-60999). Merkhilfe: +41, doppelt.
-VORGABE_PORT = 4141
+VORGABE_PORT = 4343
 
 # Drei Stufen, «automatisch» ist die Vorgabe: die Oberflaeche setzt dann
 # nichts und laesst `prefers-color-scheme` entscheiden. Das ist nicht

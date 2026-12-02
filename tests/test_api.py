@@ -418,7 +418,7 @@ from serve import erlaubte_wirte as _ew, wirt_von as _wv  # noqa: E402
 _wirt_vorher = _os2.environ.get("MASKIT_WIRT")
 try:
     _os2.environ.pop("MASKIT_WIRT", None)
-    for _h in ("127.0.0.1:4141", "localhost:4141", "[::1]:4141"):
+    for _h in ("127.0.0.1:4343", "localhost:4343", "[::1]:4343"):
         check(c.get("/api/zustand", headers={"Host": _h}).status_code == 200,
               f"der eigene Rechner wird abgewiesen: {_h}")
     for _h in ("boese.example.com", "maskit.example.ch:443"):
@@ -436,7 +436,7 @@ try:
                 headers={"Host": "maskit.example.ch"}).status_code == 200,
           "der eingetragene Wirt wird abgewiesen")
     check(c.get("/api/zustand",
-                headers={"Host": "127.0.0.1:4141"}).status_code == 200,
+                headers={"Host": "127.0.0.1:4343"}).status_code == 200,
           "127.0.0.1 faellt heraus, sobald MASKIT_WIRT gesetzt ist — "
           "dann scheitert der HEALTHCHECK im Abbild")
     check(c.get("/api/zustand",
@@ -445,8 +445,8 @@ try:
 
     # «100% lokal» nur unter einem lokalen Namen; hinter dem Proxy sagt die
     # Oberflaeche «Speichert nichts» (Feedback 25.10.2026).
-    for _h, _soll in (("127.0.0.1:4141", True), ("localhost", True),
-                      ("[::1]:4141", True), ("maskit.example.ch", False)):
+    for _h, _soll in (("127.0.0.1:4343", True), ("localhost", True),
+                      ("[::1]:4343", True), ("maskit.example.ch", False)):
         _l = c.get("/api/zustand", headers={"Host": _h}).get_json()
         check(_l.get("lokal") is _soll,
               f"lokal unter {_h}: {_l.get('lokal')!r} statt {_soll}")
@@ -463,10 +463,10 @@ finally:
         _os2.environ["MASKIT_WIRT"] = _wirt_vorher
 
 # ⚠️ IPv6 steht im `Host:`-Kopf in Klammern. Ein blosses `rsplit(":", 1)`
-# machte aus `[::1]:4141` ein `[::1` — die Wache haette den eigenen
+# machte aus `[::1]:4343` ein `[::1` — die Wache haette den eigenen
 # Rechner nicht mehr erkannt und sich selbst ausgesperrt.
-check(_wv("[::1]:4141") == "::1", "IPv6 in Klammern falsch zerlegt")
-check(_wv("127.0.0.1:4141") == "127.0.0.1", "Port nicht abgeschnitten")
+check(_wv("[::1]:4343") == "::1", "IPv6 in Klammern falsch zerlegt")
+check(_wv("127.0.0.1:4343") == "127.0.0.1", "Port nicht abgeschnitten")
 check(_wv("X.Example.CH:8080") == "x.example.ch", "nicht kleingeschrieben")
 print("   OK   eigener Rechner ja, fremder Name 403, MASKIT_WIRT und `*`")
 
@@ -570,7 +570,7 @@ einstellungen.PFAD = Path(ORDNER.name) / "einstellungen.json"
 
 d = c.get("/api/einstellungen").get_json()
 check(d["adresse"] == "127.0.0.1", "Vorgabeadresse fehlt")
-check(d["port"] == 4141, f"Vorgabeport {d['port']}")
+check(d["port"] == 4343, f"Vorgabeport {d['port']}")
 check(any(x["id"] == "claude" for x in d["dienste"]), "Claude fehlt")
 # Die Vorgabe der Dienste: alphabetisch nach Name, Mistral dabei, gewaehlt bleibt
 # Claude. Mistral fehlte bis 1.0.2 — die Oberflaeche kannte es, der Server nicht,
@@ -1631,7 +1631,7 @@ if not failures:
     print("   OK   kein_textteil statt text_leer; [] in den Dateien kein Absturz")
 
 print("36. Gegenpruefung 28.11.2026: kaputter Origin, ohne-Typen, kurze Pfade, Einstellungen, Regeldatei")
-r = c.post("/api/zurueckwandeln", json={"text": "x", "woerterbuch": {}}, headers={"Origin": "http://[::1:4141"})
+r = c.post("/api/zurueckwandeln", json={"text": "x", "woerterbuch": {}}, headers={"Origin": "http://[::1:4343"})
 check(r.status_code == 403, f"kaputter Origin: {r.status_code}")
 for _o36 in (False, 0, None, {}):
     r = c.post("/api/anonymisieren", json={"text": "Hallo", "ohne": _o36})
@@ -1667,7 +1667,7 @@ if not failures:
 print("37. Gegenpruefung 28.11.2026 (mittel): Ziffern, Kopfzeilen, Regeldatei, Cache, Schalter")
 _n37 = len(failures)
 for _koerper37 in ({"port": "²"}, {"schriftgroesse": "²"}, {"schriftgroesse": 100.0},
-                   {"port": 4141.0},
+                   {"port": 4343.0},
                    {"dienste": [{"name": "Test", "url": "https://x.example\r\nX-Injected: 1"}]}):
     r = c.put("/api/einstellungen", json=_koerper37)
     check(r.status_code == 400 and r.is_json, f"{_koerper37!r}: {r.status_code}")

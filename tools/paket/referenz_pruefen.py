@@ -2,7 +2,7 @@
 """Ein gebautes Paket maskiert die Referenztexte wie abgelegt.
 
     python3 tools/paket/referenz_pruefen.py --anlegen http://127.0.0.1:4197
-    python3 tools/paket/referenz_pruefen.py http://127.0.0.1:4141
+    python3 tools/paket/referenz_pruefen.py http://127.0.0.1:4343
 
 Je Sprache (de, fr, it, en) ein erfundener Brief aus `tools/onnx_vergleich.py`
 geht ueber `/api/anonymisieren`; das Ergebnis muss Zeichen fuer Zeichen der

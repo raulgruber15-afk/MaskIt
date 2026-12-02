@@ -3,7 +3,7 @@
 `docs/API_OBERFLAECHE.md`.
 
     python3 app/serve.py --model runs/ch-v71f
-    python3 app/serve.py --onnx release/ch-v71f --port 4141
+    python3 app/serve.py --onnx release/ch-v71f --port 4343
     python3 app/serve.py --ohne-modell            # nur Stufe 1 und 2
 
 Dies ist derselbe Kern, den das eigene Fenster (`app/fenster.py`) benutzt —
@@ -114,7 +114,7 @@ MAX_UPLOAD = 25 * 1024 * 1024
 # «Nur lokal» ist eine Aussage ueber die ADRESSE und keine ueber den
 # NAMEN. Ein Angreifer laesst seinen eigenen Namen auf 127.0.0.1 zeigen
 # (DNS-Rebinding); die vom Anwender besuchte Seite ruft dann
-# `http://boese.example:4141/…` — fuer den Browser derselbe Ursprung, also
+# `http://boese.example:4343/…` — fuer den Browser derselbe Ursprung, also
 # ohne jede CORS-Schranke, und die Antwort ist lesbar. Zu holen gaebe es
 # `GET /api/vorlagen` (Prompts, koennen Personendaten tragen) und
 # `GET /api/regeln` (die Regeldatei im Rohtext).
@@ -160,7 +160,7 @@ def wirt_warnung() -> str | None:
 def wirt_von(roh: str) -> str:
     """Den Wirtsnamen aus einem `Host:`-Kopf holen, ohne Port.
 
-    IPv6 steht in Klammern — `[::1]:4141`. Ein blosses `rsplit(":", 1)`
+    IPv6 steht in Klammern — `[::1]:4343`. Ein blosses `rsplit(":", 1)`
     machte daraus `[::1`, und die Wache erkennte den Rechner selbst nicht
     mehr.
     """
@@ -622,7 +622,7 @@ def baue(z: Zustand) -> Flask:
             ursprung = request.headers.get("Origin")
             if ursprung is None:
                 return None
-            # Ein kaputter Kopf (`http://[::1:4141`) warf ValueError und gab 500
+            # Ein kaputter Kopf (`http://[::1:4343`) warf ValueError und gab 500
             # (Gegenpruefung 28.11.2026). Das Schema wird NICHT verglichen: hinter
             # einem Proxy kommt die Anfrage als http, die Seite war https.
             try:
@@ -697,7 +697,7 @@ def baue(z: Zustand) -> Flask:
     def zustand():
         """Laeuft der Server, welches Modell, welcher Labelvertrag.
 
-        Auch die Portpruefung der Oberflaeche haengt hier: Wer auf 4141
+        Auch die Portpruefung der Oberflaeche haengt hier: Wer auf 4343
         antwortet, ist noch lange nicht MaskIt.
         """
         return jsonify({

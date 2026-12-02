@@ -236,7 +236,7 @@ Erhöhen zurück.
 ## 5. Prüfen — und was ssh **nicht** kann
 
 ```bash
-curl http://127.0.0.1:4141/api/zustand
+curl http://127.0.0.1:4343/api/zustand
 ```
 
 ⚠️⚠️ **DAS FENSTER LÄSST SICH ÜBER SSH NICHT ANSEHEN**, und unter macOS

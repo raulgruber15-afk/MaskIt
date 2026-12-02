@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """WSGI-Einstieg fuer den Betrieb hinter einem richtigen Server.
 
-    gunicorn --workers 1 --threads 8 --bind 0.0.0.0:4141 app.wsgi:anwendung
+    gunicorn --workers 1 --threads 8 --bind 0.0.0.0:4343 app.wsgi:anwendung
 
 `app/app.py` startet den Flask-Entwicklungsserver, und der ist fuer einen
 Betrieb im Netz nicht gedacht. Hinter einem Reverse Proxy laeuft

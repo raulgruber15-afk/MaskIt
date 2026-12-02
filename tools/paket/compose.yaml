@@ -2,7 +2,7 @@
 #
 #     docker compose -f tools/paket/compose.yaml up -d
 #
-# DIE WICHTIGSTE ZEILE IST `127.0.0.1:4141:4141`.
+# DIE WICHTIGSTE ZEILE IST `127.0.0.1:4343:4343`.
 #
 # Ohne das `127.0.0.1:` davor veroeffentlicht Docker den Port auf ALLEN
 # Schnittstellen des Wirts — und zwar an der Firewall vorbei, weil Docker
@@ -33,7 +33,7 @@ services:
 
     # ⚠️ NUR auf den Wirt selbst. Der Proxy davor holt es sich von dort.
     ports:
-      - "127.0.0.1:4141:4141"
+      - "127.0.0.1:4343:4343"
 
     # Der Name hinter einem Reverse Proxy, aus `tools/paket/.env`. Leer
     # heisst: nur die lokalen Namen (127.0.0.1, localhost).

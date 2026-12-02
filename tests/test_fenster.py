@@ -124,8 +124,8 @@ print("\n3. Die Wahl ueberlebt die Sitzung")
 # ⚠️ Das ist der Punkt, um den es geht. Ein Dialog, der jedes Mal
 # dieselbe Frage stellt, ist keine Einstellung, sondern eine Belaestigung.
 vorher = est.lade()
-check(vorher["port"] == 4141 and vorher["adresse"] == "127.0.0.1",
-      f"die Vorgabe ist nicht 127.0.0.1:4141, sondern "
+check(vorher["port"] == 4343 and vorher["adresse"] == "127.0.0.1",
+      f"die Vorgabe ist nicht 127.0.0.1:4343, sondern "
       f"{vorher['adresse']}:{vorher['port']}")
 est.speichere({**vorher, "adresse": "127.0.0.1", "port": 5099})
 nachher = est.lade()
@@ -137,7 +137,7 @@ check(nachher["adresse"] == "127.0.0.1",
 # die GANZE Datei, nicht nur zwei Felder.
 check(nachher.get("dienste") == vorher.get("dienste"),
       "beim Sichern von Adresse und Port sind die Dienste verschwunden")
-print(f"   OK   4141 -> 5099, gesichert und wieder gelesen")
+print(f"   OK   4343 -> 5099, gesichert und wieder gelesen")
 
 
 print("\n4. Ein unmoeglicher Port wird abgewiesen")
@@ -2044,3 +2044,12 @@ if failures:
     print(f"{len(failures)} Pruefung(en) fehlgeschlagen.")
     raise SystemExit(1)
 print("Fenster, Adresse, Port und Berechtigungen in Ordnung.")
+
+# Der Installer hat eine EIGENE Kennung und einen eigenen Ordner: mit einer
+# uebernommenen AppId installierte Inno Setup in den Ordner der anderen App.
+_iss = (WURZEL / "tools" / "paket" / "maskit.iss").read_text(encoding="utf-8")
+check("AppId={{F326AF18-7016-4F4D-AB7B-37E30C40064F}" in _iss,
+      "maskit.iss: AppId ist nicht die eigene MaskIt-Kennung")
+check("DefaultDirName={autopf}\\MaskIt" in _iss,
+      "maskit.iss: Installationsordner ist nicht MaskIt")
+print("   OK   eigener Installer: Kennung und Ordner")

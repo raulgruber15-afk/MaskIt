@@ -379,7 +379,7 @@ Adresse, Port, Dienste, Darstellung, Fensterschalter
 (`~/.config/maskit/einstellungen.json`).
 
 ```jsonc
-{ "adresse": "127.0.0.1", "port": 4141, "eigenes_fenster": true,
+{ "adresse": "127.0.0.1", "port": 4343, "eigenes_fenster": true,
   "dienst": "claude",              // der zuletzt gewählte
   "schriftgroesse": 100,           // 70 | 80 | 90 | 100 | 110 | 125 | 140
   "schriftart": "werk",            // werk | serif | mono («sans» bis 2.0, wird zu werk)
@@ -465,7 +465,7 @@ Läuft der Server, mit welchem Modell, unter welchem Labelvertrag.
 sonst «Speichert nichts»: dann steht ein Server zwischen Gerät und
 Erkennung, und «lokal» wäre falsch.
 
-⚠️ Die **Portprüfung** aus den Einstellungen hängt hier: wer auf 4141
+⚠️ Die **Portprüfung** aus den Einstellungen hängt hier: wer auf 4343
 antwortet, ist noch lange nicht MaskIt. Das Feld `dienst` ist die Antwort
 auf diese Frage.
 

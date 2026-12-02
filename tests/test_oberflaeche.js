@@ -231,8 +231,8 @@ global.window = {
   addEventListener(ev, fn) { (window._h[ev] = window._h[ev] || []).push(fn); },
   // Gezaehlt statt ausgefuehrt — Punkt 79 prueft, dass ein Nein NICHT
   // neu laedt.
-  location: { href: "http://127.0.0.1:4141/", hostname: "127.0.0.1",
-              port: "4141", reload() { neuGeladen++; } },
+  location: { href: "http://127.0.0.1:4343/", hostname: "127.0.0.1",
+              port: "4343", reload() { neuGeladen++; } },
   // ⚠️ OHNE DIESE ZEILE PRUEFT DIE BEWEGUNG NICHTS. `springeZu()` faellt
   // ohne `requestAnimationFrame` auf `scrollIntoView` zurueck — und damit
   // lief die ganze Rechnung, um die es geht, in keiner Pruefung je
@@ -310,7 +310,7 @@ function text(k) {
     + (k._kinder || []).map(text).join(" ");
 }
 let spaltenOffen = false;
-let einstellungen = { adresse: "127.0.0.1", port: 4141,
+let einstellungen = { adresse: "127.0.0.1", port: 4343,
                       eigenes_fenster: true, dienste: [
   { id: "claude", name: "Claude", url: "https://claude.ai/new" }] };
 let vorlagen = [{ name: "Danke, 4 Wochen", text: "Antworte freundlich." }];
@@ -4046,7 +4046,7 @@ console.log("1. Alle Knoepfe sind verdrahtet");
   }
 
   console.log("79. Rueckfragen im eigenen Dialog, nie im Browserdialog");
-  // `window.confirm` traegt den Titel «127.0.0.1:4141 says», Knoepfe in der
+  // `window.confirm` traegt den Titel «127.0.0.1:4343 says», Knoepfe in der
   // Sprache des Browsers und eine feste Breite, die im schmalen Fenster
   // ueber den Rand ragt. Geprueft wird die Quelle UND der echte Dialog.
   {
@@ -4158,7 +4158,7 @@ console.log("1. Alle Knoepfe sind verdrahtet");
     await feuer("knopf-einstellungen");
     const port = document.getElementById("einst-port");
     const text = () => document.getElementById("pruefen-text").textContent;
-    port.value = "4141";
+    port.value = "4343";
     for (const f of port._h["input"] || []) await f({ target: port });
     pruefe(text() === M.I18N[M.zustand.sprache].pruefen,
            "gleicher Port, aber der Knopf heisst nicht «Pruefen»: " + text());
@@ -4182,9 +4182,9 @@ console.log("1. Alle Knoepfe sind verdrahtet");
            === M.I18N[M.zustand.sprache].giltNachNeustart,
            "im Browser fehlt der Satz, ab wann es gilt");
     // Zurueck auf den laufenden Port
-    port.value = "4141";
+    port.value = "4343";
     for (const f of port._h["input"] || []) await f({ target: port });
-    einstellungen = { ...einstellungen, port: 4141 };
+    einstellungen = { ...einstellungen, port: 4343 };
     window.pywebview = warFenster;
     await feuer("knopf-einst-zu");
     if (fehler === vorher) {
