@@ -1310,8 +1310,8 @@ check(not _rest,
       f"{len(_rest)} Farbliteral(e) im Startbildschirm ausserhalb der "
       f"Marken: {sorted(set(_rest))[:4]}")
 
-# Die helle Fassung ist unveraendert — das Aufraeumen sieht man nicht.
-check("--grund:#fff" in _stil and "--schrift:#16213a" in _stil,
+# Die helle Fassung ist reines Schwarz auf Weiss (Wunsch 02.12.2026).
+check("--grund:#fff" in _stil and "--schrift:#000" in _stil,
       "die hellen Werte des Startbildschirms haben sich verschoben")
 if not failures:
     print("   OK   zwei Einhaengepunkte, eine Liste, keine Farbe daneben")

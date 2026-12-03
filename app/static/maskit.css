@@ -634,6 +634,17 @@ figcaption {
   border-radius: var(--radius-md);
 }
 .zahnrad:hover { background: var(--color-neutral-200); }
+/* «Alles leeren»: ein erkennbarer Knopf mit Beschriftung, kein Zahnrad. */
+.alles-leeren {
+  flex: none; height: 1.6875rem; display: inline-flex; align-items: center;
+  gap: 0.375rem; padding: 0 0.625rem; cursor: pointer;
+  border: 1px solid var(--color-neutral-400); background: var(--papier);
+  color: var(--color-text); border-radius: var(--radius-md);
+  font-family: var(--ui-schrift); font-size: 0.8125rem; font-weight: 600;
+}
+.alles-leeren:hover { background: var(--color-neutral-200); }
+.alles-leeren:focus-visible { outline: 2px solid var(--fokus); }
+@media (max-width: 40em) { .alles-leeren span { display: none; } .alles-leeren { padding: 0 0.4375rem; } }
 .gruppe { display: flex; border: 1px solid var(--color-neutral-400); }
 /* Die Sprachwahl ist ein Knopfverbund: der Rahmen traegt die Rundung, und
  * `overflow: hidden` schneidet die Flaeche des gewaehlten Knopfs an den
@@ -4086,6 +4097,20 @@ main.raster { padding-top: 1rem; }
 }
 .kopfzeile .marke { font-size: 1.5rem; }
 
+/* LOGO IN DER APP (Wunsch Raul, 02.12.2026): in der Kopfzeile steht die
+ * Wortmarke «Mas» mit dem Tuch. Das Symbol mit dem «M» (`maske.svg`) bleibt
+ * fuer Desktop, Taskleiste und Browser-Tab. Der Schriftzug daneben
+ * entfaellt, die Wortmarke traegt den Namen.
+ */
+.kopfzeile .logo,
+:root[data-thema="dunkel"] .kopfzeile .logo,
+:root[data-thema="hell"] .kopfzeile .logo {
+  background-image: url("logo-wort.png");
+  width: 4.6rem; height: 2.625rem; margin-right: 0.25rem;
+}
+.kopfzeile .marke { position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; }
+
 /* DUNKLE MITTE (Wunsch Raul, 02.12.2026): 02 «Maskiert» und 03 «Antwort»
  * tragen den maskierten Text und stehen deshalb immer dunkel, auch im
  * hellen Thema. 01 und 04 enthalten Klartext und folgen dem Thema.
@@ -4175,3 +4200,9 @@ main.raster { padding-top: 1rem; }
     color: var(--color-text);
     --fokus: var(--gr-flaeche);
 }
+
+/* ZIP-Knoepfe: nur da, wenn der Text aus mehreren Dateien besteht. */
+.imfeld.zip-knopf[hidden] { display: none !important; }
+
+.alles-leeren[aria-pressed="true"] { background: var(--color-neutral-200); border-color: var(--color-neutral-600); }
+.alles-leeren[hidden] { display: none; }

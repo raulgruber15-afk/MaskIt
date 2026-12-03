@@ -625,3 +625,83 @@ if _sys_b.platform != "win32":
             check(getattr(_e_b, "schluessel", None) == "bild_ohne_ocr",
                   f"falscher Schluessel {getattr(_e_b, 'schluessel', None)}")
 print("   OK   Bilder: Texterkennung angebunden, klare Absage ohne Windows")
+
+
+# --- ZIP mit mehreren Dateien (Exam.net: Antworten einer Klasse) ---------------
+def _zip_pruefen():
+    import tempfile
+    import zipfile
+    from pathlib import Path
+    from tools.dokumente import lies
+    ordner = Path(tempfile.mkdtemp())
+    z = ordner / "klasse.zip"
+    with zipfile.ZipFile(z, "w") as a:
+        a.writestr("anna.txt", "Anna Meier wohnt in Zuerich.")
+        a.writestr("../../boris.txt", "Boris Keller")
+        a.writestr("b.exe", "x")
+        a.writestr("leer.txt", "")
+    dok = lies(z)
+    assert len(dok) == 1 and dok[0].format == "zip"
+    assert "===== anna.txt =====" in dok[0].text and "Boris Keller" in dok[0].text
+    schl = {h["schluessel"] for h in dok[0].hinweise}
+    assert {"zip_dateien", "zip_uebersprungen", "zip_nicht_gelesen"} <= schl
+    assert not (ordner.parent / "boris.txt").exists()
+    (ordner / "kaputt.zip").write_bytes(b"nein")
+    try:
+        lies(ordner / "kaputt.zip")
+    except SystemExit as e:
+        assert e.schluessel == "zip_defekt"
+    else:
+        raise AssertionError("defektes ZIP gelesen")
+    print("ZIP ok")
+
+
+_zip_pruefen()
+
+
+# --- PDF-Text: Trennstriche und Steuerzeichen ---------------------------------
+def _pdf_bereinigen_pruefen():
+    from tools.dokumente import pdf_text_bereinigen as b
+    ein = ("Schü­ler*innen o. ä.\u0002 Klassenstun‐\nden\n"
+           " Punkt\nweiter\u0002\nlaufend\nNeu￾\n")
+    aus = b(ein)
+    assert "Schüler*innen o. ä. Klassenstunden" in aus, aus
+    assert "weiterlaufend" in aus and "• Punkt" in aus, aus
+    assert not any(c in aus for c in "­\u0002‐￾"), aus
+    assert "Punkt\nweiter" in aus   # normale Zeilenumbrueche bleiben
+    print("PDF-Text bereinigt ok")
+
+
+_pdf_bereinigen_pruefen()
+
+
+def _pdf_ergaenzungsstrich_pruefen():
+    from tools.dokumente import pdf_text_bereinigen as b
+    assert b("Studien‐\nund Berufswahl") == "Studien- und Berufswahl"
+    assert b("Studienwahl\u0002\nFahrplan") == "Studienwahl-Fahrplan"
+    assert b("Klassenstun‐\nden") == "Klassenstunden"
+    print("Ergaenzungsstrich ok")
+
+
+_pdf_ergaenzungsstrich_pruefen()
+
+
+def _pdf_ufffe_pruefen():
+    from tools.dokumente import pdf_text_bereinigen as b
+    assert b("zur Studien￾und Berufswahl") == "zur Studien- und Berufswahl"
+    assert b("Laut Studienwahl￾Fahrplan der") == "Laut Studienwahl-Fahrplan der"
+    assert b("Klassen￾lehrpersonen") == "Klassenlehrpersonen"
+    from core.inference import Scored, _ohne_produktnamen
+    t = "mit PowerPoint, Prezi, Canva"
+    sp = [Scored("JOBTITLE", 4, 14, 1.0),
+          Scored("JOBTITLE", t.index("Prezi"), t.index("Prezi") + 6, 1.0)]
+    assert _ohne_produktnamen(sp, t) == []
+    t3 = "mit Prezi, Canva"
+    assert _ohne_produktnamen([Scored("JOBTITLE", 4, 7, 1.0), Scored("ORG", 7, 9, 1.0)], t3) == []
+    assert len(_ohne_produktnamen([Scored("ORG", 0, 3, 1.0)], t3)) == 1  # «mit»
+    t2 = "Prezi,\nCanva"
+    assert _ohne_produktnamen([Scored("JOBTITLE", 0, 6, 1.0)], t2) == []
+    print("U+FFFE und Produktnamen ok")
+
+
+_pdf_ufffe_pruefen()

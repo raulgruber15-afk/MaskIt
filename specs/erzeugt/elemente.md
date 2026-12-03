@@ -15,6 +15,10 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `knopf-marke` | `button` | links |
 | `spruch` | `div` | spruch |
 | `teststufe-marke` | `div` | teststufe-marke |
+| `knopf-sitzung` | `button` | alles-leeren |
+| `sitzung-text` | `span` |  |
+| `knopf-alles-leeren` | `button` | alles-leeren |
+| `alles-leeren-text` | `span` |  |
 | `lokalpille` | `div` | lokalzeiger |
 | `lokalzeiger` | `span` |  |
 | `sprachen` | `div` | gruppe sprachgruppe |
@@ -53,6 +57,9 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `antwort04` | `textarea` |  |
 | `knopf-einpflegen04` | `button` | tat einpflegen weit |
 | `einpflegen04-text` | `span` |  |
+| `knopf-antwort-dateien` | `button` | imfeld |
+| `antwort-dateien-text` | `span` |  |
+| `antwort-datei` | `input` |  |
 | `knopf-leeren-antwort` | `button` | imfeld loeschen |
 | `leeren-antwort-text` | `span` |  |
 | `knopf-einfuegen-antwort` | `button` | imfeld |
@@ -71,6 +78,10 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `maskiert-feld` | `textarea` |  |
 | `knopf-bearbeiten` | `button` | imfeld bearbeiten |
 | `bearbeiten-text` | `span` |  |
+| `knopf-schwaerzen` | `button` | imfeld |
+| `schwaerzen-text` | `span` |  |
+| `knopf-zip-mask` | `button` | imfeld zip-knopf |
+| `zip-mask-text` | `span` |  |
 | `knopf-herunter-mask` | `button` | imfeld |
 | `herunter-mask-text` | `span` |  |
 | `knopf-kopieren` | `button` | imfeld kopieren |
@@ -86,6 +97,8 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `final` | `textarea` |  |
 | `knopf-leeren-final` | `button` | imfeld loeschen |
 | `leeren-final-text` | `span` |  |
+| `knopf-zip-final` | `button` | imfeld zip-knopf |
+| `zip-final-text` | `span` |  |
 | `knopf-herunter-final` | `button` | imfeld |
 | `herunter-final-text` | `span` |  |
 | `knopf-final-kopieren` | `button` | tat haupt breit |

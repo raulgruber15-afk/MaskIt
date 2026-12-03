@@ -96,6 +96,15 @@ def windows_pakete_pruefen() -> None:
     for name in ("pystray", "PIL"):
         if importlib.util.find_spec(name) is None:
             raise SystemExit(f"{name} fehlt: pip install pystray pillow")
+    # PDF: `tools/dokumente.py` importiert pypdfium2 und pypdf erst beim Lesen
+    # einer PDF. Fehlen sie in der Bauumgebung, nimmt `importe()` sie nicht
+    # mit, und der Installer liest dann KEINE PDF («Die PDF-Bibliothek fehlt»)
+    # — ohne dass der Bau etwas gemeldet haette (Fehler 02.12.2026).
+    for name in ("pypdfium2", "pypdf"):
+        if importlib.util.find_spec(name) is None:
+            raise SystemExit(
+                f"{name} fehlt in der Bauumgebung: pip install --no-deps "
+                "-r requirements-pdf.txt")
 
 
 def zusammenstellen(zwischen: Path) -> None:
@@ -229,7 +238,8 @@ def main() -> int:
     # (`core/texterkennung.py`); seine Teile sind Namensraumpakete mit
     # eigenen .pyd, die die Analyse nicht alle findet.
     import importlib.metadata
-    for paket in ("kernels", "winrt"):
+    # `pypdfium2` bringt die PDFium-Bibliothek als Binardatei mit.
+    for paket in ("kernels", "winrt", "pypdfium2", "pypdfium2_raw", "pypdf"):
         if importlib.util.find_spec(paket) is not None:
             argumente += ["--collect-all", paket]
     # Metadaten je DISTRIBUTION: `winrt` selbst ist keine, nur ein Namensraum

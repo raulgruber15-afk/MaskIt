@@ -79,7 +79,7 @@ sys.path.insert(0, str(WURZEL / "tools"))
 
 from flask import Flask, jsonify, request  # noqa: E402
 
-from core import einstellungen, user_rules, vorlagen  # noqa: E402
+from core import einstellungen, sitzung, user_rules, vorlagen  # noqa: E402
 from core import vorlieben  # noqa: E402
 from core import neueste  # noqa: E402
 from core.hinweise import Abgelehnt, hinweis  # noqa: E402
@@ -1232,6 +1232,53 @@ def baue(z: Zustand) -> Flask:
             "pfad": kurzpfad(vorlagen.PFAD),
             **warnung(schluessel="vorlagen_klartext", text=WARNUNG),
         })
+
+    # -- Sitzung zwischenspeichern ------------------------------------------
+    #
+    # Nur auf ausdruecklichen Befehl der Oberflaeche, verschluesselt mit dem
+    # Windows-Konto, nur unter Windows. Siehe `core/sitzung.py`.
+
+    @app.get("/api/sitzung")
+    def sitzung_lesen():
+        if request.args.get("inhalt") == "1":
+            try:
+                inhalt = sitzung.lade()
+            except sitzung.NichtMoeglich:
+                return fehler("Eine verschlüsselte Sitzung gibt es nur unter Windows.",
+                              schluessel="sitzung_nicht_moeglich", code=501)
+            except Exception as e:  # noqa: BLE001
+                return begruendet(e, "Sitzung nicht lesbar",
+                                  schluessel="sitzung_unlesbar")
+            if inhalt is None:
+                return fehler("Keine gespeicherte Sitzung.",
+                              schluessel="sitzung_fehlt", code=404)
+            return jsonify({"inhalt": inhalt, **sitzung.status()})
+        return jsonify(sitzung.status())
+
+    @app.put("/api/sitzung")
+    def sitzung_schreiben():
+        daten = json_objekt()
+        inhalt = daten.get("inhalt")
+        if not isinstance(inhalt, dict):
+            return fehler("Es fehlt der Inhalt der Sitzung.",
+                          schluessel="sitzung_inhalt")
+        try:
+            return jsonify(sitzung.speichere(inhalt))
+        except sitzung.NichtMoeglich:
+            return fehler("Eine verschlüsselte Sitzung gibt es nur unter Windows.",
+                          schluessel="sitzung_nicht_moeglich", code=501)
+        except (OSError, ValueError) as e:
+            return begruendet(e, "Nicht gespeichert",
+                              schluessel="nicht_gespeichert")
+
+    @app.delete("/api/sitzung")
+    def sitzung_loeschen():
+        try:
+            sitzung.loesche()
+        except OSError as e:
+            return begruendet(e, "Nicht gelöscht",
+                              schluessel="nicht_gespeichert")
+        return jsonify(sitzung.status())
 
     # -- Einstellungen ------------------------------------------------------
     #

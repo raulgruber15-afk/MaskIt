@@ -396,6 +396,45 @@ def merge(
     return sorted(final, key=lambda s: s.start), dropped
 
 
+# Programme und Dienste, die im Unterricht und Buero staendig vorkommen und
+# KEINE Personen- oder Berufsangabe sind. Das Modell hielt «PowerPoint»,
+# «Prezi», «Canva» fuer Berufsbezeichnungen (Schuldokument, 02.12.2026). Nur
+# Modellfunde werden hier verworfen: eine Regel des Anwenders oder eine
+# Pruefsumme bleibt davon unberuehrt.
+PRODUKTNAMEN = frozenset(n.lower() for n in (
+    "PowerPoint", "Prezi", "Canva", "Word", "Excel", "Outlook", "OneNote",
+    "OneDrive", "Teams", "Zoom", "Moodle", "Padlet", "Kahoot", "Mentimeter",
+    "Miro", "Notion", "Keynote", "Google Docs", "Google Slides", "Google Drive",
+    "Google Classroom", "Slides", "Docs", "Sheets", "LibreOffice", "Windows",
+    "Linux", "Chrome", "Firefox", "Edge", "Safari", "YouTube", "Wikipedia",
+    "Instagram", "TikTok", "Snapchat", "WhatsApp", "Signal", "Threema",
+    "ChatGPT", "Claude", "Copilot", "Gemini", "Wordwall", "LearningApps",
+    "Quizlet", "Anki", "Genially", "Lucidchart", "Photoshop", "Illustrator",
+    "iPad", "iPhone", "Android", "Mac", "macOS"))
+
+
+def _ohne_produktnamen(spannen: list, text: str) -> list:
+    """Modellfunde auf ein bekanntes Produkt werfen weg. Das Modell liefert
+    oft Wortstuecke («Pre» + «zi» fuer «Prezi»), die erst `merge()` auf die
+    Wortgrenze erweitert. Darum wird die Spanne HIER vor dem Vergleich auf
+    das ganze Wort erweitert."""
+    rest = []
+    for sp in spannen:
+        if sp.tag in ("JOBTITLE", "ORG", "GIVENNAME", "FULLNAME"):
+            a, b = sp.start, sp.end
+            while a > 0 and text[a - 1].isalnum():
+                a -= 1
+            while b < len(text) and text[b].isalnum():
+                b += 1
+            wort = text[a:b].strip(" ,.;:()\"'«»\n\r\t").lower()
+            if wort in PRODUKTNAMEN:
+                continue
+            # Ein einzelnes Zeichen daneben («.» in «Prezi.»), das zu einem
+            # Produktwort gehoert, faellt nicht eigens auf; hier nicht noetig.
+        rest.append(sp)
+    return rest
+
+
 def filter_text(
     text: str,
     pack,
@@ -423,6 +462,7 @@ def filter_text(
             "stages": user_rules.stufen(rules),
         }
     model_spans = scorer.score(text) if scorer else []
+    model_spans = _ohne_produktnamen(model_spans, text)
     spans, dropped = merge(text, model_spans, pack,
                            scorer_present=bool(scorer), stats=stats,
                            thresholds=thresholds, user_spans=user_spans)

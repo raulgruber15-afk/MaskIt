@@ -300,6 +300,7 @@ const I18N = {
         herunterladen: "Herunterladen", hochladen: "Hochladen", einfuegen: "Einfügen",
         einfuegenHinweis: "Zwischenablage gesperrt. Bitte Ctrl+V drücken.",
         drop_ohne_datei: "Aus diesem Programm kommt keine Datei an. Ziehe die Nachricht zuerst auf den Schreibtisch und dann hierher.",
+        ordner_leer: "Im Ordner wurde keine lesbare Datei gefunden (möglich: PDF, Word, Text, Mail, Bild, ZIP).",
         mVersionen: "Versionshinweise", versionenLeer: "Die Versionshinweise fehlen in diesem Paket.",
         mUpdate: "Nach Updates suchen", neuesteSucht: "Frage GitHub nach der neuesten Fassung …", neuesteAktuell: "Du hast {aktuell}. Das ist die neueste Fassung.", neuesteNeu: "Fassung {neueste} ist da. Du hast {aktuell}.", neuesteSeite: "Zur Download-Seite",
         kAusschneiden: "Ausschneiden", kKopieren: "Kopieren", kEinfuegen: "Einfügen",
@@ -374,6 +375,18 @@ const I18N = {
         verwerfenVok: "Wirklich fortfahren?\n{} Vokabulareinträge gehen verloren.",
         verwerfenText: "Wirklich fortfahren?\nDer Text in Spalte 1 geht verloren.",
         neuAlles: "Willst du wirklich neu beginnen?\nAlle Daten werden zurückgesetzt!",
+        sitzungSichern: "Sitzung sichern",
+        sitzungGesichert: "Sitzung gesichert",
+        sitzungFrageAn: "Sitzung zwischenspeichern?\n\nOriginal, maskierter Text, Wörterbuch und Antwort werden verschlüsselt auf diesem Computer gespeichert (mit deinem Windows-Konto, nur du kannst sie hier lesen). So kannst du nach einer Pause oder einem Neustart weiterarbeiten und zurückübersetzen. Nach 7 Tagen wird sie automatisch gelöscht; mit «Alles leeren» oder diesem Knopf löschst du sie sofort. Sie enthält Personendaten.",
+        sitzungFrageAus: "Zwischenspeichern beenden und die gespeicherte Sitzung löschen?",
+        sitzungFortsetzen: "Es gibt eine gespeicherte Sitzung vom {zeit}. Fortsetzen?\n\nWenn du abbrichst, bleibt sie gespeichert (wird nach 7 Tagen automatisch gelöscht).",
+        sitzungFehler: "Die Sitzung konnte nicht gespeichert werden.",
+        schwaerzen: "Geschwärzt laden",
+        schwaerzenFrage: "Alle maskierten Stellen werden durch schwarze Balken (██████) ersetzt, zum Beispiel zum Ausdrucken.\n\nWICHTIG: Ein geschwärztes Dokument kann NICHT in Feld 03 zurückübersetzt werden. Die echten Werte sind darin nicht mehr enthalten. Für die Rückführung brauchst du die maskierte Fassung. Geschwärzt laden?",
+        zipLaden: "Als Word laden",
+        antwortDateien: "Dateien / ZIP …",
+        allesLeeren: "Alles leeren",
+        neuLaden: "Neu laden (alles leeren)",
         beispiel: "Beispiel", kopieren: "Kopieren",
         kopiert: "Kopiert", vokabular: "Vokabular",
         ohneModell: "OHNE MODELL: nur Prüfsummen und Muster. Namen, "
@@ -409,7 +422,12 @@ const I18N = {
           docx_leer: "kein Text im Dokument. Ein leerer Befund heisst hier NICHT, dass keine Personendaten drin sind.",
           kodierung: "Kodierung {kodierung}",
           bom: "Byte-Order-Mark am Textanfang, entfernt",
-          bild_ocr: "Text aus einem Bild ausgelesen. Bitte kurz prüfen, ob Namen und Nummern richtig erkannt wurden.",
+          bild_ocr: "Text aus einem Bild ausgelesen. Handschrift wird oft falsch gelesen: Namen und Nummern unbedingt kontrollieren. Was falsch gelesen wird, kann nicht maskiert werden.",
+          mehrere_dateien: "{anzahl} Dateien gelesen, jede unter einer Kopfzeile «===== Name =====». Ein gemeinsames Wörterbuch.",
+          mehrere_nicht_gelesen: "{anzahl} Datei(en) konnten nicht gelesen werden.",
+          zip_dateien: "{anzahl} Datei(en) aus dem ZIP gelesen, jede unter einer Kopfzeile «===== Name =====».",
+          zip_uebersprungen: "{anzahl} Datei(en) im ZIP NICHT gelesen (unlesbar, leer oder zu gross): {namen}",
+          zip_nicht_gelesen: "{anzahl} Datei(en) im ZIP mit nicht unterstützter Endung übergangen.",
           t_kopfzeilen: "Kopfzeilen",
           t_fusszeilen: "Fusszeilen",
           t_kommentare: "Kommentare",
@@ -532,6 +550,13 @@ const I18N = {
           docx_dtd: "Das Word-Dokument enthält eine DTD; das kommt in echten Word-Dateien nicht vor und wird nicht gelesen.",
           word_alt: "Das alte Word-Format (.doc) wird nicht gelesen. In Word oder LibreOffice als .docx speichern.",
           bild_ohne_ocr: "Bilder werden nur unter Windows gelesen (Windows-Texterkennung).",
+          zip_defekt: "Das ZIP ist beschädigt und wird nicht gelesen.",
+          zip_leer: "Im ZIP wurde keine lesbare Datei gefunden.",
+          zip_zu_viele: "Das ZIP enthält {anzahl} Dateien, mehr als {hoechstens}.",
+          sitzung_fehlt: "Keine gespeicherte Sitzung.",
+          sitzung_inhalt: "Es fehlt der Inhalt der Sitzung.",
+          sitzung_nicht_moeglich: "Eine verschlüsselte Sitzung gibt es nur unter Windows.",
+          sitzung_unlesbar: "Die gespeicherte Sitzung ist nicht lesbar (anderes Windows-Konto oder beschädigt).",
           bild_ohne_text: "Im Bild wurde kein Text erkannt.",
         },
         leer: "Noch nichts maskiert." },
@@ -639,6 +664,7 @@ const I18N = {
         herunterladen: "Télécharger", hochladen: "Téléverser", einfuegen: "Coller",
         einfuegenHinweis: "Presse-papiers bloqué. Utilise Ctrl+V.",
         drop_ohne_datei: "Ce programme ne fournit aucun fichier. Glisse d’abord le message sur le bureau, puis ici.",
+        ordner_leer: "Aucun fichier lisible dans le dossier (possible : PDF, Word, texte, e-mail, image, ZIP).",
         mVersionen: "Notes de version", versionenLeer: "Les notes de version manquent dans ce paquet.",
         mUpdate: "Rechercher des mises à jour", neuesteSucht: "Je demande à GitHub la version la plus récente …", neuesteAktuell: "Tu as la {aktuell}. C’est la version la plus récente.", neuesteNeu: "La version {neueste} est disponible. Tu as la {aktuell}.", neuesteSeite: "Vers la page de téléchargement",
         kAusschneiden: "Couper", kKopieren: "Copier", kEinfuegen: "Coller",
@@ -713,6 +739,18 @@ const I18N = {
         verwerfenVok: "Continuer vraiment ?\n{} entrées de vocabulaire seront perdues.",
         verwerfenText: "Continuer vraiment ?\nLe texte de la colonne 1 sera perdu.",
         neuAlles: "Veux-tu vraiment recommencer ?\nToutes les données seront réinitialisées !",
+        sitzungSichern: "Enregistrer la session",
+        sitzungGesichert: "Session enregistrée",
+        sitzungFrageAn: "Mettre la session en mémoire ?\n\nLe texte original, le texte masqué, le dictionnaire et la réponse sont enregistrés chiffrés sur cet ordinateur (avec ton compte Windows, toi seul peux les lire ici). Tu peux ainsi continuer après une pause ou un redémarrage. Elle est supprimée automatiquement après 7 jours ; « Tout vider » ou ce bouton la supprime tout de suite. Elle contient des données personnelles.",
+        sitzungFrageAus: "Arrêter l’enregistrement et supprimer la session enregistrée ?",
+        sitzungFortsetzen: "Une session enregistrée du {zeit} existe. La reprendre ?\n\nSi tu annules, elle reste enregistrée (supprimée automatiquement après 7 jours).",
+        sitzungFehler: "La session n’a pas pu être enregistrée.",
+        schwaerzen: "Charger noirci",
+        schwaerzenFrage: "Tous les passages masqués seront remplacés par des barres noires (██████), par exemple pour l’impression.\n\nIMPORTANT : un document noirci ne peut PAS être retraduit dans le champ 03. Les vraies valeurs n’y figurent plus. Pour la reconversion, il te faut la version masquée. Charger le noirci ?",
+        zipLaden: "Charger en Word",
+        antwortDateien: "Fichiers / ZIP …",
+        allesLeeren: "Tout vider",
+        neuLaden: "Recharger (tout vider)",
         beispiel: "Exemple", kopieren: "Copier",
         kopiert: "Copié", vokabular: "Vocabulaire",
         ohneModell: "SANS MODÈLE : seulement sommes de contrôle et motifs. "
@@ -748,7 +786,12 @@ const I18N = {
           docx_leer: "aucun texte dans le document. Un résultat vide ne signifie PAS qu’il n’y a pas de données personnelles.",
           kodierung: "Encodage {kodierung}",
           bom: "marque d’ordre des octets en tête, supprimée",
-          bild_ocr: "Texte lu dans une image. Vérifie rapidement que les noms et les numéros ont été bien reconnus.",
+          bild_ocr: "Texte lu dans une image. L’écriture manuscrite est souvent mal lue : vérifie absolument les noms et les numéros. Ce qui est mal lu ne peut pas être masqué.",
+          mehrere_dateien: "{anzahl} fichiers lus, chacun sous un en-tête « ===== Nom ===== ». Un dictionnaire commun.",
+          mehrere_nicht_gelesen: "{anzahl} fichier(s) n’ont pas pu être lus.",
+          zip_dateien: "{anzahl} fichier(s) lus dans le ZIP, chacun sous un en-tête « ===== Nom ===== ».",
+          zip_uebersprungen: "{anzahl} fichier(s) du ZIP NON lus (illisibles, vides ou trop gros) : {namen}",
+          zip_nicht_gelesen: "{anzahl} fichier(s) du ZIP ignorés (extension non prise en charge).",
           t_kopfzeilen: "En-têtes",
           t_fusszeilen: "Pieds de page",
           t_kommentare: "Commentaires",
@@ -862,6 +905,13 @@ const I18N = {
           docx_dtd: "Le document Word contient une DTD ; cela n'existe pas dans un vrai fichier Word et n'est pas lu.",
           word_alt: "L'ancien format Word (.doc) n'est pas lu. Enregistre-le en .docx dans Word ou LibreOffice.",
           bild_ohne_ocr: "Les images ne sont lues que sous Windows (reconnaissance de texte de Windows).",
+          zip_defekt: "Le ZIP est endommagé et n’est pas lu.",
+          zip_leer: "Aucun fichier lisible dans le ZIP.",
+          zip_zu_viele: "Le ZIP contient {anzahl} fichiers, plus que {hoechstens}.",
+          sitzung_fehlt: "Aucune session enregistrée.",
+          sitzung_inhalt: "Le contenu de la session manque.",
+          sitzung_nicht_moeglich: "Une session chiffrée n’existe que sous Windows.",
+          sitzung_unlesbar: "La session enregistrée est illisible (autre compte Windows ou endommagée).",
           bild_ohne_text: "Aucun texte reconnu dans l’image.",
         },
         leer: "Rien de masqué pour l’instant." },
@@ -969,6 +1019,7 @@ const I18N = {
         herunterladen: "Scarica", hochladen: "Carica", einfuegen: "Incolla",
         einfuegenHinweis: "Appunti bloccati. Usa Ctrl+V.",
         drop_ohne_datei: "Da questo programma non arriva alcun file. Trascina prima il messaggio sulla scrivania, poi qui.",
+        ordner_leer: "Nessun file leggibile nella cartella (possibili: PDF, Word, testo, e-mail, immagine, ZIP).",
         mVersionen: "Note di rilascio", versionenLeer: "Le note di rilascio mancano in questo pacchetto.",
         mUpdate: "Cerca aggiornamenti", neuesteSucht: "Chiedo a GitHub la versione più recente …", neuesteAktuell: "Hai la {aktuell}. È la versione più recente.", neuesteNeu: "È disponibile la versione {neueste}. Tu hai la {aktuell}.", neuesteSeite: "Alla pagina di download",
         kAusschneiden: "Taglia", kKopieren: "Copia", kEinfuegen: "Incolla",
@@ -1042,6 +1093,18 @@ const I18N = {
         verwerfenVok: "Continuare davvero?\n{} voci di vocabolario andranno perse.",
         verwerfenText: "Continuare davvero?\nIl testo nella colonna 1 andrà perso.",
         neuAlles: "Vuoi davvero ricominciare?\nTutti i dati verranno azzerati!",
+        sitzungSichern: "Salva la sessione",
+        sitzungGesichert: "Sessione salvata",
+        sitzungFrageAn: "Salvare la sessione?\n\nTesto originale, testo mascherato, dizionario e risposta vengono salvati cifrati su questo computer (con il tuo account Windows, solo tu puoi leggerli qui). Così puoi continuare dopo una pausa o un riavvio. Dopo 7 giorni viene eliminata automaticamente; con «Svuota tutto» o questo pulsante la elimini subito. Contiene dati personali.",
+        sitzungFrageAus: "Terminare il salvataggio ed eliminare la sessione salvata?",
+        sitzungFortsetzen: "Esiste una sessione salvata del {zeit}. Continuare?\n\nSe annulli, resta salvata (eliminata automaticamente dopo 7 giorni).",
+        sitzungFehler: "Impossibile salvare la sessione.",
+        schwaerzen: "Scarica annerito",
+        schwaerzenFrage: "Tutti i punti mascherati verranno sostituiti da barre nere (██████), ad esempio per la stampa.\n\nIMPORTANTE: un documento annerito NON può essere ritradotto nel campo 03. I valori reali non vi sono più contenuti. Per la conversione inversa serve la versione mascherata. Scaricare l’annerito?",
+        zipLaden: "Scarica come Word",
+        antwortDateien: "File / ZIP …",
+        allesLeeren: "Svuota tutto",
+        neuLaden: "Ricarica (svuota tutto)",
         beispiel: "Esempio", kopieren: "Copia",
         kopiert: "Copiato", vokabular: "Vocabolario",
         ohneModell: "SENZA MODELLO: solo checksum e pattern. Nomi, date e "
@@ -1077,7 +1140,12 @@ const I18N = {
           docx_leer: "nessun testo nel documento. Un esito vuoto NON significa che non ci siano dati personali.",
           kodierung: "Codifica {kodierung}",
           bom: "byte order mark all’inizio del testo, rimosso",
-          bild_ocr: "Testo letto da un’immagine. Controlla brevemente che nomi e numeri siano stati riconosciuti correttamente.",
+          bild_ocr: "Testo letto da un’immagine. La scrittura a mano viene spesso letta male: controlla sempre nomi e numeri. Ciò che viene letto male non può essere mascherato.",
+          mehrere_dateien: "{anzahl} file letti, ciascuno sotto un’intestazione «===== Nome =====». Un dizionario comune.",
+          mehrere_nicht_gelesen: "{anzahl} file non hanno potuto essere letti.",
+          zip_dateien: "{anzahl} file letti dallo ZIP, ciascuno sotto un’intestazione «===== Nome =====».",
+          zip_uebersprungen: "{anzahl} file nello ZIP NON letti (illeggibili, vuoti o troppo grandi): {namen}",
+          zip_nicht_gelesen: "{anzahl} file nello ZIP ignorati (estensione non supportata).",
           t_kopfzeilen: "Intestazioni",
           t_fusszeilen: "Piè di pagina",
           t_kommentare: "Commenti",
@@ -1191,6 +1259,13 @@ const I18N = {
           docx_dtd: "Il documento Word contiene una DTD; nei veri file Word non esiste e non viene letto.",
           word_alt: "Il vecchio formato Word (.doc) non viene letto. Salvalo come .docx in Word o LibreOffice.",
           bild_ohne_ocr: "Le immagini vengono lette solo su Windows (riconoscimento testo di Windows).",
+          zip_defekt: "Lo ZIP è danneggiato e non viene letto.",
+          zip_leer: "Nessun file leggibile nello ZIP.",
+          zip_zu_viele: "Lo ZIP contiene {anzahl} file, più di {hoechstens}.",
+          sitzung_fehlt: "Nessuna sessione salvata.",
+          sitzung_inhalt: "Manca il contenuto della sessione.",
+          sitzung_nicht_moeglich: "Una sessione cifrata esiste solo su Windows.",
+          sitzung_unlesbar: "La sessione salvata non è leggibile (altro account Windows o danneggiata).",
           bild_ohne_text: "Nessun testo riconosciuto nell’immagine.",
         },
         leer: "Niente mascherato finora." },
@@ -1298,6 +1373,7 @@ const I18N = {
         herunterladen: "Download", hochladen: "Upload", einfuegen: "Paste",
         einfuegenHinweis: "Clipboard blocked. Press Ctrl+V.",
         drop_ohne_datei: "This program does not hand over a file. Drag the message to the desktop first, then here.",
+        ordner_leer: "No readable file found in the folder (possible: PDF, Word, text, email, image, ZIP).",
         mVersionen: "Release notes", versionenLeer: "The release notes are missing from this package.",
         mUpdate: "Check for updates", neuesteSucht: "Asking GitHub for the newest version …", neuesteAktuell: "You have {aktuell}. That is the newest version.", neuesteNeu: "Version {neueste} is out. You have {aktuell}.", neuesteSeite: "To the download page",
         kAusschneiden: "Cut", kKopieren: "Copy", kEinfuegen: "Paste",
@@ -1371,6 +1447,18 @@ const I18N = {
         verwerfenVok: "Really continue?\n{} vocabulary entries will be lost.",
         verwerfenText: "Really continue?\nThe text in column 1 will be lost.",
         neuAlles: "Do you really want to start over?\nAll data will be reset!",
+        sitzungSichern: "Save session",
+        sitzungGesichert: "Session saved",
+        sitzungFrageAn: "Save the session?\n\nOriginal text, masked text, dictionary and answer are stored encrypted on this computer (with your Windows account, only you can read them here). This lets you continue after a break or restart. It is deleted automatically after 7 days; “Clear all” or this button deletes it at once. It contains personal data.",
+        sitzungFrageAus: "Stop saving and delete the saved session?",
+        sitzungFortsetzen: "There is a saved session from {zeit}. Continue it?\n\nIf you cancel, it stays saved (deleted automatically after 7 days).",
+        sitzungFehler: "The session could not be saved.",
+        schwaerzen: "Download redacted",
+        schwaerzenFrage: "All masked passages will be replaced by black bars (██████), for example for printing.\n\nIMPORTANT: a redacted document can NOT be translated back in field 03. The real values are no longer contained in it. For the reverse step you need the masked version. Download redacted?",
+        zipLaden: "Download as Word",
+        antwortDateien: "Files / ZIP …",
+        allesLeeren: "Clear all",
+        neuLaden: "Reload (clear everything)",
         beispiel: "Example", kopieren: "Copy",
         kopiert: "Copied", vokabular: "Vocabulary",
         ohneModell: "NO MODEL: checksums and patterns only. Names, dates "
@@ -1406,7 +1494,12 @@ const I18N = {
           docx_leer: "no text in the document. An empty finding does NOT mean there is no personal data in it.",
           kodierung: "Encoding {kodierung}",
           bom: "byte order mark at the start of the text, removed",
-          bild_ocr: "Text read from an image. Please check quickly that names and numbers were recognised correctly.",
+          bild_ocr: "Text read from an image. Handwriting is often misread: always check names and numbers. Anything misread cannot be masked.",
+          mehrere_dateien: "{anzahl} files read, each under a header “===== Name =====”. One shared dictionary.",
+          mehrere_nicht_gelesen: "{anzahl} file(s) could not be read.",
+          zip_dateien: "{anzahl} file(s) read from the ZIP, each under a header “===== Name =====”.",
+          zip_uebersprungen: "{anzahl} file(s) in the ZIP NOT read (unreadable, empty or too large): {namen}",
+          zip_nicht_gelesen: "{anzahl} file(s) in the ZIP skipped (unsupported extension).",
           t_kopfzeilen: "Headers",
           t_fusszeilen: "Footers",
           t_kommentare: "Comments",
@@ -1520,6 +1613,13 @@ const I18N = {
           docx_dtd: "The Word document declares a DTD; real Word files never do, so it is not read.",
           word_alt: "The old Word format (.doc) is not read. Save it as .docx in Word or LibreOffice.",
           bild_ohne_ocr: "Images are read only on Windows (Windows text recognition).",
+          zip_defekt: "The ZIP is damaged and is not read.",
+          zip_leer: "No readable file found in the ZIP.",
+          zip_zu_viele: "The ZIP contains {anzahl} files, more than {hoechstens}.",
+          sitzung_fehlt: "No saved session.",
+          sitzung_inhalt: "The session content is missing.",
+          sitzung_nicht_moeglich: "An encrypted session exists only on Windows.",
+          sitzung_unlesbar: "The saved session cannot be read (different Windows account or damaged).",
           bild_ohne_text: "No text was recognised in the image.",
         },
         leer: "Nothing masked yet." }
@@ -1612,6 +1712,7 @@ const BEISPIEL = {
 /* --- Zustand ------------------------------------------------------------ */
 
 const z = {
+  sitzungAn: false,
   sprache: "de",
   // Filter im Vokabular (seit 2.0): «alle» oder eine Gruppe aus TAG_GRUPPEN.
   vokFilter: "alle",
@@ -3263,6 +3364,13 @@ function zeichneBeschriftung() {
     document.createTextNode(s.spruch2));
   $("knopf-einstellungen").title = s.einst;
   $("neu-text").textContent = s.neu;
+  $("alles-leeren-text").textContent = s.allesLeeren;
+  $("sitzung-text").textContent = z.sitzungAn ? s.sitzungGesichert : s.sitzungSichern;
+  $("zip-mask-text").textContent = s.zipLaden;
+  $("schwaerzen-text").textContent = s.schwaerzen;
+  $("zip-final-text").textContent = s.zipLaden;
+  $("antwort-dateien-text").textContent = s.antwortDateien;
+  $("knopf-alles-leeren").title = s.allesLeeren;
   $("neu-unten-text").textContent = s.neu;
   $("beispiel-text").textContent = s.beispiel;
   $("maskieren-text").textContent = z.laeuft ? s.laeuft : s.run;
@@ -4551,6 +4659,7 @@ function zeichneSchritte() {
 }
 
 function zeichne() {
+  sitzungVormerken();
   zeichneBeschriftung();
   zeichneSchritte();
   zeichneBurger();
@@ -4650,6 +4759,10 @@ function zeichne() {
   $("knopf-leeren-orig").disabled = !z.orig.trim();
   $("knopf-leeren-prompt").disabled = !z.prompt.trim();
   $("knopf-herunter-mask").disabled = !(z.antwort && z.antwort.maskiert);
+  $("knopf-schwaerzen").disabled = !(z.antwort && z.antwort.maskiert);
+  // ZIP-Knoepfe nur, wenn der Text aus mehreren Dateien besteht.
+  $("knopf-zip-mask").hidden = !(z.antwort && z.antwort.maskiert);
+  $("knopf-zip-final").hidden = !finalText();
   const fertig = !!(z.final && z.final.text);
   $("knopf-herunter-final").disabled = !fertig;
   $("knopf-final-kopieren").disabled = !fertig;
@@ -5081,7 +5194,384 @@ async function laufen() {
   }
 }
 
-async function ablegen(datei) {
+// Die Endungen, die `/api/lesen` nimmt (wie `accept` an der Ablage).
+const DATEIENDUNGEN = /\.(pdf|docx|txt|md|log|csv|json|eml|msg|mbox|png|jpe?g|bmp|zip)$/i;
+
+// Ein Knopf unter einer Fehlermeldung: leert ALLES und laedt die Seite neu.
+// Wer in einem Fehlerzustand haengt, soll nicht raten muessen, wie er
+// herauskommt. Fragt wie «Neu» nach, wenn etwas zu verlieren ist; scheitert
+// das Leeren selbst, wird trotzdem neu geladen.
+function neuLadenKnopf() {
+  const b = el("button", "tat neu-laden", t().neuLaden);
+  b.type = "button";
+  b.addEventListener("click", async () => {
+    try {
+      if (!(await neuOk())) return;
+      allesLeeren();
+    } catch (e) { /* trotzdem neu laden */ }
+    window.location.reload();
+  });
+  return b;
+}
+
+// Eine oder mehrere Dateien zu EINEM Text. Mehrere werden nacheinander
+// gelesen und stehen unter je einer Kopfzeile `===== Name =====`. Gibt `null`
+// zurueck, wenn nichts lesbar war (die Fehler stehen dann schon im Feld).
+async function dateienZuText(dateien) {
+  if (dateien.length === 1) return await liesDatei(dateien[0]);
+  const teile = [];
+  const hinweise = [];
+  const gesehen = new Set();
+  let nicht = 0;
+  for (const f of dateien) {
+    try {
+      const r = await liesDatei(f);
+      teile.push("===== " + (f.name || "?") + " =====\n" + (r.original || ""));
+      for (const h of (r.hinweise || [])) {
+        const k = JSON.stringify([hinweisSchluessel(h), h.werte || h.text]);
+        if (!gesehen.has(k)) { gesehen.add(k); hinweise.push(h); }
+      }
+    } catch (e) {
+      nicht++;
+      $("fehler").append(el("p", "fehler-text",
+        (f.name || "?") + ": " + fehlerText(e)));
+    }
+  }
+  if (!teile.length) return null;
+  if (nicht) {
+    hinweise.unshift({ schluessel: "mehrere_nicht_gelesen",
+      werte: { anzahl: nicht }, text: nicht + " Datei(en) nicht gelesen." });
+  }
+  hinweise.unshift({ schluessel: "mehrere_dateien",
+    werte: { anzahl: teile.length },
+    text: teile.length + " Dateien gelesen, jede unter einer Kopfzeile." });
+  return { original: teile.join("\n\n"), hinweise: hinweise };
+}
+
+// --- Dateien je Abschnitt: ZIP schreiben ------------------------------------
+// Ein Text mit Kopfzeilen `===== Name =====` (mehrere Dateien auf einmal
+// eingelesen) laesst sich wieder in Einzeldateien zerlegen und als ZIP
+// laden — ohne Bibliothek: ein ZIP ohne Kompression ist schnell geschrieben.
+const KOPFZEILE = /^===== (.*) =====[ \t]*$/gm;
+
+function abschnitte(text) {
+  const treffer = [...String(text || "").matchAll(KOPFZEILE)];
+  if (treffer.length < 2) return [];
+  return treffer.map((m, i) => {
+    const von = m.index + m[0].length;
+    const bis = i + 1 < treffer.length ? treffer[i + 1].index : text.length;
+    return { name: m[1], inhalt: text.slice(von, bis).replace(/^\r?\n/, "").replace(/\s+$/, "") + "\n" };
+  });
+}
+
+function sauberName(name, nr, nenne) {
+  let n = String(name).replace(/[\\/:*?"<>|\[\]\u0000-\u001f]+/g, "_").trim();
+  n = n.replace(/\.(txt|md|log|csv|json|eml|msg|mbox|pdf|docx|png|jpe?g|bmp|zip)$/i, "");
+  n = n.replace(/^[._\s]+|[._\s]+$/g, "").slice(0, 80);
+  if (!n) n = "datei";
+  return (nenne ? String(nr).padStart(2, "0") + "_" : "") + n + ".txt";
+}
+
+const CRC_TAB = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1;
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+function crc32(b) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < b.length; i++) c = CRC_TAB[(c ^ b[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+// Ein ZIP ohne Kompression. Namen und Inhalt als UTF-8 (Bit 11 gesetzt).
+async function zipBauen(dateien) {
+  const kodiere = new TextEncoder();
+  const d = new Date();
+  const zeit = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const tag = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  const teile = [], zentral = [];
+  let versatz = 0;
+  for (const f of dateien) {
+    const name = kodiere.encode(f.name);
+    const daten = f.bytes ? new Uint8Array(await f.bytes.arrayBuffer()) : kodiere.encode(f.inhalt);
+    const crc = crc32(daten);
+    const kopf = new DataView(new ArrayBuffer(30));
+    kopf.setUint32(0, 0x04034b50, true); kopf.setUint16(4, 20, true);
+    kopf.setUint16(6, 0x0800, true); kopf.setUint16(8, 0, true);
+    kopf.setUint16(10, zeit, true); kopf.setUint16(12, tag, true);
+    kopf.setUint32(14, crc, true); kopf.setUint32(18, daten.length, true);
+    kopf.setUint32(22, daten.length, true); kopf.setUint16(26, name.length, true);
+    kopf.setUint16(28, 0, true);
+    teile.push(new Uint8Array(kopf.buffer), name, daten);
+    const z2 = new DataView(new ArrayBuffer(46));
+    z2.setUint32(0, 0x02014b50, true); z2.setUint16(4, 20, true);
+    z2.setUint16(6, 20, true); z2.setUint16(8, 0x0800, true);
+    z2.setUint16(10, 0, true); z2.setUint16(12, zeit, true);
+    z2.setUint16(14, tag, true); z2.setUint32(16, crc, true);
+    z2.setUint32(20, daten.length, true); z2.setUint32(24, daten.length, true);
+    z2.setUint16(28, name.length, true); z2.setUint32(42, versatz, true);
+    zentral.push(new Uint8Array(z2.buffer), name);
+    versatz += 30 + name.length + daten.length;
+  }
+  const zentralLaenge = zentral.reduce((a, b) => a + b.length, 0);
+  const ende = new DataView(new ArrayBuffer(22));
+  ende.setUint32(0, 0x06054b50, true);
+  ende.setUint16(8, dateien.length, true); ende.setUint16(10, dateien.length, true);
+  ende.setUint32(12, zentralLaenge, true); ende.setUint32(16, versatz, true);
+  return new Blob([...teile, ...zentral, new Uint8Array(ende.buffer)],
+                  { type: "application/zip" });
+}
+
+// Word-Datei (.docx) aus Text: ein Absatz je Zeile. Ein .docx ist ein ZIP mit
+// drei kleinen XML-Teilen — hier ohne Bibliothek und ohne Kompression gebaut.
+function xmlSicher(t2) {
+  return String(t2).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g, "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+async function docxBauen(text) {
+  const absaetze = String(text).replace(/\r\n?/g, "\n").replace(/\n+$/, "").split("\n")
+    .map((z2) => '<w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" '
+      + 'w:cs="Calibri"/><w:sz w:val="22"/></w:rPr><w:t xml:space="preserve">'
+      + xmlSicher(z2) + "</w:t></w:r></w:p>").join("");
+  const kopf = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  return await zipBauen([
+    { name: "[Content_Types].xml", inhalt: kopf
+      + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+      + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+      + '<Default Extension="xml" ContentType="application/xml"/>'
+      + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+      + "</Types>" },
+    { name: "_rels/.rels", inhalt: kopf
+      + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+      + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+      + "</Relationships>" },
+    { name: "word/document.xml", inhalt: kopf
+      + '<w:document xmlns:w="' + W + '"><w:body>' + absaetze + "</w:body></w:document>" },
+  ]);
+}
+const DOCX_ART = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+
+function blobLaden(blob, dateiname) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = dateiname; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+// Als Word laden: bei mehreren Dateien ein ZIP mit einer .docx je Datei, sonst
+// eine einzelne .docx. `umformen` wirkt auf den Inhalt (Schwaerzen),
+// `namenUmformen` auf die Namen (Rueckuebersetzen).
+async function wordHerunter(text, name, nenne, umformen, namenUmformen) {
+  if (!text) return;
+  const teile = abschnitte(text);
+  if (!teile.length) {
+    blobLaden(await docxBauen(umformen ? umformen(text) : text),
+              name + "-" + zeitstempel() + ".docx");
+    return;
+  }
+  const benutzt = new Set();
+  const dateien = [];
+  for (let i = 0; i < teile.length; i++) {
+    let t2 = teile[i];
+    if (namenUmformen) t2 = { ...t2, name: namenUmformen(t2.name) };
+    let n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, ".docx"), k = 2;
+    while (benutzt.has(n.toLowerCase())) {
+      n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, "_" + k++ + ".docx");
+    }
+    benutzt.add(n.toLowerCase());
+    dateien.push({ name: n, bytes: await docxBauen(umformen ? umformen(t2.inhalt) : t2.inhalt) });
+  }
+  blobLaden(await zipBauen(dateien), name + "-" + zeitstempel() + ".zip");
+}
+
+// Den Text als ZIP mit einer Datei je Abschnitt laden. `nenne`: Nummer
+// voranstellen (maskiert: die Namen sind Platzhalter und koennen doppelt sein).
+async function zipHerunter(text, name, nenne, umformen, namenUmformen) {
+  const teile = abschnitte(text);
+  if (!teile.length) return;
+  const benutzt = new Set();
+  const dateien = teile.map((t2, i) => {
+    if (namenUmformen) t2 = { ...t2, name: namenUmformen(t2.name) };
+    let n = sauberName(t2.name, i + 1, nenne), k = 2;
+    while (benutzt.has(n.toLowerCase())) {
+      n = sauberName(t2.name, i + 1, nenne).replace(/\.txt$/, "_" + k++ + ".txt");
+    }
+    benutzt.add(n.toLowerCase());
+    return { name: n, inhalt: umformen ? umformen(t2.inhalt) : t2.inhalt };
+  });
+  const blob = await zipBauen(dateien);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = name + "-" + zeitstempel() + ".zip";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 0);
+}
+
+// --- Sitzung zwischenspeichern (verschluesselt, nur auf Befehl) --------------
+// Server: `core/sitzung.py`. Hier nur der Schalter, das Sichern nach
+// Aenderungen (entprellt) und das Fortsetzen beim Start.
+let sitzungUhr = null, sitzungLetzte = "";
+
+function sitzungInhalt() {
+  if (!z.antwort && !(z.orig || "").trim()) return null;
+  return { orig: z.orig || "", antwort: z.antwort || null,
+           antwort04: z.antwort04 || "" };
+}
+
+function sitzungVormerken() {
+  if (!z.sitzungAn) return;
+  clearTimeout(sitzungUhr);
+  sitzungUhr = setTimeout(sitzungSichern, 1500);
+}
+
+async function sitzungSichern() {
+  const inhalt = sitzungInhalt();
+  if (!z.sitzungAn || !inhalt) return;
+  const roh = JSON.stringify(inhalt);
+  if (roh === sitzungLetzte) return;
+  try {
+    const a = await fetch("/api/sitzung", { method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ inhalt: inhalt }) });
+    if (!a.ok) throw new Error(String(a.status));
+    sitzungLetzte = roh;
+  } catch (e) {
+    z.sitzungAn = false;
+    sitzungKnopfMalen();
+    $("fehler").replaceChildren(el("p", "fehler-text", t().sitzungFehler));
+  }
+}
+
+async function sitzungLoeschen() {
+  sitzungLetzte = "";
+  clearTimeout(sitzungUhr);
+  try { await fetch("/api/sitzung", { method: "DELETE" }); } catch (e) { /* nichts */ }
+}
+
+function sitzungKnopfMalen() {
+  const k = $("knopf-sitzung");
+  k.setAttribute("aria-pressed", z.sitzungAn ? "true" : "false");
+  $("sitzung-text").textContent = z.sitzungAn ? t().sitzungGesichert : t().sitzungSichern;
+}
+
+async function sitzungSchalten() {
+  if (!z.sitzungAn) {
+    if (!(await frage(t().sitzungFrageAn))) return;
+    z.sitzungAn = true;
+    sitzungKnopfMalen();
+    sitzungVormerken();
+  } else {
+    if (!(await frage(t().sitzungFrageAus))) return;
+    z.sitzungAn = false;
+    sitzungKnopfMalen();
+    await sitzungLoeschen();
+  }
+}
+
+async function sitzungStart() {
+  let st;
+  try { st = await (await fetch("/api/sitzung")).json(); } catch (e) { return; }
+  if (!st || !st.moeglich) return;          // ohne Windows: kein Knopf
+  $("knopf-sitzung").hidden = false;
+  if (!st.vorhanden) return;
+  const zeit = new Date(st.zeit * 1000).toLocaleString();
+  if (!(await frage(t().sitzungFortsetzen.replace("{zeit}", zeit)))) return;
+  try {
+    const d = await (await fetch("/api/sitzung?inhalt=1")).json();
+    const i = d && d.inhalt;
+    if (!i) return;
+    z.orig = i.orig || ""; $("orig").value = z.orig;
+    z.antwort = i.antwort || null;
+    z.antwort04 = i.antwort04 || ""; $("antwort04").value = z.antwort04;
+    z.sitzungAn = true;
+    sitzungLetzte = JSON.stringify(sitzungInhalt() || {});
+    sitzungKnopfMalen();
+    zeichne();
+    if (z.antwort && z.antwort04.trim() && hatWoerterbuch()) einpflegen(z.antwort04);
+  } catch (e) {
+    $("fehler").replaceChildren(el("p", "fehler-text", fehlerText(e)));
+  }
+}
+
+// SCHWAERZEN: jeder Platzhalter wird zu einem schwarzen Balken fester Laenge
+// (die Laenge verraet nichts ueber den Wert). Das Woerterbuch geht NICHT mit
+// in die Datei — was geschwaerzt ist, laesst sich nicht zurueckuebersetzen.
+const BALKEN = "\u2588\u2588\u2588\u2588\u2588\u2588";
+function schwaerzen(text) {
+  return String(text || "").replace(PH_RE, BALKEN);
+}
+
+async function schwaerzenHerunter() {
+  const maskiert = z.antwort && z.antwort.maskiert;
+  if (!maskiert) return;
+  // Der Hinweis steht VOR dem Laden und nicht in der Datei: die soll sauber
+  // gedruckt werden koennen.
+  if (!(await frage(t().schwaerzenFrage))) return;
+  if (abschnitte(maskiert).length >= 2) {
+    await wordHerunter(maskiert, "maskit-geschwaerzt", true, schwaerzen);
+  } else {
+    await wordHerunter(maskiert, "maskit-geschwaerzt", true, schwaerzen);
+  }
+}
+
+// Antworten des KI-Werkzeugs als Dateien (mehrere oder ein ZIP) in Feld 03.
+async function antwortDateien(dateien) {
+  if (z.laeuft || !dateien.length) return;
+  z.laeuft = true;
+  $("fehler").replaceChildren();
+  try {
+    const d = await dateienZuText(dateien);
+    if (!d) return;
+    antwortUebernehmen(d.original || "");
+    for (const h of (d.hinweise || [])) {
+      $("fehler").append(el("p", "hinweis", hinweisText(h)));
+    }
+  } catch (e) {
+    $("fehler").append(el("p", "fehler-text", fehlerText(e)), neuLadenKnopf());
+  } finally {
+    z.laeuft = false;
+    zeichne();
+  }
+}
+
+// Alle lesbaren Dateien aus abgelegten Eintraegen, Ordner samt Unterordnern.
+// Begrenzt auf 300 Dateien; versteckte Dateien (.xyz) und Fremdes bleiben weg.
+async function dateienAusEintraegen(eintraege) {
+  const gefunden = [];
+  const HOECHSTENS = 300;
+  const lesen = (x) => new Promise((ok, nein) => x.file(ok, nein));
+  const alle = async (leser) => {
+    const teil = [];
+    for (;;) {
+      const stapel = await new Promise((ok, nein) => leser.readEntries(ok, nein));
+      if (!stapel.length) return teil;
+      teil.push(...stapel);
+    }
+  };
+  async function gehe(x) {
+    if (!x || gefunden.length >= HOECHSTENS) return;
+    if (x.isFile) {
+      if (x.name.startsWith(".") || !DATEIENDUNGEN.test(x.name)) return;
+      gefunden.push(await lesen(x));
+    } else if (x.isDirectory) {
+      for (const k of await alle(x.createReader())) await gehe(k);
+    }
+  }
+  for (const x of eintraege) await gehe(x);
+  return gefunden;
+}
+
+async function ablegen(eingabe) {
+  // Eine Datei oder mehrere (Exam.net: die Antworten einer Klasse). Mehrere
+  // werden nacheinander gelesen und als EIN Text mit einer Kopfzeile je Datei
+  // in 01 gelegt — so bleibt das Woerterbuch gemeinsam.
+  const dateien = Array.isArray(eingabe) ? eingabe : [eingabe];
   // Ablegen liest EIN und maskiert NICHT. Maskieren ist die Handlung, um
   // die es hier geht; sie hat einen eigenen Knopf, weil sie eine Entscheidung
   // ist.
@@ -5090,7 +5580,8 @@ async function ablegen(datei) {
   zeichne();
   $("fehler").replaceChildren();
   try {
-    const d = await liesDatei(datei);
+    const d = await dateienZuText(dateien);
+    if (!d) return;
     z.orig = d.original || "";
     $("orig").value = z.orig;
     // Was vorher da war, gehoert nicht zu diesem Text.
@@ -5112,6 +5603,7 @@ async function ablegen(datei) {
       if ((h && h.text) === e.message || h === e.message) continue;
       $("fehler").append(el("p", "hinweis", hinweisText(h)));
     }
+    $("fehler").append(neuLadenKnopf());
   } finally {
     z.laeuft = false;
     zeichne();
@@ -5265,7 +5757,8 @@ function verbinde() {
   // Handlung driften auseinander, und dann fragt der eine nach und der
   // andere nicht — bei einem Knopf, der ein Woerterbuch wegwirft, ist das die
   // teure Richtung.
-  for (const kennung of ["knopf-neu", "knopf-neu-unten", "knopf-marke"]) {
+  for (const kennung of ["knopf-neu", "knopf-neu-unten", "knopf-marke",
+                          "knopf-alles-leeren"]) {
     $(kennung).addEventListener("click", async () => {
       if (!(await neuOk())) return;
       allesLeeren();
@@ -5295,9 +5788,9 @@ function verbinde() {
   });
 
   $("datei").addEventListener("change", async (e) => {
-    const d = e.target.files && e.target.files[0];
-    if (!d || !(await verwerfenOk())) { e.target.value = ""; return; }
-    ablegen(d);
+    const d = e.target.files && [...e.target.files];
+    if (!d || !d.length || !(await verwerfenOk())) { e.target.value = ""; return; }
+    ablegen(d.length === 1 ? d[0] : d);
     e.target.value = "";
   });
 
@@ -5321,9 +5814,28 @@ function verbinde() {
     e.preventDefault(); ablage.classList.remove("drueber");
     ablageGross.classList.remove("drueber");
     schleierAus();
-    const d = e.dataTransfer && e.dataTransfer.files &&
-              e.dataTransfer.files[0];
-    if (d) {
+    // ORDNER: der Browser gibt einen Ordner als «Datei» ohne Inhalt, und ein
+    // Lesen scheitert dann mit «Keine Verbindung». Die Eintraege muessen
+    // SYNCHRON geholt werden (sie verfallen nach dem ersten `await`).
+    const eintraege = e.dataTransfer && e.dataTransfer.items
+      ? [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry())
+      : [];
+    if (eintraege.some((x) => x && x.isDirectory)) {
+      let gesammelt;
+      try { gesammelt = await dateienAusEintraegen(eintraege); }
+      catch (err) { gesammelt = []; }
+      if (!gesammelt.length) {
+        $("fehler").replaceChildren(el("p", "fehler-text", t().ordner_leer),
+                                    neuLadenKnopf());
+        return;
+      }
+      if (await verwerfenOk()) ablegen(gesammelt.length === 1 ? gesammelt[0] : gesammelt);
+      return;
+    }
+    const liste = e.dataTransfer && e.dataTransfer.files
+      ? [...e.dataTransfer.files] : [];
+    if (liste.length) {
+      const d = liste.length === 1 ? liste[0] : liste;
       if (await verwerfenOk()) ablegen(d);
       return;
     }
@@ -5333,7 +5845,8 @@ function verbinde() {
     const typen = Array.prototype.slice.call(
       (e.dataTransfer && e.dataTransfer.types) || []).join(", ");
     $("fehler").replaceChildren(
-      el("p", "fehler-text", t().drop_ohne_datei + (typen ? " (" + typen + ")" : "")));
+      el("p", "fehler-text", t().drop_ohne_datei + (typen ? " (" + typen + ")" : "")),
+      neuLadenKnopf());
   }
 
   // ZWEI Dinge auf der ganzen Seite, nicht nur auf der Flaeche.
@@ -5858,13 +6371,32 @@ function verbinde() {
   $("orig").addEventListener("paste", (e) => {
     const ablage = e.clipboardData;
     if (!ablage || ablage.getData("text/plain")) return;
-    const bild = [...(ablage.files || [])].find((f) => /^image\//.test(f.type));
-    if (!bild) return;
+    // Ein Bildschirmfoto ODER eine im Explorer kopierte Datei (Strg+C auf der
+    // Datei, Strg+V hier) — beides wie eine abgelegte Datei.
+    const dateien = [...(ablage.files || [])];
+    const bild = dateien.find((f) => /^image\//.test(f.type));
+    const lesbar = dateien.filter((f) => DATEIENDUNGEN.test(f.name || ""));
+    if (!bild && lesbar.length > 1) {
+      e.preventDefault();
+      ablegen(lesbar);
+      return;
+    }
+    const datei = bild || lesbar[0];
+    if (!datei) return;
     e.preventDefault();
-    const endung = bild.type === "image/jpeg" ? "jpg" : "png";
-    ablegen(new File([bild], "bildschirmfoto." + endung, { type: bild.type }));
+    if (bild && !DATEIENDUNGEN.test(bild.name || "")) {
+      const endung = bild.type === "image/jpeg" ? "jpg" : "png";
+      ablegen(new File([bild], "bildschirmfoto." + endung, { type: bild.type }));
+    } else {
+      ablegen(datei);
+    }
   });
-  $("antwort04").addEventListener("paste", () => {
+  $("antwort04").addEventListener("paste", (e) => {
+    // Dateien aus dem Explorer (Strg+C auf mehreren Dateien, Strg+V hier).
+    const cd = e.clipboardData;
+    const dateien = cd && !cd.getData("text/plain")
+      ? [...(cd.files || [])].filter((f) => DATEIENDUNGEN.test(f.name || "")) : [];
+    if (dateien.length) { e.preventDefault(); antwortDateien(dateien); return; }
     setTimeout(() => antwortUebernehmen($("antwort04").value), 0);
   });
   $("knopf-leeren-antwort").addEventListener("click", () => {
@@ -6083,6 +6615,47 @@ function verbinde() {
     zeichne();
   });
   $("knopf-einfuegen-antwort").addEventListener("click", antwortEinfuegen);
+  $("knopf-schwaerzen").addEventListener("click", schwaerzenHerunter);
+  $("knopf-sitzung").addEventListener("click", sitzungSchalten);
+  setTimeout(sitzungStart, 1500);
+  $("knopf-zip-mask").addEventListener("click", () => {
+    wordHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert", true);
+  });
+  $("knopf-zip-final").addEventListener("click", () => {
+    // Die Namen der Antwortdateien tragen den Platzhalter ohne Klammern
+    // («01_FULLNAME_1.txt»): auch sie kommen aus dem Woerterbuch zurueck.
+    const wb = (z.antwort && z.antwort.woerterbuch) || {};
+    const namen = (n) => n.replace(
+      /(?<![A-Za-z0-9])([A-Za-z][A-Za-z0-9]*_\d+[a-z]*)(?![A-Za-z0-9])/g,
+      (m) => (wb["[" + m + "]"] !== undefined ? wb["[" + m + "]"] : m));
+    wordHerunter(finalText(), "maskit-final", false, null, namen);
+  });
+  $("knopf-antwort-dateien").addEventListener("click", () => $("antwort-datei").click());
+  $("antwort-datei").addEventListener("change", (e) => {
+    const l = [...(e.target.files || [])];
+    e.target.value = "";
+    antwortDateien(l);
+  });
+  $("antwort04").addEventListener("dragover", (e) => {
+    if (e.dataTransfer && [...(e.dataTransfer.types || [])].includes("Files")) e.preventDefault();
+  });
+  $("antwort04").addEventListener("drop", async (e) => {
+    const eintraege = e.dataTransfer && e.dataTransfer.items
+      ? [...e.dataTransfer.items].map((i) => i.webkitGetAsEntry && i.webkitGetAsEntry()) : [];
+    const liste = e.dataTransfer && e.dataTransfer.files ? [...e.dataTransfer.files] : [];
+    if (!liste.length) return;
+    e.preventDefault(); e.stopPropagation();
+    schleierAus();
+    let dateien = liste;
+    if (eintraege.some((x) => x && x.isDirectory)) {
+      try { dateien = await dateienAusEintraegen(eintraege); } catch (err) { dateien = []; }
+    }
+    if (!dateien.length) {
+      $("fehler").replaceChildren(el("p", "fehler-text", t().ordner_leer), neuLadenKnopf());
+      return;
+    }
+    antwortDateien(dateien);
+  });
   $("knopf-herunter-mask").addEventListener("click", () => {
     textHerunter(z.antwort && z.antwort.maskiert, "maskit-maskiert");
   });
@@ -6449,6 +7022,9 @@ function allesLeeren() {
   try { window.sessionStorage.removeItem(ZULETZT_SPEICHER); }
   catch (e) { /* kein Speicher, nichts zu leeren */ }
   $("fehler").replaceChildren();
+  // Der gespeicherte Stand gehoert zum Formular: wer alles leert, will auch
+  // ihn los sein.
+  if (z.sitzungAn || sitzungLetzte) sitzungLoeschen();
 }
 
 async function verwerfenOk() {

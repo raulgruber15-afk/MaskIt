@@ -813,6 +813,8 @@ for datei in QUELLEN:
 # Die Teilnamen aus `nicht_gelesen` reisen als Werte, nicht als Aufruf.
 benutzt |= set(re.findall(r'"(t_[a-z]+)":',
                           (WURZEL / "tools" / "dokumente.py").read_text()))
+# Hinweise, die die Oberflaeche selbst bildet (mehrere Dateien auf einmal).
+benutzt |= {"mehrere_dateien", "mehrere_nicht_gelesen"}
 check(len(benutzt) >= 15, f"zu wenige Schluessel gefunden: {sorted(benutzt)}")
 
 js = (WURZEL / "app" / "static" / "maskit.js").read_text()

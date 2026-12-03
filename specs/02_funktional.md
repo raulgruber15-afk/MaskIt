@@ -278,6 +278,13 @@ Stand, die interne Veröffentlichungswache hält die Bilder und die Knöpfe fest
 Das Fenster trägt Dienst und Oberfläche und beendet beides zusammen. Nur ein
 MaskIt läuft. Prüfung: T-FENSTER-19, T-FENSTER-20, T-FENSTER-21.
 
+### FA-060a Sitzung zwischenspeichern
+
+Auf ausdrücklichen Befehl hält MaskIt Original, maskierten Text, Wörterbuch und
+Antwort verschlüsselt (Windows-Konto) fest, damit nach einer Pause die
+Rückführung noch möglich ist. Ohne Windows gibt es das nicht; nach 7 Tagen wird
+die Sitzung gelöscht, jederzeit lässt sie sich löschen. Prüfung: T-SITZUNG-0.
+
 ### FA-061 Portwahl
 
 Vorgabe `127.0.0.1:4343`. Ist er belegt, weicht MaskIt ohne Rückfrage auf den nächsten

@@ -74,6 +74,13 @@ SAMMELENDUNGEN = {".mbox"}
 # Bilder, etwa ein eingefuegtes Bildschirmfoto: gelesen mit der
 # Texterkennung von Windows (`core/texterkennung.py`).
 BILDENDUNGEN = {".png", ".jpg", ".jpeg", ".bmp"}
+# Ein ZIP mit mehreren Dateien (etwa die Antworten einer Klasse aus Exam.net):
+# jede lesbare Datei darin wird gelesen, alle zusammen als EIN Text mit einer
+# Kopfzeile je Datei. So bleibt das Woerterbuch gemeinsam.
+ZIPENDUNGEN = {".zip"}
+ZIP_DATEIEN_HOECHSTENS = 300
+ZIP_EINZEL_HOECHSTENS = 64 * 1_000_000
+ZIP_AUSGEPACKT_HOECHSTENS = 256 * 1_000_000
 
 # ⚠️ `.doc` ist das alte binaere Word-Format und steht NICHT in `ALLE`. Ohne
 # diesen Eintrag fiele es in die Textendungen — `entschluessle` faende
@@ -83,7 +90,7 @@ BILDENDUNGEN = {".png", ".jpg", ".jpeg", ".bmp"}
 ALTE_WORDENDUNGEN = {".doc", ".dot"}
 
 ALLE = (TEXTENDUNGEN | MAILENDUNGEN | PDFENDUNGEN | DOCXENDUNGEN
-        | SAMMELENDUNGEN | BILDENDUNGEN)
+        | SAMMELENDUNGEN | BILDENDUNGEN | ZIPENDUNGEN)
 
 # Reihenfolge zaehlt: utf-8-sig vor utf-8, sonst bleibt die Byte-Order-Mark als
 # unsichtbares Zeichen am Textanfang stehen und verschiebt alle Offsets um eins.
@@ -1382,6 +1389,53 @@ def _annot_wert(roh, annot, schluessel: str) -> str:
     return puffer.raw[:n - 2].decode("utf-16-le", "replace")
 
 
+# PDF-Text aufraeumen -------------------------------------------------------
+#
+# ⚠️ Was PDFium aus Silbentrennung und Zeilenumbruch macht, sieht das Modell
+# als Zeichen mitten im Wort. Gemessen an einem Schuldokument (02.12.2026):
+# «Schü<Trennstrich>ler*innen» wurde zu «Schü[FAMILYROLE_3]*innen», «o. ä.»
+# zu «o[ORG_7] ä[ORG_11]», und Wortteile wie «Berufswahl» zu Organisationen.
+# Weiche Trennstriche kommen als U+00AD, als U+0002 oder (bei Trennung am
+# Zeilenende) als U+2010 mit Zeilenumbruch; Aufzaehlungszeichen als Zeichen
+# der privaten Zone. Ohne Aufraeumen sieht das Modell ein anderes Dokument
+# als der Mensch.
+_PDF_WEICH = "\u00ad\u0002\u001f"
+_PDF_STEUER = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f\ufffe\uffff\u200b\u2060\ufeff]")
+_PDF_PRIVAT = re.compile("[\ue000-\uf8ff]")
+_PDF_LIGATUR = {"\ufb00": "ff", "\ufb01": "fi", "\ufb02": "fl",
+                "\ufb03": "ffi", "\ufb04": "ffl", "\ufb05": "st",
+                "\ufb06": "st"}
+
+
+def pdf_text_bereinigen(text: str) -> str:
+    # Trennstrich am Zeilenende. Folgt ein Kleinbuchstabe, ist es eine
+    # Silbentrennung: das Wort wieder zusammen. Folgt ein Grossbuchstabe oder
+    # «und», «oder», «bzw.», «sowie» (Ergaenzungsstrich: «Studien- und
+    # Berufswahl», «Studienwahl-Fahrplan»), bleibt ein echter Bindestrich.
+    def _trennung(m):
+        folgt = m.group(1)
+        if folgt[0].islower() and not re.match(
+                r"(und|oder|bzw|sowie|resp)\b", folgt):
+            return folgt
+        if folgt[0].islower():
+            return "- " + folgt     # «Studien- und Berufswahl»
+        return "-" + folgt
+    text = re.sub(r"(?:[" + _PDF_WEICH + r"\u2010])[ \t]*\n[ \t]*(\S+)",
+                  _trennung, text)
+    # PDFium meldet einen Bindestrich am Zeilenende (aus dem Satz, nicht aus
+    # der Silbentrennung) als U+FFFE (get_text_range) oder U+0002
+    # (get_text_bounded), oft OHNE Zeilenumbruch: «Studien\x02und». Ein Leerzeichen
+    # ist nur direkt vor dem Umbruch erlaubt, sonst frisst das Muster den Satz.
+    text = re.sub(r"[\ufffe\x02](?:[ \t]*\n[ \t]*)?(\S+)", _trennung, text)
+    text = re.sub(r"[" + _PDF_WEICH + r"]", "", text)
+    for lig, ersatz in _PDF_LIGATUR.items():
+        text = text.replace(lig, ersatz)
+    # Aufzaehlungszeichen aus privaten Schriftzeichen -> einfacher Punkt.
+    text = _PDF_PRIVAT.sub("•", text)
+    text = _PDF_STEUER.sub("", text)
+    return text
+
+
 def _pdf_lesen(pfad: Path) -> tuple[str, list[str]]:
     # PDFium (pypdfium2, Apache-2.0/BSD-3): dieselbe Engine wie in Chrome.
     # Gegen PyMuPDF (AGPL) an 15 Testdokumenten verglichen: gleicher oder
@@ -1482,7 +1536,7 @@ def _pdf_lesen(pfad: Path) -> tuple[str, list[str]]:
         raise
     finally:
         dok.close()
-    text = "\n\n".join(seiten)
+    text = pdf_text_bereinigen("\n\n".join(seiten))
 
     if text.strip() and bildseiten:
         hinweise.append(hinweis(
@@ -1935,6 +1989,102 @@ def docx_zu_text(pfad: Path) -> tuple[str, list[str]]:
 # Einstieg
 # ---------------------------------------------------------------------------
 
+def _kopfname(name: str) -> str:
+    """Ein Dateiname aus einem ZIP als Kopfzeile: ohne Steuerzeichen, kurz.
+    Der Name ist fremd — er darf keine Zeile umbrechen oder vortaeuschen."""
+    sauber = "".join(c if c.isprintable() else " " for c in name).strip()
+    return sauber[:120] or "(ohne Name)"
+
+
+def _zip_lesen(pfad: Path) -> Dokument:
+    """Alle lesbaren Dateien eines ZIP zu EINEM Text.
+
+    Je Datei eine Kopfzeile `===== Name =====`. Die Dateien werden nur als
+    Bytes gelesen und unter einem festen Namen in einen temporaeren Ordner
+    gelegt — der Name im ZIP bestimmt nie einen Pfad (kein `../`). Die Mengen
+    sind begrenzt: Anzahl, jede Datei, alles zusammen.
+    """
+    import tempfile
+    import zipfile
+    try:
+        archiv = zipfile.ZipFile(pfad)
+    except zipfile.BadZipFile as e:
+        raise Abbruch("Das ZIP ist beschaedigt und wird nicht gelesen.",
+                      schluessel="zip_defekt") from e
+    teile: list[str] = []
+    hinweise = []
+    uebersprungen: list[str] = []
+    nicht_gelesen = 0
+    ausgepackt = 0
+    with archiv:
+        eintraege = [i for i in archiv.infolist() if not i.is_dir()
+                     and not i.filename.startswith("__MACOSX/")
+                     and not Path(i.filename).name.startswith((".", "~$"))]
+        if len(eintraege) > ZIP_DATEIEN_HOECHSTENS:
+            raise Abbruch(
+                f"Das ZIP enthaelt {len(eintraege)} Dateien, mehr als "
+                f"{ZIP_DATEIEN_HOECHSTENS}.", schluessel="zip_zu_viele",
+                anzahl=len(eintraege), hoechstens=ZIP_DATEIEN_HOECHSTENS)
+        for info in sorted(eintraege, key=lambda i: i.filename):
+            name = _kopfname(info.filename)
+            ende = Path(info.filename).suffix.lower()
+            if ende not in ALLE or ende in ZIPENDUNGEN or ende == "":
+                nicht_gelesen += 1
+                continue
+            if info.file_size > ZIP_EINZEL_HOECHSTENS \
+                    or ausgepackt + info.file_size > ZIP_AUSGEPACKT_HOECHSTENS:
+                uebersprungen.append(name)
+                continue
+            try:
+                with archiv.open(info) as quelle:
+                    roh = quelle.read(ZIP_EINZEL_HOECHSTENS + 1)
+                if len(roh) > ZIP_EINZEL_HOECHSTENS:
+                    uebersprungen.append(name)
+                    continue
+                ausgepackt += len(roh)
+                with tempfile.TemporaryDirectory() as ordner:
+                    ziel = Path(ordner) / ("eingabe" + ende)
+                    ziel.write_bytes(roh)
+                    dokumente = lies(ziel)
+            except (Exception, SystemExit):  # noqa: BLE001
+                uebersprungen.append(name)
+                continue
+            inhalt = "\n\n".join(d.text for d in dokumente).strip()
+            if not inhalt:
+                uebersprungen.append(name)
+                continue
+            teile.append(f"===== {name} =====\n{inhalt}")
+            for d in dokumente:
+                hinweise.extend(d.hinweise)
+    if not teile:
+        raise Abbruch("Im ZIP wurde keine lesbare Datei gefunden.",
+                      schluessel="zip_leer")
+    kopf = [hinweis("zip_dateien",
+                    f"{len(teile)} Datei(en) aus dem ZIP gelesen, jede unter "
+                    f"einer Kopfzeile «===== Name =====».", anzahl=len(teile))]
+    if uebersprungen:
+        kopf.append(hinweis(
+            "zip_uebersprungen",
+            f"{len(uebersprungen)} Datei(en) NICHT gelesen (unlesbar, leer "
+            f"oder zu gross): {', '.join(uebersprungen[:5])}"
+            + (" …" if len(uebersprungen) > 5 else ""),
+            anzahl=len(uebersprungen), namen=", ".join(uebersprungen[:5])
+            + (" …" if len(uebersprungen) > 5 else "")))
+    if nicht_gelesen:
+        kopf.append(hinweis(
+            "zip_nicht_gelesen",
+            f"{nicht_gelesen} Datei(en) mit nicht unterstuetzter Endung "
+            f"uebergangen.", anzahl=nicht_gelesen))
+    # Doppelte Hinweise (je Datei dieselbe Bild-Warnung) nur einmal.
+    gesehen, rest = set(), []
+    for h in hinweise:
+        k = (h.get("schluessel"), tuple(sorted(h.get("werte", {}).items())))
+        if k not in gesehen:
+            gesehen.add(k)
+            rest.append(h)
+    return Dokument("\n\n".join(teile), pfad.name, "zip", kopf + rest)
+
+
 def lies(pfad: Path) -> list[Dokument]:
     """Eine Datei zu einem oder mehreren Dokumenten. `.mbox` liefert viele."""
     endung = pfad.suffix.lower()
@@ -1996,6 +2146,9 @@ def lies(pfad: Path) -> list[Dokument]:
         text, hinweise = _im_prozess("docx", pfad)
         return [Dokument(text, pfad.name, "docx", hinweise)]
 
+    if endung in ZIPENDUNGEN:
+        return [_zip_lesen(pfad)]
+
     if endung in BILDENDUNGEN:
         from core.texterkennung import KeineErkennung, bild_zu_text
         try:
@@ -2009,8 +2162,9 @@ def lies(pfad: Path) -> list[Dokument]:
         # Die Erkennung kann sich verlesen. Ein verlesener Name wird auch
         # nicht maskiert — deshalb steht der Hinweis IMMER da.
         return [Dokument(text, pfad.name, "bild", [hinweis(
-            "bild_ocr", "Text aus einem Bild ausgelesen. Bitte kurz prüfen, "
-            "ob Namen und Nummern richtig erkannt wurden.")])]
+            "bild_ocr", "Text aus einem Bild ausgelesen. Handschrift wird oft "
+            "falsch gelesen: Namen und Nummern unbedingt kontrollieren. Was "
+            "falsch gelesen wird, kann nicht maskiert werden.")])]
 
     # ⚠️ Vor dem Textzweig abfangen, nicht danach. `entschluessle` scheitert
     # bei einer `.doc` nicht — cp1252 nimmt jedes Byte an —, und der Filter
