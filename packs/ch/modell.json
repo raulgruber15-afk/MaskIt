@@ -1,15 +1,15 @@
 {
-  "name": "ch-v71f",
-  "quelle": "https://huggingface.co/semprerudi/maschera-ch-v71f/resolve/8dc1d9f3b3bde185c17cd997775bf2d397347552/{datei}",
+  "name": "ch-v72es",
+  "quelle": "https://huggingface.co/Ruulo/maskit-ch-v72es/resolve/6ab2cde7769178eec08b259d7bc866d57c11ac40/{datei}",
   "bytes": 1264799350,
   "dateien": {
     "config.json": {
       "bytes": 6313,
-      "sha256": "4ddd350506e2c8f0824a8c44b3fa3280faaad3e7c7bb05dae57c4f440a7bfd8e"
+      "sha256": "84411d10d04b3fdf9bcaf3c398e2773b546b2790cb7972a4e9d93ae3accb800b"
     },
     "model.safetensors": {
       "bytes": 1230427500,
-      "sha256": "7f95281a5c4b60278024095c522c4eeab974018af89de05693d25b93bc9645e2"
+      "sha256": "fe63c279f62085531f8f47e2a8c59394a657f5ff57744b43254b9a15863787dd"
     },
     "tokenizer.json": {
       "bytes": 34363286,
@@ -21,7 +21,7 @@
     },
     "pack.json": {
       "bytes": 1677,
-      "sha256": "e045717462d7e72a59bdb069e626f6ef8685deb4e83bc1f5801accbf186e04a4"
+      "sha256": "327de826f1e1aa9fd4d981dac96ad792e32acb048671c26d98a0b49f188bcf27"
     }
   }
 }
