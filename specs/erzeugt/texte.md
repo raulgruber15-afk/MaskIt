@@ -4,7 +4,7 @@
 
 Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/static/seiten.js`.
 
-427 Schlüssel in 4 Sprachen.
+428 Schlüssel in 4 Sprachen.
 
 | Schlüssel | de | fr | it | en |
 |---|---|---|---|---|
@@ -35,7 +35,8 @@ Quelle: `I18N` in `app/static/maskit.js`. Hilfe und Impressum stehen in `app/sta
 | `maskiertDurch.regex` | durch ein Muster maskiert | masqué par un motif | mascherato da un modello di testo | masked by a pattern |
 | `maskiertDurch.rule` | durch eine eigene Regel maskiert | masqué par une règle personnelle | mascherato da una regola personale | masked by a custom rule |
 | `maskiertSonst` | maskiert | masqué | mascherato | masked |
-| `spracheW` | Sprache | Langue | Lingua | Language |
+| `spracheOberflaeche` | Sprache der Oberfläche | Langue de l’interface | Lingua dell’interfaccia | Interface language |
+| `spracheOberflaecheH` | Ändert nur die Beschriftungen. Erkannt wird in jeder Sprache. | Ne change que les libellés. La reconnaissance fonctionne dans toutes les langues. | Cambia solo le etichette. Il riconoscimento funziona in ogni lingua. | Changes only the labels. Recognition works in every language. |
 | `sicherheit` | {} % sicher | sûr à {} % | sicuro al {} % | {}% certain |
 | `knopfTipps.knopf-kopieren-orig` | Originaltext kopieren | Copier le texte original | Copia il testo originale | Copy original text |
 | `knopfTipps.knopf-leeren-orig` | Originaltext leeren | Vider le texte original | Svuota il testo originale | Clear original text |

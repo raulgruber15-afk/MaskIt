@@ -72,20 +72,8 @@
       <span id="alles-leeren-text">Alles leeren</span>
     </button>
     <div class="lokalzeiger" id="lokalpille"><i></i><span id="lokalzeiger">100% lokal</span></div>
-    <div class="gruppe sprachgruppe" id="sprachen">
-      <button data-sprache="de" class="aktiv">DE</button>
-      <button data-sprache="fr">FR</button>
-      <button data-sprache="it">IT</button>
-      <button data-sprache="en">EN</button>
-    </div>
-    <!-- Narrow screens only (since 2.1): the same choice as a pulldown.
-         maskit.css swaps the two; spracheWaehlen() keeps them in step. -->
-    <select class="sprachwahl" id="sprachwahl" aria-label="Sprache">
-      <option value="de">DE</option>
-      <option value="fr">FR</option>
-      <option value="it">IT</option>
-      <option value="en">EN</option>
-    </select>
+    <!-- The interface language moved into the settings (03.12.2026,
+         feedback): in the header it read as the language of the text. -->
     <button class="zahnrad" id="knopf-einstellungen" title="Einstellungen">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
@@ -735,6 +723,22 @@
             </div>
           </div>
         </div>
+        <!-- Interface language (since 03.12.2026; before in the header).
+             Applies at once and is remembered like before. -->
+        <div class="einst-zeile sprachzeile">
+          <div class="feld">
+            <span id="einst-sprache-etikett">Sprache der Oberfläche</span>
+            <div class="gruppe sprachgruppe" id="sprachen" role="group"
+                 aria-labelledby="einst-sprache-etikett">
+              <button type="button" data-sprache="de" class="aktiv">DE</button>
+              <button type="button" data-sprache="fr">FR</button>
+              <button type="button" data-sprache="it">IT</button>
+              <button type="button" data-sprache="en">EN</button>
+            </div>
+          </div>
+        </div>
+        <p class="einst-hilfe" id="einst-sprache-hilfe">Ändert nur die
+          Beschriftungen. Erkannt wird in jeder Sprache.</p>
       </section>
 
       <section class="einst-teil">

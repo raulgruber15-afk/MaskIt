@@ -34,12 +34,12 @@ kommt der Fluss zurück.
 
 - Wortmarke MAS**CH**ERA mit Maske und Spruch. Ein Klick wirkt wie «Neu».
 - Plakette «100% lokal», auf einem Server «Speichert nichts» mit Erklärung.
-- Sprachwahl DE, FR, IT, EN. Bei wenig Platz eine Auswahlliste.
+- Die Sprache der Oberfläche (DE, FR, IT, EN) steht seit 03.12.2026 in den Einstellungen unter «Darstellung», nicht mehr in der Kopfzeile.
 - Zahnrad für die Einstellungen, Burgermenü.
 - In einer Testfassung «TEST» in der Mitte und gelber Grund.
 
-Wird es eng, fällt zuerst die Plakette, dann der Spruch, dann wird die Sprachwahl
-zur Auswahlliste, zuletzt fällt der Schriftzug.
+Wird es eng, fällt zuerst die Plakette, dann der Spruch,
+zuletzt fällt der Schriftzug.
 Gemessen wird bei jedem Neuzeichnen. Während des Messens ragt die Kopfzeile nicht
 über den Rand: Sonst wird die Seite kurz breiter, ein Handy zoomt heraus und setzt
 die Rollposition neu (NFA-056).

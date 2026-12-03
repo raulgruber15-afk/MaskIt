@@ -1327,12 +1327,15 @@ console.log("1. Alle Knoepfe sind verdrahtet");
     pruefe(kopf === bereich,
            `Kopfzeile haelt rechts ${kopf}, .bereich-kopf ${bereich} — das `
            + "Zahnrad flieht nicht mehr mit «Einklappen»");
-    // Und die Reihenfolge: Zahnrad NACH den Sprachen, sonst steht es innen.
+    // Seit 03.12.2026 steht die Sprache der Oberflaeche in den
+    // Einstellungen, nicht mehr im Kopf (Feedback: sie las sich als
+    // Sprache des Textes).
     const i_sprachen = HTML3.indexOf('id="sprachen"');
-    const i_zahnrad = HTML3.indexOf('id="knopf-einstellungen"');
-    pruefe(i_sprachen > 0 && i_zahnrad > i_sprachen,
-           "das Zahnrad steht wieder vor den Sprachknoepfen, also nicht "
-           + "aussen");
+    const i_kopfende = HTML3.indexOf("</header>");
+    const i_einst = HTML3.indexOf('id="einst"');
+    pruefe(i_sprachen > i_einst && i_einst > i_kopfende && i_kopfende > 0,
+           "die Sprachwahl steht wieder in der Kopfzeile statt in den "
+           + "Einstellungen");
   }
   if (!fehler) console.log("   OK   gleicher Abstand, Zahnrad aussen");
 

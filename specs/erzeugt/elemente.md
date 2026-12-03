@@ -21,8 +21,6 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `alles-leeren-text` | `span` |  |
 | `lokalpille` | `div` | lokalzeiger |
 | `lokalzeiger` | `span` |  |
-| `sprachen` | `div` | gruppe sprachgruppe |
-| `sprachwahl` | `select` | sprachwahl |
 | `knopf-einstellungen` | `button` | zahnrad |
 | `knopf-burger` | `button` | zahnrad |
 | `burgermenu` | `div` | burgermenu |
@@ -201,6 +199,9 @@ Alle Elemente mit Kennung aus `app/static/index.html`, in der Reihenfolge der Da
 | `thema-hell-text` | `span` |  |
 | `thema-dunkel` | `button` | themaknopf |
 | `thema-dunkel-text` | `span` |  |
+| `einst-sprache-etikett` | `span` |  |
+| `sprachen` | `div` | gruppe sprachgruppe |
+| `einst-sprache-hilfe` | `p` | einst-hilfe |
 | `einst-schrift-titel` | `h3` |  |
 | `einst-schrift-hilfe` | `p` | einst-hilfe |
 | `einst-schriftart-etikett` | `span` |  |

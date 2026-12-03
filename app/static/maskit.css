@@ -2020,6 +2020,10 @@ button.tat.einpflegen:hover:not(:disabled) { background: var(--bx-tief); border-
   line-height: 1.5;
 }
 .einst-zeile { display: flex; align-items: flex-end; gap: 0.625rem; flex-wrap: wrap; }
+/* Sprache der Oberflaeche in «Darstellung» (seit 03.12.2026): die Schiene
+   so breit wie ihre Knoepfe, mit Luft zur Farbwahl darueber. */
+.einst-zeile.sprachzeile { margin-top: 0.875rem; }
+.einst-zeile.sprachzeile .sprachgruppe { align-self: flex-start; width: max-content; }
 /* `flex: 1 1 9rem` UND NICHT `flex: 1`. Die Zeile traegt `flex-wrap: wrap`,
  * aber umgebrochen wird erst, wenn die Teile an ihrer GRUNDBREITE nicht mehr
  * nebeneinander passen. Mit `flex: 1` ist die Grundbreite 0 — das Feld

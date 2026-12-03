@@ -210,7 +210,8 @@ const I18N = {
           ["Im Vokabular", "Dasselbe Menü öffnet ein Rechtsklick auf die ID oder den Typ. Das Kreuz am Zeilenende entfernt die Maske."]],
         maskiertDurch: { model: "durch das KI-Modell maskiert", propagation: "maskiert, weil derselbe Wert schon erkannt war", manuell: "von Hand maskiert", checksum: "durch Prüfziffer bestätigt und maskiert", regex: "durch ein Muster maskiert", rule: "durch eine eigene Regel maskiert" },
         maskiertSonst: "maskiert",
-        spracheW: "Sprache",
+        spracheOberflaeche: "Sprache der Oberfläche",
+        spracheOberflaecheH: "Ändert nur die Beschriftungen. Erkannt wird in jeder Sprache.",
         sicherheit: "{} % sicher",
         knopfTipps: {
           "knopf-kopieren-orig": "Originaltext kopieren",
@@ -574,7 +575,8 @@ const I18N = {
           ["Dans le vocabulaire", "Un clic droit sur l’ID ou le type ouvre le même menu. La croix en fin de ligne retire le masque."]],
         maskiertDurch: { model: "masqué par le modèle d’IA", propagation: "masqué, car la même valeur avait déjà été détectée", manuell: "masqué à la main", checksum: "confirmé par chiffre de contrôle et masqué", regex: "masqué par un motif", rule: "masqué par une règle personnelle" },
         maskiertSonst: "masqué",
-        spracheW: "Langue",
+        spracheOberflaeche: "Langue de l’interface",
+        spracheOberflaecheH: "Ne change que les libellés. La reconnaissance fonctionne dans toutes les langues.",
         sicherheit: "sûr à {} %",
         knopfTipps: {
           "knopf-kopieren-orig": "Copier le texte original",
@@ -929,7 +931,8 @@ const I18N = {
           ["Nel vocabolario", "Un clic destro sull’ID o sul tipo apre lo stesso menu. La croce a fine riga toglie la maschera."]],
         maskiertDurch: { model: "mascherato dal modello di IA", propagation: "mascherato perché lo stesso valore era già stato rilevato", manuell: "mascherato a mano", checksum: "confermato da cifra di controllo e mascherato", regex: "mascherato da un modello di testo", rule: "mascherato da una regola personale" },
         maskiertSonst: "mascherato",
-        spracheW: "Lingua",
+        spracheOberflaeche: "Lingua dell’interfaccia",
+        spracheOberflaecheH: "Cambia solo le etichette. Il riconoscimento funziona in ogni lingua.",
         sicherheit: "sicuro al {} %",
         knopfTipps: {
           "knopf-kopieren-orig": "Copia il testo originale",
@@ -1283,7 +1286,8 @@ const I18N = {
           ["In the vocabulary", "Right-clicking the ID or the type opens the same menu. The cross at the end of the row removes the mask."]],
         maskiertDurch: { model: "masked by the AI model", propagation: "masked because the same value was already detected", manuell: "masked by hand", checksum: "confirmed by check digit and masked", regex: "masked by a pattern", rule: "masked by a custom rule" },
         maskiertSonst: "masked",
-        spracheW: "Language",
+        spracheOberflaeche: "Interface language",
+        spracheOberflaecheH: "Changes only the labels. Recognition works in every language.",
         sicherheit: "{}% certain",
         knopfTipps: {
           "knopf-kopieren-orig": "Copy original text",
@@ -3428,7 +3432,8 @@ function zeichneBeschriftung() {
   $("kopieren-prompt-text").textContent = s.spalteKopieren;
   $("einst-titel").textContent = s.einstT;
   $("einst-suche").placeholder = s.suchen;
-  $("sprachwahl").setAttribute("aria-label", s.spracheW);
+  $("einst-sprache-etikett").textContent = s.spracheOberflaeche;
+  $("einst-sprache-hilfe").textContent = s.spracheOberflaecheH;
   $("einst-suche").setAttribute("aria-label", s.suchen);
   // Die Zeichen an den nachgeruesteten Knoepfen. Sie kommen hierher und
   // nicht ins HTML, weil `KNOPFBILDER` die eine Quelle ist. Gesetzt wird
@@ -5063,8 +5068,6 @@ function spracheMarkieren() {
   for (const k of document.querySelectorAll("[data-sprache]")) {
     k.classList.toggle("aktiv", k.dataset.sprache === z.sprache);
   }
-  const wahl = $("sprachwahl");
-  if (wahl) wahl.value = z.sprache;
 }
 
 async function spracheWaehlen(sprache) {
@@ -5912,8 +5915,6 @@ function verbinde() {
   for (const knopf of document.querySelectorAll("[data-sprache]")) {
     knopf.addEventListener("click", () => spracheWaehlen(knopf.dataset.sprache));
   }
-  $("sprachwahl").addEventListener("change",
-                                   (e) => spracheWaehlen(e.target.value));
 
   zeichneDienstmenu();
 

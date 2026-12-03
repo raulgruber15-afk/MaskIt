@@ -2104,7 +2104,7 @@ Die Oberflaechenlogik gegen eine strenge DOM-Attrappe.
 
 - Innenabstand nicht gefunden: Kopfzeile …, Bereich …
 - Kopfzeile haelt rechts …, .bereich-kopf …, das Zahnrad flieht nicht mehr mit «Einklappen»
-- das Zahnrad steht wieder vor den Sprachknoepfen, also nicht aussen
+- die Sprachwahl steht wieder in der Kopfzeile statt in den Einstellungen
 
 ### T-OBERFLAECHE-34: Der Knopf «Vokabular einpflegen» steht links
 
