@@ -88,11 +88,15 @@ jobs:
           retention-days: 7
 
       - name: Modell holen (Pruefsumme aus packs/ch/modell.json)
+        # Das Modell liegt privat (Ruulo/maskit-ch-v72es): Lese-Schluessel als
+        # Repository-Secret HF_TOKEN. Er dient nur dem Holen, nie dem Paket.
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python -c "
           from pathlib import Path
           from core import modell
-          modell.hole(modell.manifest('ch'), Path('runs/ch-v71f'))
+          modell.hole(modell.manifest('ch'), Path('runs/ch-v72es'))
           print('Modell geholt')
           "
 
@@ -165,16 +169,20 @@ jobs:
           pip install -r tools/paket/requirements-paket.txt "onnxruntime==1.23.2" onnx onnxscript
           pip install --no-deps -r requirements-pdf.txt
       - name: Modell holen (Pruefsumme aus packs/ch/modell.json)
+        # Das Modell liegt privat (Ruulo/maskit-ch-v72es): Lese-Schluessel als
+        # Repository-Secret HF_TOKEN. Er dient nur dem Holen, nie dem Paket.
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python -c "
           from pathlib import Path
           from core import modell
-          modell.hole(modell.manifest('ch'), Path('runs/ch-v71f'))
+          modell.hole(modell.manifest('ch'), Path('runs/ch-v72es'))
           "
       - name: Export ONNX FP32
-        run: python tools/build_release.py --checkpoint runs/ch-v71f --out onnx-fp32 --no-trim --no-quantize
+        run: python tools/build_release.py --checkpoint runs/ch-v72es --out onnx-fp32 --no-trim --no-quantize
       - name: Vergleich mit torch (bricht ab, wenn etwas kippt)
-        run: python tools/onnx_vergleich.py --torch runs/ch-v71f --onnx onnx-fp32 --streng
+        run: python tools/onnx_vergleich.py --torch runs/ch-v72es --onnx onnx-fp32 --streng
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: onnx-fp32
@@ -320,11 +328,15 @@ jobs:
         run: choco install innosetup --no-progress -y
 
       - name: Modell holen (Pruefsumme aus packs/ch/modell.json)
+        # Das Modell liegt privat (Ruulo/maskit-ch-v72es): Lese-Schluessel als
+        # Repository-Secret HF_TOKEN. Er dient nur dem Holen, nie dem Paket.
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           python -c "
           from pathlib import Path
           from core import modell
-          modell.hole(modell.manifest('ch'), Path('runs/ch-v71f'))
+          modell.hole(modell.manifest('ch'), Path('runs/ch-v72es'))
           print('Modell geholt')
           "
 

@@ -1948,7 +1948,7 @@ check(not ({"torch", "transformers"} & _pak33),
       f"requirements-macos-intel.txt traegt {sorted({'torch','transformers'} & _pak33)}")
 check(re.search(r"^onnxruntime==1\.23\.2\b", _intel33, re.M) is not None,
       "requirements-macos-intel.txt: onnxruntime nicht fest auf 1.23.2")
-check("onnx_vergleich.py --torch runs/ch-v71f --onnx onnx-fp32 --streng" in _wf33,
+check("onnx_vergleich.py --torch runs/ch-v72es --onnx onnx-fp32 --streng" in _wf33,
       "pakete.yml: ONNX-Export ohne strengen Vergleich mit torch")
 check('"onnxruntime==1.23.2"' in _wf33,
       "pakete.yml: Export prueft nicht mit derselben onnxruntime wie das Paket")

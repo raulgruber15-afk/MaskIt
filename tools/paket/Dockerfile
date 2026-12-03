@@ -90,7 +90,7 @@ WORKDIR /maskit
 
 # Reihenfolge nach Aenderungshaeufigkeit: das Modell zuerst, damit eine
 # Codeaenderung nicht 329 MB neu schichtet.
-COPY --chown=maskit:maskit runs/ch-v71f/ runs/ch-v71f/
+COPY --chown=maskit:maskit runs/ch-v72es/ runs/ch-v72es/
 COPY --chown=maskit:maskit packs/ packs/
 COPY --chown=maskit:maskit core/ core/
 # DREI Dateien aus `tools/`: `app/serve.py` legt `tools/` auf den
@@ -156,7 +156,7 @@ u.urlopen('http://127.0.0.1:4343/api/zustand', timeout=4)" || exit 1
 #
 # `--timeout 300`: ein grosses PDF braucht auf wenigen CPU-Kernen Minuten.
 # Die Vorgabe von 30 s wuerde den Arbeiter mitten im Dokument abschiessen.
-ENV MASKIT_MODELL=runs/ch-v71f
+ENV MASKIT_MODELL=runs/ch-v72es
 # Keine Telemetrie von onnxruntime (Befund 26.10.2026, siehe app/serve.py).
 ENV ORT_DISABLE_TELEMETRY=1
 ENTRYPOINT ["gunicorn"]
