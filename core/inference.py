@@ -22,6 +22,7 @@ und genau hier liegen die Fehler, die man sonst erst im Betrieb sieht.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from typing import Protocol
 
@@ -435,6 +436,27 @@ def _ohne_produktnamen(spannen: list, text: str) -> list:
     return rest
 
 
+# Gaengige Abkuerzungen, die das Modell am Satzende als Organisation las
+# («Canva o. ä.» -> «Canva [ORG_1].», Retest ch-v72es, 03.12.2026). Ein
+# Modellfund, der ganz in so einer Abkuerzung liegt, wird verworfen.
+_ABKUERZUNGEN = re.compile(
+    r"(?<![^\W\d_])(?:"
+    r"o\.\s?[äÄa]\.|u\.\s?[äÄa]\.|u\.\s?a\.|z\.\s?[BbTt]\.|d\.\s?h\.|"
+    r"s\.\s?o\.|s\.\s?u\.|v\.\s?a\.|i\.\s?d\.\s?R\.|u\.\s?U\.|"
+    r"o\.\s?Ä\.|usw\.?|etc\.?|bzw\.?|ggf\.?|evtl\.?|inkl\.?|vgl\.?|"
+    r"ca\.?|sog\.?|resp\.?|u\.\s?s\.\s?w\.|e\.g\.|i\.e\.)"
+    r"(?![^\W\d_])")
+
+
+def _ohne_abkuerzungen(spannen: list, text: str) -> list:
+    """Modellfunde verwerfen, die ganz innerhalb einer Abkuerzung liegen."""
+    bereiche = [(m.start(), m.end()) for m in _ABKUERZUNGEN.finditer(text)]
+    if not bereiche:
+        return spannen
+    return [sp for sp in spannen
+            if not any(a <= sp.start and sp.end <= b for a, b in bereiche)]
+
+
 def filter_text(
     text: str,
     pack,
@@ -463,6 +485,7 @@ def filter_text(
         }
     model_spans = scorer.score(text) if scorer else []
     model_spans = _ohne_produktnamen(model_spans, text)
+    model_spans = _ohne_abkuerzungen(model_spans, text)
     spans, dropped = merge(text, model_spans, pack,
                            scorer_present=bool(scorer), stats=stats,
                            thresholds=thresholds, user_spans=user_spans)

@@ -369,6 +369,18 @@ check(("fille", "FAMILYROLE") in _m7, f"«fille» im Klartext: {_m7}")
 check(("Léa", "GIVENNAME") in _m7, f"der Name verliert: {_m7}")
 print("   OK   GIVENNAME gewinnt, «fille» bleibt FAMILYROLE; gegen STREET weiter ohne Rest (Z4)")
 
+# Abkuerzungen am Satzende las ch-v72es als ORG («Canva o. ä.» -> «Canva
+# [ORG_1].», Retest 03.12.2026). Funde ganz in einer Abkuerzung fallen weg.
+from core.inference import _ohne_abkuerzungen
+_t8 = "mit PowerPoint, Prezi, Canva o. ä."
+_i8 = _t8.index("o. ä")
+check(_ohne_abkuerzungen([Scored("ORG", _i8, _i8 + 4, 1.0)], _t8) == [], "«o. ä.» bleibt ORG")
+_t9 = "z. B. Anna Meier usw."
+_k9 = Scored("FULLNAME", 6, 16, 1.0)
+check(_ohne_abkuerzungen([Scored("ORG", 0, 4, 1.0), _k9], _t9) == [_k9], "«z. B.» oder Name falsch")
+check(len(_ohne_abkuerzungen([Scored("ORG", 0, 4, 1.0)], "Ausw. Anna")) == 1, "«Ausw.» faelschlich als Abkuerzung")
+print("   OK   Abkuerzungen wie «o. ä.», «z. B.», «usw.» werden nicht maskiert")
+
 print()
 if failures:
     print(f"FEHLGESCHLAGEN — {len(failures)}:")
