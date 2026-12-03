@@ -18,10 +18,11 @@ N_EVAL=1000        # je Sprache, aus der Haltezone
 schritt="${1:-}"
 case "$schritt" in
 vorbereiten)
-  pip install -q torch transformers datasets accelerate pyyaml
+  # Software: torch 2.8 (cu128) und transformers 5.25.1; ein blosses
+  # `pip install transformers` hebt torch ohne passendes torchvision an.
   mkdir -p daten messung
-  # Nomenklaturen: raw/ muss gefuellt sein (siehe build.py --fetch).
   python3 tools/hole_esco.py --sprache es
+  # Nomenklaturen: raw/ muss gefuellt sein (siehe build.py --fetch).
   python3 packs/ch/nomenclatures/build.py --build
   python3 packs/ch/nomenclatures/build.py --verify
   # Lehrer und Startmodell: das ausgelieferte ch-v71f, Pruefsummen geprueft.
@@ -53,7 +54,9 @@ vorher|nachher)
 trainieren)
   # Start vom alten Modell; der Lehrer wacht ueber DE/FR/IT/EN, schweigt bei
   # Spanisch (das kennt er nicht) und bei Namen in Protokollkoepfen (wie v71f).
-  python3 train.py --data daten/train.jsonl --eval-data daten/eval.jsonl \
+  # Ohne --eval-data: mit Zwischenmessung hing der Lauf am 02.12.2026 nach
+  # Epoche 1 (torch 2.8, transformers 5.25). Gemessen wird danach mit `nachher`.
+  TOKENIZERS_PARALLELISM=false python3 train.py --data daten/train.jsonl \
     --out "$NEU" --start-von "$ALT" \
     --lehrer "$ALT" --lehrer-gewicht 4 \
     --lehrer-frei protokoll_kopf --lehrer-frei-tags GIVENNAME,FULLNAME \

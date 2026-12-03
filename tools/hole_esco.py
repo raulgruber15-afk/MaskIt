@@ -79,9 +79,11 @@ def main() -> int:
                 f"alternative_{a.sprache}": _labels(
                     t.get("alternativeLabel"), a.sprache),
             }
-        offset += a.seite
+        # Die ESCO-API zaehlt `offset` in SEITEN (offset=1 -> zweite Seite zu
+        # `limit` Treffern), nicht in Datensaetzen (geprueft 02.12.2026).
+        offset += 1
         print(f"  {len(berufe)} Berufe …")
-        if offset >= int(daten.get("total") or 0):
+        if offset * a.seite >= int(daten.get("total") or 0):
             break
 
     if len(berufe) < 1000:
