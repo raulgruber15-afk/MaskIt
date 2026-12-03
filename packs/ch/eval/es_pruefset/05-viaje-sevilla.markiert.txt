@@ -1,0 +1,8 @@
+Información para el viaje de estudios a [[CITY:Sevilla]]
+
+Fechas: del [[DATE:19 de abril]] al [[DATE:24 de abril de 2027]]
+Alojamiento: [[ORG:Hostal Triana]], [[STREET:Calle Pureza]], [[BUILDINGNUM:44]], [[ZIPCODE:41010]] [[CITY:Sevilla]]
+Responsables: [[GIVENNAME:Patrick]] [[FULLNAME:Zürcher]] y [[GIVENNAME:Sofía]] [[FULLNAME:Navarro Gut]]
+Móvil durante el viaje: [[PHONE:+34 655 210 984]]
+
+El precio por alumno es de [[AMOUNT:CHF 690.–]]. Por favor, paguen antes del [[DATE:31 de enero]] en la cuenta [[IBAN:CH93 0076 2011 6238 5295 7]] indicando el nombre del alumno. Los alumnos necesitan un documento de identidad válido; quien no tenga nacionalidad suiza debe traer además el permiso de residencia.

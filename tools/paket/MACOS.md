@@ -196,7 +196,7 @@ python3.13 -m venv .venv
 source .venv/bin/activate
 ```
 
-Das Modell gehört nach `runs/ch-v71f/` und ist nicht im Repository.
+Das Modell gehört nach `runs/ch-v72es/` und ist nicht im Repository.
 
 ---
 
@@ -221,7 +221,7 @@ Dann:
 pyinstaller --noconfirm --windowed --name MaskIt \
   --add-data "app/static:app/static" \
   --add-data "packs:packs" \
-  --add-data "runs/ch-v71f:runs/ch-v71f" \
+  --add-data "runs/ch-v72es:runs/ch-v72es" \
   app/fenster.py
 
 create-dmg --volname "MaskIt" dist/MaskIt.dmg dist/MaskIt.app

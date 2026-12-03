@@ -1,0 +1,12 @@
+De: [[GIVENNAME:Andrea]] [[FULLNAME:Kälin]] <[[EMAIL:andrea.kaelin@ksbeispiel.ch]]>
+Para: [[EMAIL:familie.rossetti@bluewin.ch]]
+Asunto: Recuperación del examen
+
+Buenas tardes, señores [[FULLNAME:Rossetti]]:
+
+Como saben, [[GIVENNAME:Matteo]] faltó al examen escrito del [[DATE:14/11/2026]] porque estaba ingresado en [[HEALTHCARE_ORG:Kinderspital Zürich]]. Podrá recuperarlo el jueves [[DATE:3 de diciembre]] por la tarde. Si necesitan hablar conmigo, estoy disponible en el [[PHONE:044 556 12 87]] los lunes y miércoles.
+
+Que se mejore pronto.
+
+[[GIVENNAME:Andrea]] [[FULLNAME:Kälin]]
+[[JOBTITLE:Profesora de español]]

@@ -169,6 +169,17 @@ SOURCES = [
         note=("Das Download-Portal lieferte am 24.11.2026 keine Inhalte; "
               "abgerufen ueber die API. DE/FR/IT aus ESCO NICHT verwenden."),
     ),
+    Source(
+        key="esco_es",
+        tag="JOBTITLE",
+        title="ESCO-Berufe, nur Spanisch (Europaeische Kommission)",
+        url="https://ec.europa.eu/esco/api (search, type=occupation, language=es)",
+        filename="berufe_esco_es.json",
+        licence=("Beschluss 2011/833/EU; Quellensatz Pflicht, angepasste "
+                 "Fassung als geaendert kennzeichnen"),
+        note=("python3 tools/hole_esco.py --sprache es. CH-ISCO hat kein "
+              "Spanisch, deshalb hier ESCO."),
+    ),
 ]
 
 
@@ -610,6 +621,10 @@ _BEH_BUND = {
     "it": ["Ufficio federale {}", "Segreteria di Stato {}",
            "Dipartimento federale {}"],
     "en": ["Federal Office {}", "Federal Department {}"],
+    # Spanisch (seit 02.12.2026): so nennen spanische Texte Schweizer
+    # Bundesstellen, dazu die spanischen Ministerien.
+    "es": ["Oficina Federal {}", "Departamento Federal {}",
+           "Secretaría de Estado {}", "Ministerio {}"],
 }
 _BEH_SACH = {
     "de": ["für Justiz", "für Polizei", "für Statistik", "für Migration",
@@ -627,6 +642,9 @@ _BEH_SACH = {
            "dell'ambiente", "dell'energia", "dei trasporti"],
     "en": ["of Justice", "of Police", "of Statistics", "of Migration",
            "of Public Health", "of Culture", "of Energy", "of Transport"],
+    "es": ["de Justicia", "de Policía", "de Estadística", "de Migración",
+           "de Salud Pública", "de Educación", "de Cultura", "de Energía",
+           "de Transportes", "de Asuntos Exteriores", "de Trabajo"],
 }
 # Kantonale und kommunale Stellen — hier steckt das eigentliche Personendatum,
 # weil die Stelle klein ist.
@@ -648,6 +666,17 @@ _BEH_AMT = {
            "Dipartimento delle istituzioni", "Dipartimento istituzioni"],
     "en": ["Civil Registry Office", "Debt Enforcement Office",
            "Land Registry", "Tax Administration", "Residents' Registration"],
+    # Spanisch: Stellen, mit denen Schulen und Familien zu tun haben, in
+    # der Schweiz und in Spanien.
+    "es": ["Registro Civil", "Oficina de Extranjería",
+           "Oficina de Empadronamiento", "Ayuntamiento", "Servicio Social",
+           "Servicios Sociales", "Agencia Tributaria", "Seguridad Social",
+           "Consulado General de España", "Embajada de España",
+           "Consejería de Educación", "Dirección General de Educación",
+           "Servicio Público de Empleo", "Juzgado de Primera Instancia",
+           "Autoridad de Protección de Menores y Adultos",
+           "Departamento de Educación", "Oficina de Orientación Profesional",
+           "Servicio Psicológico Escolar", "Secretaría del Instituto"],
 }
 # Nur die AMTLICHEN Doppelformen. «Kanton Bern» allein ist Kontext, kein
 # Organisationsname — dieselbe Ueberlegung, mit der `ORG_BEHOERDE_KANTON`
@@ -659,6 +688,7 @@ _BEH_KANTON = {
     "fr": ["République et Canton de {}"],
     "it": ["Repubblica e Cantone {}"],
     "en": [],
+    "es": ["República y Cantón de {}", "Junta de {}", "Gobierno de {}"],
 }
 # Kantonsnamen sind NICHT dieselbe Liste wie Ortsnamen: «Repubblica e Cantone
 # Ticino» — Ticino ist kein Ort im Ortschaftenverzeichnis.
@@ -669,6 +699,8 @@ _BEH_KANTONSNAMEN = {
            "Berne"],
     "it": ["Ticino", "Grigioni", "Vallese", "Berna"],
     "en": ["Bern", "Zurich", "Ticino", "Valais", "Geneva"],
+    "es": ["Ginebra", "Zúrich", "Berna", "Tesino", "Andalucía", "Galicia",
+           "Castilla y León", "Aragón", "Extremadura", "Canarias"],
 }
 
 
@@ -676,7 +708,7 @@ def build_behoerden() -> tuple[str, list[str], dict]:
     # Format ORG|lang|name. Ohne Sprachtrennung stuende «Land Registry Bern»
     # in einem italienischen Dokument.
     namen: list[str] = []
-    for sprache in ("de", "fr", "it", "en"):
+    for sprache in ("de", "fr", "it", "en", "es"):
         eintraege: list[str] = []
         for muster in _BEH_BUND[sprache]:
             for sach in _BEH_SACH[sprache]:
@@ -728,7 +760,7 @@ def build_behoerden() -> tuple[str, list[str], dict]:
 # an die Variante ohne Zusatz und 30 % an das Original.
 
 _BERUF_NACHNAME_AB = 10
-_BERUF_SPRACHEN = ("de", "fr", "it", "en")
+_BERUF_SPRACHEN = ("de", "fr", "it", "en", "es")
 _BERUF_ZUSATZ = re.compile(
     r"\s*(\(.*?\)|,.*$|\b(EFZ|EBA|BP|HFP|HF|FH|CFC|AFP|AFC|BF|DF|ES|SSS|"
     r"LL\.M\.?|MAS|CAS|DAS)\b|eidg\.|dipl\.|diplômée?|diplomat[oa]|"
@@ -758,6 +790,12 @@ _FUNKTION_EINHEIT = {
     "en": (["Head of {}", "Deputy Head of {}"],
            ["Legal", "HR", "Finance", "IT", "Communications",
             "Customer Service", "Procurement", "Logistics", "Compliance"]),
+    "es": (["Jefe {}", "Jefa {}", "Responsable {}", "Coordinador {}",
+            "Coordinadora {}"],
+           ["del departamento de español", "del departamento de idiomas",
+            "de estudios", "del servicio jurídico", "de recursos humanos",
+            "de finanzas", "de informática", "de comunicación",
+            "de atención al cliente", "de logística", "de compras"]),
 }
 _FUNKTION_FEST = {
     "de": ["Amtschef", "Amtschefin", "stv. Amtschef", "stv. Amtschefin",
@@ -792,6 +830,21 @@ _FUNKTION_FEST = {
            "Team Lead", "Administrative Assistant", "Case Officer",
            "Director", "Managing Director", "Deputy Director",
            "Scrum Master", "Application Manager"],
+    # Schule zuerst: das ist der Einsatz (Spanischunterricht).
+    "es": ["profesor de español", "profesora de español", "profesor",
+           "profesora", "maestro", "maestra", "tutor", "tutora",
+           "director", "directora", "subdirector", "subdirectora",
+           "jefe de estudios", "jefa de estudios", "orientador",
+           "orientadora", "rector", "rectora", "prorrector", "prorrectora",
+           "secretario", "secretaria", "conserje", "bibliotecaria",
+           "trabajadora social", "psicóloga escolar", "auxiliar de conversación",
+           "lector de español", "lectora de español", "coordinadora del intercambio",
+           "profesor de prácticas", "estudiante en prácticas",
+           "jefe de proyecto", "jefa de proyecto", "director general",
+           "directora general", "administrativo", "administrativa",
+           "abogado", "abogada", "médico", "médica", "enfermero", "enfermera",
+           "ingeniero", "ingeniera", "camarero", "camarera", "cocinero",
+           "cocinera", "dependiente", "dependienta", "Product Owner"],
 }
 
 
@@ -857,6 +910,19 @@ def build_berufe() -> tuple[str, list[dict], dict] | None:
                 if form.strip():
                     mit_zusatz(sprache, form, 30 if umfrage else 10)
 
+    # Spanisch (seit 02.12.2026): CH-ISCO kennt kein Spanisch, ESCO schon.
+    # Dieselbe Abfrage wie fuer Englisch, Felder `preferred_es` und
+    # `alternative_es` (tools/hole_esco.py).
+    esco_es = RAW / "berufe_esco_es.json"
+    if esco_es.exists():
+        for o in json.loads(esco_es.read_text(encoding="utf-8"))["occupations"]:
+            formen = [o.get("preferred_es")] + list(o.get("alternative_es") or [])
+            for form in formen:
+                if form:
+                    # ESCO schreibt Doppelformen «profesor/profesora»: trennen.
+                    for teil in form.split("/"):
+                        mit_zusatz("es", teil.strip(), 10)
+
     esco = RAW / "berufe_esco_en.json"
     if esco.exists():
         for o in json.loads(esco.read_text(encoding="utf-8"))["occupations"]:
@@ -895,7 +961,8 @@ def build_berufe() -> tuple[str, list[dict], dict] | None:
                           "weight": traeger})
     quelle = ("BFS, CH-ISCO-19 mit Berufsverzeichnis v1.2.4"
               + ("; ESCO (Europaeische Kommission), nur en" if esco.exists()
-                 else ""))
+                 else "")
+              + ("; ESCO es" if esco_es.exists() else ""))
     return "berufe", eintraege, {
         "source": quelle,
         "tag": "JOBTITLE",
@@ -1042,6 +1109,26 @@ _FAM_ANDERE = {
         "adopted child", "godfather", "godmother", "godson", "goddaughter",
         "twin brother", "twin sister", "mum", "mom", "dad", "grandma",
         "grandpa", "guardian", "legal guardian"],
+    # Spanisch (seit 02.12.2026): NUR EINZAHL. Im Spanischen steht vor der
+    # Rolle fast immer «mi», «su», «tu» oder ein Artikel; mit einer Mehrzahl
+    # aus dem Slot entstuende «mi padres». Mehrzahlformen («mis padres»,
+    # «los abuelos») setzen die Vorlagen als festen Wert {FAMILYROLE=padres}.
+    "es": [
+        "padre", "madre", "hijo", "hija", "hermano", "hermana",
+        "hermanastro", "hermanastra", "medio hermano", "media hermana",
+        "abuelo", "abuela", "bisabuelo", "bisabuela", "nieto", "nieta",
+        "bisnieto", "bisnieta", "tío", "tía", "sobrino", "sobrina",
+        "primo", "prima", "suegro", "suegra", "yerno", "nuera", "cuñado",
+        "cuñada", "marido", "esposo", "esposa", "mujer", "cónyuge",
+        "pareja", "compañero", "compañera", "novio", "novia", "prometido",
+        "prometida", "viudo", "viuda", "exmarido", "exmujer", "expareja",
+        "padrastro", "madrastra", "hijastro", "hijastra", "padre adoptivo",
+        "madre adoptiva", "hijo adoptivo", "hija adoptiva",
+        "padre de acogida", "madre de acogida", "padrino", "madrina",
+        "ahijado", "ahijada", "gemelo", "gemela", "mellizo", "melliza",
+        "papá", "mamá", "abuelito", "abuelita", "tutor legal",
+        "tutora legal", "curador", "curadora", "padre biológico",
+        "madre biológica"],
 }
 _FAM_ANDERE_HAEUFIG = {
     "fr": {"père", "mère", "parents", "fils", "fille", "enfant", "enfants",
@@ -1050,6 +1137,8 @@ _FAM_ANDERE_HAEUFIG = {
            "marito", "moglie", "fratello", "sorella"},
     "en": {"father", "mother", "parents", "son", "daughter", "child",
            "children", "husband", "wife", "brother", "sister"},
+    "es": {"padre", "madre", "hijo", "hija", "hermano", "hermana",
+           "abuelo", "abuela", "marido", "esposa", "mamá", "papá"},
 }
 
 
@@ -1114,6 +1203,10 @@ _MERKMALE: dict[str, dict[str, list[str]]] = {
                "separato giudizialmente"],
         "en": ["single", "married", "widowed", "divorced",
                "in a registered partnership", "dissolved partnership"],
+        "es": ["soltero", "soltera", "casado", "casada", "viudo", "viuda",
+               "divorciado", "divorciada", "pareja de hecho registrada",
+               "unión registrada disuelta", "separado judicialmente",
+               "separada judicialmente"],
     },
     # 33 Geschlecht
     "SEX": {
@@ -1121,6 +1214,7 @@ _MERKMALE: dict[str, dict[str, list[str]]] = {
         "fr": ["masculin", "féminin", "m", "f"],
         "it": ["maschile", "femminile", "m", "f"],
         "en": ["male", "female", "m", "f"],
+        "es": ["masculino", "femenino", "hombre", "mujer", "varón", "H", "M"],
     },
     # 71 Konfessionszugehoerigkeit — die amtlichen Bezeichnungen.
     "RELIGION": {
@@ -1140,6 +1234,11 @@ _MERKMALE: dict[str, dict[str, list[str]]] = {
                "senza confessione"],
         "en": ["Protestant Reformed", "Roman Catholic", "Christian Catholic",
                "Jewish community", "no religious affiliation"],
+        "es": ["evangélica reformada", "Iglesia evangélica reformada",
+               "protestante", "católica romana", "católico",
+               "Iglesia católica romana", "católica cristiana",
+               "comunidad israelita", "musulmana", "musulmán", "ortodoxa",
+               "sin confesión", "sin religión", "aconfesional"],
     },
     # 52 Meldeverhaeltnis
     "RESIDENCE_STATUS": {
@@ -1152,6 +1251,9 @@ _MERKMALE: dict[str, dict[str, list[str]]] = {
                "domicilio secondario", "residenza principale"],
         "en": ["permanent residence", "temporary residence",
                "main residence", "secondary residence"],
+        "es": ["residencia permanente", "residencia temporal",
+               "domicilio principal", "domicilio secundario",
+               "establecimiento", "estancia"],
     },
     # 72 Stimm- und Wahlrecht
     "VOTING_RIGHTS": {
@@ -1167,6 +1269,8 @@ _MERKMALE: dict[str, dict[str, list[str]]] = {
                "diritto di voto ed eleggibilità", "eleggibilità",
                "diritto di voto a livello federale"],
         "en": ["entitled to vote", "not entitled to vote", "eligibility"],
+        "es": ["con derecho a voto", "sin derecho a voto",
+               "derecho de sufragio activo y pasivo", "elegible"],
     },
     # 41 Staatsangehoerigkeiten, je Sprache — «Cittadinanza: portugiesisch»
     # waere eine Sprachmischung.
@@ -1195,6 +1299,15 @@ _MERKMALE: dict[str, dict[str, list[str]]] = {
                "Austria", "Sri Lanka", "Brazil", "Eritrea", "Poland",
                "United Kingdom", "Bosnia and Herzegovina",
                "Swiss", "German", "Italian", "Portuguese"],
+        "es": ["Suiza", "Alemania", "Italia", "Portugal", "Francia",
+               "Kosovo", "España", "Turquía", "Macedonia del Norte",
+               "Serbia", "Austria", "Sri Lanka", "Brasil", "Eritrea",
+               "Polonia", "Reino Unido", "Bosnia y Herzegovina", "Argentina",
+               "México", "Colombia", "Perú", "Chile", "Ecuador", "Venezuela",
+               "Bolivia", "República Dominicana", "suiza", "suizo",
+               "española", "español", "italiana", "portuguesa", "alemana",
+               "colombiana", "argentino", "mexicana", "peruano",
+               "ecuatoriana", "chilena"],
     },
     # 43 Auslaenderkategorie — die Ausweisarten im Klartext.
     "PERMIT_TYPE": {
@@ -1210,6 +1323,10 @@ _MERKMALE: dict[str, dict[str, list[str]]] = {
                "permesso G", "permesso F", "permesso N", "permesso S",
                "permesso di dimora B", "permesso di domicilio C"],
         "en": ["permit B", "permit C", "permit L", "permit G", "permit F"],
+        "es": ["permiso B", "permiso C", "permiso Ci", "permiso L",
+               "permiso G", "permiso F", "permiso N", "permiso S",
+               "permiso de residencia B", "permiso de establecimiento C",
+               "permiso fronterizo G"],
     },
 }
 

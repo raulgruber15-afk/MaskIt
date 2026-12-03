@@ -1,0 +1,8 @@
+Hola [[GIVENNAME:Nerea]]:
+
+Ya tengo el billete. Llego a [[CITY:Bilbao]] el [[DATE:2 de marzo]] con el vuelo de las [[TIME:18:40]]. Mi [[JOBTITLE:profe]] dice que vamos a estar en tu instituto, [[ORG:IES Txorierri]], casi todos los días, y que después hay una excursión a [[CITY:San Sebastián]].
+
+Mi [[FAMILYROLE:madre]] quiere saber si tu familia necesita algo de Suiza (¿chocolate? 😄). Su número es [[PHONE:+41 79 381 22 50]] por si quiere hablar con tu [[FAMILYROLE:madre]].
+
+¡Nos vemos pronto!
+[[GIVENNAME:Selina]]

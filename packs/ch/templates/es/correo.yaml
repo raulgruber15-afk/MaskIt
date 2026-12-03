@@ -1,0 +1,179 @@
+# Vorlagen ES — Mailkopf, Mailkette, Outlook-Verlauf (seit 02.12.2026).
+# Gegenstueck zu de/mailkopf.yaml, de/mailkette.yaml, de/outlook_verlauf.yaml.
+# Spanische Outlook- und Gmail-Kopfzeilen: «De», «Enviado», «Para», «CC»,
+# «Asunto»; Gmail: «El ... escribió:». Alle Werte synthetisch.
+
+templates:
+  - id: es_mailkopf_outlook
+    doc_type: Mailkopf
+    text: |
+      De: {FULLNAME}, {GIVENNAME} <{EMAIL}>
+      Enviado el: {DATE} {TIME}
+      Para: {FULLNAME}, {GIVENNAME} <{EMAIL}>; {FULLNAME}, {GIVENNAME} <{EMAIL}>
+      CC: {EMAIL}
+      Asunto: {CASE_ID} – Solicitud de documentación
+
+      Buenos días:
+
+      Adjunto la documentación pendiente del expediente {CASE_ID}. Les
+      ruego que la revisen {~deadline}.
+
+      Saludos cordiales
+      {GIVENNAME} {FULLNAME}
+      {JOBTITLE}
+      {ORG}
+      {@address}
+      Tel. {PHONE}
+
+  - id: es_mailkopf_gmail
+    doc_type: Mailkopf
+    text: |
+      ---------- Mensaje reenviado ---------
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Date: {DATE}, {TIME}
+      Subject: Factura de la academia
+      To: <{EMAIL}>
+
+      Hola {GIVENNAME},
+
+      te reenvío la factura del curso intensivo. Se cobra {~amount}; el
+      resto lo pagamos con tarjeta {CREDITCARD}.
+
+      Besos,
+      {GIVENNAME}
+
+  - id: es_mailkopf_firma
+    doc_type: Mailkopf
+    text: |
+      Asunto: Confirmación de matrícula
+      De: {EMAIL}
+      Para: {GIVENNAME} {FULLNAME} <{EMAIL}>
+
+      Estimado/a {GIVENNAME} {FULLNAME}:
+
+      Le confirmamos su matrícula en el curso {~schulklasse} que empieza el
+      {DATE}. Su número de alumno es {CASE_ID} y su usuario para la
+      plataforma es {USERNAME}.
+
+      --
+      {GIVENNAME} {FULLNAME} | {JOBTITLE}
+      {ORG} | {@address}
+      {PHONE} | {URL}
+
+  - id: es_mailkette_reenvio
+    doc_type: Mailkette
+    text: |
+      Asunto: RV: Pago pendiente {CASE_ID}
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Fecha: {DATE} {TIME}
+      Para: {EMAIL}
+
+      Hola {GIVENNAME}:
+
+      Te reenvío el mensaje de {GIVENNAME} {FULLNAME}. ¿Puedes comprobar si
+      el pago llegó a la cuenta {IBAN}? Según {~personenwort}, faltan
+      {AMOUNT}.
+
+      Gracias,
+      {GIVENNAME}
+
+      ---------- Mensaje reenviado ----------
+      De: {FULLNAME} {GIVENNAME} <{EMAIL}>
+      Fecha: {DATE}
+      Asunto: Pago pendiente {CASE_ID}
+
+      Buenas tardes: ya hice la transferencia el {DATE}. Referencia
+      {QR_REFERENCE}.
+
+  - id: es_mailkette_interna
+    doc_type: Mailkette
+    text: |
+      Asunto: RE: RE: Sustitución del {DATE}
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Para: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      CC: {EMAIL}
+
+      Perfecto, entonces doy yo la clase de las {TIME}.
+      {GIVENNAME}
+
+      El {DATE}, a las {TIME}, {GIVENNAME} {FULLNAME} <{EMAIL}> escribió:
+      > ¿Alguien puede sustituir a {GIVENNAME} {FULLNAME}? Está de baja
+      > por enfermedad hasta el {DATE}. Su {FAMILYROLE} nos ha llamado esta
+      > mañana.
+      >
+      > {GIVENNAME} {FULLNAME}, {JOBTITLE}
+
+      > PD: el examen de {~schulklasse} se aplaza {~deadline}.
+
+  - id: es_mailkette_reclamacion
+    doc_type: Mailkette
+    text: |
+      Asunto: RE: Reclamación pedido {CASE_ID}
+      De: Atención al cliente <{EMAIL}>
+      Para: {GIVENNAME} {FULLNAME} <{EMAIL}>
+
+      Estimado señor {FULLNAME}:
+
+      Lamentamos las molestias. Hemos registrado su reclamación y le
+      llamaremos al {PHONE} {~deadline}.
+
+      Atentamente,
+      {GIVENNAME} {FULLNAME}
+      {ORG}
+
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Enviado: {DATE} {TIME}
+      Asunto: Reclamación pedido {CASE_ID}
+
+      El paquete enviado a {@address} llegó roto. Adjunto fotos.
+      {@person}
+
+  - id: es_outlook_verlauf_largo
+    doc_type: Outlook-Verlauf
+    text: |
+      De: {GIVENNAME} {FULLNAME}
+      Enviado: {DATE} {TIME}
+      Para: {FULLNAME} {GIVENNAME}; {FULLNAME} {GIVENNAME}
+      Asunto: RE: Proyecto {EINHEIT}
+
+      Hola a todos:
+
+      Recapitulo: {GIVENNAME} se encarga de {~fachwort}, {GIVENNAME}
+      revisa {~fachwort} y yo hablo con {ORG}. Próxima reunión el {DATE}.
+
+      {GIVENNAME}
+
+      De: {FULLNAME} {GIVENNAME}
+      Enviado: {DATE} {TIME}
+      Para: {GIVENNAME} {FULLNAME}
+      CC: {FULLNAME} {GIVENNAME}
+      Asunto: RE: Proyecto {EINHEIT}
+
+      Yo no puedo el jueves, tengo cita en {HEALTHCARE_ORG}.
+
+      De: {GIVENNAME} {FULLNAME}
+      Enviado: {DATE} {TIME}
+      Asunto: Proyecto {EINHEIT}
+
+      ¿Nos vemos el {DATE} a las {TIME} en la sala {~systemkuerzel}?
+
+  - id: es_outlook_verlauf_cita
+    doc_type: Outlook-Verlauf
+    text: |
+      De: {FULLNAME}, {GIVENNAME} ({ORG}) <{EMAIL}>
+      Enviado: {DATE} {TIME}
+      Para: {FULLNAME}, {GIVENNAME} <{EMAIL}>
+      Asunto: Cita para el {DATE}
+
+      Buenas tardes, señora {FULLNAME}:
+
+      Le confirmo la cita del {DATE} a las {TIME} con la {JOBTITLE}
+      {GIVENNAME} {FULLNAME}. Traiga por favor su documento de identidad
+      ({IDDOC}) y la tarjeta sanitaria.
+
+      Un saludo,
+      {GIVENNAME} {FULLNAME}
+      {JOBTITLE} | {ORG}
+      {@contact}
+
+      Recuerde que la cita se puede anular {~deadline}.

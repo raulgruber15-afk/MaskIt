@@ -35,6 +35,14 @@ macros:
       - parts: [STREET, " ", BUILDINGNUM, "\n", ZIPCODE, " ", CITY]
       - parts: [STREET, " ", BUILDINGNUM]
       - parts: [ZIPCODE, " ", CITY]
+      # Spanisch: Komma zwischen Strasse und Nummer, Postleitzahl vor dem Ort
+      # («Calle Mayor, 12, 3.º B, 28013 Madrid»). Gilt auch fuer Schweizer
+      # Adressen in spanischen Texten nicht als falsch: Lernende schreiben so.
+      - parts: [STREET, ", ", BUILDINGNUM, ", ", ZIPCODE, " ", CITY]
+        lang: es
+        weight: 2
+      - parts: [STREET, ", ", BUILDINGNUM, "\n", ZIPCODE, " ", CITY]
+        lang: es
 
   # PLZ und Ort GEKOPPELT, ohne die Strassenzeile — fuer den zweizeiligen
   # Briefkopf, in dem Strasse und Ort auf getrennten Zeilen stehen.
@@ -81,6 +89,10 @@ macros:
       - parts: [GIVENNAME, " ", FULLNAME, ", born on ", DATE]
         lang: en
         weight: 2
+      - parts: [GIVENNAME, " ", FULLNAME, ", nacido el ", DATE]
+        lang: es
+      - parts: [GIVENNAME, " ", FULLNAME, ", nacida el ", DATE]
+        lang: es
 
   # Formularfeld «Name, Vorname». Bewusst NICHT als Variante von @person:
   # in Fliesstext erzeugt «Bolli, Marco, wohnhaft …» eine Kommakette, die
@@ -108,5 +120,9 @@ macros:
         lang: it
       - parts: ["phone ", PHONE, ", ", EMAIL]
         lang: en
+      - parts: ["teléfono ", PHONE, ", ", EMAIL]
+        lang: es
+      - parts: ["tel. ", PHONE, ", correo electrónico ", EMAIL]
+        lang: es
       - parts: [PHONE]
       - parts: [EMAIL]

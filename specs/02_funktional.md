@@ -332,6 +332,18 @@ T-INJECTOR-10, T-ALIGNMENT-7.
 
 Prüfung: T-RAUSCHEN-1, T-RAUSCHEN-4, T-RAUSCHEN-5, T-RAUSCHEN-7.
 
+### FA-071a Spanisch im Trainingsset
+
+Seit 02.12.2026 erzeugt der Injektor auch spanische Beispiele für den
+Spanischunterricht an Schweizer Schulen (`templates/es/`,
+`generators/spanisch.py`). Die Werte sind gemischt, Schweizer und
+spanische/lateinamerikanische; spanische Kennungen tragen gültige
+Prüfziffern; Datum und Decoys sind spanisch. Ein eigenes Prüfset mit
+erfundenen Schultexten misst über die Vorlagen hinaus (siehe
+[08_synthese_training.md](08_synthese_training.md)). Prüfung:
+T-SPANISCH-1, T-SPANISCH-2, T-SPANISCH-3, T-SPANISCH-4, T-SPANISCH-5,
+T-SPANISCH-6.
+
 ### FA-072 Auswertung
 
 Leckrate gewichtet, Klassen getrennt, je Dokument. Prüfung: T-EVALUATE-2,

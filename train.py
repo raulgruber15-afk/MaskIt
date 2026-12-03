@@ -112,14 +112,15 @@ def _lehrer_trainer(Trainer, torch):
             self._lehrer_ort = None
 
         def compute_loss(self, model, inputs, return_outputs=False, **kw):
-            # 1 = fuer dieses Beispiel keine Distillation (--lehrer-frei).
+            # 1 = fuer dieses Beispiel keine Distillation (--lehrer-frei),
+            # 2 = das GANZE Beispiel ohne Lehrer (--lehrer-frei-sprachen).
             frei = inputs.pop("lehrer_frei", None)
             # Laut abbrechen statt still mit Lehrer ueberall weiterlernen.
             if self.frei_erwartet and model.training and frei is None:
                 raise SystemExit("ABBRUCH: --lehrer-frei gesetzt, aber das Feld "
                                  "lehrer_frei kommt im Training nicht an")
             if frei is not None and model.training:
-                self.frei_gesehen += int(frei.sum())
+                self.frei_gesehen += int((frei > 0).sum())
             out = model(**inputs)
             verlust = out.loss
             if self._lehrer_ort != out.logits.device:
@@ -134,13 +135,17 @@ def _lehrer_trainer(Trainer, torch):
                           reduction="none").sum(-1)
             maske = inputs["attention_mask"].float()
             if frei is not None:
-                f = frei.float().to(maske.device).unsqueeze(-1).expand_as(maske)
+                frei = frei.to(maske.device)
+                f = (frei == 1).float().unsqueeze(-1).expand_as(maske)
                 if self.frei_labels is not None:
                     # Nur die Token, deren Gold eines der genannten Tags ist
                     # (ch-v71d: ganz frei faerbte auf andere Dokumente ab).
                     ids = torch.tensor(self.frei_labels, device=maske.device)
                     f = f * torch.isin(inputs["labels"].to(maske.device), ids).float()
-                maske = maske * (1 - f)
+                # Eine neue Sprache: der Lehrer hat sie nie gesehen, seine
+                # Ausgabe dort ist kein Verhalten, das zu bewahren waere.
+                ganz = (frei == 2).float().unsqueeze(-1).expand_as(maske)
+                maske = maske * (1 - torch.clamp(f + ganz, max=1))
             kl = (kl * maske).sum() / maske.sum().clamp(min=1)
             verlust = verlust + self.gewicht * kl
             return (verlust, out) if return_outputs else verlust
@@ -253,6 +258,12 @@ def main() -> int:
                     help="Vorlagenkennungen mit diesem Stueck ohne Lehrer")
     ap.add_argument("--lehrer-frei-tags", default=None, metavar="TAGS",
                     help="nur Token dieser Tags (z. B. GIVENNAME,FULLNAME) ohne Lehrer")
+    # Seit 02.12.2026 (Spanisch): Beispiele dieser Sprachen ganz ohne Lehrer.
+    # Der alte Lehrer kennt Spanisch nicht; hielte er das neue Modell dort
+    # fest, lernte es Spanisch gegen seinen Widerstand. In allen anderen
+    # Sprachen wacht er weiter, damit DE/FR/IT/EN nichts verlieren.
+    ap.add_argument("--lehrer-frei-sprachen", default=None, metavar="SPRACHEN",
+                    help="z. B. es: Beispiele dieser Sprachen ganz ohne Lehrer")
     ap.add_argument("--nur-kopf", action="store_true",
                     help="nur die neuen Zeilen des Ausgabekopfs trainieren")
     ap.add_argument("--dry-run", action="store_true",
@@ -323,9 +334,17 @@ def main() -> int:
             }
 
     frei = None
-    if args.lehrer_frei:
-        frei = [int(args.lehrer_frei in str(r.get("template", ""))) for r in rows]
+    if args.lehrer_frei or args.lehrer_frei_sprachen:
+        frei = [int(bool(args.lehrer_frei)
+                    and args.lehrer_frei in str(r.get("template", "")))
+                for r in rows]
         print(f"Lehrer frei: {sum(frei)} Beispiele mit '{args.lehrer_frei}'")
+    if args.lehrer_frei_sprachen:
+        sprachen = set(args.lehrer_frei_sprachen.split(","))
+        frei = [2 if r.get("lang") in sprachen else f
+                for r, f in zip(rows, frei)]
+        print(f"Lehrer frei (ganz): {sum(1 for f in frei if f == 2)} "
+              f"Beispiele in {sorted(sprachen)}")
     train_ds = TokenDataset(enc, lab, keep, frei)
 
     eval_ds = None
@@ -421,7 +440,8 @@ def main() -> int:
                              "Praefix des heutigen Vertrags")
         extra = {"lehrer": lehrer, "n_alt": n_alt,
                  "gewicht": args.lehrer_gewicht,
-                 "frei_erwartet": bool(args.lehrer_frei),
+                 "frei_erwartet": bool(args.lehrer_frei
+                                       or args.lehrer_frei_sprachen),
                  "frei_labels": ([i for i, l in enumerate(labels) if l != "O"
                                   and l.split("-", 1)[1] in args.lehrer_frei_tags.split(",")]
                                  if args.lehrer_frei_tags else None)}

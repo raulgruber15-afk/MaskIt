@@ -24,6 +24,7 @@ SUITE = [
     ("Klartext-Vorlieben", "tests/test_vorlieben.py"),
     ("dist frisch",     "tests/test_dist_frisch.py"),
     ("Rauschen+Zone",   "tests/test_rauschen.py"),
+    ("Spanisch",        "tests/test_spanisch.py"),
     ("Vertrag gefroren", "tests/test_labelvertrag_eingefroren.py"),
     ("Vertrauen",       "tests/test_vertrauen.py"),
     ("DOCX",            "tests/test_dokumente_docx.py"),

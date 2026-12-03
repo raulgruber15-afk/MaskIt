@@ -1,0 +1,275 @@
+# Vorlagen ES — Schultexte der Lernenden (seit 02.12.2026).
+#
+# Einsatz: Spanischunterricht an einer Schweizer Schule. Lernende schreiben
+# ueber sich, ihre Familie, Ferien, Austausch und Zukunft. Darin stehen die
+# Personendaten, die vor dem Hochladen in ein Sprachmodell weg muessen:
+# Namen, Alter, Wohnort, Schule, Familie, Herkunft, Glaube.
+#
+# Familienrollen nach «mi», «su», «tu» stehen als freier Slot (die Liste ist
+# Einzahl). Mehrzahl als fester Wert: {FAMILYROLE=padres}.
+# Alle Werte synthetisch, von Hand geschrieben und gegengelesen.
+
+templates:
+  - id: es_schule_presentacion
+    doc_type: Aufsatz
+    text: |
+      Me presento
+
+      Hola, me llamo {GIVENNAME} {FULLNAME} y tengo {AGE} años. Vivo en
+      {CITY} con mis {FAMILYROLE=padres} y mi {FAMILYROLE}. Mi {FAMILYROLE}
+      se llama {GIVENNAME} y trabaja como {JOBTITLE}. Mi {FAMILYROLE} es de
+      {CITY} y habla tres idiomas.
+
+      Estudio en {ORG}, en la clase {~schulklasse}. Mi asignatura favorita es
+      la historia, pero también me gusta {~fachwort}. Mi mejor amiga se llama
+      {GIVENNAME} y vive cerca de mi casa.
+
+      En mi tiempo libre juego al fútbol en el club {ORG}. Los fines de
+      semana visito a mi {FAMILYROLE} en {CITY}.
+
+  - id: es_schule_mi_familia
+    doc_type: Aufsatz
+    text: |
+      Mi familia
+
+      Mi familia es bastante grande. Mi {FAMILYROLE} se llama {GIVENNAME},
+      tiene {AGE} años y es {JOBTITLE}. Mi {FAMILYROLE}, {GIVENNAME}, es
+      {JOBTITLE} en {ORG}. Tengo un {FAMILYROLE=hermano} que se llama
+      {GIVENNAME} y una {FAMILYROLE=hermana}, {GIVENNAME}, que tiene {AGE}
+      años.
+
+      Mis {FAMILYROLE=abuelos} viven en {CITY}. Mi {FAMILYROLE} nació en
+      {CITY} y llegó a Suiza hace veinte años. Somos {RELIGION} y en Navidad
+      vamos todos juntos a casa de mi {FAMILYROLE}.
+
+      {GIVENNAME} {FULLNAME}, {DATE}
+
+      (Redacción para {~schulklasse}, tema: {~verwandt})
+
+  - id: es_schule_vacaciones
+    doc_type: Aufsatz
+    text: |
+      Mis últimas vacaciones
+
+      El verano pasado fui con mi {FAMILYROLE} y mi {FAMILYROLE} a {CITY}.
+      Nos alojamos en {ORG}, en la {STREET}. El primer día conocimos a
+      {GIVENNAME}, una chica de {AGE} años que vive allí con su {FAMILYROLE}.
+
+      Visitamos el centro histórico y comimos paella en un restaurante.
+      El {DATE} hicimos una excursión a {CITY}. Lo peor fue que mi
+      {FAMILYROLE} perdió el pasaporte y tuvimos que ir a {ORG}.
+
+      Ahora escribo a {GIVENNAME} por WhatsApp; su número es {PHONE}.
+
+      Lo mejor fue practicar {~fachwort} con la gente de allí.
+
+  - id: es_schule_intercambio_relato
+    doc_type: Aufsatz
+    text: |
+      Mi intercambio en España
+
+      Del {DATE} al {DATE} participé en el intercambio con {ORG} de
+      {CITY}. Viví con la familia {FULLNAME} en la {@address}. Mi
+      compañera de intercambio, {GIVENNAME} {FULLNAME}, tiene {AGE} años y
+      quiere ser {JOBTITLE}.
+
+      Su {FAMILYROLE}, {GIVENNAME}, trabaja como {JOBTITLE} y su
+      {FAMILYROLE} es {JOBTITLE}. Me trataron como a una hija. Lo más
+      difícil fue {~fachwort}, pero aprendí mucho.
+
+      En marzo {GIVENNAME} viene a {CITY} y vivirá en nuestra casa.
+
+  - id: es_schule_futuro
+    doc_type: Aufsatz
+    text: |
+      Mis planes para el futuro
+
+      Me llamo {GIVENNAME} {FULLNAME}, nací el {DATE} en {CITY} y soy de
+      nacionalidad {NATIONALITY}. Después de la Matura quiero estudiar en
+      {ORG}. Mi sueño es trabajar como {JOBTITLE}, como mi {FAMILYROLE}.
+
+      Antes quiero hacer un año sabático en {CITY}. Allí vive mi
+      {FAMILYROLE}, {GIVENNAME} {FULLNAME}, que tiene una tienda en la
+      {STREET}. Según {~personenwort}, es importante aprender bien
+      {~fachwort} antes de ir.
+
+  - id: es_schule_retrato
+    doc_type: Aufsatz
+    text: |
+      Retrato de una persona importante
+
+      La persona más importante para mí es mi {FAMILYROLE}, {GIVENNAME}
+      {FULLNAME}. Tiene {AGE} años y vive en {CITY}. Antes trabajaba como
+      {JOBTITLE} en {ORG}, pero ahora ya no trabaja.
+
+      Es {RELIGION} y va a misa todos los domingos. Cuando era pequeña, me
+      enseñó a cocinar. Su casa está en la {@address} y siempre huele a
+      tortilla.
+
+      Gracias a ella entiendo por fin {~fachwort}.
+
+  - id: es_schule_diario
+    doc_type: Tagebuch
+    text: |
+      Querido diario:
+
+      Hoy, {DATE}, ha sido un día horrible. En el examen de español la
+      {JOBTITLE=profesora} {FULLNAME} me ha preguntado {~fachwort} y no sabía nada.
+      Después {GIVENNAME} me ha dicho que {GIVENNAME} {FULLNAME} está
+      enamorado de {GIVENNAME}.
+
+      Por la tarde he ido al médico en {HEALTHCARE_ORG} con mi
+      {FAMILYROLE}. Mañana tengo entrenamiento a las {TIME}.
+
+  - id: es_schule_carta_amigo
+    doc_type: Brief
+    text: |
+      {CITY}, {DATE}
+
+      Querido {GIVENNAME}:
+
+      ¿Qué tal estás? Yo estoy muy bien. Te escribo desde mi nueva casa en
+      {CITY}. Ahora vivo en la {@address}, muy cerca de {ORG}.
+
+      Mi {FAMILYROLE} ha encontrado trabajo como {JOBTITLE} y mi
+      {FAMILYROLE} está buscando trabajo. Mi {FAMILYROLE} {GIVENNAME}
+      empieza la escuela primaria en agosto.
+
+      ¿Cuándo vienes a visitarme? Mi correo nuevo es {EMAIL} y mi móvil
+      {PHONE}.
+
+      Un abrazo muy fuerte,
+      {GIVENNAME}
+
+      PD: Tengo examen de {~fachwort} {~deadline}. ¡Deséame suerte!
+
+  - id: es_schule_redaccion_ciudad
+    doc_type: Aufsatz
+    text: |
+      Mi ciudad
+
+      Vivo en {CITY}, una ciudad pequeña cerca de {CITY}. Mi casa está en la
+      {STREET}, número {BUILDINGNUM}. En mi barrio hay un supermercado, una
+      panadería y {ORG}, donde estudia mi {FAMILYROLE}.
+
+      Mi vecina, la señora {FULLNAME}, tiene {AGE} años y es muy simpática.
+      Su {FAMILYROLE} trabaja como {JOBTITLE} en {ORG}.
+
+      (Ejercicio de {~fachwort}, {~number})
+
+  - id: es_schule_cv
+    doc_type: Lebenslauf
+    text: |
+      CURRÍCULUM VITAE
+
+      Datos personales
+      Nombre: {GIVENNAME}
+      Apellidos: {FULLNAME}
+      Fecha de nacimiento: {DATE}
+      Lugar de nacimiento: {CITY}
+      Nacionalidad: {NATIONALITY}
+      Dirección: {@address}
+      Teléfono: {PHONE}
+      Correo electrónico: {EMAIL}
+
+      Formación
+      {DATE} – actualidad: {ORG}, {CITY}
+      {DATE} – {DATE}: {ORG}, {CITY}
+
+      Experiencia
+      Verano de 2023: {JOBTITLE} en {ORG}, {CITY}
+
+      Idiomas: alemán (lengua materna), francés, inglés, español (nivel B1)
+
+      Certificados: {~fachwort}
+
+  - id: es_schule_carta_motivacion
+    doc_type: Bewerbung
+    text: |
+      {GIVENNAME} {FULLNAME}
+      {@address}
+      {EMAIL}
+
+      {ORG}
+      Departamento de Recursos Humanos
+      {@plz_ort}
+
+      {CITY}, {DATE}
+
+      Asunto: Solicitud de prácticas de verano
+
+      Estimada señora {FULLNAME}:
+
+      Me dirijo a usted para solicitar unas prácticas como {JOBTITLE} en su
+      empresa. Actualmente estudio en {ORG} y hablo español con fluidez.
+      Mi profesora, {GIVENNAME} {FULLNAME}, puede darle referencias; su
+      teléfono es {PHONE}.
+
+      Quedo a la espera de su respuesta.
+
+      Atentamente,
+      {GIVENNAME} {FULLNAME}
+
+      Adjunto: currículum y certificado de {~fachwort}.
+
+  - id: es_schule_entrevista
+    doc_type: Interview
+    text: |
+      Entrevista a una persona de habla hispana
+
+      Entrevistadora: {GIVENNAME} {FULLNAME}
+      Entrevistado: {GIVENNAME} {FULLNAME}, {AGE} años
+
+      — ¿De dónde eres?
+      — Soy de {CITY}, pero vivo en {CITY} desde hace diez años.
+      — ¿A qué te dedicas?
+      — Trabajo como {JOBTITLE} en {ORG}.
+      — ¿Con quién vives?
+      — Con mi {FAMILYROLE} y nuestros dos {FAMILYROLE=hijos}.
+      — ¿Qué echas de menos?
+      — A mi {FAMILYROLE}, que sigue en {CITY}, y la comida.
+
+      Fecha de la entrevista: {DATE}
+
+      Trabajo realizado para {~schulklasse}, {~number}.
+
+  - id: es_schule_email_profesora
+    doc_type: E-Mail
+    text: |
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Para: {EMAIL}
+      Fecha: {DATE} {TIME}
+      Asunto: Trabajo de español
+
+      Hola, señora {FULLNAME}:
+
+      Le envío mi redacción sobre {~fachwort}. Lo siento, la entrego un
+      día tarde porque estuve enfermo. Mi {FAMILYROLE} le ha escrito un
+      justificante.
+
+      Saludos,
+      {GIVENNAME} ({~schulklasse})
+
+  - id: es_schule_presentacion_corta
+    doc_type: Aufsatz
+    text: |
+      ¡Hola! Soy {GIVENNAME}. Tengo {AGE} años y soy de {CITY}. Mi
+      {FAMILYROLE} es de {COUNTRY} y mi {FAMILYROLE} es de Suiza. Tengo un
+      perro que se llama Toby. Mi instagram es @{USERNAME}.
+
+      Mi asignatura favorita es {~fachwort}.
+
+  - id: es_schule_fin_de_semana
+    doc_type: Aufsatz
+    text: |
+      El fin de semana pasado
+
+      El sábado me levanté a las {TIME} y fui con {GIVENNAME} y
+      {GIVENNAME} {FULLNAME} al centro de {CITY}. Comimos en casa de
+      {GIVENNAME}; su {FAMILYROLE} es {JOBTITLE} y cocina muy bien.
+
+      El domingo visitamos a mi {FAMILYROLE} en el {HEALTHCARE_ORG}, porque
+      tuvo un accidente. Por la noche hablé por teléfono con mi {FAMILYROLE},
+      que vive en {CITY}.
+
+      El lunes tenemos {~fachwort}; todavía no he estudiado.

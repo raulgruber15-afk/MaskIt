@@ -4,8 +4,8 @@
 
 name: ch
 version: 0.3.0
-title: Schweiz — DE / FR / IT / EN
-languages: [de, fr, it, en]
+title: Schweiz — DE / FR / IT / EN (+ ES im Training)
+languages: [de, fr, it, en, es]   # es: Erkennung, keine Bediensprache
 
 legal_basis:
   - RHG (SR 431.02) Art. 6

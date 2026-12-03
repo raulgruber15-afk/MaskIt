@@ -1,0 +1,11 @@
+CURRÍCULUM
+
+[[GIVENNAME:Luca]] [[FULLNAME:Gerber]]
+[[STREET:Seestrasse]] [[BUILDINGNUM:112]]
+[[ZIPCODE:8800]] [[CITY:Thalwil]]
+[[PHONE:076 412 33 08]] · [[EMAIL:luca.gerber07@gmail.com]]
+Nacido el [[DATE:7 de julio de 2008]] en [[CITY:Horgen]]
+
+2020 – hoy: [[ORG:Kantonsschule Enge]], perfil de lenguas modernas
+Verano de 2025: [[JOBTITLE:ayudante de cocina]] en [[ORG:Restaurante Casa Pepe]], [[CITY:Málaga]]
+Voluntariado: entrenador de fútbol juvenil en [[ORG:FC Thalwil]]

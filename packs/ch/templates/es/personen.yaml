@@ -1,0 +1,155 @@
+# Vorlagen ES — Fliesstext mit Personen, Berufen und Familie (seit 02.12.2026).
+# Gegenstueck zu de/personen.yaml, de/familie.yaml, de/funktionen.yaml.
+# {~personenwort} («el alumnado», «la dirección») und {~verwandt}
+# («la lengua materna», «la reunión de padres») bleiben O.
+# {KOEDER} ist ein Nachname, der zugleich Beruf ist (Herrero, Pastor),
+# {BERUF_KOEDER} dasselbe Wort als Beruf. Alle Werte synthetisch.
+
+templates:
+  - id: es_personen_certificado_trabajo
+    doc_type: Arbeitszeugnis
+    text: |
+      Certificado de trabajo
+
+      {GIVENNAME} {FULLNAME}, nacida el {DATE}, trabajó del {DATE} al
+      {DATE} como {JOBTITLE} en nuestra empresa {ORG}. Antes había sido
+      {JOBTITLE} en {CITY}.
+
+      Atendía a {~personenwort} de forma autónoma y apoyaba a
+      {~personenwort} en todas las cuestiones. Su trabajo siempre fue
+      valorado por {~personenwort}. Deja la empresa por voluntad propia.
+
+      {CITY}, {DATE}
+
+      {GIVENNAME} {FULLNAME}, {JOBTITLE}
+
+  - id: es_personen_informe_social
+    doc_type: Sozialbericht
+    text: |
+      Informe social {CASE_ID}
+
+      {GIVENNAME} {FULLNAME} ({AGE}) vive con su {FAMILYROLE} y dos
+      {FAMILYROLE=hijos} en {CITY}. Su {FAMILYROLE} trabaja como
+      {JOBTITLE}; su {FAMILYROLE} está actualmente en paro. También hay
+      contacto con su {FAMILYROLE} en {CITY}.
+
+      Según {~personenwort}, la situación es estable. Se ha informado de
+      {~verwandt} y de {~verwandt}.
+
+      {GIVENNAME} {FULLNAME}, {JOBTITLE}, {ORG}
+
+  - id: es_personen_proyecto
+    doc_type: Projektbericht
+    text: |
+      Informe del proyecto {CASE_ID}, estado a {DATE}
+
+      Dirige el proyecto {GIVENNAME} {FULLNAME} como {JOBTITLE}.
+      {~personenwort} ha confirmado los requisitos; {~personenwort} recibe
+      un informe cada mes. La ejecución corre a cargo de {GIVENNAME}
+      {FULLNAME} ({JOBTITLE}) y de {ORG}.
+
+      Riesgos: {~fachwort} no está terminado.
+
+      {GIVENNAME} {FULLNAME}
+
+  - id: es_personen_koeder
+    doc_type: Fliesstext
+    text: |
+      El señor {KOEDER} trabaja desde hace años como {BERUF_KOEDER} en
+      {CITY}. Su {FAMILYROLE}, {GIVENNAME} {KOEDER}, es {JOBTITLE} en
+      {ORG}. El {DATE} el señor {KOEDER} recibió el premio al mejor
+      {BERUF_KOEDER} de la región.
+
+      Según {~personenwort}, el premio se entrega cada año en {~number}.
+
+  - id: es_familie_mediacion
+    doc_type: Familienbericht
+    text: |
+      Acta de mediación familiar
+
+      Partes: {GIVENNAME} {FULLNAME} ({FAMILYROLE}) y {GIVENNAME} {FULLNAME}
+      ({FAMILYROLE}), ambos con domicilio en {CITY}.
+
+      Los dos {FAMILYROLE=hijos}, {GIVENNAME} ({AGE}) y {GIVENNAME}
+      ({AGE}), viven principalmente con su {FAMILYROLE}. Su {FAMILYROLE}
+      los recoge cada dos fines de semana. Se acuerda {~verwandt}; la
+      {FAMILYROLE=abuela} materna puede cuidar a los niños los miércoles.
+
+      {CITY}, {DATE}
+      {GIVENNAME} {FULLNAME}, {JOBTITLE}
+
+  - id: es_familie_carta_abuela
+    doc_type: Brief
+    text: |
+      Querida {FAMILYROLE=abuela}:
+
+      ¡Muchas felicidades por tus {AGE} años! Siento no poder ir a {CITY}
+      para la fiesta. Mi {FAMILYROLE} {GIVENNAME} y su {FAMILYROLE} te
+      llevarán el regalo. El {FAMILYROLE=tío} {GIVENNAME} me ha dicho que vendrá desde
+      {CITY} con su {FAMILYROLE}.
+
+      Te quiere mucho,
+      tu {FAMILYROLE} {GIVENNAME}
+
+      PD: En clase estamos haciendo {~verwandt}, ¡y tú sales en él!
+
+  - id: es_familie_esquela
+    doc_type: Todesanzeige
+    text: |
+      {GIVENNAME} {FULLNAME}
+      {DATE} – {DATE}
+
+      Falleció en {CITY} a los {AGE} años, después de una larga enfermedad.
+      Sus {FAMILYROLE=hijos} {GIVENNAME} y {GIVENNAME}, su {FAMILYROLE}
+      {GIVENNAME} y sus {FAMILYROLE=nietos} lo comunican con profundo
+      dolor.
+
+      La misa funeral tendrá lugar el {DATE} a las {TIME} en la iglesia de
+      {CITY}.
+
+      En lugar de flores, se ruega un donativo; {~personenwort} lo agradece.
+
+  - id: es_familie_verwandt
+    doc_type: Fliesstext
+    text: |
+      En la clase hablamos de {~verwandt} y de {~verwandt}. {GIVENNAME}
+      contó que su {FAMILYROLE} trabaja en {~verwandt} y que su
+      {FAMILYROLE} vive en {CITY}. {~personenwort} preparó un ejercicio
+      sobre {~verwandt}.
+
+  - id: es_funktionen_organigrama
+    doc_type: Organigramm
+    text: |
+      {ORG} — Equipo directivo
+
+      Dirección: {GIVENNAME} {FULLNAME}, {JOBTITLE}
+      Subdirección: {GIVENNAME} {FULLNAME}, {JOBTITLE}
+      {JOBTITLE}: {GIVENNAME} {FULLNAME}
+      {JOBTITLE}: {GIVENNAME} {FULLNAME} ({EMAIL})
+      Secretaría: {GIVENNAME} {FULLNAME}, {PHONE}
+
+      Las consultas sobre {~fachwort} se dirigen a {~personenwort}.
+
+  - id: es_funktionen_nombramiento
+    doc_type: Mitteilung
+    text: |
+      Nombramiento
+
+      Nos complace comunicar que {GIVENNAME} {FULLNAME} asumirá a partir
+      del {DATE} el cargo de {JOBTITLE} de {ORG}. Sustituye a
+      {GIVENNAME} {FULLNAME}, que pasa a ser {JOBTITLE} en {CITY}.
+      {~personenwort} agradece a ambos su compromiso.
+
+  - id: es_funktionen_firma
+    doc_type: Signatur
+    text: |
+      Con un cordial saludo,
+
+      {GIVENNAME} {FULLNAME}
+      {JOBTITLE} · {EINHEIT}
+      {ORG}
+      {@address}
+      Tel. {PHONE} · {EMAIL}
+      {URL}
+
+      Versión de la firma: {~number}

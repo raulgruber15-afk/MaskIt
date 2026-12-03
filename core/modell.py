@@ -33,7 +33,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -223,6 +225,23 @@ def _grund_schluessel(fehler: Exception) -> tuple[str, dict]:
     return "m_f_keine_verbindung", {}
 
 
+def _anfrage(url: str) -> urllib.request.Request:
+    """Die Anfrage fuer eine Modelldatei, beim Bauen mit Schluessel.
+
+    Das Modell liegt seit 03.12.2026 in einem PRIVATEN Hugging-Face-Konto.
+    Die Pakete bringen es mit (Windows-Setup, macOS, AppImage); geholt wird
+    es nur beim Bauen. Dort steht der Lese-Schluessel in `HF_TOKEN` und geht
+    nur an huggingface.co: `add_unredirected_header`, damit die Weiterleitung
+    zum Speicher (signierte Adresse) ihn nicht mitbekommt. In ein Paket kommt
+    er nie.
+    """
+    anfrage = urllib.request.Request(url)
+    schluessel = os.environ.get("HF_TOKEN", "").strip()
+    if schluessel and urllib.parse.urlparse(url).hostname == "huggingface.co":
+        anfrage.add_unredirected_header("Authorization", f"Bearer {schluessel}")
+    return anfrage
+
+
 def _hole_datei(url: str, ziel: Path, erwartet: str, bytes_soll: int,
                 melde=None, abbruch=None) -> None:
     """Eine Datei holen, pruefen, erst dann an ihren Platz legen.
@@ -234,7 +253,7 @@ def _hole_datei(url: str, ziel: Path, erwartet: str, bytes_soll: int,
     h = hashlib.sha256()
     geholt = 0
     try:
-        with urllib.request.urlopen(url, timeout=60) as antwort, \
+        with urllib.request.urlopen(_anfrage(url), timeout=60) as antwort, \
                 arbeit.open("wb") as fh:
             while brocken := antwort.read(BROCKEN):
                 if abbruch is not None and abbruch():

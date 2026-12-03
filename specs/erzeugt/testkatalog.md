@@ -34,13 +34,14 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_schreibweisen.py` | 1 | 0 |
 | `tests/test_schriften.py` | 6 | 15 |
 | `tests/test_sitzung.py` | 1 | 7 |
+| `tests/test_spanisch.py` | 6 | 16 |
 | `tests/test_specs.py` | 12 | 34 |
 | `tests/test_streuung.py` | 4 | 12 |
 | `tests/test_user_rules.py` | 12 | 48 |
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **429** | **1881** |
+| **Summe** | **435** | **1897** |
 
 ## `tests/test_alignment.py`
 
@@ -3049,6 +3050,44 @@ Die zwischengespeicherte Sitzung: Ablage, Ablauf nach 7 Tagen, Loeschen. Die Ver
 - Inhalt kommt nicht unveraendert zurueck
 - eine abgelaufene Sitzung wurde nicht geloescht
 - loeschen hat nicht geloescht
+
+## `tests/test_spanisch.py`
+
+Spanisch im Trainingsset (seit 02.12.2026).
+
+### T-SPANISCH-1: Spanische Vorlagen: Wachen und Round-Trip
+
+- nur … spanische Vorlagen
+- … Beispiele im Round-Trip verworfen
+
+### T-SPANISCH-2: Pruefziffern
+
+- DNI ungueltig
+- NIE ungueltig
+- IBAN ES ungueltig
+- DNI-Pruefung falsch
+- NIE-Pruefung falsch
+
+### T-SPANISCH-3: Muster
+
+- nicht erkannt: …
+- ungueltiger DNI erkannt
+
+### T-SPANISCH-4: Mischung Schweiz / Spanien
+
+- Anteil spanischer Nachnamen …
+
+### T-SPANISCH-5: Datum und Decoys spanisch
+
+- kein spanisches Datum
+- deutscher Monat
+- Decoy ~… ohne Spanisch
+- amount-Decoys sind Saetze
+
+### T-SPANISCH-6: Pruefset
+
+- nur … Pruefdokumente
+- …: …
 
 ## `tests/test_specs.py`
 

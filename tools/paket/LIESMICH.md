@@ -21,10 +21,10 @@ Bauskripte lesen sie dort über `tools/paket/fassung.fish`.
 ### Das Modell holen
 
 Die Gewichte sind nicht im Repository — 1,2 GB gehören nicht in Git. Das
-Abbild erwartet sie unter `runs/ch-v71f` im Projektstamm:
+Abbild erwartet sie unter `runs/ch-v72es` im Projektstamm:
 
 ```fish
-hf download semprerudi/maschera-ch-v71f --local-dir runs/ch-v71f
+HF_TOKEN=hf_... hf download Ruulo/maskit-ch-v72es --local-dir runs/ch-v72es   # privat: Lese-Schluessel noetig
 ```
 
 `.dockerignore` lässt aus `runs/` **nur** dieses eine Verzeichnis in den
@@ -40,7 +40,7 @@ fish tools/paket/bauen.fish
 
 | | |
 |---|---|
-| `runs/ch-v71f` | 1,26 GB — das Modell, **torch statt ONNX** |
+| `runs/ch-v72es` | 1,26 GB — das Modell, **torch statt ONNX** |
 | Abhängigkeiten | 1,23 GB — torch 746 MB, transformers 109, sympy 72, pymupdf 64 |
 | Python-Unterbau | rund 130 MB |
 | MaskIt selbst | unter 1 MB |
@@ -188,7 +188,7 @@ die Anwendung.
 | | warum |
 |---|---|
 | `packs/*/nomenclatures/` | rund 100 MB, und **die Laufzeit liest sie nicht**. Nur `core/injector.py` greift darauf zu, und der erzeugt synthetische Trainingsdaten |
-| `runs/*` ausser `ch-v71f` | andere Trainingsläufe |
+| `runs/*` ausser `ch-v72es` | andere Trainingsläufe |
 | `release/` | der ONNX-Bau |
 | `*.jsonl` | Trainingsdaten |
 | `tests/`, `docs/`, `beispiele/` | Entwicklung |
@@ -211,7 +211,7 @@ fish tools/paket/appimage_bauen.fish
 Ergebnis: `dist/MaskIt-<fassung>-x86_64.AppImage`, **rund 1,7 GB**.
 Eine Datei, kein root, kein Paketmanager, läuft auf Arch wie auf Ubuntu.
 
-Braucht `appimagetool` und `uv`, und das Modell unter `runs/ch-v71f`
+Braucht `appimagetool` und `uv`, und das Modell unter `runs/ch-v72es`
 wie beim Docker-Bau.
 
 ⚠️ **Warum `uv` und nicht das System-Python.** Eine AppImage wird zur

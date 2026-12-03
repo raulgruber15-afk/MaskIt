@@ -1,0 +1,270 @@
+# Vorlagen ES — Schulalltag der Lehrperson (seit 02.12.2026).
+#
+# Elternmails, Rueckmeldungen zu Arbeiten, Notenlisten, Klassenlisten,
+# Reisen und Austausch, Entschuldigungen. Hier stehen die heikelsten Daten:
+# Noten, Gesundheit, Familienverhaeltnisse, Ausweise fuer Reisen.
+# Alle Werte synthetisch.
+
+templates:
+  - id: es_schule_correo_padres
+    doc_type: Elternmail
+    text: |
+      Asunto: Reunión sobre {GIVENNAME}
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Para: {EMAIL}
+
+      Estimada señora {FULLNAME}:
+
+      Le escribo como {JOBTITLE=profesora de español} de su {FAMILYROLE} {GIVENNAME}.
+      En las últimas semanas he notado que {GIVENNAME} no entrega los
+      deberes y que en el último examen sacó un 3,5. Me gustaría hablar con
+      usted y con el {FAMILYROLE} de {GIVENNAME}.
+
+      ¿Le iría bien el {DATE} a las {TIME} en el aula 204? Si
+      prefiere, puede llamarme al {PHONE}.
+
+      Un cordial saludo,
+      {GIVENNAME} {FULLNAME}
+      {JOBTITLE}, {ORG}
+
+      PD: Encontrarán la información sobre {~fachwort} en {~number}.
+
+  - id: es_schule_respuesta_padres
+    doc_type: Elternmail
+    text: |
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Enviado: {DATE} {TIME}
+      Para: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Asunto: RE: Ausencia de {GIVENNAME}
+
+      Buenos días, señor {FULLNAME}:
+
+      Gracias por su mensaje. Entiendo que {GIVENNAME} estuvo en el
+      {HEALTHCARE_ORG} del {DATE} al {DATE}. Por supuesto puede recuperar
+      el examen. Lo hablamos con la {JOBTITLE=tutora}, {GIVENNAME} {FULLNAME}.
+
+      Saludos cordiales,
+      {GIVENNAME} {FULLNAME}
+
+      -----Mensaje original-----
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Asunto: Ausencia de {GIVENNAME}
+
+      Hola, mi {FAMILYROLE} {GIVENNAME} {FULLNAME} ({~schulklasse}) no pudo ir a
+      clase porque tuvo una operación. Adjunto el certificado médico.
+
+  - id: es_schule_feedback_redaccion
+    doc_type: Rückmeldung
+    text: |
+      Comentario sobre tu redacción
+
+      Alumno/a: {GIVENNAME} {FULLNAME}
+      Clase: {~schulklasse}
+      Fecha de entrega: {DATE}
+
+      Querido {GIVENNAME}:
+
+      Tu texto sobre tu {FAMILYROLE} es muy personal y bien estructurado.
+      Usas bien {~fachwort}, pero todavía hay errores con
+      {~fachwort}. Cuidado: escribes que vives en {CITY}, pero en el
+      segundo párrafo dices {CITY}.
+
+      Nota: 5
+
+      {GIVENNAME} {FULLNAME}
+
+  - id: es_schule_feedback_oral
+    doc_type: Rückmeldung
+    text: |
+      Evaluación de la presentación oral
+
+      Presentadoras: {GIVENNAME} {FULLNAME} y {GIVENNAME} {FULLNAME}
+      Tema: Un viaje a {CITY}
+      Fecha: {DATE}
+
+      Contenido: muy completo, buenas fuentes ({URL}).
+      Pronunciación: {GIVENNAME} habla con fluidez; {GIVENNAME} debe
+      practicar {~fachwort}.
+      Tiempo: 12 minutos.
+
+      Nota de {GIVENNAME}: 5,5 — nota de {GIVENNAME}: 4,5
+
+  - id: es_schule_lista_notas
+    doc_type: Notenliste
+    text: |
+      {ORG} — Español, clase {~schulklasse}, primer semestre
+      {JOBTITLE=Profesora}: {GIVENNAME} {FULLNAME}
+
+      Apellido, nombre	Prueba 1	Prueba 2	Oral	Media
+      {@person_feld}	4,5	5	5,5	5,0
+      {@person_feld}	3,5	4	4	3,8
+      {@person_feld}	6	5,5	6	5,8
+      {@person_feld}	5	4,5	5	4,8
+      {@person_feld}	4	3,5	4,5	4,0
+
+      Observaciones: {GIVENNAME} tiene una compensación de desventajas
+      (dislexia); {GIVENNAME} repite el examen el {DATE}.
+
+  - id: es_schule_lista_clase
+    doc_type: Klassenliste
+    text: |
+      Lista de clase — intercambio con {ORG}
+
+      N.º	Nombre	Apellidos	Móvil	Familia anfitriona
+      1	{GIVENNAME}	{FULLNAME}	{PHONE}	{FULLNAME}
+      2	{GIVENNAME}	{FULLNAME}	{PHONE}	{FULLNAME}
+      3	{GIVENNAME}	{FULLNAME}	{PHONE}	{FULLNAME}
+      4	{GIVENNAME}	{FULLNAME}	{PHONE}	{FULLNAME}
+
+      Contacto de emergencia: {GIVENNAME} {FULLNAME}, {PHONE}
+
+      La lista se actualiza {~deadline}.
+
+  - id: es_schule_viaje_estudios
+    doc_type: Elternbrief
+    text: |
+      {ORG}
+      {@address}
+
+      {CITY}, {DATE}
+
+      Viaje de estudios a {CITY}
+
+      Estimados padres:
+
+      Del {DATE} al {DATE} la clase viajará a {CITY} con la {JOBTITLE=profesora}
+      {GIVENNAME} {FULLNAME} y el {JOBTITLE=profesor} {GIVENNAME} {FULLNAME}. Nos
+      alojaremos en {ORG}, {@address}.
+
+      El coste total es de {AMOUNT}. Les rogamos que lo ingresen
+      {~deadline} en la cuenta {IBAN} ({ORG}), indicando el nombre del
+      alumno.
+
+      Teléfono de emergencia durante el viaje: {PHONE}
+
+      Atentamente,
+      {GIVENNAME} {FULLNAME}, {JOBTITLE}
+
+  - id: es_schule_autorizacion
+    doc_type: Formular
+    text: |
+      AUTORIZACIÓN
+
+      Yo, {GIVENNAME} {FULLNAME}, con documento de identidad n.º {IDDOC},
+      como {FAMILYROLE} de {GIVENNAME} {FULLNAME}, nacido el {DATE},
+      autorizo a mi {FAMILYROLE} a participar en el intercambio con el
+      {ORG} de {CITY} del {DATE} al {DATE}.
+
+      Alergias o medicamentos: ninguno
+      Seguro de salud: {ORG}, póliza {INSURANCE_POLICY}
+      Número AVS: {AHVN13}
+      Teléfono: {PHONE}
+
+      {CITY}, {DATE}
+      Firma: {GIVENNAME} {FULLNAME}
+
+      Esta autorización debe entregarse {~deadline}.
+
+  - id: es_schule_familia_anfitriona
+    doc_type: E-Mail
+    text: |
+      Asunto: Vuestra estudiante de intercambio
+      De: {GIVENNAME} {FULLNAME} <{EMAIL}>
+      Para: Familia {FULLNAME} <{EMAIL}>
+
+      Querida familia {FULLNAME}:
+
+      Os presento a {GIVENNAME} {FULLNAME}, que vivirá con vosotros del
+      {DATE} al {DATE}. Tiene {AGE} años, es vegetariana y tiene alergia a
+      los frutos secos. Su {FAMILYROLE} se llama {GIVENNAME} y se puede
+      contactar en el {PHONE}.
+
+      {GIVENNAME} llega en el vuelo de las {TIME} al aeropuerto de {CITY}.
+      La recogerá {GIVENNAME}, vuestra {FAMILYROLE=hija}, ¿verdad?
+
+      Muchas gracias y un saludo desde {CITY},
+      {GIVENNAME} {FULLNAME}
+      {JOBTITLE}, {ORG}
+
+      PD: {~personenwort} os enviará el programa {~deadline}.
+
+  - id: es_schule_justificante
+    doc_type: Entschuldigung
+    text: |
+      Justificante de ausencia
+
+      Por la presente informo de que mi {FAMILYROLE} {GIVENNAME} {FULLNAME},
+      de la clase {~schulklasse}, no pudo asistir a clase el {DATE} por motivos
+      de salud. Tenía cita en {HEALTHCARE_ORG} con la {JOBTITLE=doctora}
+      {FULLNAME}.
+
+      {GIVENNAME} {FULLNAME}
+      {@address}
+      Tel. {PHONE}
+
+  - id: es_schule_informe_alumno
+    doc_type: Lernbericht
+    text: |
+      Informe confidencial — {GIVENNAME} {FULLNAME}
+
+      {GIVENNAME} ({AGE} años) vive con su {FAMILYROLE} en {CITY} desde la
+      separación de sus {FAMILYROLE=padres}. Su {FAMILYROLE} vive en
+      {CITY}. Según la {JOBTITLE=orientadora}, {GIVENNAME} {FULLNAME}, la situación
+      en casa es difícil.
+
+      En español, {GIVENNAME} participa poco y sus notas han bajado de 5 a
+      3,5. Se recomienda una reunión con {~personenwort} y con el servicio
+      psicológico escolar ({ORG}).
+
+      {CITY}, {DATE}
+      {GIVENNAME} {FULLNAME}, {JOBTITLE}
+
+  - id: es_schule_plataforma
+    doc_type: Lernplattform
+    text: |
+      Moodle — Curso: Español {~schulklasse}
+      Participantes:
+      {GIVENNAME} {FULLNAME} ({USERNAME}) — último acceso {DATE}
+      {GIVENNAME} {FULLNAME} ({USERNAME}) — último acceso {DATE}
+      {GIVENNAME} {FULLNAME} ({USERNAME}) — nunca
+
+      Mensaje de {GIVENNAME} {FULLNAME}: «No puedo subir el archivo, me
+      sale {~technical}. Lo envío a {EMAIL}.»
+      Enlace a la tarea: {URL}
+
+  - id: es_schule_certificado_estancia
+    doc_type: Bestätigung
+    text: |
+      CERTIFICADO
+
+      {GIVENNAME} {FULLNAME}, {JOBTITLE=directora} de {ORG}, {@address},
+
+      CERTIFICA:
+
+      Que el alumno {GIVENNAME} {FULLNAME}, nacido el {DATE} en {CITY},
+      con pasaporte n.º {IDDOC}, ha asistido a clases en este centro del
+      {DATE} al {DATE} dentro del programa de intercambio con {ORG}.
+
+      Y para que conste, firmo el presente en {CITY}, a {DATE}.
+
+      Ref.: {~number}
+
+  - id: es_schule_tandem
+    doc_type: Anzeige
+    text: |
+      Busco tándem español–alemán
+
+      Hola, soy {GIVENNAME}, tengo {AGE} años y vivo en {CITY}. Busco a
+      alguien para practicar español; a cambio te ayudo con el alemán.
+      Escríbeme a {EMAIL} o por WhatsApp al {PHONE}. ¡Hasta pronto!
+
+      Mi nivel de español: {~schulklasse}.
+
+  - id: es_schule_chat_clase
+    doc_type: Chat
+    text: |
+      [{DATE} {TIME}] {GIVENNAME} {FULLNAME}: ¿alguien tiene los deberes de español?
+      [{DATE} {TIME}] {GIVENNAME}: sí, te los mando. ¿Cuál es tu correo?
+      [{DATE} {TIME}] {GIVENNAME} {FULLNAME}: {EMAIL}
+      [{DATE} {TIME}] {GIVENNAME}: ok. Por cierto, la {JOBTITLE=profe} {FULLNAME} dice que mañana hay {~fachwort}
+      [{DATE} {TIME}] {GIVENNAME}: llámame luego al {PHONE}

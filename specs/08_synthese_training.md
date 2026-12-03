@@ -278,3 +278,48 @@ Daraus folgen die Anforderungen an ein neues Modell:
    erneuern.
 7. Die Anwendung nutzt die torch-Kette. ONNX int8 ist ein vorhandener Läufer,
    leckte aber mehr und wird nicht ausgeliefert ([EN-012](15_entscheide.md)).
+
+## Spanisch (seit 02.12.2026)
+
+Anlass: Spanischunterricht an Schweizer Schulen. In diesen Texten stehen
+meist **Schweizer** Personendaten (Lernende, Eltern, Lehrpersonen), daneben
+Personen und Orte aus Spanien und Lateinamerika (Austausch, Partnerschulen,
+Sprachaufenthalte). Spanisch ist eine Sprache der Erkennung, keine
+Bediensprache: die Oberfläche bleibt DE/FR/IT/EN.
+
+| Teil | Wo |
+|---|---|
+| Vorlagen, 71, davon 30 Schultexte | `packs/ch/templates/es/` |
+| Namen, Adressen, DNI/NIE, IBAN ES, +34 | `packs/ch/generators/spanisch.py` |
+| Anteil spanischer Werte je Tag | `spanisch.ANTEIL`, Rest Schweizer Werte |
+| Geschlossene Listen, Behörden, Familie | `build.py`, Schlüssel `es` |
+| Berufe | ESCO Spanisch, `tools/hole_esco.py --sprache es` |
+| Prüfset, 8 erfundene Schultexte | `packs/ch/eval/es_pruefset/` |
+| Muster | `PHONE_ES` (+34), `IDDOC_DNI_NIE` (Modulo 23), «permiso C» |
+
+**Familienrollen stehen in der Liste nur in der Einzahl.** Vor der Rolle
+steht im Spanischen fast immer «mi», «su» oder ein Artikel; eine Mehrzahl
+aus dem Slot ergäbe «mi padres». Mehrzahlformen setzen die Vorlagen fest:
+`{FAMILYROLE=padres}`.
+
+**Der Lehrer schweigt bei Spanisch.** `ch-v71f` kennt kein Spanisch; hielte
+er das neue Modell dort fest, lernte es Spanisch gegen seinen Widerstand.
+`--lehrer-frei-sprachen es` nimmt spanische Beispiele ganz aus der
+Distillation, in DE/FR/IT/EN wacht er weiter mit Gewicht 4.
+
+**Die Mischung bestimmt man selbst.** Die Vorlagen werden gleichverteilt
+gezogen; 71 spanische Vorlagen neben 158 übrigen gäben Spanisch ein Drittel.
+Deshalb je Sprache erzeugen und mit `tools/mische_datensaetze.py` mischen.
+
+Der ganze Lauf auf der GPU-Maschine, mit Messung vorher und nachher:
+
+```bash
+bash tools/spanisch_lauf.sh vorbereiten   # raw/ muss gefuellt sein
+bash tools/spanisch_lauf.sh vorher        # ch-v71f, je Sprache
+bash tools/spanisch_lauf.sh trainieren
+bash tools/spanisch_lauf.sh nachher       # neues Modell, je Sprache
+```
+
+**Abnahme:** DE/FR/IT/EN dürfen in der Leckrate gegenüber `ch-v71f` nicht
+schlechter werden, über die Streuung hinaus (`tools/streuung.py`). Spanisch
+wird zusätzlich am Prüfset gemessen, nicht nur an der Haltezone.
