@@ -116,6 +116,11 @@
     <!-- Die erste Angabe muss zur Fassung in app/serve.py passen
          (test_fenster 12). Testbauten tragen `X.Y.Z-test.N` mit
          type="development"; Software-Stores zeigen das nicht als Release. -->
+    <release version="1.1.0" date="2026-12-06">
+      <description>
+        <p>MaskIt in der Seitenleiste von Edge und Chrome; Pruefhinweis auf KI-Seiten mit Pseudonymisieren per Klick.</p>
+      </description>
+    </release>
     <release version="1.0.0" date="2026-12-02">
       <description>
         <p>Erste Fassung von MaskIt: vier Bereiche (Original, Maskiert, Antwort, Finaler Text), eigenes Fenster ohne Vordergrundzwang, schlichte Oberflaeche.</p>

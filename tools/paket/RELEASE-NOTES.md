@@ -1,3 +1,3 @@
-# MaskIt 1.0.0
+# MaskIt 1.1.0
 
-Erste Fassung von MaskIt. Siehe CHANGELOG.md.
+Neu: MaskIt in der Seitenleiste von Edge und Chrome, Pruefhinweis auf KI-Seiten. Siehe CHANGELOG.md.
