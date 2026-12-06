@@ -2,14 +2,23 @@
   "manifest_version": 3,
   "name": "MaskIt",
   "short_name": "MaskIt",
-  "version": "1.0.0",
-  "description": "MaskIt in der Seitenleiste: Personendaten maskieren, bevor sie zur KI gehen. Nutzt die installierte MaskIt-App, alles bleibt auf dem Gerät.",
+  "version": "1.1.0",
+  "description": "MaskIt in der Seitenleiste und ein Prüfhinweis auf KI-Seiten: zeigt, ob ein Text oder eine Datei Personendaten enthält. Nutzt die installierte MaskIt-App, alles bleibt auf dem Gerät.",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA6S0pbnFu6zHJWR1Ld7WGDpFJX0MpIZj63hjBwoPakQZueImNJDh0n1FoC3v4kGcrDpeoGw06quiW7/ifHa7VMW2nZWPtNCOIo/JaYJh4Y5OqmZWFaM4lmeU1ZS7rx4s7m8tSl9F9ePfpX8Qj16CQpgBlnpXFzy7LTc3r3sMriYNWLzEQmP600VMICpHcKOnHWvyiX45Y24Ia5hEUZ+O74SIWn0tkj8MrBcWAJYhIjWsjdka/3Nd3gNDvKh9DoJ+qTlsAN85exe1bQ2ksCKjZQd9L5El+9VbmGRYR6GoDw0r7qVKmGCAfj9yJDLGXdInKumSDeHx5ap0tasGXv3VtcQIDAQAB",
   "minimum_chrome_version": "116",
-  "permissions": ["sidePanel", "storage"],
-  "host_permissions": ["http://127.0.0.1/*"],
-  "background": { "service_worker": "hintergrund.js" },
-  "side_panel": { "default_path": "seitenleiste.html" },
+  "permissions": [
+    "sidePanel",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "background": {
+    "service_worker": "hintergrund.js"
+  },
+  "side_panel": {
+    "default_path": "seitenleiste.html"
+  },
   "action": {
     "default_title": "MaskIt öffnen",
     "default_icon": {
@@ -22,5 +31,43 @@
     "32": "symbole/symbol-32.png",
     "48": "symbole/symbol-48.png",
     "128": "symbole/symbol-128.png"
-  }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://m365.cloud.microsoft/*",
+        "https://gemini.google.com/*",
+        "https://chat.mistral.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://chat.deepseek.com/*"
+      ],
+      "js": [
+        "pruefhinweis.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "symbole/symbol-16.png"
+      ],
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*",
+        "https://claude.ai/*",
+        "https://copilot.microsoft.com/*",
+        "https://m365.cloud.microsoft/*",
+        "https://gemini.google.com/*",
+        "https://chat.mistral.ai/*",
+        "https://www.perplexity.ai/*",
+        "https://chat.deepseek.com/*"
+      ]
+    }
+  ]
 }

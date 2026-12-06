@@ -253,6 +253,30 @@ im Feld `fehler` die Meldung des Dokumentlesers samt Begründung, dazu alle
 `dauer_ms` ist gemessen, nicht geschätzt, damit steht in einem
 Fehlerbericht eine Zahl und nicht «es war langsam».
 
+### `POST /api/pruefen`
+
+Für den Prüfhinweis der Browser-Erweiterung auf KI-Seiten
+(`erweiterung/pruefhinweis.js`): enthält ein Text oder eine Datei
+Personendaten? Dieselbe Erkennung wie beim Maskieren, eigene Regeln
+eingeschlossen, aber **ohne** gespeicherte Klartext-Vorlieben: gezählt wird,
+was die KI zu sehen bekäme.
+
+```jsonc
+// Anfrage
+{ "text": "…" }                      // ODER Datei per multipart
+```
+
+```jsonc
+// Antwort: KEIN Text, nur Zahlen und Arten
+{
+  "fundstellen": 2,
+  "arten": [ { "tag": "IBAN", "bezeichnung": "Kontonummer", "anzahl": 1 } ],
+  "platzhalter": 1,                  // schon im Text: [FULLNAME_1] …
+  "zeichen": 67,
+  "ohne_modell": false
+}
+```
+
 ### `GET /api/fortschritt`
 
 ```jsonc
