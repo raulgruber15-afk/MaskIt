@@ -26,7 +26,7 @@ import re
 from dataclasses import dataclass
 from typing import Protocol
 
-from core.masking import MaskResult, Span, mask
+from core.masking import PLACEHOLDER_RE, MaskResult, Span, mask
 from core.recognizers import recognize
 from packs.ch.validators.checksums import VALIDATORS
 
@@ -457,6 +457,36 @@ def _ohne_abkuerzungen(spannen: list, text: str) -> list:
             if not any(a <= sp.start and sp.end <= b for a, b in bereiche)]
 
 
+_NUR_ANREDE = re.compile(
+    r"[\W_]*(?:(?:frau|herr|hr|fr|dr|prof|mme|mr|mrs|ms|sig|sig\.ra|signora|"
+    r"signor|sr|sra|don|doña)\.?[\W_]*)*", re.I)
+
+
+def _ohne_platzhalter(spannen: list, text: str) -> list:
+    """Funde verwerfen, die einen schon vorhandenen Platzhalter beruehren.
+
+    Ein Text, der schon maskiert ist (`[FULLNAME_1]`), darf weder als
+    Personendaten zaehlen noch ein zweites Mal maskiert werden: das Modell
+    sieht in `[FULLNAME_1]` gern einen Namen, und `Frau [FULLNAME_1]` wurde
+    zu `[FULLNAME_3]`, dessen Wert der alte Platzhalter war. Die
+    Rueckuebersetzung fand den Namen dann nicht mehr (Befund 6.12.2026,
+    Pruefhinweis der Browser-Erweiterung).
+    """
+    bereiche = [m.span() for m in PLACEHOLDER_RE.finditer(text)]
+    if not bereiche:
+        return spannen
+
+    def nur_platzhalter(sp) -> bool:
+        # Bleibt ausser Platzhaltern nur Anrede und Satzzeichen, ist es kein
+        # Fund. `[FULLNAME_1] Meier` dagegen bleibt: «Meier» ist neu.
+        rest = PLACEHOLDER_RE.sub(" ", text[sp.start:sp.end])
+        return _NUR_ANREDE.fullmatch(rest) is not None
+
+    return [sp for sp in spannen
+            if not (any(sp.start < b and a < sp.end for a, b in bereiche)
+                    and nur_platzhalter(sp))]
+
+
 def filter_text(
     text: str,
     pack,
@@ -489,6 +519,7 @@ def filter_text(
     spans, dropped = merge(text, model_spans, pack,
                            scorer_present=bool(scorer), stats=stats,
                            thresholds=thresholds, user_spans=user_spans)
+    spans = _ohne_platzhalter(spans, text)
     result: MaskResult = mask(text, spans, pack, do_propagate=propagate,
                               excluded=excluded,
                               mapping_enabled=mapping_enabled, extra=extra)

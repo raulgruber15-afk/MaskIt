@@ -14,7 +14,7 @@ schreibst, einfügst oder als Datei anhängst, und zeigt über dem Feld:
 - **rot:** Personendaten erkannt, nicht pseudonymisiert (mit den Arten,
   z. B. «Kontonummer, Telefon»). Der Link öffnet MaskIt in der Seitenleiste.
 - **grün:** keine Personendaten erkannt, dazu die Zahl der Platzhalter
-  wie `[FULLNAME_1]`, wenn der Text schon maskiert ist.
+  wie `[NAME1]`, wenn der Text schon maskiert ist.
 - **grau:** MaskIt läuft nicht, es wurde nichts geprüft.
 
 Geprüft wird von der installierten App (`POST /api/pruefen`), nicht im
@@ -34,9 +34,32 @@ entfernen.
 
 ### Antwort zurückübersetzen
 
-Die Antwort der KI markieren, Rechtsklick, **«MaskIt: Antwort
-zurückübersetzen»**. Der Hinweis zeigt den Text mit den Originalwerten,
-«Kopieren» übernimmt ihn. Die Seite selbst bleibt unverändert.
+Sobald die Antwort der KI Platzhalter aus diesem Tab enthält, erscheint
+**«Zurückübersetzen»** im Hinweis. Ein Klick zeigt die letzte Antwort (oder
+die markierte Stelle) mit den Originalwerten, «Kopieren» übernimmt sie. Die
+Seite selbst bleibt unverändert. Dasselbe geht per Rechtsklick auf eine
+markierte Stelle: **«MaskIt: Antwort zurückübersetzen»**.
+
+Platzhalter, die schon im Text stehen, zählen nicht als Personendaten und
+werden nicht noch einmal maskiert.
+
+### Kurze Platzhalter
+
+Auf der KI-Seite stehen kurze Platzhalter, damit der Text lesbar bleibt:
+
+| App (lang) | KI-Seite (kurz) | | App (lang) | KI-Seite (kurz) |
+|---|---|---|---|---|
+| `[FULLNAME_1]` | `[NAME1]` | | `[PHONE_1]` | `[TEL1]` |
+| `[GIVENNAME_1]` | `[VN1]` | | `[EMAIL_1]` | `[MAIL1]` |
+| `[STREET_1]` | `[STR1]` | | `[AHVN13_1]` | `[AHV1]` |
+| `[CITY_1]` | `[ORT1]` | | `[DATE_1]` | `[DAT1]` |
+| `[ORG_1]` | `[ORG1]` | | `[IBAN_1]` | `[IBAN1]` |
+
+Die vollständige Liste steht als `KURZ` in `hintergrund.js`. Die Erweiterung
+übersetzt nur an der Grenze zur Seite: zur MaskIt-App geht immer die lange
+Form, das Wörterbuch bleibt lang. Darum braucht die installierte App keinen
+Neubau. Die Rückübersetzung und der Prüfhinweis verstehen beide Formen; die
+Seitenleiste (die App selbst) zeigt weiter die lange Form.
 
 Das Wörterbuch dafür gilt je Tab: dieselbe Person behält im selben Chat
 denselben Platzhalter, auch über mehrere Nachrichten. Es liegt nur im
@@ -92,7 +115,7 @@ gehört in `ERWEITERUNGEN` in `app/serve.py`.
 - Dateien in die Seitenleiste ziehen, nicht direkt bei der KI hochladen:
   sonst geht die Datei unmaskiert hinaus.
 - Die Rückübersetzung klappt, solange die KI die Platzhalter wie
-  `[FULLNAME_1]` unverändert lässt.
+  `[NAME1]` unverändert lässt.
 - MaskIt pseudonymisiert und erkennt nicht alles. Vor dem Senden den
   maskierten Text ansehen.
 - Firefox ist noch nicht dabei: dort hat jede Installation eine andere,

@@ -381,6 +381,29 @@ check(_ohne_abkuerzungen([Scored("ORG", 0, 4, 1.0), _k9], _t9) == [_k9], "«z. B
 check(len(_ohne_abkuerzungen([Scored("ORG", 0, 4, 1.0)], "Ausw. Anna")) == 1, "«Ausw.» faelschlich als Abkuerzung")
 print("   OK   Abkuerzungen wie «o. ä.», «z. B.», «usw.» werden nicht maskiert")
 
+print("\nZ8. Schon vorhandene Platzhalter zaehlen nicht und werden nicht neu maskiert")
+# Befund 6.12.2026: im Pruefhinweis der Erweiterung blieb ein schon
+# pseudonymisierter Text rot, weil das Modell `[FULLNAME_1]` als Namen sah.
+_t10 = "Liebe Frau [FULLNAME_1], Lieber Herr Hans Meier"
+_p10 = _t10.index("[FULLNAME_1]")
+_n10 = _t10.index("Hans Meier")
+_r10 = filter_text(_t10, PACK, scorer=Mock([
+    Scored("FULLNAME", _p10 - 5, _p10 + 12, 0.99),     # «Frau [FULLNAME_1]»
+    Scored("SURNAME", _p10 + 1, _p10 + 9, 0.99),       # mitten im Platzhalter
+    Scored("FULLNAME", _n10, _n10 + 10, 0.99)]))
+check(_r10.masked.startswith("Liebe Frau [FULLNAME_1], "),
+      f"Platzhalter wurde neu maskiert: {_r10.masked!r}")
+check([s.value(_t10) for s in _r10.spans] == ["Hans Meier"],
+      f"Platzhalter zaehlt als Fund: {[s.value(_t10) for s in _r10.spans]}")
+check("[FULLNAME_1]" not in _r10.dictionary.values(),
+      "ein Platzhalter steht als Wert im Woerterbuch")
+# Platzhalter plus NEUER Name: der Fund bleibt, sonst ginge «Meier» durch.
+_t11 = "Gruss an [GIVENNAME_1] Meier"
+_r11 = filter_text(_t11, PACK, scorer=Mock([
+    Scored("FULLNAME", _t11.index("["), len(_t11), 0.99)]))
+check("Meier" not in _r11.masked, f"«Meier» neben einem Platzhalter blieb stehen: {_r11.masked!r}")
+print("   OK   [FULLNAME_1] bleibt stehen, nur «Hans Meier» wird maskiert; «[GIVENNAME_1] Meier» nicht")
+
 print()
 if failures:
     print(f"FEHLGESCHLAGEN — {len(failures)}:")

@@ -41,7 +41,8 @@ async function frage(pfad, koerper, kopf = {}) {
     });
     const daten = await antwort.json().catch(() => ({}));
     if (!antwort.ok) {
-      return { zustand: "fehler", meldung: daten.fehler || `HTTP ${antwort.status}` };
+      return { zustand: "fehler", status: antwort.status,
+               meldung: daten.fehler || `HTTP ${antwort.status}` };
     }
     return { zustand: "ok", ...daten };
   } catch (e) {
@@ -108,7 +109,8 @@ function zusammenfuehren(alt, maskiert, neu) {
 // `ohne: []`: alles maskieren, auch was die gespeicherten Vorlieben im
 // Klartext liessen. Sonst waere der Hinweis nach dem Pseudonymisieren gleich
 // wieder rot, denn die Pruefung zaehlt jede Fundstelle.
-async function maskieren(tab, n) {
+async function maskieren(tab, n0) {
+  const n = n0.art === "maskieren" ? { ...n0, text: lang(String(n0.text || "")) } : n0;
   const [koerper, kopf] = n.art === "maskieren_datei"
     ? alsDatei(n, { woerterbuch: "true", ohne: "" })
     : alsJson({ text: String(n.text || ""), woerterbuch: true, ohne: [] });
@@ -117,17 +119,164 @@ async function maskieren(tab, n) {
   if (typeof a.maskiert !== "string" || !a.woerterbuch) {
     return { zustand: "fehler", meldung: "Antwort von MaskIt unvollständig." };
   }
-  const { text, gesamt } = zusammenfuehren(await woerterbuch(tab), a.maskiert, a.woerterbuch);
+  const sauber = platzhalterZurueck(a.maskiert, a.woerterbuch);
+  const { text, gesamt } = zusammenfuehren(await woerterbuch(tab), sauber.text, sauber.wb);
   await chrome.storage.session.set({ [schluessel(tab)]: gesamt });
-  const ersetzt = (a.spans || []).filter((s) => !s.klartext).length;
-  return { zustand: "ok", maskiert: text, ersetzt };
+  const original = typeof a.original === "string" ? a.original : String(n.text || "");
+  const ersetzt = ohnePlatzhalter((a.spans || []).filter((s) => !s.klartext), original).length;
+  return { zustand: "ok", maskiert: kurz(text), ersetzt };
 }
 
 async function zurueckwandeln(tab, n) {
   const wb = await woerterbuch(tab);
   if (!Object.keys(wb).length) return { zustand: "leer" };
-  const [koerper, kopf] = alsJson({ text: String(n.text || ""), woerterbuch: wb });
-  return frage("/api/zurueckwandeln", koerper, kopf);
+  // Ein Wert kann selbst einen Platzhalter tragen (`[GIVENNAME_1] Meier`):
+  // dann noch einmal, hoechstens dreimal.
+  let text = lang(String(n.text || ""));
+  let a = null;
+  let ersetzt = 0;
+  for (let runde = 0; runde < 3; runde++) {
+    a = await frage("/api/zurueckwandeln", ...alsJson({ text, woerterbuch: wb }));
+    if (a.zustand !== "ok") return a;
+    ersetzt += a.ersetzt || 0;
+    if (a.text === text || ![...a.text.matchAll(PLATZHALTER)].some((m) => m[0] in wb)) break;
+    text = a.text;
+  }
+  return { ...a, ersetzt, nicht_gefunden: (a.nicht_gefunden || []).map(kurz) };
+}
+
+// -- Kurze Platzhalter ----------------------------------------------------
+//
+// Die App vergibt `[FULLNAME_1]`. Auf der KI-Seite steht stattdessen die
+// kurze Form `[NAME1]` (Wunsch Raul 6.12.2026: weniger Platz). Umgesetzt wird
+// nur hier, an der Grenze zur Seite: zur App hin geht immer die lange Form,
+// das Woerterbuch bleibt lang. So braucht die installierte App keinen Neubau,
+// und lange Platzhalter (etwa aus der Seitenleiste) gelten weiter.
+const KURZ = {
+  AHVN13: "AHV", UID: "UID", IBAN: "IBAN", QR_REFERENCE: "QR", CREDITCARD: "KK",
+  GLN: "GLN", EGID: "EGID", EWID: "EWID", MUNICIPALITY_ID: "GEM",
+  INSURANCE_CARD: "VK", PHONE: "TEL", PLATE: "KZ", ZIPCODE: "PLZ",
+  AMOUNT: "BETRAG", PERMIT_TYPE: "BEW", IDDOC: "AUSW", ZSR_RCC: "ZSR",
+  PATIENT_ID: "PAT", CASE_ID: "FALL", PARCEL: "GRST", URL: "URL",
+  IPADDRESS: "IP", EMAIL: "MAIL", FULLNAME: "NAME", GIVENNAME: "VN",
+  DATE: "DAT", TIME: "ZEIT", STREET: "STR", BUILDINGNUM: "HNR", CITY: "ORT",
+  COUNTRY: "LAND", AGE: "ALTER", SEX: "GESCHL", MARITALSTATUS: "ZIV",
+  RELIGION: "REL", NATIONALITY: "NAT", SOCIAL_INSURANCE: "SV",
+  INSURANCE_POLICY: "POL", RESIDENCE_STATUS: "AUFENTH", VOTING_RIGHTS: "WAHL",
+  PLACE_OF_ORIGIN: "HEIMAT", ORG: "ORG", HEALTHCARE_ORG: "GESORG",
+  USERNAME: "USER", JOBTITLE: "BERUF", FAMILYROLE: "FAM",
+};
+const LANG = Object.fromEntries(Object.entries(KURZ).map(([l, k]) => [k, l]));
+const KURZFORM = /\[([A-Z]+)(\d+[a-z]*)\]/g;
+
+function kurz(text) {
+  return text.replace(PLATZHALTER, (m, tag, nr) => (KURZ[tag] ? `[${KURZ[tag]}${nr}]` : m));
+}
+
+function lang(text) {
+  return text.replace(KURZFORM, (m, k, nr) => (LANG[k] ? `[${LANG[k]}_${nr}]` : m));
+}
+
+// -- Schon vorhandene Platzhalter -----------------------------------------
+
+// Ohne `test()` auf dem globalen Ausdruck: der setzt `lastIndex`, und ein
+// spaeteres `matchAll` begaenne erst hinter dem ersten Platzhalter.
+function hatPlatzhalter(text) {
+  return text.search(PLATZHALTER) >= 0;
+}
+
+// Bleibt ausser Platzhaltern nur Anrede und Satzzeichen? Wie `_NUR_ANREDE`
+// in core/inference.py.
+const NUR_ANREDE = /^[\W_]*(?:(?:frau|herr|hr|fr|dr|prof|mme|mr|mrs|ms|sig|sig\.ra|signora|signor|sr|sra|don|doña)\.?[\W_]*)*$/iu;
+function nurPlatzhalter(wert) {
+  return NUR_ANREDE.test(wert.replace(PLATZHALTER, " "));
+}
+
+// Funde, die nur aus Platzhaltern (und Anrede) bestehen, zaehlen nicht.
+// `[GIVENNAME_1] Meier` zaehlt: «Meier» ist neu.
+function ohnePlatzhalter(spans, text) {
+  const bereiche = [...text.matchAll(PLATZHALTER)].map((m) => [m.index, m.index + m[0].length]);
+  if (!bereiche.length) return spans;
+  return spans.filter((s) => !(bereiche.some(([a, b]) => s.start < b && a < s.end)
+                                && nurPlatzhalter(text.slice(s.start, s.end))));
+}
+
+// Hat eine aeltere App einen Platzhalter noch einmal maskiert
+// (`Frau [FULLNAME_1]` -> `[FULLNAME_3]`), wird das hier zurueckgenommen:
+// der neue Platzhalter kommt wieder heraus, der alte steht wieder im Text,
+// und die Rueckuebersetzung findet ihren Namen.
+function platzhalterZurueck(maskiert, neu) {
+  const wb = {};
+  const zurueck = {};
+  for (const [p, w] of Object.entries(neu)) {
+    if (hatPlatzhalter(w) && nurPlatzhalter(w)) zurueck[p] = w; else wb[p] = w;
+  }
+  const text = maskiert.replace(PLATZHALTER, (m) => (m in zurueck ? zurueck[m] : m));
+  return { text, wb, zurueckgenommen: Object.keys(zurueck).length };
+}
+
+// -- Pruefen ---------------------------------------------------------------
+
+// Bezeichnungen der Tags («Kontonummer»), einmal je Lauf des Hintergrunds.
+let bezeichnungen = null;
+async function bezeichnung(tag) {
+  if (!bezeichnungen) {
+    try {
+      const a = await fetch((await basis()) + "/api/tags?sprache=de", {
+        cache: "no-store", signal: AbortSignal.timeout(5000) });
+      const d = await a.json();
+      bezeichnungen = Object.fromEntries((d.tags || []).map((t) => [t.tag, t.bezeichnung]));
+    } catch (e) {
+      return tag;
+    }
+  }
+  return bezeichnungen[tag] || tag;
+}
+
+// `/api/pruefen` gibt es erst ab MaskIt mit Pruefhinweis. Eine aeltere
+// installierte App antwortet 404; dann dieselbe Erkennung ueber
+// `/api/anonymisieren` (ohne Woerterbuch, alles maskieren) und die Zahlen hier
+// zusammenzaehlen. Der Text der Antwort bleibt im Hintergrund.
+async function pruefen(n0) {
+  const n = n0.art === "text" ? { ...n0, text: lang(String(n0.text || "")) } : n0;
+  const [koerper, kopf] = n.art === "datei"
+    ? alsDatei(n) : alsJson({ text: String(n.text || "") });
+  // Steht schon ein Platzhalter im Text, zaehlt die Erweiterung selbst und
+  // laesst alles weg, was einen Platzhalter beruehrt: aeltere Apps sahen in
+  // `[FULLNAME_1]` einen Namen, und der Hinweis blieb nach dem
+  // Pseudonymisieren rot (Befund 6.12.2026).
+  const schonMaskiert = n.art === "text" && hatPlatzhalter(String(n.text || ""));
+  if (!schonMaskiert) {
+    const a = await frage("/api/pruefen", koerper, kopf);
+    if (a.zustand !== "fehler" || a.status !== 404) return a;
+  }
+  const [k2, h2] = n.art === "datei"
+    ? alsDatei(n, { woerterbuch: "false", ohne: "" })
+    : alsJson({ text: String(n.text || ""), woerterbuch: false, ohne: [] });
+  const b = await frage("/api/anonymisieren", k2, h2);
+  if (b.zustand !== "ok") {
+    // Leerer Text: die App antwortet mit einem Fehler, das ist kein Befund.
+    return b.zustand === "fehler" && b.status === 400 && n.art === "text"
+      && !String(n.text || "").trim()
+      ? { zustand: "ok", fundstellen: 0, arten: [], platzhalter: 0 } : b;
+  }
+  const original0 = typeof b.original === "string" ? b.original : String(n.text || "");
+  const zaehler = {};
+  for (const s of ohnePlatzhalter(b.spans || [], original0)) {
+    if (!s.klartext) zaehler[s.tag] = (zaehler[s.tag] || 0) + 1;
+  }
+  const arten = [];
+  for (const [tag, anzahl] of Object.entries(zaehler).sort((x, y) => y[1] - x[1])) {
+    arten.push({ tag, bezeichnung: await bezeichnung(tag), anzahl });
+  }
+  const original = original0;
+  return {
+    zustand: "ok",
+    fundstellen: arten.reduce((summe, x) => summe + x.anzahl, 0),
+    arten,
+    platzhalter: [...original.matchAll(PLATZHALTER)].length,
+    ohne_modell: (b.hinweise || []).some((h) => h.schluessel === "ohne_modell"),
+  };
 }
 
 chrome.runtime.onMessage.addListener((n, absender, antworten) => {
@@ -140,10 +289,15 @@ chrome.runtime.onMessage.addListener((n, absender, antworten) => {
     return false;
   }
   let arbeit;
-  if (n.art === "text") arbeit = frage("/api/pruefen", ...alsJson({ text: String(n.text || "") }));
-  else if (n.art === "datei") arbeit = frage("/api/pruefen", ...alsDatei(n));
+  if (n.art === "text" || n.art === "datei") arbeit = pruefen(n);
   else if (n.art === "maskieren" || n.art === "maskieren_datei") arbeit = maskieren(tab, n);
   else if (n.art === "zurueckwandeln") arbeit = zurueckwandeln(tab, n);
+  // Nur die Platzhalter, nie die Werte: das Inhaltsskript sucht damit die
+  // Antwort der KI auf der Seite.
+  else if (n.art === "platzhalter") {
+    arbeit = woerterbuch(tab).then((wb) => ({ zustand: "ok",
+      platzhalter: Object.keys(wb).flatMap((p) => [p, kurz(p)]) }));
+  }
   else return false;
   arbeit.then(antworten);
   return true;

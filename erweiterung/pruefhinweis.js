@@ -296,6 +296,14 @@
   }
 
   pseudo.addEventListener("click", async () => {
+    if (kasten.classList.contains("antwort")) {
+      // Markiert? Dann genau das. Sonst die ganze letzte Antwort.
+      const markiert = String(window.getSelection() || "");
+      const t = markiert.trim() && zaehlen(markiert) ? markiert
+        : (antwort && antwort.isConnected ? antwort.innerText : "");
+      zurueckuebersetzen(t);
+      return;
+    }
     const el = feld && feld.isConnected ? feld : null;
     if (!aufgabe || !el) {
       zeigen("rot", "Kein Eingabefeld gefunden.",
@@ -330,6 +338,7 @@
     clearTimeout(warten);
     if (geklappt) {
       aufgabe = null;
+      bekannteLaden();
       zeigen("gruen", `✓ Pseudonymisiert: ${a.ersetzt === 1 ? "1 Personendatum" : a.ersetzt + " Personendaten"} durch Platzhalter ersetzt.`,
              "Jetzt ansehen und senden. Die Antwort der KI: markieren, Rechtsklick, «MaskIt: Antwort zurückübersetzen».");
       pruefeFeld(el);             // und gleich noch einmal unabhaengig pruefen
@@ -383,6 +392,108 @@
   }, true);
 
   // -- Zurueckuebersetzen --------------------------------------------------
+  //
+  // Sobald auf der Seite (ausserhalb des Eingabefelds) Platzhalter stehen,
+  // die in diesem Tab vergeben wurden, bietet der Hinweis «Zurückübersetzen»
+  // an: fuer die markierte Stelle, sonst fuer die letzte Antwort der KI.
+  // Die Seite selbst bleibt unveraendert; der Text mit den Originalwerten
+  // steht nur im Hinweis, mit «Kopieren». Dazu bleibt der Rechtsklick
+  // («MaskIt: Antwort zurückübersetzen»).
+
+  let bekannte = new Set();   // vergebene Platzhalter dieses Tabs, ohne Werte
+  let antwort = null;         // Element der letzten Antwort mit Platzhaltern
+  let gezeigt = "";           // wofuer der Knopf zuletzt angeboten wurde
+  let suchen = null;
+
+  async function bekannteLaden() {
+    const a = await senden({ art: "platzhalter" });
+    bekannte = new Set((a && a.platzhalter) || []);
+  }
+
+  // Die Huelle einer Nachricht: bekannte Markierungen der grossen KI-Seiten,
+  // sonst drei Ebenen ueber dem Textknoten.
+  const NACHRICHT = [
+    '[data-message-author-role]', "article", "model-response", "message-content",
+    "[data-is-streaming]", ".font-claude-response", ".font-claude-message",
+    '[class*="markdown"]', '[class*="message"]', '[class*="response"]',
+  ].join(",");
+
+  function huelle(knoten) {
+    const el = knoten.parentElement;
+    const treffer = el && el.closest(NACHRICHT);
+    if (treffer && treffer !== document.body) return treffer;
+    let e = el;
+    for (let i = 0; i < 3 && e && e.parentElement && e.parentElement !== document.body; i++) {
+      e = e.parentElement;
+    }
+    return e;
+  }
+
+  function imEingabefeld(knoten) {
+    const el = knoten.parentElement;
+    return !el || !!el.closest("textarea, [contenteditable]:not([contenteditable=false])")
+      || el.closest("maskit-pruefhinweis");
+  }
+
+  function zaehlen(text) {
+    let n = 0;
+    for (const m of text.matchAll(/\[[A-Za-z][A-Za-z0-9_]*?\d+[a-z]*\]/g)) {
+      if (bekannte.has(m[0])) n++;
+    }
+    return n;
+  }
+
+  function antwortSuchen() {
+    if (!bekannte.size || !document.body) return;
+    const gang = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let letzter = null;
+    for (let k = gang.nextNode(); k; k = gang.nextNode()) {
+      if (k.nodeValue.includes("[") && zaehlen(k.nodeValue) && !imEingabefeld(k)) letzter = k;
+    }
+    if (!letzter) return;
+    antwort = huelle(letzter);
+    const n = zaehlen(antwort.innerText || "");
+    const schluessel = n + ":" + (antwort.innerText || "").length;
+    // Nicht dazwischenreden: ein roter Hinweis oder ein Ergebnis bleibt stehen.
+    if (schluessel === gezeigt || (!kasten.hidden && !kasten.classList.contains("antwort")
+        && (kasten.classList.contains("rot") || !vorschau.hidden))) return;
+    gezeigt = schluessel;
+    zeigen("gruen antwort", `Die Antwort der KI enthält ${n} Platzhalter.`,
+           "Zurückübersetzen zeigt sie mit den Originalwerten, nur hier auf diesem Gerät.",
+           { pseudo: true, pseudoText: "Zurückübersetzen", zurueck: true });
+  }
+
+  new MutationObserver(() => {
+    if (!bekannte.size) return;
+    clearTimeout(suchen);
+    suchen = setTimeout(antwortSuchen, 1000);
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true });
+  bekannteLaden().then(antwortSuchen);
+
+  async function zurueckuebersetzen(t) {
+    if (!t.trim()) {
+      zeigen("grau", "Nichts zum Zurückübersetzen gefunden.",
+             "Die Antwort der KI markieren, dann Rechtsklick, «MaskIt: Antwort zurückübersetzen».");
+      return;
+    }
+    const a = await senden({ art: "zurueckwandeln", text: t });
+    if (!a || a.zustand === "aus") {
+      zeigen("grau", "MaskIt läuft nicht: nichts zurückübersetzt.", "");
+    } else if (a.zustand === "leer") {
+      zeigen("grau", "In diesem Tab wurde noch nichts pseudonymisiert.",
+             "Ohne Wörterbuch geht es nicht zurück. Im MaskIt-Fenster zurückübersetzen.",
+             { seitenleiste: true });
+    } else if (a.zustand !== "ok") {
+      zeigen("grau", "Zurückübersetzen hat nicht geklappt.", a.meldung || "");
+    } else {
+      zumKopieren = a.text;
+      const fehlt = (a.nicht_gefunden || []).length
+        ? ` Unbekannt: ${a.nicht_gefunden.join(", ")}.` : "";
+      zeigen("gruen", `✓ Zurückübersetzt: ${a.ersetzt} Platzhalter.`,
+             "Nur hier sichtbar, auf diesem Gerät. «Kopieren» übernimmt den Text." + fehlt,
+             { kopieren: true, vorschau: a.text });
+    }
+  }
 
   // Der Rechtsklick merkt sich die Auswahl MIT Zeilenumbruechen; das
   // Kontextmenue selbst liefert sie ohne.
@@ -392,29 +503,6 @@
 
   chrome.runtime.onMessage.addListener((n) => {
     if (!n || n.art !== "zurueck") return;
-    (async () => {
-      const t = auswahl || n.auswahl || "";
-      if (!t.trim()) {
-        zeigen("grau", "Nichts markiert.", "Die Antwort der KI markieren, dann Rechtsklick.");
-        return;
-      }
-      const a = await senden({ art: "zurueckwandeln", text: t });
-      if (!a || a.zustand === "aus") {
-        zeigen("grau", "MaskIt läuft nicht: nichts zurückübersetzt.", "");
-      } else if (a.zustand === "leer") {
-        zeigen("grau", "In diesem Tab wurde noch nichts pseudonymisiert.",
-               "Ohne Wörterbuch geht es nicht zurück. Im MaskIt-Fenster zurückübersetzen.",
-               { seitenleiste: true });
-      } else if (a.zustand !== "ok") {
-        zeigen("grau", "Zurückübersetzen hat nicht geklappt.", a.meldung || "");
-      } else {
-        zumKopieren = a.text;
-        const fehlt = (a.nicht_gefunden || []).length
-          ? ` Unbekannt: ${a.nicht_gefunden.join(", ")}.` : "";
-        zeigen("gruen", `✓ Zurückübersetzt: ${a.ersetzt} Platzhalter.`,
-               "Nur hier sichtbar, auf diesem Gerät." + fehlt,
-               { kopieren: true, vorschau: a.text });
-      }
-    })();
+    zurueckuebersetzen(auswahl || n.auswahl || "");
   });
 })();
