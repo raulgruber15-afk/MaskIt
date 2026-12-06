@@ -437,7 +437,7 @@
 
   function zaehlen(text) {
     let n = 0;
-    for (const m of text.matchAll(/\[[A-Za-z][A-Za-z0-9_]*_\d+[a-z]*\]/g)) {
+    for (const m of text.matchAll(/\[[A-Za-z][A-Za-z0-9_]*?\d+[a-z]*\]/g)) {
       if (bekannte.has(m[0])) n++;
     }
     return n;

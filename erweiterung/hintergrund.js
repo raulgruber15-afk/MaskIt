@@ -109,7 +109,8 @@ function zusammenfuehren(alt, maskiert, neu) {
 // `ohne: []`: alles maskieren, auch was die gespeicherten Vorlieben im
 // Klartext liessen. Sonst waere der Hinweis nach dem Pseudonymisieren gleich
 // wieder rot, denn die Pruefung zaehlt jede Fundstelle.
-async function maskieren(tab, n) {
+async function maskieren(tab, n0) {
+  const n = n0.art === "maskieren" ? { ...n0, text: lang(String(n0.text || "")) } : n0;
   const [koerper, kopf] = n.art === "maskieren_datei"
     ? alsDatei(n, { woerterbuch: "true", ohne: "" })
     : alsJson({ text: String(n.text || ""), woerterbuch: true, ohne: [] });
@@ -123,7 +124,7 @@ async function maskieren(tab, n) {
   await chrome.storage.session.set({ [schluessel(tab)]: gesamt });
   const original = typeof a.original === "string" ? a.original : String(n.text || "");
   const ersetzt = ohnePlatzhalter((a.spans || []).filter((s) => !s.klartext), original).length;
-  return { zustand: "ok", maskiert: text, ersetzt };
+  return { zustand: "ok", maskiert: kurz(text), ersetzt };
 }
 
 async function zurueckwandeln(tab, n) {
@@ -131,7 +132,7 @@ async function zurueckwandeln(tab, n) {
   if (!Object.keys(wb).length) return { zustand: "leer" };
   // Ein Wert kann selbst einen Platzhalter tragen (`[GIVENNAME_1] Meier`):
   // dann noch einmal, hoechstens dreimal.
-  let text = String(n.text || "");
+  let text = lang(String(n.text || ""));
   let a = null;
   let ersetzt = 0;
   for (let runde = 0; runde < 3; runde++) {
@@ -141,14 +142,47 @@ async function zurueckwandeln(tab, n) {
     if (a.text === text || ![...a.text.matchAll(PLATZHALTER)].some((m) => m[0] in wb)) break;
     text = a.text;
   }
-  return { ...a, ersetzt };
+  return { ...a, ersetzt, nicht_gefunden: (a.nicht_gefunden || []).map(kurz) };
+}
+
+// -- Kurze Platzhalter ----------------------------------------------------
+//
+// Die App vergibt `[FULLNAME_1]`. Auf der KI-Seite steht stattdessen die
+// kurze Form `[NAME1]` (Wunsch Raul 6.12.2026: weniger Platz). Umgesetzt wird
+// nur hier, an der Grenze zur Seite: zur App hin geht immer die lange Form,
+// das Woerterbuch bleibt lang. So braucht die installierte App keinen Neubau,
+// und lange Platzhalter (etwa aus der Seitenleiste) gelten weiter.
+const KURZ = {
+  AHVN13: "AHV", UID: "UID", IBAN: "IBAN", QR_REFERENCE: "QR", CREDITCARD: "KK",
+  GLN: "GLN", EGID: "EGID", EWID: "EWID", MUNICIPALITY_ID: "GEM",
+  INSURANCE_CARD: "VK", PHONE: "TEL", PLATE: "KZ", ZIPCODE: "PLZ",
+  AMOUNT: "BETRAG", PERMIT_TYPE: "BEW", IDDOC: "AUSW", ZSR_RCC: "ZSR",
+  PATIENT_ID: "PAT", CASE_ID: "FALL", PARCEL: "GRST", URL: "URL",
+  IPADDRESS: "IP", EMAIL: "MAIL", FULLNAME: "NAME", GIVENNAME: "VN",
+  DATE: "DAT", TIME: "ZEIT", STREET: "STR", BUILDINGNUM: "HNR", CITY: "ORT",
+  COUNTRY: "LAND", AGE: "ALTER", SEX: "GESCHL", MARITALSTATUS: "ZIV",
+  RELIGION: "REL", NATIONALITY: "NAT", SOCIAL_INSURANCE: "SV",
+  INSURANCE_POLICY: "POL", RESIDENCE_STATUS: "AUFENTH", VOTING_RIGHTS: "WAHL",
+  PLACE_OF_ORIGIN: "HEIMAT", ORG: "ORG", HEALTHCARE_ORG: "GESORG",
+  USERNAME: "USER", JOBTITLE: "BERUF", FAMILYROLE: "FAM",
+};
+const LANG = Object.fromEntries(Object.entries(KURZ).map(([l, k]) => [k, l]));
+const KURZFORM = /\[([A-Z]+)(\d+[a-z]*)\]/g;
+
+function kurz(text) {
+  return text.replace(PLATZHALTER, (m, tag, nr) => (KURZ[tag] ? `[${KURZ[tag]}${nr}]` : m));
+}
+
+function lang(text) {
+  return text.replace(KURZFORM, (m, k, nr) => (LANG[k] ? `[${LANG[k]}_${nr}]` : m));
 }
 
 // -- Schon vorhandene Platzhalter -----------------------------------------
 
+// Ohne `test()` auf dem globalen Ausdruck: der setzt `lastIndex`, und ein
+// spaeteres `matchAll` begaenne erst hinter dem ersten Platzhalter.
 function hatPlatzhalter(text) {
-  PLATZHALTER.lastIndex = 0;
-  return PLATZHALTER.test(text);
+  return text.search(PLATZHALTER) >= 0;
 }
 
 // Bleibt ausser Platzhaltern nur Anrede und Satzzeichen? Wie `_NUR_ANREDE`
@@ -203,7 +237,8 @@ async function bezeichnung(tag) {
 // installierte App antwortet 404; dann dieselbe Erkennung ueber
 // `/api/anonymisieren` (ohne Woerterbuch, alles maskieren) und die Zahlen hier
 // zusammenzaehlen. Der Text der Antwort bleibt im Hintergrund.
-async function pruefen(n) {
+async function pruefen(n0) {
+  const n = n0.art === "text" ? { ...n0, text: lang(String(n0.text || "")) } : n0;
   const [koerper, kopf] = n.art === "datei"
     ? alsDatei(n) : alsJson({ text: String(n.text || "") });
   // Steht schon ein Platzhalter im Text, zaehlt die Erweiterung selbst und
@@ -260,7 +295,8 @@ chrome.runtime.onMessage.addListener((n, absender, antworten) => {
   // Nur die Platzhalter, nie die Werte: das Inhaltsskript sucht damit die
   // Antwort der KI auf der Seite.
   else if (n.art === "platzhalter") {
-    arbeit = woerterbuch(tab).then((wb) => ({ zustand: "ok", platzhalter: Object.keys(wb) }));
+    arbeit = woerterbuch(tab).then((wb) => ({ zustand: "ok",
+      platzhalter: Object.keys(wb).flatMap((p) => [p, kurz(p)]) }));
   }
   else return false;
   arbeit.then(antworten);
