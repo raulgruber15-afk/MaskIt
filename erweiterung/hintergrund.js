@@ -185,20 +185,32 @@ function hatPlatzhalter(text) {
   return text.search(PLATZHALTER) >= 0;
 }
 
-// Bleibt ausser Platzhaltern nur Anrede und Satzzeichen? Wie `_NUR_ANREDE`
-// in core/inference.py.
-const NUR_ANREDE = /^[\W_]*(?:(?:frau|herr|hr|fr|dr|prof|mme|mr|mrs|ms|sig|sig\.ra|signora|signor|sr|sra|don|doña)\.?[\W_]*)*$/iu;
+// Woerter, die neben einem Platzhalter stehen und fuer sich keine
+// Personendaten sind: Anrede, Gruss, Titel, Fuellwoerter. Wie `_FUELLWORT`
+// in core/inference.py. Das Modell nimmt sie gern in den Fund
+// («Lieber Herr [FULLNAME_2]», «[TIME_1] Uhr»; Befund Raul 6.12.2026).
+const FUELLWORT = new Set(`frau herr herrn hr fr frl fräulein dr prof dipl ing lic iur med phil
+  mme mr mrs ms m monsieur madame mademoiselle sig sig.ra signora signor sr sra don doña
+  liebe lieber liebes lieben sehr geehrte geehrter geehrtes geehrten hallo hoi grüezi
+  grüss gruess guten tag morgen abend salut bonjour cher chère chers caro cara cari
+  gentile gentili egregio egregia dear hi hello freundliche freundlichen grüsse grüssen
+  grüße grüßen gruss gruß beste besten herzliche herzlichen viele mfg lg
+  und an von mit für bis um uhr h am im der die das den dem des zu et and`.split(/\s+/));
+
+// Bleibt ausser Platzhaltern nur Anrede, Gruss und Satzzeichen?
 function nurPlatzhalter(wert) {
-  return NUR_ANREDE.test(wert.replace(PLATZHALTER, " "));
+  const woerter = wert.replace(PLATZHALTER, " ").toLowerCase().match(/[\p{L}\p{N}.]+/gu) || [];
+  return woerter.every((w) => FUELLWORT.has(w) || FUELLWORT.has(w.replace(/\.+$/, ""))
+                              || /^\.+$/.test(w));
 }
 
-// Funde, die nur aus Platzhaltern (und Anrede) bestehen, zaehlen nicht.
-// `[GIVENNAME_1] Meier` zaehlt: «Meier» ist neu.
+// Steht schon ein Platzhalter im Text, zaehlen Funde nicht, die ausser
+// Platzhaltern nur Fuellwoerter enthalten, auch wenn sie den Platzhalter nur
+// streifen («Liebe Frau» vor `[FULLNAME_1]`). `[GIVENNAME_1] Meier` zaehlt:
+// «Meier» ist neu.
 function ohnePlatzhalter(spans, text) {
-  const bereiche = [...text.matchAll(PLATZHALTER)].map((m) => [m.index, m.index + m[0].length]);
-  if (!bereiche.length) return spans;
-  return spans.filter((s) => !(bereiche.some(([a, b]) => s.start < b && a < s.end)
-                                && nurPlatzhalter(text.slice(s.start, s.end))));
+  if (!hatPlatzhalter(text)) return spans;
+  return spans.filter((s) => !nurPlatzhalter(text.slice(s.start, s.end)));
 }
 
 // Hat eine aeltere App einen Platzhalter noch einmal maskiert
@@ -237,6 +249,7 @@ async function bezeichnung(tag) {
 // installierte App antwortet 404; dann dieselbe Erkennung ueber
 // `/api/anonymisieren` (ohne Woerterbuch, alles maskieren) und die Zahlen hier
 // zusammenzaehlen. Der Text der Antwort bleibt im Hintergrund.
+let ohnePruefen = false;
 async function pruefen(n0) {
   const n = n0.art === "text" ? { ...n0, text: lang(String(n0.text || "")) } : n0;
   const [koerper, kopf] = n.art === "datei"
@@ -246,9 +259,10 @@ async function pruefen(n0) {
   // `[FULLNAME_1]` einen Namen, und der Hinweis blieb nach dem
   // Pseudonymisieren rot (Befund 6.12.2026).
   const schonMaskiert = n.art === "text" && hatPlatzhalter(String(n.text || ""));
-  if (!schonMaskiert) {
+  if (!schonMaskiert && !ohnePruefen) {
     const a = await frage("/api/pruefen", koerper, kopf);
     if (a.zustand !== "fehler" || a.status !== 404) return a;
+    ohnePruefen = true;   // aeltere App: den Umweg nicht bei jeder Pruefung
   }
   const [k2, h2] = n.art === "datei"
     ? alsDatei(n, { woerterbuch: "false", ohne: "" })

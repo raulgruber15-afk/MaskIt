@@ -457,34 +457,46 @@ def _ohne_abkuerzungen(spannen: list, text: str) -> list:
             if not any(a <= sp.start and sp.end <= b for a, b in bereiche)]
 
 
-_NUR_ANREDE = re.compile(
-    r"[\W_]*(?:(?:frau|herr|hr|fr|dr|prof|mme|mr|mrs|ms|sig|sig\.ra|signora|"
-    r"signor|sr|sra|don|doña)\.?[\W_]*)*", re.I)
+# Woerter, die neben einem Platzhalter stehen und fuer sich keine
+# Personendaten sind: Anrede, Gruss, Titel, Fuellwoerter. Das Modell nimmt
+# sie gern in den Fund («Lieber Herr [FULLNAME_2]», «[TIME_1] Uhr»).
+# Gleiche Liste wie `FUELLWORT` in erweiterung/hintergrund.js.
+_FUELLWORT = frozenset("""
+    frau herr herrn hr fr frl fräulein dr prof dipl ing lic iur med phil
+    mme mr mrs ms m monsieur madame mademoiselle sig sig.ra signora signor sr
+    sra don doña liebe lieber liebes lieben sehr geehrte geehrter geehrtes
+    geehrten hallo hoi grüezi grüss gruess guten tag morgen abend salut
+    bonjour cher chère chers caro cara cari gentile gentili egregio egregia
+    dear hi hello freundliche freundlichen grüsse grüssen grüße grüßen gruss
+    gruß beste besten herzliche herzlichen viele mfg lg
+    und an von mit für bis um uhr h am im der die das den dem des zu et and
+""".split())
+_WORT = re.compile(r"[^\W_][\w.]*")
+
+
+def _nur_fuellwoerter(wert: str) -> bool:
+    """Bleibt ausser Platzhaltern nur Anrede, Gruss und Satzzeichen?"""
+    rest = PLACEHOLDER_RE.sub(" ", wert).lower()
+    return all(w in _FUELLWORT or w.rstrip(".") in _FUELLWORT
+               for w in _WORT.findall(rest))
 
 
 def _ohne_platzhalter(spannen: list, text: str) -> list:
-    """Funde verwerfen, die einen schon vorhandenen Platzhalter beruehren.
+    """Funde verwerfen, die ausser Platzhaltern nur Fuellwoerter enthalten.
 
     Ein Text, der schon maskiert ist (`[FULLNAME_1]`), darf weder als
     Personendaten zaehlen noch ein zweites Mal maskiert werden: das Modell
     sieht in `[FULLNAME_1]` gern einen Namen, und `Frau [FULLNAME_1]` wurde
     zu `[FULLNAME_3]`, dessen Wert der alte Platzhalter war. Die
     Rueckuebersetzung fand den Namen dann nicht mehr (Befund 6.12.2026,
-    Pruefhinweis der Browser-Erweiterung).
+    Pruefhinweis der Browser-Erweiterung). Auch Funde, die den Platzhalter
+    nur streifen («Liebe Frau» davor, «Uhr» danach), fallen weg.
+    `[FULLNAME_1] Meier` dagegen bleibt: «Meier» ist neu.
     """
-    bereiche = [m.span() for m in PLACEHOLDER_RE.finditer(text)]
-    if not bereiche:
+    if not PLACEHOLDER_RE.search(text):
         return spannen
-
-    def nur_platzhalter(sp) -> bool:
-        # Bleibt ausser Platzhaltern nur Anrede und Satzzeichen, ist es kein
-        # Fund. `[FULLNAME_1] Meier` dagegen bleibt: «Meier» ist neu.
-        rest = PLACEHOLDER_RE.sub(" ", text[sp.start:sp.end])
-        return _NUR_ANREDE.fullmatch(rest) is not None
-
     return [sp for sp in spannen
-            if not (any(sp.start < b and a < sp.end for a, b in bereiche)
-                    and nur_platzhalter(sp))]
+            if not _nur_fuellwoerter(text[sp.start:sp.end])]
 
 
 def filter_text(

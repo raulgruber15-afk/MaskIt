@@ -19,7 +19,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_gold_ersetzen.py` | 7 | 17 |
 | `tests/test_gold_markup.py` | 7 | 15 |
 | `tests/test_goldpfad.py` | 7 | 10 |
-| `tests/test_inference.py` | 6 | 46 |
+| `tests/test_inference.py` | 6 | 47 |
 | `tests/test_injector.py` | 10 | 18 |
 | `tests/test_labelvertrag_eingefroren.py` | 5 | 8 |
 | `tests/test_langes_dokument.py` | 4 | 8 |
@@ -41,7 +41,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **435** | **1915** |
+| **Summe** | **435** | **1916** |
 
 ## `tests/test_alignment.py`
 
@@ -1506,6 +1506,7 @@ Test der Stufenzusammenfuehrung (SPEC §3, §4).
 - Platzhalter zaehlt als Fund: …
 - ein Platzhalter steht als Wert im Woerterbuch
 - «Meier» neben einem Platzhalter blieb stehen: …
+- Anrede/Gruss zaehlt als Fund: …
 
 ## `tests/test_injector.py`
 

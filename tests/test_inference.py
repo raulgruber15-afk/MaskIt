@@ -404,6 +404,24 @@ _r11 = filter_text(_t11, PACK, scorer=Mock([
 check("Meier" not in _r11.masked, f"«Meier» neben einem Platzhalter blieb stehen: {_r11.masked!r}")
 print("   OK   [FULLNAME_1] bleibt stehen, nur «Hans Meier» wird maskiert; «[GIVENNAME_1] Meier» nicht")
 
+print("\nZ9. Anrede und Gruss neben Platzhaltern zaehlen nicht")
+# Befund Raul 6.12.2026: nach dem Pseudonymisieren blieb der Hinweis rot,
+# «Berufsbezeichnung, Nachname, ganzer Name». Das Modell nahm «Lieber Herr»
+# vor dem Platzhalter mit, oder nur «Liebe Frau» daneben.
+_t12 = ("Liebe Frau [FULLNAME_1], Lieber Herr [FULLNAME_2]\n"
+        "Ich habe auch bis um [TIME_1] Uhr Unterricht.\nFreundliche Grüsse\n[GIVENNAME_1]")
+def _von_bis(teil):
+    i = _t12.index(teil)
+    return i, i + len(teil)
+_r12 = filter_text(_t12, PACK, scorer=Mock([
+    Scored("JOBTITLE", *_von_bis("Liebe Frau"), 0.99),
+    Scored("FULLNAME", *_von_bis("Lieber Herr [FULLNAME_2]"), 0.99),
+    Scored("TIME", *_von_bis("[TIME_1] Uhr"), 0.99),
+    Scored("FULLNAME", *_von_bis("Freundliche Grüsse\n[GIVENNAME_1]"), 0.99)]))
+check(_r12.spans == [] and _r12.masked == _t12,
+      f"Anrede/Gruss zaehlt als Fund: {[(s.tag, s.value(_t12)) for s in _r12.spans]}")
+print("   OK   «Liebe Frau», «Lieber Herr [FULLNAME_2]», «[TIME_1] Uhr» zaehlen nicht")
+
 print()
 if failures:
     print(f"FEHLGESCHLAGEN — {len(failures)}:")

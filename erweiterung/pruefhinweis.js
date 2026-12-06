@@ -167,12 +167,26 @@
                                            : a.bezeichnung)).join(", ");
   }
 
+  // Nach dem Neuladen oder Aktualisieren der Erweiterung laeuft in offenen
+  // Tabs noch das alte Skript; `sendMessage` wirft dann sofort. Ohne Abfangen
+  // blieb der Hinweis stumm (Befund Raul 6.12.2026).
   function senden(nachricht) {
-    return new Promise((fertig) => chrome.runtime.sendMessage(nachricht, (a) =>
-      fertig(chrome.runtime.lastError ? { zustand: "aus" } : a)));
+    return new Promise((fertig) => {
+      try {
+        chrome.runtime.sendMessage(nachricht, (a) =>
+          fertig(chrome.runtime.lastError ? { zustand: "aus" } : a));
+      } catch (e) {
+        fertig({ zustand: "veraltet" });
+      }
+    });
   }
 
   function ergebnis(a, wovon, datei) {
+    if (a && a.zustand === "veraltet") {
+      zeigen("grau", "MaskIt wurde aktualisiert: bitte diese Seite neu laden (F5).",
+             "Bis dahin prüft die Erweiterung in diesem Tab nichts.");
+      return;
+    }
     if (!a || a.zustand === "aus") {
       zeigen("grau", "MaskIt läuft nicht: " + wovon + " wird nicht geprüft.",
              "MaskIt starten, dann prüft die Erweiterung wieder.");
@@ -318,7 +332,9 @@
       : await senden({ art: "maskieren", text: vorher });
     if (!a || a.zustand !== "ok" || typeof a.maskiert !== "string") {
       zeigen("rot", "⚠ Nicht pseudonymisiert: MaskIt hat nicht geantwortet.",
-             a && a.meldung ? a.meldung : "Der Text im Feld ist unverändert. Nicht senden.",
+             a && a.zustand === "veraltet"
+               ? "MaskIt wurde aktualisiert: bitte diese Seite neu laden (F5). Der Text im Feld ist unverändert. Nicht senden."
+               : a && a.meldung ? a.meldung : "Der Text im Feld ist unverändert. Nicht senden.",
              { pseudo: true, seitenleiste: true });
       return;
     }
@@ -477,7 +493,9 @@
       return;
     }
     const a = await senden({ art: "zurueckwandeln", text: t });
-    if (!a || a.zustand === "aus") {
+    if (a && a.zustand === "veraltet") {
+      zeigen("grau", "MaskIt wurde aktualisiert: bitte diese Seite neu laden (F5).", "");
+    } else if (!a || a.zustand === "aus") {
       zeigen("grau", "MaskIt läuft nicht: nichts zurückübersetzt.", "");
     } else if (a.zustand === "leer") {
       zeigen("grau", "In diesem Tab wurde noch nichts pseudonymisiert.",
