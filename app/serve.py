@@ -129,6 +129,12 @@ MAX_UPLOAD = 25 * 1024 * 1024
 WIRTE_LOKAL = ("127.0.0.1", "localhost", "::1", "0.0.0.0")
 
 
+# Die Kennung der Browser-Erweiterung `erweiterung/` (Seitenleiste). Chrome
+# und Edge leiten sie aus dem Feld `key` im Manifest ab; `test_app.py` rechnet
+# sie nach. Kommt eine Kennung aus einem Store dazu, gehoert sie hierher.
+ERWEITERUNGEN = ("kpagiemmhhalbfbhnleifhflibomocnf",)
+
+
 def erlaubte_wirte() -> set[str] | None:
     """Die Namen, unter denen geantwortet wird. `None` heisst: jeder."""
     gesetzt = (os.environ.get("MASKIT_WIRT") or "").strip()
@@ -661,6 +667,12 @@ def baue(z: Zustand) -> Flask:
     #
     # Auf JEDER Antwort, nicht nur auf der Seite. Das Startfenster kommt nicht
     # von hier (`html=` in `fenster.py`) und ist davon nicht betroffen.
+    # `frame-ancestors`: einbetten darf die Seite NUR die eigene
+    # Browser-Erweiterung (Seitenleiste in Edge und Chrome, `erweiterung/`).
+    # Ihre Kennung haengt am oeffentlichen Schluessel in ihrem Manifest und
+    # ist auf jedem Rechner dieselbe. Keine andere Seite und keine andere
+    # Erweiterung kann MaskIt in einen Rahmen legen (Klickfallen), und
+    # `test_app.py` haelt fest, dass hier nichts anderes steht.
     RICHTLINIE = "; ".join((
         "default-src 'self'",
         "script-src 'self'",
@@ -670,7 +682,8 @@ def baue(z: Zustand) -> Flask:
         "connect-src 'self' http://127.0.0.1:* http://localhost:* http://[::1]:*",
         "object-src 'none'",
         "base-uri 'none'",
-        "frame-ancestors 'none'",
+        "frame-ancestors " + " ".join(
+            f"chrome-extension://{k}" for k in ERWEITERUNGEN),
         "form-action 'self'",
     ))
 
