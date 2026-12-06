@@ -288,7 +288,7 @@ _gegen = [(o, s, t, w, n) for (o, s, t, w, _) in _faelle[::7] for n in GEWOEHNLI
 _LAUF = r'''
 import json, sys
 sys.path[:0] = [".", "tools"]
-import pymupdf
+import pypdfium2 as pdfium
 from core.hinweise import Abbruch
 from dokumente import pdf_entschaerfen, pdf_verdeckter_filter, pdf_pruefen
 aus = []
@@ -297,10 +297,16 @@ for pfad in sys.argv[1:]:
     try:
         if pdf_verdeckter_filter(roh):
             aus.append("pdf_brotli"); continue
-        dok = pymupdf.open(stream=pdf_entschaerfen(roh), filetype="pdf")
+        # Dieselbe Folge wie `_pdf_lesen` in tools/dokumente.py (PDFium).
+        sauber = pdf_entschaerfen(roh)
+        pdf_pruefen(sauber)
+        dok = pdfium.PdfDocument(sauber)
         try:
-            pdf_pruefen(dok)
-            "".join(s.get_text() for s in dok)
+            for seite in dok:
+                tp = seite.get_textpage()
+                tp.get_text_bounded()
+                tp.close()
+                seite.close()
         finally:
             dok.close()
         aus.append("gelesen")
