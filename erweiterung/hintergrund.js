@@ -41,7 +41,8 @@ async function frage(pfad, koerper, kopf = {}) {
     });
     const daten = await antwort.json().catch(() => ({}));
     if (!antwort.ok) {
-      return { zustand: "fehler", meldung: daten.fehler || `HTTP ${antwort.status}` };
+      return { zustand: "fehler", status: antwort.status,
+               meldung: daten.fehler || `HTTP ${antwort.status}` };
     }
     return { zustand: "ok", ...daten };
   } catch (e) {
@@ -130,6 +131,61 @@ async function zurueckwandeln(tab, n) {
   return frage("/api/zurueckwandeln", koerper, kopf);
 }
 
+// -- Pruefen ---------------------------------------------------------------
+
+// Bezeichnungen der Tags («Kontonummer»), einmal je Lauf des Hintergrunds.
+let bezeichnungen = null;
+async function bezeichnung(tag) {
+  if (!bezeichnungen) {
+    try {
+      const a = await fetch((await basis()) + "/api/tags?sprache=de", {
+        cache: "no-store", signal: AbortSignal.timeout(5000) });
+      const d = await a.json();
+      bezeichnungen = Object.fromEntries((d.tags || []).map((t) => [t.tag, t.bezeichnung]));
+    } catch (e) {
+      return tag;
+    }
+  }
+  return bezeichnungen[tag] || tag;
+}
+
+// `/api/pruefen` gibt es erst ab MaskIt mit Pruefhinweis. Eine aeltere
+// installierte App antwortet 404; dann dieselbe Erkennung ueber
+// `/api/anonymisieren` (ohne Woerterbuch, alles maskieren) und die Zahlen hier
+// zusammenzaehlen. Der Text der Antwort bleibt im Hintergrund.
+async function pruefen(n) {
+  const [koerper, kopf] = n.art === "datei"
+    ? alsDatei(n) : alsJson({ text: String(n.text || "") });
+  const a = await frage("/api/pruefen", koerper, kopf);
+  if (a.zustand !== "fehler" || a.status !== 404) return a;
+  const [k2, h2] = n.art === "datei"
+    ? alsDatei(n, { woerterbuch: "false", ohne: "" })
+    : alsJson({ text: String(n.text || ""), woerterbuch: false, ohne: [] });
+  const b = await frage("/api/anonymisieren", k2, h2);
+  if (b.zustand !== "ok") {
+    // Leerer Text: die App antwortet mit einem Fehler, das ist kein Befund.
+    return b.zustand === "fehler" && b.status === 400 && n.art === "text"
+      && !String(n.text || "").trim()
+      ? { zustand: "ok", fundstellen: 0, arten: [], platzhalter: 0 } : b;
+  }
+  const zaehler = {};
+  for (const s of b.spans || []) {
+    if (!s.klartext) zaehler[s.tag] = (zaehler[s.tag] || 0) + 1;
+  }
+  const arten = [];
+  for (const [tag, anzahl] of Object.entries(zaehler).sort((x, y) => y[1] - x[1])) {
+    arten.push({ tag, bezeichnung: await bezeichnung(tag), anzahl });
+  }
+  const original = typeof b.original === "string" ? b.original : String(n.text || "");
+  return {
+    zustand: "ok",
+    fundstellen: arten.reduce((summe, x) => summe + x.anzahl, 0),
+    arten,
+    platzhalter: [...original.matchAll(PLATZHALTER)].length,
+    ohne_modell: (b.hinweise || []).some((h) => h.schluessel === "ohne_modell"),
+  };
+}
+
 chrome.runtime.onMessage.addListener((n, absender, antworten) => {
   // Nur der eigene Pruefhinweis, keine fremde Erweiterung oder Seite.
   if (absender.id !== chrome.runtime.id || !absender.tab || !n) return false;
@@ -140,8 +196,7 @@ chrome.runtime.onMessage.addListener((n, absender, antworten) => {
     return false;
   }
   let arbeit;
-  if (n.art === "text") arbeit = frage("/api/pruefen", ...alsJson({ text: String(n.text || "") }));
-  else if (n.art === "datei") arbeit = frage("/api/pruefen", ...alsDatei(n));
+  if (n.art === "text" || n.art === "datei") arbeit = pruefen(n);
   else if (n.art === "maskieren" || n.art === "maskieren_datei") arbeit = maskieren(tab, n);
   else if (n.art === "zurueckwandeln") arbeit = zurueckwandeln(tab, n);
   else return false;
