@@ -696,8 +696,7 @@ check(_teile.get("frame-ancestors") == [f"chrome-extension://{_kennung}"],
       f"die eigene Erweiterung chrome-extension://{_kennung}")
 check(_manifest.get("host_permissions") == ["http://127.0.0.1/*"],
       "die Erweiterung verlangt Zugriff auf mehr als den lokalen Dienst")
-check(not {"tabs", "scripting", "clipboardRead", "webRequest", "cookies",
-           "history", "<all_urls>"} & set(_manifest.get("permissions", [])),
+check(set(_manifest.get("permissions", [])) <= {"sidePanel", "storage", "contextMenus"},
       "die Erweiterung verlangt Rechte, mit denen sie mehr sehen koennte")
 # Der Pruefhinweis (`pruefhinweis.js`) laeuft NUR auf benannten KI-Seiten,
 # liest das Eingabefeld und fragt die lokale App. Er schreibt nichts in die
@@ -709,20 +708,40 @@ for _m in (m for s in _inhalt for m in s["matches"]):
     check(_re21.fullmatch(r"https://[a-z0-9.-]+\.[a-z]+/\*", _m) is not None,
           f"Pruefhinweis laeuft auf mehr als einer benannten Seite: {_m}")
 _ph = (WURZEL / "erweiterung" / "pruefhinweis.js").read_text()
+# Ins Feld geschrieben wird NUR in `ersetzen()` (auf Klick auf
+# «Pseudonymisieren»), und dort wird nachgelesen. Ausserhalb davon kein
+# Schreibweg, nirgends ein Weg, der von selbst sendet.
+_ers = _re21.search(r"\n  async function ersetzen\(el, neu\) \{\n(.*?)\n  \}\n", _ph, _re21.S)
+check(_ers is not None, "pruefhinweis.js: `ersetzen()` nicht gefunden")
+_rest = _ph.replace(_ers.group(0), "") if _ers else _ph
+if _ers:
+    check("return gleich(inhalt(el), neu);" in _ers.group(1),
+          "ersetzen() liest nach dem Schreiben nicht nach")
+    check(set(_re21.findall(r'execCommand\("(\w+)"', _ers.group(1))) <= {"insertText"},
+          "ersetzen() nutzt andere Editierbefehle als insertText")
 for _verboten, _warum in (
         ("fetch(", "fragt selbst ein Netz an, statt ueber die lokale App"),
         ("XMLHttpRequest", "fragt selbst ein Netz an"),
         ("sendBeacon", "fragt selbst ein Netz an"),
         ("innerHTML", "schreibt HTML in die Seite"),
-        ("execCommand", "veraendert das Eingabefeld"),
-        (".value =", "veraendert das Eingabefeld"),
+        ("outerHTML", "schreibt HTML in die Seite"),
         ("preventDefault", "haelt eine Handlung der Seite auf"),
-        ("stopPropagation", "haelt eine Handlung der Seite auf")):
+        ("stopPropagation", "haelt eine Handlung der Seite auf"),
+        ("requestSubmit", "sendet von selbst"),
+        (".submit(", "sendet von selbst"),
+        ("KeyboardEvent", "drueckt Tasten (Enter = senden)"),
+        (".click()", "klickt selbst (Senden-Knopf)")):
     check(_verboten not in _ph, f"pruefhinweis.js {_warum} ({_verboten})")
+for _verboten in ("execCommand", "dispatchEvent", ".value =", "textContent = neu"):
+    check(_verboten not in _rest,
+          f"pruefhinweis.js schreibt ausserhalb von ersetzen() ins Feld ({_verboten})")
 _hg = (WURZEL / "erweiterung" / "hintergrund.js").read_text()
 check(all(z.startswith("http://127.0.0.1:")
         for z in _re21.findall(r"https?://[^\s`'\"/]+", _hg)),
       "hintergrund.js nennt ein Ziel ausserhalb der Maschine")
+# Das Woerterbuch (Klartext!) nur im Arbeitsspeicher: `storage.session`.
+check("storage.local.set" not in _hg and "chrome.storage.session.set" in _hg,
+      "hintergrund.js legt das Woerterbuch anderswo ab als in storage.session")
 
 # ⚠️ `connect-src`: der eigene Ursprung und LOOPBACK, sonst nichts. IPv6-
 # Loopback `[::1]` seit 2.5.1 (Gegenpruefung 28.11.2026), die Wirtspruefung

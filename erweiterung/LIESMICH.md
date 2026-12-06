@@ -18,14 +18,37 @@ schreibst, einfügst oder als Datei anhängst, und zeigt über dem Feld:
 - **grau:** MaskIt läuft nicht, es wurde nichts geprüft.
 
 Geprüft wird von der installierten App (`POST /api/pruefen`), nicht im
-Browser und nicht im Netz. Der Hinweis hält nichts auf und ändert nichts.
+Browser und nicht im Netz. Der Hinweis hält nichts auf.
+
+### Pseudonymisieren mit einem Klick
+
+Im roten Hinweis ersetzt **«Pseudonymisieren»** den Text im Eingabefeld
+durch die maskierte Fassung. Danach liest die Erweiterung nach: steht nicht
+genau der maskierte Text im Feld, bleibt der Hinweis rot, und «Kopieren»
+legt den maskierten Text in die Zwischenablage. Gesendet wird nie von
+selbst: ansehen und Enter drücken bleibt beim Menschen.
+
+Bei einer Datei heisst der Knopf **«Als maskierten Text einfügen»**: der
+Inhalt kommt maskiert ins Feld. Die Datei selbst bitte aus dem Chat
+entfernen.
+
+### Antwort zurückübersetzen
+
+Die Antwort der KI markieren, Rechtsklick, **«MaskIt: Antwort
+zurückübersetzen»**. Der Hinweis zeigt den Text mit den Originalwerten,
+«Kopieren» übernimmt ihn. Die Seite selbst bleibt unverändert.
+
+Das Wörterbuch dafür gilt je Tab: dieselbe Person behält im selben Chat
+denselben Platzhalter, auch über mehrere Nachrichten. Es liegt nur im
+Arbeitsspeicher und ist weg, wenn der Tab oder der Browser zugeht.
 
 ## Was sie darf und was nicht
 
 - Sie spricht nur mit `http://127.0.0.1` (Port 4343, änderbar).
 - Auf den genannten KI-Seiten liest sie das Eingabefeld und angehängte
-  Dateien, nur um sie von der lokalen App prüfen zu lassen. Sie füllt keine
-  Felder aus, hält kein Senden auf und schickt nichts anderswohin.
+  Dateien, nur um sie von der lokalen App prüfen zu lassen. Ins Feld
+  schreibt sie nur auf Klick auf «Pseudonymisieren». Sie sendet nie selbst,
+  hält kein Senden auf und schickt nichts anderswohin.
   Auf allen anderen Seiten läuft sie gar nicht.
 - MaskIt lässt sich nur in **diese** Erweiterung einbetten
   (`frame-ancestors` in `app/serve.py`), in keine Webseite und keine andere
@@ -53,7 +76,11 @@ gehört in `ERWEITERUNGEN` in `app/serve.py`.
 - Der Hinweis warnt, er hält nicht auf. Wer trotz Rot sendet, sendet.
 - Eine Datei wird geprüft, wenn sie angehängt wird. Viele KI-Seiten laden
   sie im selben Moment schon hoch: der Hinweis kommt dann zu spät, um das
-  zu verhindern. Dateien darum zuerst in MaskIt maskieren.
+  zu verhindern, und eine hochgeladene Datei lässt sich nicht
+  pseudonymisieren. Dateien darum lieber gleich in die Seitenleiste ziehen.
+- Nach einem Neuladen des Tabs ist das Wörterbuch noch da, nach dem
+  Schliessen nicht mehr: dann lassen sich ältere Antworten nicht mehr
+  zurückübersetzen.
 - Grün heisst «nichts erkannt», nicht «nichts drin». Ohne Modell erkennt
   MaskIt nur Prüfsummen und Muster, keine Namen und Adressen.
 - Andere KI-Seiten als die genannten sind nicht abgedeckt. Neue Seiten

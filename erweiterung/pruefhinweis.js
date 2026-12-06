@@ -5,13 +5,19 @@
 // pruefen (ueber `hintergrund.js`, nur 127.0.0.1) und zeigt das Ergebnis in
 // einem kleinen Hinweis ueber dem Feld:
 //
-//   rot    Personendaten erkannt: erst in MaskIt maskieren
+//   rot    Personendaten erkannt. Knopf «Pseudonymisieren» ersetzt den Text
+//          im Feld durch die maskierte Fassung.
 //   gruen  keine Personendaten erkannt (und wie viele Platzhalter drin sind)
 //   grau   MaskIt laeuft nicht, nichts geprueft
 //
-// Das Skript AENDERT nichts auf der Seite: es schreibt nicht ins Feld, haelt
-// kein Senden auf und schickt nichts ausser an die lokale App.
-// `tests/test_app.py` haelt das fest.
+// Ins Feld geschrieben wird NUR auf Klick auf «Pseudonymisieren», und nur in
+// `ersetzen()`. Danach wird nachgelesen: steht nicht genau der maskierte Text
+// im Feld, bleibt der Hinweis rot und sagt es. Gesendet wird nie: das tut der
+// Mensch. `tests/test_app.py` haelt das fest.
+//
+// Zurueck geht es per Rechtsklick auf die markierte Antwort der KI
+// («MaskIt: Antwort zurückübersetzen»). Das Woerterbuch dazu liegt im
+// Hintergrund, nur im Arbeitsspeicher und nur fuer diesen Tab.
 "use strict";
 
 (() => {
@@ -29,29 +35,41 @@
   stil.textContent = `
     :host { all: initial; }
     .kasten {
-      position: fixed; z-index: 2147483647; max-width: 26rem;
+      position: fixed; z-index: 2147483647; max-width: 28rem;
       display: flex; gap: .5rem; align-items: flex-start;
       padding: .5rem .65rem; border-radius: 8px;
       font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: #1d2733;
       background: #fff; border: 1px solid #cfd6de;
       box-shadow: 0 4px 16px rgba(0,0,0,.15);
     }
-    .kasten[hidden] { display: none; }
+    .kasten[hidden], [hidden] { display: none !important; }
     .rot   { border-left: 5px solid #d64545; background: #fff5f5; }
     .gruen { border-left: 5px solid #2e9d5b; background: #f3fbf6; }
     .grau  { border-left: 5px solid #8a96a3; }
-    .text { flex: 1; }
+    .text { flex: 1; min-width: 0; }
     .titel { font-weight: 600; }
     .klein { color: #5b6876; font-size: 12px; margin-top: .15rem; }
+    .knoepfe { display: flex; gap: .75rem; align-items: center; margin-top: .4rem; }
     button {
       font: inherit; border: 0; background: none; cursor: pointer;
       color: #2f80ed; padding: 0; text-decoration: underline;
     }
+    button.haupt {
+      background: #2f80ed; color: #fff; text-decoration: none;
+      padding: .3rem .8rem; border-radius: 6px; font-weight: 600;
+    }
+    button.haupt:disabled { opacity: .6; cursor: default; }
     .zu { color: #5b6876; text-decoration: none; font-size: 16px; line-height: 1; }
+    pre {
+      white-space: pre-wrap; word-break: break-word; max-height: 14rem;
+      overflow: auto; margin: .4rem 0 0; padding: .4rem; border-radius: 6px;
+      background: rgba(0,0,0,.04); font: 12px/1.4 system-ui, sans-serif;
+    }
     @media (prefers-color-scheme: dark) {
       .kasten { color: #e6e9ed; background: #1f262e; border-color: #39434e; }
       .rot { background: #3a1f22; } .gruen { background: #18301f; }
       .klein, .zu { color: #9aa7b4; }
+      pre { background: rgba(255,255,255,.06); }
     }`;
   const kasten = document.createElement("div");
   kasten.className = "kasten";
@@ -66,26 +84,47 @@
   titel.className = "titel";
   const zeile = document.createElement("div");
   zeile.className = "klein";
-  const knopf = document.createElement("button");
-  knopf.type = "button";
-  knopf.textContent = "In MaskIt maskieren";
+  const vorschau = document.createElement("pre");
+  const knoepfe = document.createElement("div");
+  knoepfe.className = "knoepfe";
+  const pseudo = document.createElement("button");
+  pseudo.type = "button"; pseudo.className = "haupt";
+  pseudo.textContent = "Pseudonymisieren";
+  const kopieren = document.createElement("button");
+  kopieren.type = "button"; kopieren.className = "haupt";
+  kopieren.textContent = "Kopieren";
+  const seitenleiste = document.createElement("button");
+  seitenleiste.type = "button";
+  seitenleiste.textContent = "In MaskIt öffnen";
   const zu = document.createElement("button");
   zu.type = "button"; zu.className = "zu"; zu.textContent = "×";
   zu.title = "Hinweis schliessen";
-  text.append(titel, zeile, knopf);
+  knoepfe.append(pseudo, kopieren, seitenleiste);
+  text.append(titel, zeile, vorschau, knoepfe);
   kasten.append(marke, text, zu);
   schatten.append(stil, kasten);
 
   let feld = null;          // das Feld, ueber dem der Hinweis steht
   let lauf = 0;             // nur die Antwort auf die letzte Frage zaehlt
   let warten = null;
+  let aufgabe = null;       // was «Pseudonymisieren» tut: Text oder Datei
+  let zumKopieren = "";
+  let auswahl = "";         // markierter Text beim letzten Rechtsklick
 
-  function zeigen(farbe, kopf, unten, mitKnopf) {
+  function zeigen(farbe, kopf, unten, knoepfeAn = {}) {
     kasten.className = "kasten " + farbe;
     titel.textContent = kopf;
     zeile.textContent = unten || "";
     zeile.hidden = !unten;
-    knopf.hidden = !mitKnopf;
+    vorschau.textContent = knoepfeAn.vorschau || "";
+    vorschau.hidden = !knoepfeAn.vorschau;
+    pseudo.hidden = !knoepfeAn.pseudo;
+    pseudo.disabled = false;
+    pseudo.textContent = knoepfeAn.pseudoText || "Pseudonymisieren";
+    kopieren.hidden = !knoepfeAn.kopieren;
+    kopieren.textContent = "Kopieren";
+    seitenleiste.hidden = !knoepfeAn.seitenleiste;
+    knoepfe.hidden = pseudo.hidden && kopieren.hidden && seitenleiste.hidden;
     if (!wirt.isConnected) document.documentElement.append(wirt);
     kasten.hidden = false;
     platzieren();
@@ -109,24 +148,38 @@
   window.addEventListener("scroll", platzieren, { passive: true, capture: true });
 
   zu.addEventListener("click", verstecken);
-  knopf.addEventListener("click", () => {
+  seitenleiste.addEventListener("click", () => {
     chrome.runtime.sendMessage({ art: "seitenleiste" });
   });
+  kopieren.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(zumKopieren);
+      kopieren.textContent = "Kopiert";
+    } catch (e) {
+      kopieren.textContent = "Nicht kopiert: bitte markieren";
+    }
+  });
+
+  function gross(s) { return s[0].toUpperCase() + s.slice(1); }
 
   function liste(arten) {
     return arten.map((a) => (a.anzahl > 1 ? `${a.bezeichnung} (${a.anzahl})`
                                            : a.bezeichnung)).join(", ");
   }
 
-  function ergebnis(a, wovon) {
+  function senden(nachricht) {
+    return new Promise((fertig) => chrome.runtime.sendMessage(nachricht, (a) =>
+      fertig(chrome.runtime.lastError ? { zustand: "aus" } : a)));
+  }
+
+  function ergebnis(a, wovon, datei) {
     if (!a || a.zustand === "aus") {
       zeigen("grau", "MaskIt läuft nicht: " + wovon + " wird nicht geprüft.",
-             "MaskIt starten, dann prüft die Erweiterung wieder.", false);
+             "MaskIt starten, dann prüft die Erweiterung wieder.");
       return;
     }
     if (a.zustand !== "ok") {
-      zeigen("grau", "MaskIt konnte " + wovon + " nicht prüfen.",
-             a.meldung || "", false);
+      zeigen("grau", "MaskIt konnte " + wovon + " nicht prüfen.", a.meldung || "");
       return;
     }
     const grenze = a.ohne_modell
@@ -134,19 +187,26 @@
       : "Geprüft lokal durch MaskIt. Keine Erkennung ist vollständig: bitte trotzdem ansehen.";
     if (a.fundstellen > 0) {
       const n = a.fundstellen === 1 ? "1 Personendatum" : `${a.fundstellen} Personendaten`;
-      zeigen("rot", `⚠ ${wovon[0].toUpperCase() + wovon.slice(1)}: ${n} erkannt, nicht pseudonymisiert`,
-             liste(a.arten) + ". Erst in MaskIt maskieren, dann senden.", true);
+      aufgabe = datei ? { datei } : { text: true };
+      zeigen("rot", `⚠ ${gross(wovon)}: ${n} erkannt, nicht pseudonymisiert`,
+             liste(a.arten) + (datei
+               ? ". «Als maskierten Text einfügen» setzt den Inhalt maskiert ins Feld; die Datei selbst bitte aus dem Chat entfernen."
+               : "."),
+             { pseudo: true, seitenleiste: true,
+               pseudoText: datei ? "Als maskierten Text einfügen" : "Pseudonymisieren" });
     } else {
+      aufgabe = null;
       const ph = a.platzhalter > 0
         ? ` ${a.platzhalter} Platzhalter: pseudonymisiert.` : "";
-      zeigen("gruen", `✓ ${wovon[0].toUpperCase() + wovon.slice(1)}: keine Personendaten erkannt.${ph}`,
-             grenze, false);
+      const zurueck = a.platzhalter > 0
+        ? " Die Antwort der KI: markieren, Rechtsklick, «MaskIt: Antwort zurückübersetzen»." : "";
+      zeigen("gruen", `✓ ${gross(wovon)}: keine Personendaten erkannt.${ph}`, grenze + zurueck);
     }
   }
 
   // -- Eingabefelder ------------------------------------------------------
 
-  // Das Feld zu einem Ereignis: ein <textarea> oder das AEUSSERSTE Element
+  // Das Feld zu einem Element: ein <textarea> oder das AEUSSERSTE Element
   // mit `contenteditable` (ChatGPT, Claude, Gemini nutzen solche Editoren).
   function feldVon(ziel) {
     if (!(ziel instanceof Element)) return null;
@@ -165,20 +225,22 @@
     return el instanceof HTMLTextAreaElement ? el.value : (el.innerText || "");
   }
 
+  function pruefeFeld(el) {
+    clearTimeout(warten);
+    warten = setTimeout(async () => {
+      const t = inhalt(el);
+      const nr = ++lauf;
+      if (t.trim().length < 3) { verstecken(); return; }
+      const a = await senden({ art: "text", text: t });
+      if (nr === lauf) ergebnis(a, "der Text");
+    }, WARTEN_MS);
+  }
+
   function geaendert(e) {
     const el = feldVon(e.target);
     if (!el) return;
     feld = el;
-    clearTimeout(warten);
-    warten = setTimeout(() => {
-      const t = inhalt(el);
-      const nr = ++lauf;
-      if (t.trim().length < 3) { verstecken(); return; }
-      chrome.runtime.sendMessage({ art: "text", text: t }, (a) => {
-        if (chrome.runtime.lastError) a = { zustand: "aus" };
-        if (nr === lauf) ergebnis(a, "der Text");
-      });
-    }, WARTEN_MS);
+    pruefeFeld(el);
   }
   document.addEventListener("input", geaendert, true);
   document.addEventListener("paste", (e) => {
@@ -186,6 +248,98 @@
     if (dateien && dateien.length) dateienPruefen(dateien, e.target);
     else geaendert(e);
   }, true);
+
+  // -- Pseudonymisieren ----------------------------------------------------
+
+  // Leerraum zaehlt nicht: Editoren machen aus Zeilen Absaetze und zurueck.
+  function gleich(a, b) {
+    const n = (s) => s.replace(/\s+/g, " ").trim();
+    return n(a) === n(b);
+  }
+
+  // Kurz warten, bis der Editor der Seite fertig ist: manche setzen den
+  // Inhalt erst danach (oder wieder zurueck).
+  const atmen = () => new Promise((f) => setTimeout(f, 150));
+
+  // Die EINZIGE Stelle, die ins Feld schreibt. Erst ueber den Weg, den die
+  // Seite selbst versteht (Einfuegen), dann ueber `insertText`. Gibt zurueck,
+  // ob danach genau `neu` im Feld steht.
+  async function ersetzen(el, neu) {
+    el.focus();
+    const alles = () => {
+      if (el instanceof HTMLTextAreaElement) { el.select(); return; }
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      const s = window.getSelection();
+      s.removeAllRanges();
+      s.addRange(r);
+    };
+    alles();
+    // Editoren wie Lexical uebernehmen die Auswahl erst mit `selectionchange`.
+    await atmen();
+    if (!(el instanceof HTMLTextAreaElement)) {
+      // `innerText` trennt Absaetze mit einer Leerzeile; beim Einfuegen wird
+      // aus jeder Zeile ein Absatz. Sonst kaeme je eine leere Zeile dazu.
+      const dt = new DataTransfer();
+      dt.setData("text/plain", neu.replace(/\n\n/g, "\n"));
+      el.dispatchEvent(new ClipboardEvent("paste", {
+        clipboardData: dt, bubbles: true, cancelable: true }));
+      await atmen();
+      if (gleich(inhalt(el), neu)) return true;
+      el.focus();
+      alles();
+      await atmen();
+    }
+    document.execCommand("insertText", false, neu);
+    await atmen();
+    return gleich(inhalt(el), neu);
+  }
+
+  pseudo.addEventListener("click", async () => {
+    const el = feld && feld.isConnected ? feld : null;
+    if (!aufgabe || !el) {
+      zeigen("rot", "Kein Eingabefeld gefunden.",
+             "Bitte ins Eingabefeld klicken und den Text noch einmal einfügen.");
+      return;
+    }
+    pseudo.disabled = true;
+    pseudo.textContent = "Pseudonymisiere …";
+    const vorher = inhalt(el);
+    const a = aufgabe.datei
+      ? await senden({ art: "maskieren_datei", ...aufgabe.datei })
+      : await senden({ art: "maskieren", text: vorher });
+    if (!a || a.zustand !== "ok" || typeof a.maskiert !== "string") {
+      zeigen("rot", "⚠ Nicht pseudonymisiert: MaskIt hat nicht geantwortet.",
+             a && a.meldung ? a.meldung : "Der Text im Feld ist unverändert. Nicht senden.",
+             { pseudo: true, seitenleiste: true });
+      return;
+    }
+    // Hat sich das Feld waehrenddessen geaendert, nichts ueberschreiben.
+    if (!aufgabe.datei && inhalt(el) !== vorher) {
+      zeigen("rot", "⚠ Nicht pseudonymisiert: der Text hat sich inzwischen geändert.",
+             "Bitte noch einmal «Pseudonymisieren» drücken.", { pseudo: true });
+      return;
+    }
+    const neu = aufgabe.datei
+      ? (vorher.trim() ? vorher.replace(/\s+$/, "") + "\n\n" : "") + a.maskiert
+      : a.maskiert;
+    lauf++;                       // eine laufende Pruefung des alten Texts zaehlt nicht mehr
+    clearTimeout(warten);
+    const geklappt = await ersetzen(el, neu);
+    lauf++;                       // die Eingabe-Ereignisse beim Ersetzen pruefen nichts Neues
+    clearTimeout(warten);
+    if (geklappt) {
+      aufgabe = null;
+      zeigen("gruen", `✓ Pseudonymisiert: ${a.ersetzt === 1 ? "1 Personendatum" : a.ersetzt + " Personendaten"} durch Platzhalter ersetzt.`,
+             "Jetzt ansehen und senden. Die Antwort der KI: markieren, Rechtsklick, «MaskIt: Antwort zurückübersetzen».");
+      pruefeFeld(el);             // und gleich noch einmal unabhaengig pruefen
+    } else {
+      zumKopieren = neu;
+      zeigen("rot", "⚠ Ersetzen hat auf dieser Seite nicht geklappt. Text NICHT pseudonymisiert.",
+             "Bitte das Feld leeren, «Kopieren» drücken und den maskierten Text selbst einfügen.",
+             { kopieren: true, vorschau: neu });
+    }
+  });
 
   // -- Dateien ------------------------------------------------------------
 
@@ -199,23 +353,22 @@
   }
 
   async function dateienPruefen(dateien, ziel) {
-    const nah = feldVon(ziel);
+    const nah = feldVon(ziel) || feldVon(document.activeElement);
     if (nah) feld = nah;
     for (const d of Array.from(dateien)) {
       const wovon = `die Datei «${d.name}»`;
       const nr = ++lauf;
       if (d.size > MAX_DATEI) {
-        zeigen("grau", `${wovon[0].toUpperCase() + wovon.slice(1)} ist zu gross zum Prüfen.`,
-               "MaskIt prüft Dateien bis 25 MB.", false);
+        zeigen("grau", `${gross(wovon)} ist zu gross zum Prüfen.`,
+               "MaskIt prüft Dateien bis 25 MB.");
         continue;
       }
-      zeigen("grau", `MaskIt prüft ${wovon} …`, "", false);
+      zeigen("grau", `MaskIt prüft ${wovon} …`, "");
       const inhaltB64 = await base64(d).catch(() => null);
       if (inhaltB64 === null) continue;
-      const antwort = await new Promise((fertig) => chrome.runtime.sendMessage(
-        { art: "datei", name: d.name, typ: d.type, inhalt: inhaltB64 },
-        (x) => fertig(chrome.runtime.lastError ? { zustand: "aus" } : x)));
-      if (nr === lauf) ergebnis(antwort, wovon);
+      const datei = { name: d.name, typ: d.type, inhalt: inhaltB64 };
+      const antwort = await senden({ art: "datei", ...datei });
+      if (nr === lauf) ergebnis(antwort, wovon, datei);
     }
   }
   document.addEventListener("change", (e) => {
@@ -228,4 +381,40 @@
     const dateien = e.dataTransfer && e.dataTransfer.files;
     if (dateien && dateien.length) dateienPruefen(dateien, e.target);
   }, true);
+
+  // -- Zurueckuebersetzen --------------------------------------------------
+
+  // Der Rechtsklick merkt sich die Auswahl MIT Zeilenumbruechen; das
+  // Kontextmenue selbst liefert sie ohne.
+  document.addEventListener("contextmenu", () => {
+    auswahl = String(window.getSelection() || "");
+  }, true);
+
+  chrome.runtime.onMessage.addListener((n) => {
+    if (!n || n.art !== "zurueck") return;
+    (async () => {
+      const t = auswahl || n.auswahl || "";
+      if (!t.trim()) {
+        zeigen("grau", "Nichts markiert.", "Die Antwort der KI markieren, dann Rechtsklick.");
+        return;
+      }
+      const a = await senden({ art: "zurueckwandeln", text: t });
+      if (!a || a.zustand === "aus") {
+        zeigen("grau", "MaskIt läuft nicht: nichts zurückübersetzt.", "");
+      } else if (a.zustand === "leer") {
+        zeigen("grau", "In diesem Tab wurde noch nichts pseudonymisiert.",
+               "Ohne Wörterbuch geht es nicht zurück. Im MaskIt-Fenster zurückübersetzen.",
+               { seitenleiste: true });
+      } else if (a.zustand !== "ok") {
+        zeigen("grau", "Zurückübersetzen hat nicht geklappt.", a.meldung || "");
+      } else {
+        zumKopieren = a.text;
+        const fehlt = (a.nicht_gefunden || []).length
+          ? ` Unbekannt: ${a.nicht_gefunden.join(", ")}.` : "";
+        zeigen("gruen", `✓ Zurückübersetzt: ${a.ersetzt} Platzhalter.`,
+               "Nur hier sichtbar, auf diesem Gerät." + fehlt,
+               { kopieren: true, vorschau: a.text });
+      }
+    })();
+  });
 })();
