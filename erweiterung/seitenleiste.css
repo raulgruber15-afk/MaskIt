@@ -1,0 +1,24 @@
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body {
+  font: 14px/1.45 system-ui, "Segoe UI", sans-serif;
+  color: #1d2733; background: #f6f7f9;
+}
+iframe { display: block; width: 100%; height: 100%; border: 0; }
+main { padding: 2rem 1.25rem; text-align: center; }
+h1 { font-size: 1.15rem; margin: 0.75rem 0 0.5rem; }
+p { margin: 0.5rem 0; }
+.leise { color: #5b6876; font-size: 0.9em; }
+button {
+  font: inherit; padding: 0.45rem 1rem; margin-top: 0.75rem;
+  border: 0; border-radius: 6px; background: #2f80ed; color: #fff; cursor: pointer;
+}
+details { margin-top: 1.5rem; text-align: left; }
+summary { cursor: pointer; color: #5b6876; }
+form { display: flex; gap: 0.5rem; align-items: center; }
+form input { font: inherit; width: 7em; padding: 0.35rem; }
+form button { margin-top: 0; }
+@media (prefers-color-scheme: dark) {
+  body { color: #e6e9ed; background: #161b22; }
+  .leise, summary { color: #9aa7b4; }
+}

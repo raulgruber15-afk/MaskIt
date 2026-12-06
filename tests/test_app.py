@@ -683,8 +683,24 @@ check("'unsafe-inline'" not in _csp and "'unsafe-eval'" not in _csp,
 check(_teile.get("script-src") == ["'self'"],
       f"script-src ist {_teile.get('script-src')}, erwartet nur 'self'")
 check(_teile.get("object-src") == ["'none'"], "object-src ist nicht 'none'")
-check(_teile.get("frame-ancestors") == ["'none'"],
-      "frame-ancestors ist nicht 'none' — die Seite liesse sich einbetten")
+# Einbetten darf nur die eigene Erweiterung (Seitenleiste, `erweiterung/`),
+# keine Seite und keine fremde Erweiterung. Und die Kennung muss die sein,
+# die Chrome und Edge aus dem Schluessel im Manifest ableiten: sonst laedt
+# die Seitenleiste nichts, und niemand merkt warum.
+import base64 as _b64, hashlib as _hl, json as _js  # noqa: E402
+_manifest = _js.loads((WURZEL / "erweiterung" / "manifest.json").read_text())
+_kennung = "".join(chr(ord("a") + int(z, 16)) for z in _hl.sha256(
+    _b64.b64decode(_manifest["key"])).hexdigest()[:32])
+check(_teile.get("frame-ancestors") == [f"chrome-extension://{_kennung}"],
+      f"frame-ancestors ist {_teile.get('frame-ancestors')}, erwartet nur "
+      f"die eigene Erweiterung chrome-extension://{_kennung}")
+check(set(_manifest.get("host_permissions", [])) <= {"http://127.0.0.1/*"},
+      "die Erweiterung verlangt Zugriff auf mehr als den lokalen Dienst")
+check(not {"tabs", "scripting", "clipboardRead", "webRequest"}
+      & set(_manifest.get("permissions", [])),
+      "die Erweiterung verlangt Rechte, mit denen sie Seiten lesen koennte")
+check("content_scripts" not in _manifest,
+      "die Erweiterung schreibt in Webseiten (content_scripts)")
 
 # ⚠️ `connect-src`: der eigene Ursprung und LOOPBACK, sonst nichts. IPv6-
 # Loopback `[::1]` seit 2.5.1 (Gegenpruefung 28.11.2026), die Wirtspruefung

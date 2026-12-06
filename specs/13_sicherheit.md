@@ -46,6 +46,8 @@ nachgeholtes Modell liegt unter `~/.local/share/maskit/modelle/`.
 | Klartext verlässt das Gerät über MaskIt | Kein Sendeweg im Code, `/api/senden` antwortet 404, `T-API-10` hält das fest |
 | Eingeschleuster Code schickt Text fort | Kein `innerHTML` mit Serverdaten, kein `eval`, keine Inline-Skripte, dazu Content Security Policy auf jeder Antwort |
 | Fremde Webseite spricht den lokalen Dienst an (DNS Rebinding) | Wirtsprüfung auf **allen** Endpunkten. `MASKIT_WIRT` nennt weitere Namen, `*` schaltet sie mit lauter Warnung ab |
+| Fremde Seite oder Erweiterung legt MaskIt in einen Rahmen (Klickfalle) | `frame-ancestors` lässt nur die eigene Seitenleiste zu, deren Kennung aus dem Schlüssel im Manifest folgt. `test_app.py` rechnet sie nach |
+| Die Seitenleiste liest oder füllt Chatseiten | Die Erweiterung (`erweiterung/`) hat keine `content_scripts` und kein Recht auf Tabs, Skripte oder die Zwischenablage, nur Zugriff auf `http://127.0.0.1`. `test_app.py` hält das fest |
 | Fremde Webseite im selben Browser schickt ein Formular (CSRF) | `POST` und `PUT` nur mit `Sec-Fetch-Site: same-origin` oder `none`, sonst mit passendem `Origin`. Sonst 403 `fremde_seite` (seit 2.5.1, T-API-31) |
 | Dienst ist im Netz erreichbar | Vorgabe `127.0.0.1`. `0.0.0.0` warnt, im Netz nur mit Anmeldung davor |
 | Pfadausbruch beim Hochladen | Der Dateiname wird nie zum Pfad, auch keine Gerätenamen unter Windows |
@@ -66,7 +68,7 @@ Das Verhalten beschreibt [07 API](07_api.md). Die Kopfzeilen jeder Antwort:
 
 | Kopfzeile | Wert |
 |---|---|
-| `Content-Security-Policy` | `default-src`, `script-src`, `style-src`, `img-src` und `font-src` je `'self'`; `connect-src 'self'` plus Loopback; `object-src 'none'`; `base-uri 'none'`; `frame-ancestors 'none'`; `form-action 'self'` |
+| `Content-Security-Policy` | `default-src`, `script-src`, `style-src`, `img-src` und `font-src` je `'self'`; `connect-src 'self'` plus Loopback; `object-src 'none'`; `base-uri 'none'`; `frame-ancestors` nur die eigene Browser-Erweiterung (`chrome-extension://kpagiemmhhalbfbhnleifhflibomocnf`); `form-action 'self'` |
 | `X-Content-Type-Options` | `nosniff` |
 | `Referrer-Policy` | `no-referrer` |
 

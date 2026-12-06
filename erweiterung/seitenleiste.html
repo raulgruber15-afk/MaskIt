@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MaskIt</title>
+  <link rel="stylesheet" href="seitenleiste.css">
+</head>
+<body>
+  <iframe id="app" title="MaskIt" hidden
+          allow="clipboard-read; clipboard-write"></iframe>
+
+  <main id="hinweis" hidden>
+    <img src="symbole/symbol-128.png" alt="" width="64" height="64">
+    <h1>MaskIt ist nicht gestartet</h1>
+    <p>Die Seitenleiste nutzt die installierte MaskIt-App. Starte MaskIt;
+      die Seitenleiste verbindet sich dann von selbst.</p>
+    <p class="leise">Der Text bleibt auf diesem Gerät: die Seitenleiste
+      spricht nur mit MaskIt unter <code id="adresse">127.0.0.1</code>.</p>
+    <button id="nochmal" type="button">Erneut verbinden</button>
+    <details>
+      <summary>Anderer Port</summary>
+      <p class="leise">Nur nötig, wenn du in den Einstellungen von MaskIt
+        den Port geändert hast.</p>
+      <form id="portform">
+        <input id="port" type="number" min="1024" max="65535" required
+               aria-label="Port">
+        <button type="submit">Speichern</button>
+      </form>
+    </details>
+  </main>
+
+  <script src="seitenleiste.js"></script>
+</body>
+</html>
