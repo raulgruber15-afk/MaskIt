@@ -694,13 +694,35 @@ _kennung = "".join(chr(ord("a") + int(z, 16)) for z in _hl.sha256(
 check(_teile.get("frame-ancestors") == [f"chrome-extension://{_kennung}"],
       f"frame-ancestors ist {_teile.get('frame-ancestors')}, erwartet nur "
       f"die eigene Erweiterung chrome-extension://{_kennung}")
-check(set(_manifest.get("host_permissions", [])) <= {"http://127.0.0.1/*"},
+check(_manifest.get("host_permissions") == ["http://127.0.0.1/*"],
       "die Erweiterung verlangt Zugriff auf mehr als den lokalen Dienst")
-check(not {"tabs", "scripting", "clipboardRead", "webRequest"}
-      & set(_manifest.get("permissions", [])),
-      "die Erweiterung verlangt Rechte, mit denen sie Seiten lesen koennte")
-check("content_scripts" not in _manifest,
-      "die Erweiterung schreibt in Webseiten (content_scripts)")
+check(not {"tabs", "scripting", "clipboardRead", "webRequest", "cookies",
+           "history", "<all_urls>"} & set(_manifest.get("permissions", [])),
+      "die Erweiterung verlangt Rechte, mit denen sie mehr sehen koennte")
+# Der Pruefhinweis (`pruefhinweis.js`) laeuft NUR auf benannten KI-Seiten,
+# liest das Eingabefeld und fragt die lokale App. Er schreibt nichts in die
+# Seite ausser seinem eigenen Hinweis und schickt nichts anderswohin.
+_inhalt = _manifest.get("content_scripts", [])
+check([s["js"] for s in _inhalt] == [["pruefhinweis.js"]],
+      "die Erweiterung bringt andere Skripte in Webseiten als den Pruefhinweis")
+for _m in (m for s in _inhalt for m in s["matches"]):
+    check(_re21.fullmatch(r"https://[a-z0-9.-]+\.[a-z]+/\*", _m) is not None,
+          f"Pruefhinweis laeuft auf mehr als einer benannten Seite: {_m}")
+_ph = (WURZEL / "erweiterung" / "pruefhinweis.js").read_text()
+for _verboten, _warum in (
+        ("fetch(", "fragt selbst ein Netz an, statt ueber die lokale App"),
+        ("XMLHttpRequest", "fragt selbst ein Netz an"),
+        ("sendBeacon", "fragt selbst ein Netz an"),
+        ("innerHTML", "schreibt HTML in die Seite"),
+        ("execCommand", "veraendert das Eingabefeld"),
+        (".value =", "veraendert das Eingabefeld"),
+        ("preventDefault", "haelt eine Handlung der Seite auf"),
+        ("stopPropagation", "haelt eine Handlung der Seite auf")):
+    check(_verboten not in _ph, f"pruefhinweis.js {_warum} ({_verboten})")
+_hg = (WURZEL / "erweiterung" / "hintergrund.js").read_text()
+check(all(z.startswith("http://127.0.0.1:")
+        for z in _re21.findall(r"https?://[^\s`'\"/]+", _hg)),
+      "hintergrund.js nennt ein Ziel ausserhalb der Maschine")
 
 # ⚠️ `connect-src`: der eigene Ursprung und LOOPBACK, sonst nichts. IPv6-
 # Loopback `[::1]` seit 2.5.1 (Gegenpruefung 28.11.2026), die Wirtspruefung

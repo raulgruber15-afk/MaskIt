@@ -8,7 +8,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 |---|---:|---:|
 | `tests/test_alignment.py` | 9 | 21 |
 | `tests/test_api.py` | 43 | 255 |
-| `tests/test_app.py` | 24 | 116 |
+| `tests/test_app.py` | 24 | 119 |
 | `tests/test_befunde.py` | 7 | 8 |
 | `tests/test_ch_checksums.py` | 4 | 10 |
 | `tests/test_dist_frisch.py` | 4 | 4 |
@@ -41,7 +41,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **435** | **1903** |
+| **Summe** | **435** | **1906** |
 
 ## `tests/test_alignment.py`
 
@@ -645,8 +645,11 @@ Auslieferung der Oberflaeche, C1.
 - object-src ist nicht 'none'
 - frame-ancestors ist …, erwartet nur die eigene Erweiterung chrome-extension://…
 - die Erweiterung verlangt Zugriff auf mehr als den lokalen Dienst
-- die Erweiterung verlangt Rechte, mit denen sie Seiten lesen koennte
-- die Erweiterung schreibt in Webseiten (content_scripts)
+- die Erweiterung verlangt Rechte, mit denen sie mehr sehen koennte
+- die Erweiterung bringt andere Skripte in Webseiten als den Pruefhinweis
+- Pruefhinweis laeuft auf mehr als einer benannten Seite: …
+- pruefhinweis.js … (…)
+- hintergrund.js nennt ein Ziel ausserhalb der Maschine
 - connect-src erlaubt den eigenen Dienst nicht
 - connect-src erlaubt Ziele ausserhalb der Maschine: …
 - die Portpruefung auf 127.0.0.1 waere gesperrt

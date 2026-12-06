@@ -1003,6 +1003,51 @@ def baue(z: Zustand) -> Flask:
                                  hinweise)
         return jsonify(antwort)
 
+    @app.post("/api/pruefen")
+    def pruefen():
+        """Enthaelt ein Text Personendaten? Fuer den Pruefhinweis der
+        Browser-Erweiterung auf KI-Seiten (`erweiterung/pruefhinweis.js`).
+
+        Dieselbe Erkennung wie beim Maskieren, aber die Antwort traegt KEINEN
+        Text zurueck: nur wie viele Fundstellen welcher Art und wie viele
+        Platzhalter schon im Text stehen. Gespeicherte Klartext-Vorlieben
+        gelten hier nicht: geprueft wird, was die KI zu sehen bekaeme, und
+        dafuer zaehlt jede Fundstelle. Eine Datei geht durch `_datei_lesen`
+        wie ueberall, geschrieben wird nichts.
+        """
+        hinweise: list[dict] = []
+        if request.files:
+            text, fehlschlag = _datei_lesen(hinweise)
+            if fehlschlag is not None:
+                return fehlschlag
+        else:
+            text = json_objekt().get("text")
+            if not isinstance(text, str):
+                return fehler("Feld `text` fehlt oder ist kein Text.",
+                              schluessel="feld_text")
+        try:
+            regeln = z.regeln(True)
+        except SystemExit as e:
+            return begruendet(e, "Regeldatei fehlerhaft",
+                              schluessel="regeldatei_fehlerhaft")
+        arten: dict[str, int] = {}
+        if text.strip():
+            with z.sperre:
+                lauf = _durchlauf(z, text, set(), False, regeln, [])
+            for s in lauf["spans"]:
+                if not s.get("klartext"):
+                    arten[s["tag"]] = arten.get(s["tag"], 0) + 1
+        bez = dict(z.pack.get_bezeichnungen("de"))
+        bez.update({r.tag: r.bezeichnung for r in regeln})
+        return jsonify({
+            "fundstellen": sum(arten.values()),
+            "arten": [{"tag": t, "bezeichnung": bez.get(t) or t, "anzahl": n}
+                      for t, n in sorted(arten.items(), key=lambda x: -x[1])],
+            "platzhalter": len(PLACEHOLDER_RE.findall(text)),
+            "zeichen": len(text),
+            "ohne_modell": z.ohne_modell,
+        })
+
     # -- Fortschritt --------------------------------------------------------
 
     @app.get("/api/fortschritt")

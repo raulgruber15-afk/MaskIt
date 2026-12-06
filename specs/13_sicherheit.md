@@ -47,7 +47,7 @@ nachgeholtes Modell liegt unter `~/.local/share/maskit/modelle/`.
 | Eingeschleuster Code schickt Text fort | Kein `innerHTML` mit Serverdaten, kein `eval`, keine Inline-Skripte, dazu Content Security Policy auf jeder Antwort |
 | Fremde Webseite spricht den lokalen Dienst an (DNS Rebinding) | Wirtsprüfung auf **allen** Endpunkten. `MASKIT_WIRT` nennt weitere Namen, `*` schaltet sie mit lauter Warnung ab |
 | Fremde Seite oder Erweiterung legt MaskIt in einen Rahmen (Klickfalle) | `frame-ancestors` lässt nur die eigene Seitenleiste zu, deren Kennung aus dem Schlüssel im Manifest folgt. `test_app.py` rechnet sie nach |
-| Die Seitenleiste liest oder füllt Chatseiten | Die Erweiterung (`erweiterung/`) hat keine `content_scripts` und kein Recht auf Tabs, Skripte oder die Zwischenablage, nur Zugriff auf `http://127.0.0.1`. `test_app.py` hält das fest |
+| Die Erweiterung liest oder verändert Chatseiten | Nur der Prüfhinweis (`pruefhinweis.js`) läuft, und nur auf benannten KI-Seiten. Er liest das Eingabefeld und angehängte Dateien, fragt `POST /api/pruefen` über `127.0.0.1` und zeigt das Ergebnis. Er schreibt nicht ins Feld, hält kein Senden auf und spricht kein anderes Ziel an. Die Antwort trägt keinen Text. Keine Rechte auf Tabs, Skripte oder Zwischenablage. `test_app.py` hält das fest |
 | Fremde Webseite im selben Browser schickt ein Formular (CSRF) | `POST` und `PUT` nur mit `Sec-Fetch-Site: same-origin` oder `none`, sonst mit passendem `Origin`. Sonst 403 `fremde_seite` (seit 2.5.1, T-API-31) |
 | Dienst ist im Netz erreichbar | Vorgabe `127.0.0.1`. `0.0.0.0` warnt, im Netz nur mit Anmeldung davor |
 | Pfadausbruch beim Hochladen | Der Dateiname wird nie zum Pfad, auch keine Gerätenamen unter Windows |
