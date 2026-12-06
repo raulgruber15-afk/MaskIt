@@ -34,9 +34,14 @@ entfernen.
 
 ### Antwort zurückübersetzen
 
-Die Antwort der KI markieren, Rechtsklick, **«MaskIt: Antwort
-zurückübersetzen»**. Der Hinweis zeigt den Text mit den Originalwerten,
-«Kopieren» übernimmt ihn. Die Seite selbst bleibt unverändert.
+Sobald die Antwort der KI Platzhalter aus diesem Tab enthält, erscheint
+**«Zurückübersetzen»** im Hinweis. Ein Klick zeigt die letzte Antwort (oder
+die markierte Stelle) mit den Originalwerten, «Kopieren» übernimmt sie. Die
+Seite selbst bleibt unverändert. Dasselbe geht per Rechtsklick auf eine
+markierte Stelle: **«MaskIt: Antwort zurückübersetzen»**.
+
+Platzhalter, die schon im Text stehen, zählen nicht als Personendaten und
+werden nicht noch einmal maskiert.
 
 Das Wörterbuch dafür gilt je Tab: dieselbe Person behält im selben Chat
 denselben Platzhalter, auch über mehrere Nachrichten. Es liegt nur im

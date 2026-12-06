@@ -118,17 +118,67 @@ async function maskieren(tab, n) {
   if (typeof a.maskiert !== "string" || !a.woerterbuch) {
     return { zustand: "fehler", meldung: "Antwort von MaskIt unvollständig." };
   }
-  const { text, gesamt } = zusammenfuehren(await woerterbuch(tab), a.maskiert, a.woerterbuch);
+  const sauber = platzhalterZurueck(a.maskiert, a.woerterbuch);
+  const { text, gesamt } = zusammenfuehren(await woerterbuch(tab), sauber.text, sauber.wb);
   await chrome.storage.session.set({ [schluessel(tab)]: gesamt });
-  const ersetzt = (a.spans || []).filter((s) => !s.klartext).length;
+  const original = typeof a.original === "string" ? a.original : String(n.text || "");
+  const ersetzt = ohnePlatzhalter((a.spans || []).filter((s) => !s.klartext), original).length;
   return { zustand: "ok", maskiert: text, ersetzt };
 }
 
 async function zurueckwandeln(tab, n) {
   const wb = await woerterbuch(tab);
   if (!Object.keys(wb).length) return { zustand: "leer" };
-  const [koerper, kopf] = alsJson({ text: String(n.text || ""), woerterbuch: wb });
-  return frage("/api/zurueckwandeln", koerper, kopf);
+  // Ein Wert kann selbst einen Platzhalter tragen (`[GIVENNAME_1] Meier`):
+  // dann noch einmal, hoechstens dreimal.
+  let text = String(n.text || "");
+  let a = null;
+  let ersetzt = 0;
+  for (let runde = 0; runde < 3; runde++) {
+    a = await frage("/api/zurueckwandeln", ...alsJson({ text, woerterbuch: wb }));
+    if (a.zustand !== "ok") return a;
+    ersetzt += a.ersetzt || 0;
+    if (a.text === text || ![...a.text.matchAll(PLATZHALTER)].some((m) => m[0] in wb)) break;
+    text = a.text;
+  }
+  return { ...a, ersetzt };
+}
+
+// -- Schon vorhandene Platzhalter -----------------------------------------
+
+function hatPlatzhalter(text) {
+  PLATZHALTER.lastIndex = 0;
+  return PLATZHALTER.test(text);
+}
+
+// Bleibt ausser Platzhaltern nur Anrede und Satzzeichen? Wie `_NUR_ANREDE`
+// in core/inference.py.
+const NUR_ANREDE = /^[\W_]*(?:(?:frau|herr|hr|fr|dr|prof|mme|mr|mrs|ms|sig|sig\.ra|signora|signor|sr|sra|don|doña)\.?[\W_]*)*$/iu;
+function nurPlatzhalter(wert) {
+  return NUR_ANREDE.test(wert.replace(PLATZHALTER, " "));
+}
+
+// Funde, die nur aus Platzhaltern (und Anrede) bestehen, zaehlen nicht.
+// `[GIVENNAME_1] Meier` zaehlt: «Meier» ist neu.
+function ohnePlatzhalter(spans, text) {
+  const bereiche = [...text.matchAll(PLATZHALTER)].map((m) => [m.index, m.index + m[0].length]);
+  if (!bereiche.length) return spans;
+  return spans.filter((s) => !(bereiche.some(([a, b]) => s.start < b && a < s.end)
+                                && nurPlatzhalter(text.slice(s.start, s.end))));
+}
+
+// Hat eine aeltere App einen Platzhalter noch einmal maskiert
+// (`Frau [FULLNAME_1]` -> `[FULLNAME_3]`), wird das hier zurueckgenommen:
+// der neue Platzhalter kommt wieder heraus, der alte steht wieder im Text,
+// und die Rueckuebersetzung findet ihren Namen.
+function platzhalterZurueck(maskiert, neu) {
+  const wb = {};
+  const zurueck = {};
+  for (const [p, w] of Object.entries(neu)) {
+    if (hatPlatzhalter(w) && nurPlatzhalter(w)) zurueck[p] = w; else wb[p] = w;
+  }
+  const text = maskiert.replace(PLATZHALTER, (m) => (m in zurueck ? zurueck[m] : m));
+  return { text, wb, zurueckgenommen: Object.keys(zurueck).length };
 }
 
 // -- Pruefen ---------------------------------------------------------------
@@ -156,8 +206,15 @@ async function bezeichnung(tag) {
 async function pruefen(n) {
   const [koerper, kopf] = n.art === "datei"
     ? alsDatei(n) : alsJson({ text: String(n.text || "") });
-  const a = await frage("/api/pruefen", koerper, kopf);
-  if (a.zustand !== "fehler" || a.status !== 404) return a;
+  // Steht schon ein Platzhalter im Text, zaehlt die Erweiterung selbst und
+  // laesst alles weg, was einen Platzhalter beruehrt: aeltere Apps sahen in
+  // `[FULLNAME_1]` einen Namen, und der Hinweis blieb nach dem
+  // Pseudonymisieren rot (Befund 6.12.2026).
+  const schonMaskiert = n.art === "text" && hatPlatzhalter(String(n.text || ""));
+  if (!schonMaskiert) {
+    const a = await frage("/api/pruefen", koerper, kopf);
+    if (a.zustand !== "fehler" || a.status !== 404) return a;
+  }
   const [k2, h2] = n.art === "datei"
     ? alsDatei(n, { woerterbuch: "false", ohne: "" })
     : alsJson({ text: String(n.text || ""), woerterbuch: false, ohne: [] });
@@ -168,15 +225,16 @@ async function pruefen(n) {
       && !String(n.text || "").trim()
       ? { zustand: "ok", fundstellen: 0, arten: [], platzhalter: 0 } : b;
   }
+  const original0 = typeof b.original === "string" ? b.original : String(n.text || "");
   const zaehler = {};
-  for (const s of b.spans || []) {
+  for (const s of ohnePlatzhalter(b.spans || [], original0)) {
     if (!s.klartext) zaehler[s.tag] = (zaehler[s.tag] || 0) + 1;
   }
   const arten = [];
   for (const [tag, anzahl] of Object.entries(zaehler).sort((x, y) => y[1] - x[1])) {
     arten.push({ tag, bezeichnung: await bezeichnung(tag), anzahl });
   }
-  const original = typeof b.original === "string" ? b.original : String(n.text || "");
+  const original = original0;
   return {
     zustand: "ok",
     fundstellen: arten.reduce((summe, x) => summe + x.anzahl, 0),
@@ -199,6 +257,11 @@ chrome.runtime.onMessage.addListener((n, absender, antworten) => {
   if (n.art === "text" || n.art === "datei") arbeit = pruefen(n);
   else if (n.art === "maskieren" || n.art === "maskieren_datei") arbeit = maskieren(tab, n);
   else if (n.art === "zurueckwandeln") arbeit = zurueckwandeln(tab, n);
+  // Nur die Platzhalter, nie die Werte: das Inhaltsskript sucht damit die
+  // Antwort der KI auf der Seite.
+  else if (n.art === "platzhalter") {
+    arbeit = woerterbuch(tab).then((wb) => ({ zustand: "ok", platzhalter: Object.keys(wb) }));
+  }
   else return false;
   arbeit.then(antworten);
   return true;
