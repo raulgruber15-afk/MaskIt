@@ -8,7 +8,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 |---|---:|---:|
 | `tests/test_alignment.py` | 9 | 21 |
 | `tests/test_api.py` | 43 | 255 |
-| `tests/test_app.py` | 24 | 119 |
+| `tests/test_app.py` | 24 | 124 |
 | `tests/test_befunde.py` | 7 | 8 |
 | `tests/test_ch_checksums.py` | 4 | 10 |
 | `tests/test_dist_frisch.py` | 4 | 4 |
@@ -41,7 +41,7 @@ Jede Prüfung mit ihren Punkten. Die Kennung `T-<DATEI>-<PUNKT>` ist stabil, sol
 | `tests/test_varianten.py` | 3 | 8 |
 | `tests/test_vertrauen.py` | 9 | 16 |
 | `tests/test_vorlieben.py` | 6 | 16 |
-| **Summe** | **435** | **1906** |
+| **Summe** | **435** | **1911** |
 
 ## `tests/test_alignment.py`
 
@@ -648,8 +648,13 @@ Auslieferung der Oberflaeche, C1.
 - die Erweiterung verlangt Rechte, mit denen sie mehr sehen koennte
 - die Erweiterung bringt andere Skripte in Webseiten als den Pruefhinweis
 - Pruefhinweis laeuft auf mehr als einer benannten Seite: …
+- pruefhinweis.js: `ersetzen()` nicht gefunden
+- ersetzen() liest nach dem Schreiben nicht nach
+- ersetzen() nutzt andere Editierbefehle als insertText
 - pruefhinweis.js … (…)
+- pruefhinweis.js schreibt ausserhalb von ersetzen() ins Feld (…)
 - hintergrund.js nennt ein Ziel ausserhalb der Maschine
+- hintergrund.js legt das Woerterbuch anderswo ab als in storage.session
 - connect-src erlaubt den eigenen Dienst nicht
 - connect-src erlaubt Ziele ausserhalb der Maschine: …
 - die Portpruefung auf 127.0.0.1 waere gesperrt
