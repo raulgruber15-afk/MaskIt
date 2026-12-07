@@ -35,7 +35,7 @@
   stil.textContent = `
     :host { all: initial; }
     .kasten {
-      position: fixed; z-index: 2147483647; max-width: 28rem;
+      position: fixed; z-index: 2147483647; max-width: 28rem; box-sizing: border-box;
       display: flex; gap: .5rem; align-items: flex-start;
       padding: .5rem .65rem; border-radius: 8px;
       font: 13px/1.4 system-ui, "Segoe UI", sans-serif; color: #1d2733;
@@ -43,13 +43,19 @@
       box-shadow: 0 4px 16px rgba(0,0,0,.15);
     }
     .kasten[hidden], [hidden] { display: none !important; }
+    .kasten { cursor: grab; user-select: none; -webkit-user-select: none; }
+    .kasten.zieht { cursor: grabbing; opacity: .92; }
+    .kasten button, .kasten pre { cursor: pointer; }
+    .kasten pre { user-select: text; -webkit-user-select: text; cursor: text; }
+    .griff { color: #8a96a3; font-size: 14px; line-height: 16px; letter-spacing: -2px; }
     .rot   { border-left: 5px solid #d64545; background: #fff5f5; }
     .gruen { border-left: 5px solid #2e9d5b; background: #f3fbf6; }
     .grau  { border-left: 5px solid #8a96a3; }
     .text { flex: 1; min-width: 0; }
     .titel { font-weight: 600; }
     .klein { color: #5b6876; font-size: 12px; margin-top: .15rem; }
-    .knoepfe { display: flex; gap: .75rem; align-items: center; margin-top: .4rem; }
+    .knoepfe { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: center; margin-top: .4rem; }
+    .knoepfe button { white-space: nowrap; }
     button {
       font: inherit; border: 0; background: none; cursor: pointer;
       color: #2f80ed; padding: 0; text-decoration: underline;
@@ -78,6 +84,10 @@
   const marke = document.createElement("img");
   marke.src = chrome.runtime.getURL("symbole/symbol-16.png");
   marke.width = 16; marke.height = 16; marke.alt = "MaskIt";
+  marke.draggable = false;
+  const griff = document.createElement("span");
+  griff.className = "griff"; griff.textContent = "⋮⋮";
+  griff.title = "Ziehen zum Verschieben. Doppelklick: zurück neben das Eingabefeld.";
   const text = document.createElement("div");
   text.className = "text";
   const titel = document.createElement("div");
@@ -101,7 +111,7 @@
   zu.title = "Hinweis schliessen";
   knoepfe.append(pseudo, kopieren, seitenleiste);
   text.append(titel, zeile, vorschau, knoepfe);
-  kasten.append(marke, text, zu);
+  kasten.append(griff, marke, text, zu);
   schatten.append(stil, kasten);
 
   let feld = null;          // das Feld, ueber dem der Hinweis steht
@@ -132,18 +142,103 @@
 
   function verstecken() { kasten.hidden = true; }
 
+  // Der sichtbare Teil des Eingabebereichs. Editoren scrollen ihren Inhalt
+  // in einem Rahmen; dessen Oberkante ist dann tiefer als die des Editors,
+  // und der Hinweis lag ueber dem Text (Befund Raul 7.12.2026). Massgebend
+  // ist darum der umgebende Rahmen (Formular) und jeder scrollende Vorfahre.
+  function sichtbar(el) {
+    const rahmen = el.closest("form");
+    if (rahmen) {
+      const r = rahmen.getBoundingClientRect();
+      if (r.height > 0 && r.height < window.innerHeight * 0.8) return r;
+    }
+    const r = el.getBoundingClientRect();
+    let oben = r.top;
+    for (let v = el.parentElement; v && v !== document.body; v = v.parentElement) {
+      const y = getComputedStyle(v).overflowY;
+      if (y === "auto" || y === "scroll" || y === "hidden") {
+        oben = Math.max(oben, v.getBoundingClientRect().top);
+        break;
+      }
+    }
+    return { top: oben, bottom: r.bottom, left: r.left, right: r.right };
+  }
+
+  // Wohin der Hinweis gehoert: SEITLICH neben den Eingabebereich, damit er
+  // weder das Feld noch den Text darueber verdeckt (Wunsch Raul 7.12.2026).
+  // Rechts, sonst links, sonst oben rechts in der Ecke. Hat man ihn
+  // verschoben, bleibt er dort (je Website, auch nach dem Neuladen).
+  let eigeneLage = null;    // {x, y} nach dem Verschieben
+  const LAGE = "lage:" + location.host;
+  chrome.storage.local.get(LAGE).then((d) => {
+    if (d && d[LAGE]) { eigeneLage = d[LAGE]; platzieren(); }
+  }).catch(() => {});
+
   function platzieren() {
     if (kasten.hidden) return;
-    const r = feld && feld.isConnected ? feld.getBoundingClientRect() : null;
     const h = kasten.offsetHeight || 48;
-    const b = kasten.offsetWidth || 300;
-    let oben = r ? r.top - h - 8 : window.innerHeight - h - 16;
-    let links = r ? r.left : window.innerWidth - b - 16;
-    if (oben < 8) oben = r ? Math.min(r.bottom + 8, window.innerHeight - h - 8) : 8;
+    let b = kasten.offsetWidth || 300;
+    let oben, links;
+    if (eigeneLage) {
+      oben = eigeneLage.y; links = eigeneLage.x;
+    } else {
+      const r = feld && feld.isConnected ? sichtbar(feld) : null;
+      const RAND = 12, MIN = 240;
+      const rechts = r ? window.innerWidth - r.right - 2 * RAND : 0;
+      const linksFrei = r ? r.left - 2 * RAND : 0;
+      if (r && rechts >= MIN) {
+        kasten.style.maxWidth = Math.min(rechts, 448) + "px";
+        b = kasten.offsetWidth;
+        links = r.right + RAND;
+        oben = r.bottom - kasten.offsetHeight;
+      } else if (r && linksFrei >= MIN) {
+        kasten.style.maxWidth = Math.min(linksFrei, 448) + "px";
+        b = kasten.offsetWidth;
+        links = r.left - RAND - b;
+        oben = r.bottom - kasten.offsetHeight;
+      } else {
+        kasten.style.maxWidth = "";
+        b = kasten.offsetWidth || b;
+        links = window.innerWidth - b - 16;
+        oben = 64;
+      }
+    }
+    const hoehe = kasten.offsetHeight || h;
+    oben = Math.max(8, Math.min(oben, window.innerHeight - hoehe - 8));
     links = Math.max(8, Math.min(links, window.innerWidth - b - 8));
     kasten.style.top = oben + "px";
     kasten.style.left = links + "px";
   }
+
+  // Verschieben: am Hinweis ziehen (nicht an Knoepfen oder der Vorschau).
+  let ziehen = null;
+  kasten.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0 || e.target.closest("button, pre")) return;
+    const q = kasten.getBoundingClientRect();
+    ziehen = { dx: e.clientX - q.left, dy: e.clientY - q.top, id: e.pointerId };
+    kasten.setPointerCapture(e.pointerId);
+    kasten.classList.add("zieht");
+  });
+  kasten.addEventListener("pointermove", (e) => {
+    if (!ziehen || e.pointerId !== ziehen.id) return;
+    eigeneLage = { x: Math.round(e.clientX - ziehen.dx), y: Math.round(e.clientY - ziehen.dy) };
+    platzieren();
+  });
+  function loslassen(e) {
+    if (!ziehen || e.pointerId !== ziehen.id) return;
+    ziehen = null;
+    kasten.classList.remove("zieht");
+    if (eigeneLage) chrome.storage.local.set({ [LAGE]: eigeneLage }).catch(() => {});
+  }
+  kasten.addEventListener("pointerup", loslassen);
+  kasten.addEventListener("pointercancel", loslassen);
+  kasten.addEventListener("dblclick", (e) => {
+    if (e.target.closest("button, pre")) return;
+    eigeneLage = null;
+    chrome.storage.local.remove(LAGE).catch(() => {});
+    platzieren();
+  });
+
   window.addEventListener("resize", platzieren, { passive: true });
   window.addEventListener("scroll", platzieren, { passive: true, capture: true });
 
@@ -250,17 +345,34 @@
     }, WARTEN_MS);
   }
 
-  function geaendert(e) {
+  // Geprueft wird nur, was hineinkopiert oder hineingezogen wird, nicht was
+  // man selbst tippt (Wunsch Raul 7.12.2026). Ausnahmen beim Tippen: steht
+  // ein roter Hinweis, prueft MaskIt weiter, damit er nach dem Korrigieren
+  // gruen wird; wird das Feld leer (gesendet), verschwindet der Hinweis.
+  function geaendert(e, eingefuegt) {
     const el = feldVon(e.target);
     if (!el) return;
+    if (!eingefuegt) {
+      if (el !== feld || kasten.hidden) return;
+      if (!inhalt(el).trim()) { clearTimeout(warten); lauf++; verstecken(); return; }
+      if (!kasten.classList.contains("rot")) return;
+    }
     feld = el;
     pruefeFeld(el);
   }
-  document.addEventListener("input", geaendert, true);
+  document.addEventListener("input", (e) => {
+    const art = e.inputType || "";
+    geaendert(e, art === "insertFromPaste" || art === "insertFromDrop"
+    );
+  }, true);
   document.addEventListener("paste", (e) => {
     const dateien = e.clipboardData && e.clipboardData.files;
     if (dateien && dateien.length) dateienPruefen(dateien, e.target);
-    else geaendert(e);
+    else geaendert(e, true);
+  }, true);
+  document.addEventListener("drop", (e) => {
+    const dateien = e.dataTransfer && e.dataTransfer.files;
+    if (!(dateien && dateien.length)) geaendert(e, true);
   }, true);
 
   // -- Pseudonymisieren ----------------------------------------------------

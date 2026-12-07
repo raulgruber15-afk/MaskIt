@@ -9,13 +9,22 @@ maskiert und zurückgesetzt wird dort, auf diesem Gerät.
 
 Auf ChatGPT, Claude, Microsoft Copilot (auch M365), Gemini, Mistral,
 Perplexity und DeepSeek prüft die Erweiterung, was du ins Eingabefeld
-schreibst, einfügst oder als Datei anhängst, und zeigt über dem Feld:
+einfügst (Kopieren und Einfügen, Hineinziehen) oder als Datei anhängst, und
+zeigt neben dem Eingabebereich (rechts, sonst links, sonst oben rechts):
 
 - **rot:** Personendaten erkannt, nicht pseudonymisiert (mit den Arten,
   z. B. «Kontonummer, Telefon»). Der Link öffnet MaskIt in der Seitenleiste.
 - **grün:** keine Personendaten erkannt, dazu die Zahl der Platzhalter
   wie `[NAME1]`, wenn der Text schon maskiert ist.
 - **grau:** MaskIt läuft nicht, es wurde nichts geprüft.
+
+Der Hinweis lässt sich mit der Maus an einen freien Platz ziehen. Die Stelle
+gilt je Website, auch nach dem Neuladen. Ein Doppelklick auf den Hinweis
+setzt ihn wieder neben das Eingabefeld.
+
+Was du selbst tippst, wird nicht geprüft. Steht ein roter Hinweis, prüft
+MaskIt beim Tippen weiter, damit er nach dem Korrigieren grün wird. Ist das
+Feld leer (gesendet), verschwindet der Hinweis.
 
 Geprüft wird von der installierten App (`POST /api/pruefen`), nicht im
 Browser und nicht im Netz. Der Hinweis hält nichts auf.
