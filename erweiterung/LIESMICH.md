@@ -43,6 +43,11 @@ markierte Stelle: **«MaskIt: Antwort zurückübersetzen»**.
 Platzhalter, die schon im Text stehen, zählen nicht als Personendaten und
 werden nicht noch einmal maskiert.
 
+Was MaskIt selbst ins Feld gesetzt hat, gilt als geprüft. Das Modell sieht
+im maskierten Text manchmal neue Funde («Lieber Herr [NAME2]»,
+«Unterricht»), weil sich der Zusammenhang geändert hat. Die zählen nicht. Ein
+Name, den du danach dazuschreibst, zählt weiter.
+
 ### Kurze Platzhalter
 
 Auf der KI-Seite stehen kurze Platzhalter, damit der Text lesbar bleibt:

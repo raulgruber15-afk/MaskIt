@@ -72,8 +72,40 @@ async function woerterbuch(tab) {
 }
 
 chrome.tabs.onRemoved.addListener((tab) => {
-  chrome.storage.session.remove(schluessel(tab));
+  chrome.storage.session.remove([schluessel(tab), geprueftSchluessel(tab)]);
 });
+
+// -- Was MaskIt selbst ins Feld gesetzt hat ---------------------------------
+//
+// Nach dem Pseudonymisieren sah das Modell im maskierten Text neue Funde
+// («Lieber Herr [FULLNAME_2]», «Unterricht»): der Zusammenhang hat sich
+// geaendert, nicht der Inhalt. Der Hinweis wurde kurz gruen, dann rot
+// (Befund Raul 7.12.2026). Was MaskIt selbst erzeugt hat, gilt darum als
+// geprueft: ein Fund zaehlt nur, wenn er dort nicht vorkommt. Ein spaeter
+// dazugeschriebener Name steht nicht darin und zaehlt weiter.
+// Gespeichert in der langen Form, nur im Arbeitsspeicher, je Tab.
+function geprueftSchluessel(tab) { return `gp:${tab}`; }
+function eben(text) { return String(text).replace(/\s+/g, " ").trim(); }
+
+async function geprueft(tab) {
+  if (tab == null) return [];
+  const k = geprueftSchluessel(tab);
+  return (await chrome.storage.session.get(k))[k] || [];
+}
+
+async function alsGeprueftMerken(tab, text) {
+  const liste = (await geprueft(tab)).filter((t) => t !== eben(text));
+  liste.push(eben(text));
+  await chrome.storage.session.set({ [geprueftSchluessel(tab)]: liste.slice(-20) });
+}
+
+function nichtSchonGeprueft(spans, text, liste) {
+  if (!liste.length) return spans;
+  return spans.filter((s) => {
+    const wert = eben(text.slice(s.start, s.end));
+    return !wert || !liste.some((t) => t.includes(wert));
+  });
+}
 
 // Die App zaehlt jeden Lauf ab 1. Im selben Chat waere dann [FULLNAME_1]
 // zweimal vergeben, an verschiedene Personen. Deshalb: derselbe Wert behaelt
@@ -122,6 +154,7 @@ async function maskieren(tab, n0) {
   const sauber = platzhalterZurueck(a.maskiert, a.woerterbuch);
   const { text, gesamt } = zusammenfuehren(await woerterbuch(tab), sauber.text, sauber.wb);
   await chrome.storage.session.set({ [schluessel(tab)]: gesamt });
+  await alsGeprueftMerken(tab, text);
   const original = typeof a.original === "string" ? a.original : String(n.text || "");
   const ersetzt = ohnePlatzhalter((a.spans || []).filter((s) => !s.klartext), original).length;
   return { zustand: "ok", maskiert: kurz(text), ersetzt };
@@ -250,7 +283,7 @@ async function bezeichnung(tag) {
 // `/api/anonymisieren` (ohne Woerterbuch, alles maskieren) und die Zahlen hier
 // zusammenzaehlen. Der Text der Antwort bleibt im Hintergrund.
 let ohnePruefen = false;
-async function pruefen(n0) {
+async function pruefen(n0, tab) {
   const n = n0.art === "text" ? { ...n0, text: lang(String(n0.text || "")) } : n0;
   const [koerper, kopf] = n.art === "datei"
     ? alsDatei(n) : alsJson({ text: String(n.text || "") });
@@ -276,7 +309,9 @@ async function pruefen(n0) {
   }
   const original0 = typeof b.original === "string" ? b.original : String(n.text || "");
   const zaehler = {};
-  for (const s of ohnePlatzhalter(b.spans || [], original0)) {
+  const spans = nichtSchonGeprueft(ohnePlatzhalter(b.spans || [], original0),
+                                  original0, await geprueft(tab));
+  for (const s of spans) {
     if (!s.klartext) zaehler[s.tag] = (zaehler[s.tag] || 0) + 1;
   }
   const arten = [];
@@ -303,7 +338,7 @@ chrome.runtime.onMessage.addListener((n, absender, antworten) => {
     return false;
   }
   let arbeit;
-  if (n.art === "text" || n.art === "datei") arbeit = pruefen(n);
+  if (n.art === "text" || n.art === "datei") arbeit = pruefen(n, tab);
   else if (n.art === "maskieren" || n.art === "maskieren_datei") arbeit = maskieren(tab, n);
   else if (n.art === "zurueckwandeln") arbeit = zurueckwandeln(tab, n);
   // Nur die Platzhalter, nie die Werte: das Inhaltsskript sucht damit die
