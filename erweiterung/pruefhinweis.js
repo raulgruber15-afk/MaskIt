@@ -132,9 +132,31 @@
 
   function verstecken() { kasten.hidden = true; }
 
+  // Der sichtbare Teil des Eingabebereichs. Editoren scrollen ihren Inhalt
+  // in einem Rahmen; dessen Oberkante ist dann tiefer als die des Editors,
+  // und der Hinweis lag ueber dem Text (Befund Raul 7.12.2026). Massgebend
+  // ist darum der umgebende Rahmen (Formular) und jeder scrollende Vorfahre.
+  function sichtbar(el) {
+    const rahmen = el.closest("form");
+    if (rahmen) {
+      const r = rahmen.getBoundingClientRect();
+      if (r.height > 0 && r.height < window.innerHeight * 0.8) return r;
+    }
+    const r = el.getBoundingClientRect();
+    let oben = r.top;
+    for (let v = el.parentElement; v && v !== document.body; v = v.parentElement) {
+      const y = getComputedStyle(v).overflowY;
+      if (y === "auto" || y === "scroll" || y === "hidden") {
+        oben = Math.max(oben, v.getBoundingClientRect().top);
+        break;
+      }
+    }
+    return { top: oben, bottom: r.bottom, left: r.left };
+  }
+
   function platzieren() {
     if (kasten.hidden) return;
-    const r = feld && feld.isConnected ? feld.getBoundingClientRect() : null;
+    const r = feld && feld.isConnected ? sichtbar(feld) : null;
     const h = kasten.offsetHeight || 48;
     const b = kasten.offsetWidth || 300;
     let oben = r ? r.top - h - 8 : window.innerHeight - h - 16;
@@ -250,17 +272,34 @@
     }, WARTEN_MS);
   }
 
-  function geaendert(e) {
+  // Geprueft wird nur, was hineinkopiert oder hineingezogen wird, nicht was
+  // man selbst tippt (Wunsch Raul 7.12.2026). Ausnahmen beim Tippen: steht
+  // ein roter Hinweis, prueft MaskIt weiter, damit er nach dem Korrigieren
+  // gruen wird; wird das Feld leer (gesendet), verschwindet der Hinweis.
+  function geaendert(e, eingefuegt) {
     const el = feldVon(e.target);
     if (!el) return;
+    if (!eingefuegt) {
+      if (el !== feld || kasten.hidden) return;
+      if (!inhalt(el).trim()) { clearTimeout(warten); lauf++; verstecken(); return; }
+      if (!kasten.classList.contains("rot")) return;
+    }
     feld = el;
     pruefeFeld(el);
   }
-  document.addEventListener("input", geaendert, true);
+  document.addEventListener("input", (e) => {
+    const art = e.inputType || "";
+    geaendert(e, art === "insertFromPaste" || art === "insertFromDrop"
+    );
+  }, true);
   document.addEventListener("paste", (e) => {
     const dateien = e.clipboardData && e.clipboardData.files;
     if (dateien && dateien.length) dateienPruefen(dateien, e.target);
-    else geaendert(e);
+    else geaendert(e, true);
+  }, true);
+  document.addEventListener("drop", (e) => {
+    const dateien = e.dataTransfer && e.dataTransfer.files;
+    if (!(dateien && dateien.length)) geaendert(e, true);
   }, true);
 
   // -- Pseudonymisieren ----------------------------------------------------
