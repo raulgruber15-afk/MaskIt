@@ -540,17 +540,32 @@
 
   // Die Huelle einer Nachricht: bekannte Markierungen der grossen KI-Seiten,
   // sonst drei Ebenen ueber dem Textknoten.
+  // Eindeutige Kennzeichen einer Nachricht zuerst; die Klassen-Muster nur,
+  // wenn keines passt. Steht der Platzhalter in einer Tabelle, wird von
+  // ausserhalb der Tabelle gesucht: sonst traf ein Klassenname an einer
+  // Zeile oder Zelle, und zurueckuebersetzt wurde nur diese Zeile
+  // (Befund Raul 8.12.2026, Tabelle in der Antwort von ChatGPT).
   const NACHRICHT = [
     '[data-message-author-role]', "article", "model-response", "message-content",
     "[data-is-streaming]", ".font-claude-response", ".font-claude-message",
+  ].join(",");
+  const NACHRICHT_KLASSE = [
     '[class*="markdown"]', '[class*="message"]', '[class*="response"]',
   ].join(",");
+  const TABELLE = "table, thead, tbody, tfoot, tr, td, th, ul, ol, li, pre";
 
   function huelle(knoten) {
     const el = knoten.parentElement;
-    const treffer = el && el.closest(NACHRICHT);
-    if (treffer && treffer !== document.body) return treffer;
-    let e = el;
+    if (!el) return null;
+    let start = el;
+    for (let t = start.closest(TABELLE); t; t = t.parentElement && t.parentElement.closest(TABELLE)) {
+      start = t.parentElement || t;
+    }
+    const stark = start.closest(NACHRICHT);
+    if (stark && stark !== document.body) return stark;
+    const schwach = start.closest(NACHRICHT_KLASSE);
+    if (schwach && schwach !== document.body && !schwach.matches(TABELLE)) return schwach;
+    let e = start;
     for (let i = 0; i < 3 && e && e.parentElement && e.parentElement !== document.body; i++) {
       e = e.parentElement;
     }
